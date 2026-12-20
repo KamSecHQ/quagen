@@ -1,19 +1,4 @@
-/* QUAGEN — Python çalıştırıcı
- * Python, tarayıcıda WebAssembly üzerinde (Pyodide, CPython 3.12) ayrı bir Web Worker'da çalışır.
- * Sunucuda kod çalıştırılmaz; sonsuz döngü zaman aşımıyla durdurulur (worker sonlandırılır).
- *
- * Test biçimleri (C ile aynı mantık):
- *   mode "fn":     { label, setup?, expr, expected }  — expected JSON değeri; demetler liste, kümeler sıralı liste
- *                  { label, setup?, expr, throws: "ValueError" }  — belirtilen istisna fırlatılmalı
- *   mode "stdout": { label, stdin, stdout }  — öğrencinin programı çalışır, çıktısı karşılaştırılır
- *   her iki modda: { label, codeMatch | codeNot, codeHint }
- */
-(function (KD) {
-  const SURUM = "0.26.4";
-  const CDN = "https://cdn.jsdelivr.net/pyodide/v" + SURUM + "/full/";
-
-  /* Worker içinde çalışan Python tarafı */
-  const RUNNER = String.raw`
+(function(d){const g="https://cdn.jsdelivr.net/pyodide/v"+"0.26.4"+"/full/",z=String.raw`
 import sys, io, json, math, traceback
 
 def _iz(e):
@@ -125,14 +110,12 @@ def kd_run(istek_json):
         beklenen = t.get("expected")
         sonuclar.append({"label": etiket, "pass": _esit(_norm(deger), beklenen), "got": _goster(deger), "expected": _goster(beklenen)})
     return json.dumps({"sonuclar": sonuclar, "cikti": ilk_cikti or ""})
-`;
-
-  const WORKER_SRC = `
+`,N=`
 let pyP = null;
 function hazir() {
   if (!pyP) {
-    importScripts(${JSON.stringify(CDN)} + "pyodide.js");
-    pyP = loadPyodide({ indexURL: ${JSON.stringify(CDN)} }).then((py) => { py.runPython(${JSON.stringify(RUNNER)}); return py; });
+    importScripts(${JSON.stringify(g)} + "pyodide.js");
+    pyP = loadPyodide({ indexURL: ${JSON.stringify(g)} }).then((py) => { py.runPython(${JSON.stringify(z)}); return py; });
   }
   return pyP;
 }
@@ -146,129 +129,8 @@ onmessage = async (e) => {
     f.destroy();
     postMessage(Object.assign({ tip: "bitti" }, JSON.parse(out)));
   } catch (err) { postMessage({ tip: "bitti", ic: String(err && err.message || err) }); }
-};`;
-
-  /* Sık görülen Python hatalarının Türkçe açıklaması */
-  const ACIKLAMA = {
-    NameError: (m) => { const ad = (m.match(/'([^']+)'/) || [])[1]; return (ad ? "`" + ad + "`" : "Bu isim") + " tanımlı değil. Yazımı (büyük/küçük harf) kontrol et ya da kullanmadan önce tanımla."; },
-    UnboundLocalError: () => "Fonksiyonun içinde bu değişkene değer atadığın için Python onu yerel sayıyor, ama atamadan önce okuyorsun.",
-    TypeError: (m) => /unsupported operand|can only concatenate|must be str/.test(m) ? "Uyumsuz türleri birleştiriyorsun (ör. metin + sayı). Gerekirse str() ya da int() ile dönüştür."
-      : /not callable/.test(m) ? "Fonksiyon olmayan bir şeyi çağırıyorsun. Bir değişkene fonksiyonla aynı adı vermiş olabilir misin?"
-      : /argument/.test(m) ? "Fonksiyonu yanlış sayıda ya da yanlış adlı argümanla çağırıyorsun."
-      : /not subscriptable/.test(m) ? "İndekslenemeyen bir değere [ ] ile erişiyorsun (ör. None ya da sayı)."
-      : /not iterable/.test(m) ? "Üzerinde döngü kurulamayan bir değeri dolaşmaya çalışıyorsun."
-      : "Bir işlem yanlış türde değerle yapılıyor.",
-    ValueError: (m) => /invalid literal for int/.test(m) ? "int() sayıya çevrilemeyen bir metin aldı. Girdide boşluk ya da harf olabilir mi? strip() dene." : "Doğru türde ama geçersiz bir değer.",
-    IndexError: () => "Liste dışına çıktın. Geçerli indeksler 0 ile len(liste) − 1 arasındadır; boş liste olabilir mi?",
-    KeyError: (m) => "Sözlükte " + m + " anahtarı yok. `in` ile kontrol et ya da .get(anahtar, varsayılan) kullan.",
-    ZeroDivisionError: () => "Sıfıra bölme. Bölmeden önce paydanın 0 olup olmadığını kontrol et.",
-    AttributeError: (m) => /NoneType/.test(m) ? "None değerinin bir özelliğine erişiyorsun. Bir fonksiyon return etmeyi unutmuş olabilir (ör. list.sort() None döndürür)." : "Bu nesnede böyle bir özellik ya da metot yok. Adını ve türünü kontrol et.",
-    IndentationError: () => "Girinti hatası. Python'da bloklar girintiyle belirlenir: aynı bloktaki satırlar aynı miktarda (4 boşluk) içeride olmalı; iki noktadan (:) sonra girinti gelir.",
-    TabError: () => "Sekme ve boşluk karışmış. Girintide yalnızca boşluk kullan.",
-    SyntaxError: (m) => /expected ':'/.test(m) ? "if, for, while, def ve class satırlarının sonunda iki nokta (:) olmalı."
-      : /never closed|unterminated|EOF/.test(m) ? "Açılan bir parantez ya da tırnak kapanmamış."
-      : /invalid syntax. Maybe you meant '==' /.test(m) ? "Karşılaştırma için == kullanılır; = atamadır."
-      : "Söz dizimi hatası: parantezleri, tırnakları ve iki noktaları kontrol et.",
-    RecursionError: () => "Özyineleme durmuyor. Temel durumun var mı ve her çağrı ona yaklaşıyor mu?",
-    EOFError: () => "input() okuyacak girdi bulamadı. Programına girdi vermek için çıktı panelindeki Girdi kutusunu kullan.",
-    ModuleNotFoundError: () => "Bu modül tarayıcıdaki Python'da yok. Standart kütüphane modüllerini kullan.",
-    AssertionError: () => "Bir assert koşulu sağlanmadı.",
-    StopIteration: () => "Biten bir yineleyiciden next() ile değer istendi.",
-    OverflowError: () => "Sayı çok büyük (genellikle ondalıklı sayılarda).",
-    MemoryError: () => "Bellek yetmedi: çok büyük bir liste ya da sonsuz büyüyen bir yapı olabilir."
-  };
-  KD.pyAcikla = (h) => {
-    if (!h) return "";
-    const f = ACIKLAMA[h.tur];
-    return (f ? f(h.mesaj || "") + " " : "") + "(" + h.tur + (h.mesaj ? ": " + h.mesaj : "") + (h.satir ? ", " + h.satir + ". satır" : "") + ")";
-  };
-
-  let isci = null, url = null, kuyruk = Promise.resolve();
-  function yeniIsci() {
-    if (!url) url = URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" }));
-    isci = new Worker(url);
-    return isci;
-  }
-  const norm = (s) => String(s == null ? "" : s).replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
-  function kodTesti(t, kod) {
-    const src = kod.replace(/#.*$/gm, "");
-    const ok = t.codeMatch ? new RegExp(t.codeMatch).test(src) : !new RegExp(t.codeNot).test(src);
-    return { label: t.label, pass: ok, got: ok ? "uygun" : t.codeMatch ? "bulunamadı" : "kullanılmış", expected: t.codeHint || (t.codeMatch ? "kodda olmalı" : "kullanılmamalı") };
-  }
-
-  /* Tek bir isteği worker'a gönder. Yükleme süresi zaman aşımına sayılmaz. */
-  function gonder(istek, limit) {
-    return new Promise((resolve) => {
-      const w = isci || yeniIsci();
-      let zaman = setTimeout(() => bitir({ yuklemeZamanAsimi: true }), 90000);
-      function bitir(m) {
-        clearTimeout(zaman);
-        w.onmessage = null;
-        if (m.zamanAsimi || m.yuklemeZamanAsimi) { w.terminate(); if (isci === w) isci = null; }
-        resolve(m);
-      }
-      w.onmessage = (e) => {
-        if (e.data.tip === "basladi") { clearTimeout(zaman); zaman = setTimeout(() => bitir({ zamanAsimi: true }), limit); return; }
-        bitir(e.data);
-      };
-      w.onerror = (e) => { if (e.preventDefault) e.preventDefault(); w.terminate(); if (isci === w) isci = null; bitir({ ic: e.message || "Python çalıştırıcı hatası" }); };
-      w.postMessage(istek);
-    });
-  }
-
-  KD.pyHazirla = () => { if (!isci) { yeniIsci(); gonder({ code: "pass", mode: "stdout", tests: null }, 5000); } };
-
-  /* opts: { mode: "fn" | "stdout", tests, stdin, timeout } → { logs, results?, error?, line?, timeout? } */
-  KD.runPy = function (kod, opts = {}) {
-    const is = kuyruk.then(() => calistir(kod, opts));
-    kuyruk = is.catch(() => {});
-    return is;
-  };
-  async function calistir(kod, opts) {
-    const mode = opts.mode || "fn";
-    const tests = opts.tests || null;
-    const kosulacak = tests ? tests.filter((t) => !t.codeMatch && !t.codeNot) : null;
-    const logs = [];
-    const m = await gonder({ code: kod, mode, tests: kosulacak, stdin: opts.stdin || "" }, opts.timeout || 5000);
-    if (m.yukleme || m.yuklemeZamanAsimi) return { logs, error: "Python yüklenemedi. İnternet bağlantını kontrol et ve tekrar dene." };
-    if (m.zamanAsimi) return { logs, timeout: true, error: "Zaman aşımı: kod " + (opts.timeout || 5000) / 1000 + " saniyede bitmedi. Sonsuz döngü olabilir mi?" };
-    if (m.ic) return { logs, error: "Python çalıştırıcı hatası: " + m.ic };
-    if (m.derleme) return { logs, error: KD.pyAcikla(m.derleme), line: m.derleme.satir, compileError: true };
-    const satirlar = (s) => norm(s).split("\n").filter((l, i, a) => l || i < a.length - 1);
-
-    if (!tests || mode === "stdout") {
-      if (!tests) {
-        const k = m.kosular[0];
-        if (k.stdout) satirlar(k.stdout).forEach((l) => logs.push({ level: "log", text: l }));
-        if (k.hata) return { logs, error: KD.pyAcikla(k.hata), line: k.hata.satir };
-        return { logs };
-      }
-      const results = []; let i = 0;
-      for (const t of tests) {
-        if (t.codeMatch || t.codeNot) { results.push(kodTesti(t, kod)); continue; }
-        const k = m.kosular[i++];
-        const got = norm(k.stdout), exp = norm(t.stdout);
-        const pass = !k.hata && (t.contains ? got.includes(norm(t.contains)) : got === exp);
-        results.push({ label: t.label, pass, got: k.hata ? KD.pyAcikla(k.hata) : JSON.stringify(got), expected: JSON.stringify(t.contains ? "…" + norm(t.contains) + "…" : exp), error: !!k.hata, line: k.hata && k.hata.satir });
-      }
-      return { logs, results, line: (results.find((r) => r.line) || {}).line };
-    }
-
-    if (m.cikti) satirlar(m.cikti).forEach((l) => logs.push({ level: "log", text: l }));
-    const results = []; let i = 0;
-    for (const t of tests) {
-      if (t.codeMatch || t.codeNot) { results.push(kodTesti(t, kod)); continue; }
-      const s = m.sonuclar[i++];
-      if (s.hata) results.push({ label: s.label, pass: false, got: KD.pyAcikla(s.hata), expected: s.expected || "", error: true, line: s.hata.satir });
-      else results.push({ label: s.label, pass: s.pass, got: s.got, expected: s.expected });
-    }
-    return { logs, results, line: (results.find((r) => r.line) || {}).line };
-  }
-
-  /* Sözdizimi renklendirme (belgeler, portföy, rehber) */
-  const PK = /(#.*$)|("""[^]*?"""|'''[^]*?'''|[rbfRBF]?"(?:[^"\\]|\\.)*"|[rbfRBF]?'(?:[^'\\]|\\.)*')|(@[\w.]+)|\b(def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|import|from|as|try|except|finally|raise|with|lambda|yield|pass|break|continue|global|nonlocal|assert|del|async|await|match|case)\b|\b(print|len|range|int|str|float|list|dict|set|tuple|sum|min|max|sorted|enumerate|zip|map|filter|input|abs|round|isinstance|open|any|all|reversed|type|bool|self)\b|\b(\d+(?:\.\d+)?)\b/g;
-  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  KD.hlPy = (line) => esc(line).replace(PK, (x, c, s, d, k, b, n) => c ? '<i class="t-c">' + c + "</i>" : s ? '<i class="t-s">' + s + "</i>" : d ? '<i class="t-l">' + d + "</i>" : k ? '<i class="t-k">' + k + "</i>" : b ? '<i class="t-l">' + b + "</i>" : '<i class="t-n">' + n + "</i>");
-  const eskiDoc = KD.hlDoc;
-  if (eskiDoc) KD.hlDoc = (src, lang) => (lang === "py" ? src.split("\n").map(KD.hlPy) : eskiDoc(src, lang));
-})(window.KD);
+};`,w={NameError:e=>{const a=(e.match(/'([^']+)'/)||[])[1];return(a?"`"+a+"`":"Bu isim")+" tanımlı değil. Yazımı (büyük/küçük harf) kontrol et ya da kullanmadan önce tanımla."},UnboundLocalError:()=>"Fonksiyonun içinde bu değişkene değer atadığın için Python onu yerel sayıyor, ama atamadan önce okuyorsun.",TypeError:e=>/unsupported operand|can only concatenate|must be str/.test(e)?"Uyumsuz türleri birleştiriyorsun (ör. metin + sayı). Gerekirse str() ya da int() ile dönüştür.":/not callable/.test(e)?"Fonksiyon olmayan bir şeyi çağırıyorsun. Bir değişkene fonksiyonla aynı adı vermiş olabilir misin?":/argument/.test(e)?"Fonksiyonu yanlış sayıda ya da yanlış adlı argümanla çağırıyorsun.":/not subscriptable/.test(e)?"İndekslenemeyen bir değere [ ] ile erişiyorsun (ör. None ya da sayı).":/not iterable/.test(e)?"Üzerinde döngü kurulamayan bir değeri dolaşmaya çalışıyorsun.":"Bir işlem yanlış türde değerle yapılıyor.",ValueError:e=>/invalid literal for int/.test(e)?"int() sayıya çevrilemeyen bir metin aldı. Girdide boşluk ya da harf olabilir mi? strip() dene.":"Doğru türde ama geçersiz bir değer.",IndexError:()=>"Liste dışına çıktın. Geçerli indeksler 0 ile len(liste) − 1 arasındadır; boş liste olabilir mi?",KeyError:e=>"Sözlükte "+e+" anahtarı yok. `in` ile kontrol et ya da .get(anahtar, varsayılan) kullan.",ZeroDivisionError:()=>"Sıfıra bölme. Bölmeden önce paydanın 0 olup olmadığını kontrol et.",AttributeError:e=>/NoneType/.test(e)?"None değerinin bir özelliğine erişiyorsun. Bir fonksiyon return etmeyi unutmuş olabilir (ör. list.sort() None döndürür).":"Bu nesnede böyle bir özellik ya da metot yok. Adını ve türünü kontrol et.",IndentationError:()=>"Girinti hatası. Python'da bloklar girintiyle belirlenir: aynı bloktaki satırlar aynı miktarda (4 boşluk) içeride olmalı; iki noktadan (:) sonra girinti gelir.",TabError:()=>"Sekme ve boşluk karışmış. Girintide yalnızca boşluk kullan.",SyntaxError:e=>/expected ':'/.test(e)?"if, for, while, def ve class satırlarının sonunda iki nokta (:) olmalı.":/never closed|unterminated|EOF/.test(e)?"Açılan bir parantez ya da tırnak kapanmamış.":/invalid syntax. Maybe you meant '==' /.test(e)?"Karşılaştırma için == kullanılır; = atamadır.":"Söz dizimi hatası: parantezleri, tırnakları ve iki noktaları kontrol et.",RecursionError:()=>"Özyineleme durmuyor. Temel durumun var mı ve her çağrı ona yaklaşıyor mu?",EOFError:()=>"input() okuyacak girdi bulamadı. Programına girdi vermek için çıktı panelindeki Girdi kutusunu kullan.",ModuleNotFoundError:()=>"Bu modül tarayıcıdaki Python'da yok. Standart kütüphane modüllerini kullan.",AssertionError:()=>"Bir assert koşulu sağlanmadı.",StopIteration:()=>"Biten bir yineleyiciden next() ile değer istendi.",OverflowError:()=>"Sayı çok büyük (genellikle ondalıklı sayılarda).",MemoryError:()=>"Bellek yetmedi: çok büyük bir liste ya da sonsuz büyüyen bir yapı olabilir."};d.pyAcikla=e=>{if(!e)return"";const a=w[e.tur];return(a?a(e.mesaj||"")+" ":"")+"("+e.tur+(e.mesaj?": "+e.mesaj:"")+(e.satir?", "+e.satir+". satır":"")+")"};let u=null,f=null,h=Promise.resolve();function _(){return f||(f=URL.createObjectURL(new Blob([N],{type:"text/javascript"}))),u=new Worker(f),u}const m=e=>String(e??"").replace(/\r/g,"").split(`
+`).map(a=>a.replace(/\s+$/,"")).join(`
+`).replace(/\n+$/,"");function x(e,a){const l=a.replace(/#.*$/gm,""),n=e.codeMatch?new RegExp(e.codeMatch).test(l):!new RegExp(e.codeNot).test(l);return{label:e.label,pass:n,got:n?"uygun":e.codeMatch?"bulunamadı":"kullanılmış",expected:e.codeHint||(e.codeMatch?"kodda olmalı":"kullanılmamalı")}}function v(e,a){return new Promise(l=>{const n=u||_();let y=setTimeout(()=>r({yuklemeZamanAsimi:!0}),9e4);function r(t){clearTimeout(y),n.onmessage=null,(t.zamanAsimi||t.yuklemeZamanAsimi)&&(n.terminate(),u===n&&(u=null)),l(t)}n.onmessage=t=>{if(t.data.tip==="basladi"){clearTimeout(y),y=setTimeout(()=>r({zamanAsimi:!0}),a);return}r(t.data)},n.onerror=t=>{t.preventDefault&&t.preventDefault(),n.terminate(),u===n&&(u=null),r({ic:t.message||"Python çalıştırıcı hatası"})},n.postMessage(e)})}d.pyHazirla=()=>{u||(_(),v({code:"pass",mode:"stdout",tests:null},5e3))},d.runPy=function(e,a={}){const l=h.then(()=>P(e,a));return h=l.catch(()=>{}),l};async function P(e,a){const l=a.mode||"fn",n=a.tests||null,y=n?n.filter(s=>!s.codeMatch&&!s.codeNot):null,r=[],t=await v({code:e,mode:l,tests:y,stdin:a.stdin||""},a.timeout||5e3);if(t.yukleme||t.yuklemeZamanAsimi)return{logs:r,error:"Python yüklenemedi. İnternet bağlantını kontrol et ve tekrar dene."};if(t.zamanAsimi)return{logs:r,timeout:!0,error:"Zaman aşımı: kod "+(a.timeout||5e3)/1e3+" saniyede bitmedi. Sonsuz döngü olabilir mi?"};if(t.ic)return{logs:r,error:"Python çalıştırıcı hatası: "+t.ic};if(t.derleme)return{logs:r,error:d.pyAcikla(t.derleme),line:t.derleme.satir,compileError:!0};const p=s=>m(s).split(`
+`).filter((o,i,c)=>o||i<c.length-1);if(!n||l==="stdout"){if(!n){const i=t.kosular[0];return i.stdout&&p(i.stdout).forEach(c=>r.push({level:"log",text:c})),i.hata?{logs:r,error:d.pyAcikla(i.hata),line:i.hata.satir}:{logs:r}}const s=[];let o=0;for(const i of n){if(i.codeMatch||i.codeNot){s.push(x(i,e));continue}const c=t.kosular[o++],b=m(c.stdout),S=m(i.stdout),O=!c.hata&&(i.contains?b.includes(m(i.contains)):b===S);s.push({label:i.label,pass:O,got:c.hata?d.pyAcikla(c.hata):JSON.stringify(b),expected:JSON.stringify(i.contains?"…"+m(i.contains)+"…":S),error:!!c.hata,line:c.hata&&c.hata.satir})}return{logs:r,results:s,line:(s.find(i=>i.line)||{}).line}}t.cikti&&p(t.cikti).forEach(s=>r.push({level:"log",text:s}));const k=[];let M=0;for(const s of n){if(s.codeMatch||s.codeNot){k.push(x(s,e));continue}const o=t.sonuclar[M++];o.hata?k.push({label:o.label,pass:!1,got:d.pyAcikla(o.hata),expected:o.expected||"",error:!0,line:o.hata.satir}):k.push({label:o.label,pass:o.pass,got:o.got,expected:o.expected})}return{logs:r,results:k,line:(k.find(s=>s.line)||{}).line}}const j=/(#.*$)|("""[^]*?"""|'''[^]*?'''|[rbfRBF]?"(?:[^"\\]|\\.)*"|[rbfRBF]?'(?:[^'\\]|\\.)*')|(@[\w.]+)|\b(def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|import|from|as|try|except|finally|raise|with|lambda|yield|pass|break|continue|global|nonlocal|assert|del|async|await|match|case)\b|\b(print|len|range|int|str|float|list|dict|set|tuple|sum|min|max|sorted|enumerate|zip|map|filter|input|abs|round|isinstance|open|any|all|reversed|type|bool|self)\b|\b(\d+(?:\.\d+)?)\b/g,A=e=>String(e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");d.hlPy=e=>A(e).replace(j,(a,l,n,y,r,t,p)=>l?'<i class="t-c">'+l+"</i>":n?'<i class="t-s">'+n+"</i>":y?'<i class="t-l">'+y+"</i>":r?'<i class="t-k">'+r+"</i>":t?'<i class="t-l">'+t+"</i>":'<i class="t-n">'+p+"</i>");const E=d.hlDoc;E&&(d.hlDoc=(e,a)=>a==="py"?e.split(`
+`).map(d.hlPy):E(e,a))})(window.KD);

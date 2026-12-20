@@ -1,359 +1,76 @@
-/* QUAGEN Kütüphane — arayüz
- * Yollar: #/  ·  #/ara/<sorgu>  ·  #/k/<kavram>/<dil>  ·  #/kategori/<n>  ·  #/terimler
- */
-(function () {
-  const R = window.KD_REHBER, ara = window.KD_REHBER_ARA;
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ana = $("#ana"), yan = $("#yan");
-  const DIL_SIRA = ["js", "py", "c", "sql", "html", "css"];
-  const kavramBul = (id) => R.KAVRAMLAR.find((k) => k.id === id);
-  const tur = (dil, g) => g.tur || dil;
-  const hlDil = (t) => (t === "html" ? "html" : t === "css" ? "css" : t === "sql" ? "sql" : t === "c" ? "c" : t === "py" ? "py" : "js");
-  const kodHTML = (kod, t) => (window.KD && KD.hlDoc ? KD.hlDoc(kod, hlDil(t)).join("\n") : esc(kod));
-  const md = (s) => (window.KD && KD.md ? KD.md(s) : esc(s));
-
-  let secili = "tum";
-  try { secili = localStorage.getItem("kd-rehber-dil") || "tum"; } catch (_) {}
-  if (secili !== "tum" && !R.DILLER[secili]) secili = "tum";
-  let aiVar = null, cVar = null;
-  if (KD.hesapYok) { aiVar = false; cVar = false; } else fetch("/api/health").then((r) => r.json()).then((h) => { aiVar = !!h.ai; cVar = !!h.c; }).catch(() => { aiVar = false; cVar = false; });
-
-  /* ---------- Dil seçici ---------- */
-  function dilSec() {
-    const say = (d) => R.KAVRAMLAR.filter((k) => k.diller[d]).length;
-    $("#dil-sec").innerHTML = [["tum", "Tüm diller", R.KAVRAMLAR.length]].concat(DIL_SIRA.map((d) => [d, R.DILLER[d].ad, say(d)]))
-      .map(([id, ad, n]) => `<button role="tab" aria-selected="${secili === id}" data-dil="${id}" style="--c:${id === "tum" ? "var(--ink)" : R.DILLER[id].renk}"><i class="dot"></i>${esc(ad)}<small>${n}</small></button>`).join("");
-    $$("#dil-sec button").forEach((b) => (b.onclick = () => {
-      secili = b.dataset.dil;
-      try { localStorage.setItem("kd-rehber-dil", secili); } catch (_) {}
-      dilSec(); yol();
-    }));
-  }
-
-  /* ---------- Kenar çubuğu ---------- */
-  function yanCiz(aktif) {
-    const gorunur = R.KAVRAMLAR.filter((k) => secili === "tum" || k.diller[secili]);
-    const gruplar = R.KATEGORILER.map((kat, i) => ({ kat, i, ks: gorunur.filter((k) => k.kategori === kat) })).filter((g) => g.ks.length);
-    const aktifKat = aktif ? (kavramBul(aktif) || {}).kategori : null;
-    yan.innerHTML = `
-      <div class="side-head"><b>${secili === "tum" ? "Tüm kavramlar" : esc(R.DILLER[secili].ad)}</b><span>${gorunur.length}</span></div>
-      ${gruplar.map((g) => `<details ${!aktif || g.kat === aktifKat ? "open" : ""}><summary>${esc(g.kat)}<span>${g.ks.length}</span></summary>
-        <ul>${g.ks.map((k) => `<li><a href="#/k/${k.id}${secili !== "tum" ? "/" + secili : ""}" class="${k.id === aktif ? "on" : ""}">${esc(secili !== "tum" && k.diller[secili] ? k.diller[secili].ad : k.baslik)}</a></li>`).join("")}</ul></details>`).join("")}
-      <a class="side-terim" href="#/terimler">Terimler sözlüğü <span>${R.TERIMLER.length}</span></a>`;
-    const on = $(".on", yan);
-    if (on) on.scrollIntoView({ block: "nearest" });
-  }
-
-  /* ---------- Ana sayfa + arama ---------- */
-  const ORNEK_SORULAR = ["büyük harf yapmak istiyorum", "listeyi büyükten küçüğe sıralamak", "iki tabloyu birleştirmek", "div'i ortalamak", "python'da kullanıcıdan sayı almak", "tekrar eden elemanları silmek", "return ne demek", "c'de bellek ayırmak"];
-
-  function anaSayfa(sorgu = "") {
-    $("#mini-ara").hidden = true;
-    const ornekSay = R.KAVRAMLAR.reduce((n, k) => n + Object.keys(k.diller).length, 0);
-    ana.innerHTML = `
+(function(){const c=window.KD_REHBER,x=window.KD_REHBER_ARA,m=(e,t=document)=>t.querySelector(e),$=(e,t=document)=>[...t.querySelectorAll(e)],o=e=>String(e??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),g=matchMedia("(prefers-reduced-motion: reduce)").matches,L=m("#ana"),C=m("#yan"),y=["js","py","c","sql","html","css"],T=e=>c.KAVRAMLAR.find(t=>t.id===e),S=(e,t)=>t.tur||e,B=e=>e==="html"?"html":e==="css"?"css":e==="sql"?"sql":e==="c"?"c":e==="py"?"py":"js",I=(e,t)=>window.KD&&KD.hlDoc?KD.hlDoc(e,B(t)).join(`
+`):o(e),E=e=>window.KD&&KD.md?KD.md(e):o(e);let d="tum";try{d=localStorage.getItem("kd-rehber-dil")||"tum"}catch{}d!=="tum"&&!c.DILLER[d]&&(d="tum");let b=null,M=null;KD.hesapYok?(b=!1,M=!1):fetch("/api/health").then(e=>e.json()).then(e=>{b=!!e.ai,M=!!e.c}).catch(()=>{b=!1,M=!1});function V(){const e=t=>c.KAVRAMLAR.filter(a=>a.diller[t]).length;m("#dil-sec").innerHTML=[["tum","Tüm diller",c.KAVRAMLAR.length]].concat(y.map(t=>[t,c.DILLER[t].ad,e(t)])).map(([t,a,l])=>`<button role="tab" aria-selected="${d===t}" data-dil="${t}" style="--c:${t==="tum"?"var(--ink)":c.DILLER[t].renk}"><i class="dot"></i>${o(a)}<small>${l}</small></button>`).join(""),$("#dil-sec button").forEach(t=>t.onclick=()=>{d=t.dataset.dil;try{localStorage.setItem("kd-rehber-dil",d)}catch{}V(),R()})}function A(e){const t=c.KAVRAMLAR.filter(s=>d==="tum"||s.diller[d]),a=c.KATEGORILER.map((s,n)=>({kat:s,i:n,ks:t.filter(u=>u.kategori===s)})).filter(s=>s.ks.length),l=e?(T(e)||{}).kategori:null;C.innerHTML=`
+      <div class="side-head"><b>${d==="tum"?"Tüm kavramlar":o(c.DILLER[d].ad)}</b><span>${t.length}</span></div>
+      ${a.map(s=>`<details ${!e||s.kat===l?"open":""}><summary>${o(s.kat)}<span>${s.ks.length}</span></summary>
+        <ul>${s.ks.map(n=>`<li><a href="#/k/${n.id}${d!=="tum"?"/"+d:""}" class="${n.id===e?"on":""}">${o(d!=="tum"&&n.diller[d]?n.diller[d].ad:n.baslik)}</a></li>`).join("")}</ul></details>`).join("")}
+      <a class="side-terim" href="#/terimler">Terimler sözlüğü <span>${c.TERIMLER.length}</span></a>`;const i=m(".on",C);i&&i.scrollIntoView({block:"nearest"})}const j=["büyük harf yapmak istiyorum","listeyi büyükten küçüğe sıralamak","iki tabloyu birleştirmek","div'i ortalamak","python'da kullanıcıdan sayı almak","tekrar eden elemanları silmek","return ne demek","c'de bellek ayırmak"];function H(e=""){m("#mini-ara").hidden=!0;const t=c.KAVRAMLAR.reduce((i,s)=>i+Object.keys(s.diller).length,0);L.innerHTML=`
       <section class="hero">
         <p class="kicker"><span class="pulse"></span>Türkçe programlama başvurusu</p>
         <h1>Ne yapmak istediğini <mark>kendi cümlenle</mark> yaz.</h1>
         <p class="lead">Fonksiyonun adını bilmene gerek yok. Kütüphane niyetini anlar, doğru yapıyı, kullanım şeklini ve diğer dillerdeki karşılığını gösterir. Her örneği burada çalıştırırsın.</p>
         <form class="big-search" id="ara-form" role="search">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="ara-girdi" type="search" autocomplete="off" spellcheck="false" aria-label="Ne yapmak istiyorsun?" value="${esc(sorgu)}" />
+          <input id="ara-girdi" type="search" autocomplete="off" spellcheck="false" aria-label="Ne yapmak istiyorsun?" value="${o(e)}" />
           <span class="ph" id="ph" aria-hidden="true"></span>
           <button class="go" aria-label="Ara">Bul<kbd>↵</kbd></button>
         </form>
-        <div class="chips">${ORNEK_SORULAR.slice(0, 6).map((q, i) => `<button type="button" class="chip" style="--i:${i}" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+        <div class="chips">${j.slice(0,6).map((i,s)=>`<button type="button" class="chip" style="--i:${s}" data-q="${o(i)}">${o(i)}</button>`).join("")}</div>
       </section>
       <section id="sonuc" class="sonuc" aria-live="polite"></section>
       <section class="kats rv" id="kats">
-        <header class="sec-h"><h2>Kategoriler</h2><p>${R.KAVRAMLAR.length} kavram · ${ornekSay} çalıştırılabilir örnek · ${R.TERIMLER.length} terim</p></header>
-        <div class="kat-grid">${R.KATEGORILER.map((kat, i) => {
-          const ks = R.KAVRAMLAR.filter((k) => k.kategori === kat && (secili === "tum" || k.diller[secili]));
-          if (!ks.length) return "";
-          return `<a class="kat" href="#/kategori/${i}" style="--i:${i}"><span class="kat-no">${String(i + 1).padStart(2, "0")}</span><b>${esc(kat)}</b><small>${ks.slice(0, 3).map((k) => esc(k.baslik)).join(" · ")}</small><span class="kat-say">${ks.length}</span></a>`;
-        }).join("")}</div>
-      </section>`;
-    const girdi = $("#ara-girdi");
-    yerTutucu(girdi);
-    $("#ara-form").onsubmit = (e) => { e.preventDefault(); const q = girdi.value.trim(); if (q) git("#/ara/" + encodeURIComponent(q)); };
-    let zaman;
-    girdi.oninput = () => { clearTimeout(zaman); zaman = setTimeout(() => { const q = girdi.value.trim(); history.replaceState(null, "", q ? "#/ara/" + encodeURIComponent(q) : "#/"); sonucCiz(q, false); }, 160); };
-    girdi.onkeydown = (e) => {
-      const linkler = $$("#sonuc [data-sec]");
-      if (e.key === "ArrowDown" && linkler.length) { e.preventDefault(); linkler[0].focus(); }
-    };
-    $$(".chip").forEach((c) => (c.onclick = () => { girdi.value = c.dataset.q; girdi.dispatchEvent(new Event("input")); sonucCiz(c.dataset.q, true); }));
-    gozlemle();
-    if (sorgu) sonucCiz(sorgu, true);
-    else setTimeout(() => girdi.focus({ preventScroll: true }), 50);
-  }
-
-  /* Yer tutucu: örnek sorular yazılıp silinir */
-  function yerTutucu(girdi) {
-    const ph = $("#ph");
-    if (!ph) return;
-    const goster = () => (ph.style.opacity = girdi.value ? 0 : 1);
-    girdi.addEventListener("input", goster); goster();
-    if (reduced) { ph.textContent = ORNEK_SORULAR[0]; return; }
-    let i = 0, j = 0, sil = false;
-    const adim = () => {
-      if (!document.body.contains(ph)) return;
-      const s = ORNEK_SORULAR[i % ORNEK_SORULAR.length];
-      j += sil ? -1 : 1;
-      ph.textContent = s.slice(0, j);
-      let bekle = sil ? 22 : 48;
-      if (!sil && j === s.length) { sil = true; bekle = 1600; }
-      else if (sil && j === 0) { sil = false; i++; bekle = 320; }
-      setTimeout(adim, bekle);
-    };
-    adim();
-  }
-
-  function esdegerler(k, aktifDil) {
-    return `<div class="eq">${DIL_SIRA.filter((d) => k.diller[d]).map((d) => `<a href="#/k/${k.id}/${d}" class="eq-i ${d === aktifDil ? "on" : ""}" style="--c:${R.DILLER[d].renk}"><span class="lb">${R.DILLER[d].kisa}</span><code>${esc(k.diller[d].ad)}</code></a>`).join("")}</div>`;
-  }
-
-  function sonucCiz(q, kaydir) {
-    const kutu = $("#sonuc");
-    if (!kutu) return;
-    $("#kats").classList.toggle("dim", !!q);
-    if (!q) { kutu.innerHTML = ""; return; }
-    const r = ara(q, { dil: secili !== "tum" ? secili : undefined });
-    const kavramlar = r.sonuclar.filter((s) => s.tur === "kavram");
-    const terimler = r.sonuclar.filter((s) => s.tur === "terim");
-    if (!r.sonuclar.length) {
-      kutu.innerHTML = `<div class="bos"><b>Bunu henüz tanıyamadım.</b><p>Daha basit kelimelerle dene (ör. “listeyi sırala”, “metni böl”) ya da bir dil belirt (“python'da …”).</p>${aiKutusu(q, r)}</div>`;
-      aiBagla(q, r);
-      return;
-    }
-    const ilk = r.sonuclar[0];
-    let ust = "";
-    if (ilk.tur === "kavram") {
-      const k = ilk.kavram;
-      const d = (r.dil && k.diller[r.dil]) ? r.dil : (secili !== "tum" && k.diller[secili]) ? secili : DIL_SIRA.find((x) => k.diller[x]);
-      const g = k.diller[d];
-      ust = `
+        <header class="sec-h"><h2>Kategoriler</h2><p>${c.KAVRAMLAR.length} kavram · ${t} çalıştırılabilir örnek · ${c.TERIMLER.length} terim</p></header>
+        <div class="kat-grid">${c.KATEGORILER.map((i,s)=>{const n=c.KAVRAMLAR.filter(u=>u.kategori===i&&(d==="tum"||u.diller[d]));return n.length?`<a class="kat" href="#/kategori/${s}" style="--i:${s}"><span class="kat-no">${String(s+1).padStart(2,"0")}</span><b>${o(i)}</b><small>${n.slice(0,3).map(u=>o(u.baslik)).join(" · ")}</small><span class="kat-say">${n.length}</span></a>`:""}).join("")}</div>
+      </section>`;const a=m("#ara-girdi");G(a),m("#ara-form").onsubmit=i=>{i.preventDefault();const s=a.value.trim();s&&q("#/ara/"+encodeURIComponent(s))};let l;a.oninput=()=>{clearTimeout(l),l=setTimeout(()=>{const i=a.value.trim();history.replaceState(null,"",i?"#/ara/"+encodeURIComponent(i):"#/"),z(i,!1)},160)},a.onkeydown=i=>{const s=$("#sonuc [data-sec]");i.key==="ArrowDown"&&s.length&&(i.preventDefault(),s[0].focus())},$(".chip").forEach(i=>i.onclick=()=>{a.value=i.dataset.q,a.dispatchEvent(new Event("input")),z(i.dataset.q,!0)}),W(),e?z(e,!0):setTimeout(()=>a.focus({preventScroll:!0}),50)}function G(e){const t=m("#ph");if(!t)return;const a=()=>t.style.opacity=e.value?0:1;if(e.addEventListener("input",a),a(),g){t.textContent=j[0];return}let l=0,i=0,s=!1;const n=()=>{if(!document.body.contains(t))return;const u=j[l%j.length];i+=s?-1:1,t.textContent=u.slice(0,i);let k=s?22:48;!s&&i===u.length?(s=!0,k=1600):s&&i===0&&(s=!1,l++,k=320),setTimeout(n,k)};n()}function _(e,t){return`<div class="eq">${y.filter(a=>e.diller[a]).map(a=>`<a href="#/k/${e.id}/${a}" class="eq-i ${a===t?"on":""}" style="--c:${c.DILLER[a].renk}"><span class="lb">${c.DILLER[a].kisa}</span><code>${o(e.diller[a].ad)}</code></a>`).join("")}</div>`}function z(e,t){const a=m("#sonuc");if(!a)return;if(m("#kats").classList.toggle("dim",!!e),!e){a.innerHTML="";return}const l=x(e,{dil:d!=="tum"?d:void 0}),i=l.sonuclar.filter(r=>r.tur==="kavram"),s=l.sonuclar.filter(r=>r.tur==="terim");if(!l.sonuclar.length){a.innerHTML=`<div class="bos"><b>Bunu henüz tanıyamadım.</b><p>Daha basit kelimelerle dene (ör. “listeyi sırala”, “metni böl”) ya da bir dil belirt (“python'da …”).</p>${N(e,l)}</div>`,U(e,l);return}const n=l.sonuclar[0];let u="";if(n.tur==="kavram"){const r=n.kavram,f=l.dil&&r.diller[l.dil]?l.dil:d!=="tum"&&r.diller[d]?d:y.find(D=>r.diller[D]),h=r.diller[f];u=`
         <article class="niyet">
           <header>
-            <div><p class="nk">Niyetin algılandı ${r.dil ? `· <span class="dil-pill" style="--c:${R.DILLER[r.dil].renk}">${R.DILLER[r.dil].ad}</span>` : ""}</p>
-            <h2>${esc(k.baslik)}</h2></div>
-            <div class="guven" title="Eşleşme güveni"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="g-bg"/><circle cx="18" cy="18" r="15.5" class="g-fg" style="--p:${r.guven}"/></svg><span>%${Math.round(r.guven * 100)}</span></div>
+            <div><p class="nk">Niyetin algılandı ${l.dil?`· <span class="dil-pill" style="--c:${c.DILLER[l.dil].renk}">${c.DILLER[l.dil].ad}</span>`:""}</p>
+            <h2>${o(r.baslik)}</h2></div>
+            <div class="guven" title="Eşleşme güveni"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="g-bg"/><circle cx="18" cy="18" r="15.5" class="g-fg" style="--p:${l.guven}"/></svg><span>%${Math.round(l.guven*100)}</span></div>
           </header>
           <div class="niyet-body">
             <div class="cevap">
-              <p class="cv-ad"><span class="dil-pill" style="--c:${R.DILLER[d].renk}">${R.DILLER[d].ad}</span><code>${esc(g.ad)}</code></p>
-              <p>${md(g.aciklama)}</p>
-              <pre class="code mini"><code>${kodHTML(g.sozdizimi, tur(d, g))}</code></pre>
-              <div class="row"><a class="btn primary" href="#/k/${k.id}/${d}" data-sec>Sayfayı aç ve çalıştır →</a><span class="muted small">${esc(k.kategori)}</span></div>
+              <p class="cv-ad"><span class="dil-pill" style="--c:${c.DILLER[f].renk}">${c.DILLER[f].ad}</span><code>${o(h.ad)}</code></p>
+              <p>${E(h.aciklama)}</p>
+              <pre class="code mini"><code>${I(h.sozdizimi,S(f,h))}</code></pre>
+              <div class="row"><a class="btn primary" href="#/k/${r.id}/${f}" data-sec>Sayfayı aç ve çalıştır →</a><span class="muted small">${o(r.kategori)}</span></div>
             </div>
-            <div class="ornek-on"><p class="muted small">Örnek</p><pre class="code"><code>${kodHTML(g.ornek, tur(d, g))}</code></pre></div>
+            <div class="ornek-on"><p class="muted small">Örnek</p><pre class="code"><code>${I(h.ornek,S(f,h))}</code></pre></div>
           </div>
-          <footer><p class="muted small">Diğer dillerde</p>${esdegerler(k, d)}</footer>
-        </article>`;
-    } else {
-      const t = ilk.terim;
-      ust = `<article class="niyet terim-k"><header><div><p class="nk">Terim</p><h2>${esc(t.terim)} <small>${esc(t.ing)}</small></h2></div></header><div class="niyet-body"><p class="tanim">${esc(t.tanim)}</p>${t.kavram ? `<a class="btn" href="#/k/${t.kavram}" data-sec>İlgili kavram: ${esc(kavramBul(t.kavram).baslik)} →</a>` : ""}</div></article>`;
-    }
-    const digerK = kavramlar.filter((s) => s !== ilk);
-    const digerT = terimler.filter((s) => s !== ilk);
-    kutu.innerHTML = `${ust}
-      ${digerK.length ? `<div class="diger"><p class="muted small">Bunlardan biri de olabilir</p><ul>${digerK.map((s, i) => `<li style="--i:${i}"><a href="#/k/${s.id}${r.dil && s.kavram.diller[r.dil] ? "/" + r.dil : ""}" data-sec><b>${esc(s.kavram.baslik)}</b><span>${DIL_SIRA.filter((d) => s.kavram.diller[d]).map((d) => `<i style="--c:${R.DILLER[d].renk}">${R.DILLER[d].kisa}</i>`).join("")}</span></a></li>`).join("")}</ul></div>` : ""}
-      ${digerT.length ? `<div class="diger"><p class="muted small">Terimler</p><ul>${digerT.map((s, i) => `<li style="--i:${i}"><a href="#/terimler" data-terim="${s.id}" data-sec><b>${esc(s.terim.terim)}</b><span class="muted">${esc(s.terim.tanim.slice(0, 80))}…</span></a></li>`).join("")}</ul></div>` : ""}
-      ${aiKutusu(q, r)}`;
-    $$("[data-terim]", kutu).forEach((a) => (a.onclick = () => { sessionStorage.setItem("kd-terim", a.dataset.terim); }));
-    // ok tuşlarıyla sonuçlar arasında gezinme
-    const linkler = $$("[data-sec]", kutu);
-    linkler.forEach((a, i) => (a.onkeydown = (e) => {
-      if (e.key === "ArrowDown") { e.preventDefault(); (linkler[i + 1] || a).focus(); }
-      if (e.key === "ArrowUp") { e.preventDefault(); (linkler[i - 1] || $("#ara-girdi")).focus(); }
-    }));
-    aiBagla(q, r);
-    if (kaydir) kutu.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-  }
-
-  /* ---------- Yapay zekâ asistanı ---------- */
-  function aiKutusu(q, r) {
-    return `<div class="ai" id="ai"><div class="ai-h"><span class="ai-ico" aria-hidden="true">✦</span><div><b>Asistana sor</b><p class="muted small" id="ai-not">${aiVar === false ? "Yapay zekâ asistanı bu sunucuda kapalı. Yukarıdaki sonuçlar yerel niyet motorundan geliyor." : r.guven < 0.5 ? "Emin olamadım. Asistan sorunu baştan yorumlayıp örnekli bir cevap yazabilir." : "Daha ayrıntılı açıklama ya da farklı bir örnek istersen."}</p></div>
-      <button class="btn" id="ai-sor" ${aiVar === false ? "disabled" : ""}>Sor</button></div><div class="ai-cevap" id="ai-cevap" hidden></div></div>`;
-  }
-  function aiBagla(q, r) {
-    const b = $("#ai-sor");
-    if (!b) return;
-    b.onclick = async () => {
-      const kutu = $("#ai-cevap");
-      b.disabled = true; kutu.hidden = false;
-      kutu.innerHTML = `<div class="yaziyor"><i></i><i></i><i></i></div>`;
-      try {
-        const adaylar = r.sonuclar.filter((s) => s.tur === "kavram").slice(0, 6).map((s) => ({ id: s.id, baslik: s.kavram.baslik, ad: Object.values(s.kavram.diller).map((g) => g.ad).join(" | ") }));
-        const res = await fetch("/api/rehber/sor", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ soru: q, dil: r.dil || (secili !== "tum" ? secili : null), adaylar }) });
-        const j = await res.json();
-        if (!res.ok) throw new Error(j.error || "Asistan yanıt veremedi.");
-        kutu.innerHTML = aiMetin(j.cevap) + (j.kavramlar && j.kavramlar.length ? `<p class="muted small">Kütüphane'de: ${j.kavramlar.filter(kavramBul).map((id) => `<a href="#/k/${id}">${esc(kavramBul(id).baslik)}</a>`).join(", ")}</p>` : "");
-      } catch (e) {
-        kutu.innerHTML = `<p class="hata">${esc(e.message)}</p>`;
-        if (/kapalı/.test(e.message)) aiVar = false;
-      } finally { b.disabled = aiVar === false; }
-    };
-  }
-  /* Asistan cevabı: kod blokları renklendirilir, geri kalanı güvenli biçimde */
-  function aiMetin(s) {
-    return String(s).split(/```(\w*)\n?([\s\S]*?)```/).map((p, i, a) => {
-      if (i % 3 === 1) return "";
-      if (i % 3 === 2) { const d = { javascript: "js", js: "js", python: "py", py: "py", c: "c", sql: "sql", html: "html", css: "css" }[a[i - 1]] || "js"; return `<pre class="code"><code>${kodHTML(p.replace(/\n$/, ""), d)}</code></pre>`; }
-      return p.split(/\n{2,}/).filter((x) => x.trim()).map((x) => `<p>${md(x.trim())}</p>`).join("");
-    }).join("");
-  }
-
-  /* ---------- Kavram sayfası ---------- */
-  let editor = null;
-  function kavramSayfa(id, dilIst) {
-    const k = kavramBul(id);
-    if (!k) return bulunamadi();
-    $("#mini-ara").hidden = false;
-    const diller = DIL_SIRA.filter((d) => k.diller[d]);
-    const d = diller.includes(dilIst) ? dilIst : diller.includes(secili) ? secili : diller[0];
-    const g = k.diller[d], t = tur(d, g);
-    const katIdx = R.KATEGORILER.indexOf(k.kategori);
-    const kardes = R.KAVRAMLAR.filter((x) => x.kategori === k.kategori);
-    const sira = kardes.indexOf(k);
-    const onceki = kardes[sira - 1], sonraki = kardes[sira + 1];
-    const girdiVar = t === "py" || t === "c";
-    document.title = `${g.ad} · ${k.baslik} — QUAGEN Kütüphane`;
-    ana.innerHTML = `
+          <footer><p class="muted small">Diğer dillerde</p>${_(r,f)}</footer>
+        </article>`}else{const r=n.terim;u=`<article class="niyet terim-k"><header><div><p class="nk">Terim</p><h2>${o(r.terim)} <small>${o(r.ing)}</small></h2></div></header><div class="niyet-body"><p class="tanim">${o(r.tanim)}</p>${r.kavram?`<a class="btn" href="#/k/${r.kavram}" data-sec>İlgili kavram: ${o(T(r.kavram).baslik)} →</a>`:""}</div></article>`}const k=i.filter(r=>r!==n),w=s.filter(r=>r!==n);a.innerHTML=`${u}
+      ${k.length?`<div class="diger"><p class="muted small">Bunlardan biri de olabilir</p><ul>${k.map((r,f)=>`<li style="--i:${f}"><a href="#/k/${r.id}${l.dil&&r.kavram.diller[l.dil]?"/"+l.dil:""}" data-sec><b>${o(r.kavram.baslik)}</b><span>${y.filter(h=>r.kavram.diller[h]).map(h=>`<i style="--c:${c.DILLER[h].renk}">${c.DILLER[h].kisa}</i>`).join("")}</span></a></li>`).join("")}</ul></div>`:""}
+      ${w.length?`<div class="diger"><p class="muted small">Terimler</p><ul>${w.map((r,f)=>`<li style="--i:${f}"><a href="#/terimler" data-terim="${r.id}" data-sec><b>${o(r.terim.terim)}</b><span class="muted">${o(r.terim.tanim.slice(0,80))}…</span></a></li>`).join("")}</ul></div>`:""}
+      ${N(e,l)}`,$("[data-terim]",a).forEach(r=>r.onclick=()=>{sessionStorage.setItem("kd-terim",r.dataset.terim)});const v=$("[data-sec]",a);v.forEach((r,f)=>r.onkeydown=h=>{h.key==="ArrowDown"&&(h.preventDefault(),(v[f+1]||r).focus()),h.key==="ArrowUp"&&(h.preventDefault(),(v[f-1]||m("#ara-girdi")).focus())}),U(e,l),t&&a.scrollIntoView({behavior:g?"auto":"smooth",block:"start"})}function N(e,t){return`<div class="ai" id="ai"><div class="ai-h"><span class="ai-ico" aria-hidden="true">✦</span><div><b>Asistana sor</b><p class="muted small" id="ai-not">${b===!1?"Yapay zekâ asistanı bu sunucuda kapalı. Yukarıdaki sonuçlar yerel niyet motorundan geliyor.":t.guven<.5?"Emin olamadım. Asistan sorunu baştan yorumlayıp örnekli bir cevap yazabilir.":"Daha ayrıntılı açıklama ya da farklı bir örnek istersen."}</p></div>
+      <button class="btn" id="ai-sor" ${b===!1?"disabled":""}>Sor</button></div><div class="ai-cevap" id="ai-cevap" hidden></div></div>`}function U(e,t){const a=m("#ai-sor");a&&(a.onclick=async()=>{const l=m("#ai-cevap");a.disabled=!0,l.hidden=!1,l.innerHTML='<div class="yaziyor"><i></i><i></i><i></i></div>';try{const i=t.sonuclar.filter(u=>u.tur==="kavram").slice(0,6).map(u=>({id:u.id,baslik:u.kavram.baslik,ad:Object.values(u.kavram.diller).map(k=>k.ad).join(" | ")})),s=await fetch("/api/rehber/sor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({soru:e,dil:t.dil||(d!=="tum"?d:null),adaylar:i})}),n=await s.json();if(!s.ok)throw new Error(n.error||"Asistan yanıt veremedi.");l.innerHTML=P(n.cevap)+(n.kavramlar&&n.kavramlar.length?`<p class="muted small">Kütüphane'de: ${n.kavramlar.filter(T).map(u=>`<a href="#/k/${u}">${o(T(u).baslik)}</a>`).join(", ")}</p>`:"")}catch(i){l.innerHTML=`<p class="hata">${o(i.message)}</p>`,/kapalı/.test(i.message)&&(b=!1)}finally{a.disabled=b===!1}})}function P(e){return String(e).split(/```(\w*)\n?([\s\S]*?)```/).map((t,a,l)=>{if(a%3===1)return"";if(a%3===2){const i={javascript:"js",js:"js",python:"py",py:"py",c:"c",sql:"sql",html:"html",css:"css"}[l[a-1]]||"js";return`<pre class="code"><code>${I(t.replace(/\n$/,""),i)}</code></pre>`}return t.split(/\n{2,}/).filter(i=>i.trim()).map(i=>`<p>${E(i.trim())}</p>`).join("")}).join("")}let K=null;function Q(e,t){const a=T(e);if(!a)return O();m("#mini-ara").hidden=!1;const l=y.filter(p=>a.diller[p]),i=l.includes(t)?t:l.includes(d)?d:l[0],s=a.diller[i],n=S(i,s),u=c.KATEGORILER.indexOf(a.kategori),k=c.KAVRAMLAR.filter(p=>p.kategori===a.kategori),w=k.indexOf(a),v=k[w-1],r=k[w+1],f=n==="py"||n==="c";document.title=`${s.ad} · ${a.baslik} — QUAGEN Kütüphane`,L.innerHTML=`
       <article class="kv">
-        <nav class="iz" aria-label="Konum"><a href="#/">Kütüphane</a><span>/</span><a href="#/kategori/${katIdx}">${esc(k.kategori)}</a></nav>
-        <h1>${esc(k.baslik)}</h1>
-        <div class="kv-tabs" role="tablist">${diller.map((x) => `<a role="tab" aria-selected="${x === d}" href="#/k/${k.id}/${x}" style="--c:${R.DILLER[x].renk}"><i class="dot"></i>${R.DILLER[x].ad}</a>`).join("")}</div>
+        <nav class="iz" aria-label="Konum"><a href="#/">Kütüphane</a><span>/</span><a href="#/kategori/${u}">${o(a.kategori)}</a></nav>
+        <h1>${o(a.baslik)}</h1>
+        <div class="kv-tabs" role="tablist">${l.map(p=>`<a role="tab" aria-selected="${p===i}" href="#/k/${a.id}/${p}" style="--c:${c.DILLER[p].renk}"><i class="dot"></i>${c.DILLER[p].ad}</a>`).join("")}</div>
 
         <section class="kv-ad">
-          <div><p class="muted small">${R.DILLER[d].ad}</p><h2><code>${esc(g.ad)}</code></h2></div>
+          <div><p class="muted small">${c.DILLER[i].ad}</p><h2><code>${o(s.ad)}</code></h2></div>
           <button class="btn ghost" id="kopyala-ad" aria-label="Adı kopyala">Kopyala</button>
         </section>
-        <p class="kv-acik">${md(g.aciklama)}</p>
+        <p class="kv-acik">${E(s.aciklama)}</p>
 
-        <section class="blok"><h3>Söz dizimi</h3><pre class="code"><code>${kodHTML(g.sozdizimi, t)}</code></pre></section>
+        <section class="blok"><h3>Söz dizimi</h3><pre class="code"><code>${I(s.sozdizimi,n)}</code></pre></section>
 
         <section class="blok dene">
           <div class="dene-h"><h3>Kendin dene</h3>
             <div class="dene-btn"><button class="btn ghost" id="sifirla">Sıfırla</button><button class="btn primary" id="calistir">Çalıştır <kbd>Ctrl ↵</kbd></button></div></div>
           <div class="ed" id="ed"></div>
-          ${girdiVar ? `<details class="stdin" ${g.stdin ? "open" : ""}><summary>Girdi (stdin)</summary><textarea id="stdin" rows="3" spellcheck="false" placeholder="Programın input() / scanf ile okuyacağı satırlar">${esc(g.stdin || "")}</textarea></details>` : ""}
-          <div class="cikti" id="cikti"><p class="muted small">Çıktı burada görünecek. ${t === "c" ? "C, tarayıcında gerçek clang ile derlenir; ilk seferde derleyici indirilir (~22 MB)." : t === "py" ? "Python ilk çalıştırmada birkaç saniyede yüklenir." : ""}</p></div>
-          ${t === "html" ? `<div class="onizleme" id="onizleme"></div>` : ""}
+          ${f?`<details class="stdin" ${s.stdin?"open":""}><summary>Girdi (stdin)</summary><textarea id="stdin" rows="3" spellcheck="false" placeholder="Programın input() / scanf ile okuyacağı satırlar">${o(s.stdin||"")}</textarea></details>`:""}
+          <div class="cikti" id="cikti"><p class="muted small">Çıktı burada görünecek. ${n==="c"?"C, tarayıcında gerçek clang ile derlenir; ilk seferde derleyici indirilir (~22 MB).":n==="py"?"Python ilk çalıştırmada birkaç saniyede yüklenir.":""}</p></div>
+          ${n==="html"?'<div class="onizleme" id="onizleme"></div>':""}
         </section>
 
-        ${g.not ? `<aside class="dikkat"><b>Dikkat</b><p>${md(g.not)}</p></aside>` : ""}
+        ${s.not?`<aside class="dikkat"><b>Dikkat</b><p>${E(s.not)}</p></aside>`:""}
 
-        ${diller.length > 1 ? `<section class="blok"><h3>Diğer dillerde</h3><table class="esd"><tbody>${diller.filter((x) => x !== d).map((x) => `<tr><td><a href="#/k/${k.id}/${x}" class="dil-pill" style="--c:${R.DILLER[x].renk}">${R.DILLER[x].ad}</a></td><td><code>${esc(k.diller[x].ad)}</code></td><td class="muted">${md(k.diller[x].aciklama.split(/(?<=\.)\s/)[0])}</td></tr>`).join("")}</tbody></table></section>` : ""}
+        ${l.length>1?`<section class="blok"><h3>Diğer dillerde</h3><table class="esd"><tbody>${l.filter(p=>p!==i).map(p=>`<tr><td><a href="#/k/${a.id}/${p}" class="dil-pill" style="--c:${c.DILLER[p].renk}">${c.DILLER[p].ad}</a></td><td><code>${o(a.diller[p].ad)}</code></td><td class="muted">${E(a.diller[p].aciklama.split(/(?<=\.)\s/)[0])}</td></tr>`).join("")}</tbody></table></section>`:""}
 
-        <nav class="komsu">${onceki ? `<a href="#/k/${onceki.id}/${onceki.diller[d] ? d : ""}"><small>← Önceki</small><b>${esc(onceki.baslik)}</b></a>` : "<span></span>"}${sonraki ? `<a class="sag" href="#/k/${sonraki.id}/${sonraki.diller[d] ? d : ""}"><small>Sonraki →</small><b>${esc(sonraki.baslik)}</b></a>` : ""}</nav>
-      </article>`;
-    // Editör
-    const mod = t === "html" ? "htmlmixed" : t === "sql" ? "text/x-sqlite" : t === "c" ? "text/x-csrc" : t === "py" ? "python" : "javascript";
-    editor = window.CodeMirror ? CodeMirror($("#ed"), { value: g.ornek, mode: mod, lineNumbers: true, theme: "kodera", indentUnit: t === "py" ? 4 : 2, tabSize: 4, autoCloseBrackets: true, viewportMargin: Infinity, extraKeys: { "Ctrl-Enter": () => calistir(), "Cmd-Enter": () => calistir(), Tab: (cm) => cm.replaceSelection(" ".repeat(cm.getOption("indentUnit"))) } }) : null;
-    if (!editor) { const ta = document.createElement("textarea"); ta.className = "ta"; ta.value = g.ornek; $("#ed").append(ta); editor = { getValue: () => ta.value, setValue: (v) => (ta.value = v) }; }
-    const calistir = () => kodCalistir(t, editor.getValue(), $("#stdin") ? $("#stdin").value : "");
-    $("#calistir").onclick = calistir;
-    $("#sifirla").onclick = () => { editor.setValue(g.ornek); $("#cikti").innerHTML = '<p class="muted small">Örnek sıfırlandı.</p>'; };
-    $("#kopyala-ad").onclick = (e) => { navigator.clipboard && navigator.clipboard.writeText(g.ad.replace(/ \/ .*$/, "")); e.target.textContent = "Kopyalandı"; setTimeout(() => (e.target.textContent = "Kopyala"), 1200); };
-    if (t === "html") calistir();
-    ana.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
-
-  async function kodCalistir(t, kod, stdin) {
-    const c = $("#cikti");
-    c.classList.remove("in");
-    c.innerHTML = `<p class="muted small calisiyor">${t === "py" ? "Python çalışıyor…" : t === "c" ? "Derleniyor (clang)…" : "Çalışıyor…"}</p>`;
-    let res;
-    try {
-      if (t === "py") res = await KD.runPy(kod, { stdin, timeout: 6000 });
-      else if (t === "c") res = await KD.runC(kod, { stdin });
-      else if (t === "sql") res = await KD.run(kod, { mode: "sql", setup: R.SQL_DB, timeout: 15000 });
-      else if (t === "html" || t === "css") res = await KD.runWeb({ lang: "html", code: kod, host: $("#onizleme") });
-      else res = await KD.run(kod, { timeout: 5000, wait: /setTimeout|await/.test(kod) ? 1200 : 300 });
-    } catch (e) { res = { error: String(e.message || e) }; }
-    const satirlar = (res.logs || []).map((l, i) => `<div class="log ${l.level}" style="--i:${i}">${esc(l.text)}</div>`);
-    if (res.error) satirlar.push(`<div class="log error">${esc(res.error)}</div>`);
-    let tablo = "";
-    if (res.table && res.table.columns) {
-      tablo = `<div class="tbl"><table><thead><tr>${res.table.columns.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${res.table.values.slice(0, 50).map((r) => `<tr>${r.map((v) => `<td class="${v === null ? "null" : typeof v === "number" ? "num" : ""}">${v === null ? "NULL" : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="muted small">${res.table.values.length} satır</p></div>`;
-    }
-    c.innerHTML = tablo + (satirlar.length ? `<div class="konsol">${satirlar.join("")}</div>` : tablo ? "" : `<p class="muted small">${t === "html" ? "Önizleme aşağıda." : "Program çalıştı, çıktı üretmedi."}</p>`);
-    requestAnimationFrame(() => c.classList.add("in"));
-  }
-
-  /* ---------- Kategori sayfası ---------- */
-  function kategoriSayfa(i) {
-    const kat = R.KATEGORILER[i];
-    if (!kat) return bulunamadi();
-    $("#mini-ara").hidden = false;
-    const ks = R.KAVRAMLAR.filter((k) => k.kategori === kat && (secili === "tum" || k.diller[secili]));
-    document.title = `${kat} — QUAGEN Kütüphane`;
-    ana.innerHTML = `<section class="kat-s"><nav class="iz"><a href="#/">Kütüphane</a><span>/</span></nav><h1>${esc(kat)}</h1><p class="muted">${ks.length} kavram${secili !== "tum" ? " · " + R.DILLER[secili].ad : ""}</p>
-      <div class="kart-liste">${ks.map((k, j) => {
-        const d = secili !== "tum" && k.diller[secili] ? secili : DIL_SIRA.find((x) => k.diller[x]);
-        return `<a class="kk" style="--i:${j}" href="#/k/${k.id}${secili !== "tum" ? "/" + secili : ""}"><b>${esc(k.baslik)}</b><code>${esc(k.diller[d].ad)}</code><p>${md(k.diller[d].aciklama.split(/(?<=\.)\s/)[0])}</p><span class="kk-d">${DIL_SIRA.filter((x) => k.diller[x]).map((x) => `<i style="--c:${R.DILLER[x].renk}">${R.DILLER[x].kisa}</i>`).join("")}</span></a>`;
-      }).join("")}</div></section>`;
-  }
-
-  /* ---------- Terimler ---------- */
-  function terimlerSayfa() {
-    $("#mini-ara").hidden = false;
-    document.title = "Terimler sözlüğü — QUAGEN Kütüphane";
-    const sirali = [...R.TERIMLER].sort((a, b) => a.terim.localeCompare(b.terim, "tr"));
-    const harfler = [...new Set(sirali.map((t) => t.terim[0].toLocaleUpperCase("tr")))];
-    ana.innerHTML = `<section class="terimler"><nav class="iz"><a href="#/">Kütüphane</a><span>/</span></nav><h1>Terimler sözlüğü</h1>
-      <p class="muted">Yazılım dünyasında sık geçen ${sirali.length} terimin Türkçe açıklaması ve İngilizce karşılığı.</p>
-      <div class="harf-dizin">${harfler.map((h) => `<a href="#h-${h}" data-h="${h}">${h}</a>`).join("")}</div>
-      ${harfler.map((h) => `<h2 class="harf" id="h-${h}">${h}</h2><dl class="tl">${sirali.filter((t) => t.terim[0].toLocaleUpperCase("tr") === h).map((t) => `<div class="te" id="t-${t.id}"><dt>${esc(t.terim)} <small>${esc(t.ing)}</small></dt><dd>${esc(t.tanim)}${t.kavram ? ` <a href="#/k/${t.kavram}">Kavram sayfası →</a>` : ""}</dd></div>`).join("")}</dl>`).join("")}</section>`;
-    $$(".harf-dizin a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); $("#h-" + a.dataset.h).scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }));
-    const hedef = sessionStorage.getItem("kd-terim");
-    if (hedef) { sessionStorage.removeItem("kd-terim"); const el = $("#t-" + hedef); if (el) { el.classList.add("vurgu"); setTimeout(() => el.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }), 60); } }
-  }
-
-  function bulunamadi() { ana.innerHTML = `<section class="bos"><h1>Bu sayfa yok</h1><p><a href="#/">Kütüphane ana sayfasına dön</a></p></section>`; }
-
-  /* ---------- Yönlendirme ---------- */
-  function git(h) { if (location.hash === h) yol(); else location.hash = h; }
-  function yol() {
-    const h = decodeURIComponent(location.hash.slice(1) || "/");
-    const ciz = () => {
-      const p = h.split("/").filter(Boolean);
-      if (p[0] === "k") { yanCiz(p[1]); kavramSayfa(p[1], p[2]); }
-      else if (p[0] === "kategori") { yanCiz(); kategoriSayfa(Number(p[1])); }
-      else if (p[0] === "terimler") { yanCiz(); terimlerSayfa(); }
-      else if (p[0] === "ara") { yanCiz(); document.title = "QUAGEN Kütüphane — Türkçe programlama başvurusu"; anaSayfa(p.slice(1).join("/")); }
-      else { yanCiz(); document.title = "QUAGEN Kütüphane — Türkçe programlama başvurusu"; anaSayfa(); }
-    };
-    if (document.startViewTransition && !reduced && yol.ilk) document.startViewTransition(ciz); else ciz();
-    yol.ilk = true;
-  }
-
-  /* Kaydırınca görünen bölümler */
-  function gozlemle() {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
-    $$(".rv").forEach((el) => (reduced ? el.classList.add("in") : io.observe(el)));
-  }
-
-  /* Üst çubuktaki küçük arama, kısayollar, tema */
-  $("#mini-ara").onsubmit = (e) => { e.preventDefault(); const q = $("#mini-girdi").value.trim(); if (q) { $("#mini-girdi").value = ""; git("#/ara/" + encodeURIComponent(q)); } };
-  addEventListener("keydown", (e) => {
-    const yaziyor = /INPUT|TEXTAREA/.test(document.activeElement.tagName) || document.activeElement.closest(".CodeMirror");
-    if ((e.key === "/" && !yaziyor) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
-      e.preventDefault();
-      const g = $("#ara-girdi") || $("#mini-girdi");
-      g.focus(); g.select && g.select();
-    }
-  });
-  $("#tema").onclick = () => {
-    const yeni = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = yeni;
-    try { const p = JSON.parse(localStorage.getItem("kd-profile") || "{}"); p.theme = yeni; localStorage.setItem("kd-profile", JSON.stringify(p)); } catch (_) {}
-  };
-  addEventListener("hashchange", yol);
-  dilSec();
-  yol();
-})();
+        <nav class="komsu">${v?`<a href="#/k/${v.id}/${v.diller[i]?i:""}"><small>← Önceki</small><b>${o(v.baslik)}</b></a>`:"<span></span>"}${r?`<a class="sag" href="#/k/${r.id}/${r.diller[i]?i:""}"><small>Sonraki →</small><b>${o(r.baslik)}</b></a>`:""}</nav>
+      </article>`;const h=n==="html"?"htmlmixed":n==="sql"?"text/x-sqlite":n==="c"?"text/x-csrc":n==="py"?"python":"javascript";if(K=window.CodeMirror?CodeMirror(m("#ed"),{value:s.ornek,mode:h,lineNumbers:!0,theme:"kodera",indentUnit:n==="py"?4:2,tabSize:4,autoCloseBrackets:!0,viewportMargin:1/0,extraKeys:{"Ctrl-Enter":()=>D(),"Cmd-Enter":()=>D(),Tab:p=>p.replaceSelection(" ".repeat(p.getOption("indentUnit")))}}):null,!K){const p=document.createElement("textarea");p.className="ta",p.value=s.ornek,m("#ed").append(p),K={getValue:()=>p.value,setValue:X=>p.value=X}}const D=()=>Y(n,K.getValue(),m("#stdin")?m("#stdin").value:"");m("#calistir").onclick=D,m("#sifirla").onclick=()=>{K.setValue(s.ornek),m("#cikti").innerHTML='<p class="muted small">Örnek sıfırlandı.</p>'},m("#kopyala-ad").onclick=p=>{navigator.clipboard&&navigator.clipboard.writeText(s.ad.replace(/ \/ .*$/,"")),p.target.textContent="Kopyalandı",setTimeout(()=>p.target.textContent="Kopyala",1200)},n==="html"&&D(),L.focus({preventScroll:!0}),window.scrollTo({top:0,behavior:"auto"})}async function Y(e,t,a){const l=m("#cikti");l.classList.remove("in"),l.innerHTML=`<p class="muted small calisiyor">${e==="py"?"Python çalışıyor…":e==="c"?"Derleniyor (clang)…":"Çalışıyor…"}</p>`;let i;try{e==="py"?i=await KD.runPy(t,{stdin:a,timeout:6e3}):e==="c"?i=await KD.runC(t,{stdin:a}):e==="sql"?i=await KD.run(t,{mode:"sql",setup:c.SQL_DB,timeout:15e3}):e==="html"||e==="css"?i=await KD.runWeb({lang:"html",code:t,host:m("#onizleme")}):i=await KD.run(t,{timeout:5e3,wait:/setTimeout|await/.test(t)?1200:300})}catch(u){i={error:String(u.message||u)}}const s=(i.logs||[]).map((u,k)=>`<div class="log ${u.level}" style="--i:${k}">${o(u.text)}</div>`);i.error&&s.push(`<div class="log error">${o(i.error)}</div>`);let n="";i.table&&i.table.columns&&(n=`<div class="tbl"><table><thead><tr>${i.table.columns.map(u=>`<th>${o(u)}</th>`).join("")}</tr></thead><tbody>${i.table.values.slice(0,50).map(u=>`<tr>${u.map(k=>`<td class="${k===null?"null":typeof k=="number"?"num":""}">${k===null?"NULL":o(k)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="muted small">${i.table.values.length} satır</p></div>`),l.innerHTML=n+(s.length?`<div class="konsol">${s.join("")}</div>`:n?"":`<p class="muted small">${e==="html"?"Önizleme aşağıda.":"Program çalıştı, çıktı üretmedi."}</p>`),requestAnimationFrame(()=>l.classList.add("in"))}function J(e){const t=c.KATEGORILER[e];if(!t)return O();m("#mini-ara").hidden=!1;const a=c.KAVRAMLAR.filter(l=>l.kategori===t&&(d==="tum"||l.diller[d]));document.title=`${t} — QUAGEN Kütüphane`,L.innerHTML=`<section class="kat-s"><nav class="iz"><a href="#/">Kütüphane</a><span>/</span></nav><h1>${o(t)}</h1><p class="muted">${a.length} kavram${d!=="tum"?" · "+c.DILLER[d].ad:""}</p>
+      <div class="kart-liste">${a.map((l,i)=>{const s=d!=="tum"&&l.diller[d]?d:y.find(n=>l.diller[n]);return`<a class="kk" style="--i:${i}" href="#/k/${l.id}${d!=="tum"?"/"+d:""}"><b>${o(l.baslik)}</b><code>${o(l.diller[s].ad)}</code><p>${E(l.diller[s].aciklama.split(/(?<=\.)\s/)[0])}</p><span class="kk-d">${y.filter(n=>l.diller[n]).map(n=>`<i style="--c:${c.DILLER[n].renk}">${c.DILLER[n].kisa}</i>`).join("")}</span></a>`}).join("")}</div></section>`}function F(){m("#mini-ara").hidden=!1,document.title="Terimler sözlüğü — QUAGEN Kütüphane";const e=[...c.TERIMLER].sort((l,i)=>l.terim.localeCompare(i.terim,"tr")),t=[...new Set(e.map(l=>l.terim[0].toLocaleUpperCase("tr")))];L.innerHTML=`<section class="terimler"><nav class="iz"><a href="#/">Kütüphane</a><span>/</span></nav><h1>Terimler sözlüğü</h1>
+      <p class="muted">Yazılım dünyasında sık geçen ${e.length} terimin Türkçe açıklaması ve İngilizce karşılığı.</p>
+      <div class="harf-dizin">${t.map(l=>`<a href="#h-${l}" data-h="${l}">${l}</a>`).join("")}</div>
+      ${t.map(l=>`<h2 class="harf" id="h-${l}">${l}</h2><dl class="tl">${e.filter(i=>i.terim[0].toLocaleUpperCase("tr")===l).map(i=>`<div class="te" id="t-${i.id}"><dt>${o(i.terim)} <small>${o(i.ing)}</small></dt><dd>${o(i.tanim)}${i.kavram?` <a href="#/k/${i.kavram}">Kavram sayfası →</a>`:""}</dd></div>`).join("")}</dl>`).join("")}</section>`,$(".harf-dizin a").forEach(l=>l.onclick=i=>{i.preventDefault(),m("#h-"+l.dataset.h).scrollIntoView({behavior:g?"auto":"smooth"})});const a=sessionStorage.getItem("kd-terim");if(a){sessionStorage.removeItem("kd-terim");const l=m("#t-"+a);l&&(l.classList.add("vurgu"),setTimeout(()=>l.scrollIntoView({block:"center",behavior:g?"auto":"smooth"}),60))}}function O(){L.innerHTML='<section class="bos"><h1>Bu sayfa yok</h1><p><a href="#/">Kütüphane ana sayfasına dön</a></p></section>'}function q(e){location.hash===e?R():location.hash=e}function R(){const e=decodeURIComponent(location.hash.slice(1)||"/"),t=()=>{const a=e.split("/").filter(Boolean);a[0]==="k"?(A(a[1]),Q(a[1],a[2])):a[0]==="kategori"?(A(),J(Number(a[1]))):a[0]==="terimler"?(A(),F()):a[0]==="ara"?(A(),document.title="QUAGEN Kütüphane — Türkçe programlama başvurusu",H(a.slice(1).join("/"))):(A(),document.title="QUAGEN Kütüphane — Türkçe programlama başvurusu",H())};document.startViewTransition&&!g&&R.ilk?document.startViewTransition(t):t(),R.ilk=!0}function W(){const e=new IntersectionObserver(t=>t.forEach(a=>{a.isIntersecting&&(a.target.classList.add("in"),e.unobserve(a.target))}),{threshold:.08});$(".rv").forEach(t=>g?t.classList.add("in"):e.observe(t))}m("#mini-ara").onsubmit=e=>{e.preventDefault();const t=m("#mini-girdi").value.trim();t&&(m("#mini-girdi").value="",q("#/ara/"+encodeURIComponent(t)))},addEventListener("keydown",e=>{const t=/INPUT|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement.closest(".CodeMirror");if(e.key==="/"&&!t||(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const a=m("#ara-girdi")||m("#mini-girdi");a.focus(),a.select&&a.select()}}),m("#tema").onclick=()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{const t=JSON.parse(localStorage.getItem("kd-profile")||"{}");t.theme=e,localStorage.setItem("kd-profile",JSON.stringify(t))}catch{}},addEventListener("hashchange",R),V(),R()})();

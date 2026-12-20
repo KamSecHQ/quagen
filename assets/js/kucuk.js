@@ -1,188 +1,33 @@
-/* QUAGEN — Kodla: her derste yedi küçük görev, sırayla. Yalnızca KAM'in o derste anlattığı kodu kullanır.
- * Görevler anlatılan programlardan üretilir (her dilde aynı yöntem):
- *   degistir → çalışan program verilir; bir değeri değiştir
- *   eksik    → programdan bir (ya da iki) anlatılmış satır çıkarılır; o satırı yaz
- *   bastan   → küçük bir programı baştan yaz
- * Her görevde değerler değişir (Deniz yerine Ece, 21 yerine 22); tek bir beklenen çıktı vardır.
- * Denetim: çalıştırılabilen dillerde öğrencinin çıktısı, aynı anda çalıştırılan doğru programın çıktısıyla karşılaştırılır.
- * Çalıştırılamayan içerikte (HTML, React, SQL) eksik satırın kendisi karşılaştırılır. */
-(function (kok) {
-  const AL = () => kok.KD_ALISTIR || (typeof require === "function" ? require("./alistir.js") : null);
-  const ADLAR = ["Ece", "Mert", "Zeynep", "Kaan", "Elif", "Bora", "Selin"];
-  const YORUM = { py: (m) => "# " + m, c: (m) => "// " + m, js: (m) => "// " + m, html: (m) => "<!-- " + m + " -->", jsx: (m) => "// " + m, sql: (m) => "-- " + m, css: (m) => "/* " + m + " */" };
-  const CALISIR = new Set(["c", "py", "js"]);
-  const girinti = (s) => (s.match(/^\s*/) || [""])[0];
-
-  /* Programdaki "veri" değerlerini değiştirir: yalnızca düz atama/tanımlama satırlarındaki sayı ve tek kelimelik metinler.
-     Döngü sınırlarına, biçim metinlerine ve hesaplara dokunmaz; böylece program geçerli kalır. */
-  function cesitle(kod, k) {
-    if (!k) return kod;
-    return kod.split("\n").map((satir, i) => {
-      const m = satir.match(/^(\s*(?:(?:const|let|var|int|long|double|float|char|unsigned\s+\w+)\s+)?[A-Za-z_]\w*\s*=\s*)(-?\d+(?:\.\d+)?|"[A-Za-zÇĞİÖŞÜçğıöşü]{2,12}"|'[A-Za-zÇĞİÖŞÜçğıöşü]{2,12}'|'[A-Za-z]')(\s*;?\s*)$/);
-      if (!m) return satir;
-      let v = m[2];
-      if (/^-?\d+$/.test(v)) v = String(+v + k + (i % 3));
-      else if (/^-?\d+\.\d+$/.test(v)) v = (+v + k * 0.1 + (i % 3) * 0.01).toFixed(v.split(".")[1].length);
-      else if (v.length === 3 && v[0] === "'") v = "'" + String.fromCharCode(65 + ((v.charCodeAt(1) - 65 + k * 3 + 26) % 26)) + "'";
-      else v = v[0] + ADLAR[(k + i) % ADLAR.length] + v[0];
-      return m[1] + v + m[3];
-    }).join("\n");
-  }
-
-  /* İçinde yer tutucu olan metinler ({ad}, %d) değer olarak verilmez: cevabın kendisi olurdu. Onları beklenen çıktı gösterir. */
-  const duzDeger = (x) => !/[{%]|\$\{/.test(x) || !/^[fFrb]?["'`]/.test(x);
-  function uret(p, mufredat) {
-    const al = AL(), O = al.ornek(p), dil = O.dil;
-    const L = al.satirlar(p, 5, mufredat);
-    if (!O.parcalar.length || !L.length) return [];
-    const calisir = CALISIR.has(dil);
-    const yorum = YORUM[dil] || YORUM.js;
-    const gorevler = [];
-    const program = (pi, k) => cesitle(O.parcalar[pi].code, k);
-    /* Satırı (çeşitlenmiş hâliyle) programdan çıkarıp yerine işaret koyar */
-    const eksilt = (pi, nolar, k) => {
-      const satirlar = program(pi, k).split("\n"), dogru = nolar.map((no) => satirlar[no - 1].trim());
-      nolar.forEach((no, j) => { satirlar[no - 1] = girinti(satirlar[no - 1]) + yorum(nolar.length > 1 ? `${j + 1}. eksik satırı buraya yaz` : "eksik satırı buraya yaz"); });
-      return { baslangic: satirlar.join("\n"), dogru };
-    };
-    const eksik = (satirList, k, zor) => {
-      const pi = satirList[0].parca, nolar = satirList.map((x) => x.no).sort((a, b) => a - b), e = eksilt(pi, nolar, k);
-      gorevler.push({ tur: "eksik", dil, calisir, zor: !!zor, baslik: nolar.length > 1 ? "İki eksik satırı yaz" : "Eksik satırı yaz",
-        istek: nolar.length > 1 ? "Programdan iki satır çıkarıldı. İşaretli yerlere sırasıyla şunları yapan satırları yaz:" : "Programdan bir satır çıkarıldı. İşaretli yere şunu yapan satırı yaz:",
-        niyetler: e.dogru.map((s) => al.niyet(s)), degerler: [...new Set(e.dogru.flatMap((s) => al.malzeme(s)))].filter(duzDeger), parcalar: e.dogru.map((s) => al.karisikParcalar(s)),
-        baslangic: e.baslangic, cozum: program(pi, k), eksikSatirlar: e.dogru, stdin: O.parcalar[pi].stdin || "" });
-    };
-    /* 1. Değiştir: çalışan program hazır; değerleri değiştir */
-    const degisen = O.parcalar.map((x, i) => i).filter((i) => cesitle(O.parcalar[i].code, 1) !== O.parcalar[i].code);
-    if (degisen.length) {
-      const pi = degisen[degisen.length - 1], once = program(pi, 0).split("\n"), sonra = program(pi, 1).split("\n");
-      const farklar = once.map((s, i) => (s !== sonra[i] ? { eski: s.trim(), yeni: sonra[i].trim() } : null)).filter(Boolean);
-      gorevler.push({ tur: "degistir", dil, calisir, baslik: "Değerleri değiştir", istek: "Bu program çalışıyor. Yalnızca şu değerleri değiştir, gerisine dokunma:",
-        niyetler: farklar.map((f) => `${f.eski}  →  ${f.yeni}`), degerler: [], parcalar: [], baslangic: program(pi, 0), cozum: program(pi, 1), eksikSatirlar: farklar.map((f) => f.yeni), stdin: O.parcalar[pi].stdin || "" });
-    }
-    /* 2–5. Anlatılan satırları tek tek geri yaz (her birinde değerler farklı) */
-    L.forEach((x, i) => eksik([x], i + 2));
-    /* 6. Aynı programda iki satır birden */
-    const ciftli = L.find((x) => L.some((y) => y !== x && y.parca === x.parca));
-    if (ciftli) eksik([ciftli, L.find((y) => y !== ciftli && y.parca === ciftli.parca)], 6, true);
-    /* 7. En küçük programı baştan yaz */
-    const kucuk = O.parcalar.map((x, i) => ({ i, n: x.code.split("\n").filter((s) => s.trim()).length })).filter((x) => x.n >= 1 && x.n <= 8).sort((a, b) => b.n - a.n)[0];
-    if (kucuk) {
-      const cozum = program(kucuk.i, 7), dolu = cozum.split("\n").filter((s) => s.trim());
-      gorevler.push({ tur: "bastan", dil, calisir, zor: true, baslik: "Baştan yaz", istek: "Editör boş. Aşağıdaki işleri sırayla yapan programı baştan yaz:",
-        niyetler: dolu.filter((s) => !/^[{}]$/.test(s.trim())).map((s) => al.niyet(s.trim())), degerler: [...new Set(dolu.flatMap((s) => al.malzeme(s.trim())))].filter(duzDeger), parcalar: [], baslangic: "", cozum, eksikSatirlar: dolu.map((s) => s.trim()), stdin: O.parcalar[kucuk.i].stdin || "" });
-    }
-    /* Yediye tamamla: aynı satırlar yeni değerlerle (kolaydan zora sıralı kalır) */
-    for (let k = 8; gorevler.length < 7 && k < 20; k++) eksik([L[k % L.length]], k);
-    const sira = { degistir: 0, eksik: 1, bastan: 3 };
-    return gorevler.slice(0, 9).sort((a, b) => (sira[a.tur] + (a.zor ? 1 : 0)) - (sira[b.tur] + (b.zor ? 1 : 0))).slice(0, 7);
-  }
-
-  /* Çıktı karşılaştırması: satır sonu boşlukları ve sondaki boş satırlar önemsiz */
-  const duz = (s) => String(s || "").replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").trim();
-  /* Çalıştırılamayan içerikte: beklenen her satır öğrencinin kodunda (boşluk farkı hariç) geçmeli */
-  function satirDenetle(kod, g) {
-    const al = AL(), satirlar = kod.split("\n").map((s) => s.trim()).filter(Boolean);
-    /* Aynı satır programda birden çok kez geçiyorsa (ör. aynı sorgu iki kez) hepsinin yazılmış olması gerekir */
-    const say = (liste, d) => liste.filter((x) => al.ayni(x, d)).length, cozumSatir = g.cozum.split("\n").map((x) => x.trim()).filter(Boolean);
-    const eksik = g.eksikSatirlar.find((d) => say(satirlar, d) < say(cozumSatir, d));
-    return eksik ? { gecti: false, mesaj: "Beklenen satırlardan biri bulunamadı ya da farklı yazılmış." } : { gecti: true };
-  }
-  const sayi = (() => { const onbellek = new Map(); return (p) => { if (!onbellek.has(p.id)) onbellek.set(p.id, uret(p).length); return onbellek.get(p.id); }; })();
-
-  /* ------------------------------------------------------------------ ekran */
-  function baslat(p, stage, { no, bitince } = {}) {
-    const KD = kok.KD, S = KD.store, esc = KD.esc, A = kok.KD_APP || {}, al = AL();
-    const G = uret(p), ph = S.phase(p.id);
-    ph.mini = ph.mini || {};
-    if (!G.length) { stage.innerHTML = `<div class="panel"><p>Bu derste küçük görev yok. <a href="#${p.id}/kodla/ileri">İleri görevlere geç</a></p></div>`; return; }
-    const acik = (k) => k === 0 || !!ph.mini[k - 1];
-    let n = Number.isInteger(no) && no >= 0 && no < G.length && acik(no) ? no : Math.max(0, G.findIndex((_, k) => !ph.mini[k]));
-    if (n < 0) n = 0;
-    const MOD = { py: "python", c: "text/x-csrc", js: "javascript", html: "htmlmixed", jsx: "jsx", sql: "text/x-sql", css: "css" };
-    const calistir = async (dil, kod, stdin) => {
-      const r = dil === "c" ? await KD.runC(kod, { stdin }) : dil === "py" ? await KD.runPy(kod, { stdin }) : await KD.run(kod, { timeout: 8000, wait: 300 });
-      return { cikti: (r.logs || []).filter((l) => l.level !== "warn" && l.level !== "error").map((l) => l.text).join("\n"), hata: r.error || ((r.logs || []).find((l) => l.level === "error") || {}).text || "" };
-    };
-    const beklenen = new Map();              // görev no → doğru programın çıktısı (bir kez çalıştırılır)
-    const beklenenAl = (k) => { if (!beklenen.has(k)) beklenen.set(k, calistir(G[k].dil, G[k].cozum, G[k].stdin)); return beklenen.get(k); };
-    let ed = null, deneme = 0, benim = 0;
-
-    function ciz() {
-      const g = G[n], benimNo = ++benim; deneme = 0;
-      const kayit = (S.state.code = S.state.code || {}), anahtar = `${p.id}:mini:${n}`;
-      const tamamSayisi = G.filter((_, k) => ph.mini[k]).length;
-      stage.innerHTML = `
-        <nav class="kg-sira" aria-label="Küçük görevler">${G.map((x, k) => `<button type="button" class="kg-no ${k === n ? "on" : ""} ${ph.mini[k] ? "ok" : ""}" data-k="${k}" ${acik(k) ? "" : 'disabled title="Önceki görevi bitirince açılır"'} aria-label="${k + 1}. görev${ph.mini[k] ? ", tamamlandı" : acik(k) ? "" : ", kilitli"}">${ph.mini[k] ? "✓" : k + 1}</button>`).join("")}
-          <span class="kg-ozet">${tamamSayisi} / ${G.length} görev</span><a class="btn sm ghost kg-ileri" href="#${p.id}/kodla/ileri">İleri görevler</a></nav>
+(function(K){const C=()=>K.KD_ALISTIR||(typeof require=="function"?require("./alistir.js"):null),_=["Ece","Mert","Zeynep","Kaan","Elif","Bora","Selin"],I={py:a=>"# "+a,c:a=>"// "+a,js:a=>"// "+a,html:a=>"<!-- "+a+" -->",jsx:a=>"// "+a,sql:a=>"-- "+a,css:a=>"/* "+a+" */"},O=new Set(["c","py","js"]),U=a=>(a.match(/^\s*/)||[""])[0];function P(a,l){return l?a.split(`
+`).map((p,u)=>{const d=p.match(/^(\s*(?:(?:const|let|var|int|long|double|float|char|unsigned\s+\w+)\s+)?[A-Za-z_]\w*\s*=\s*)(-?\d+(?:\.\d+)?|"[A-Za-zÇĞİÖŞÜçğıöşü]{2,12}"|'[A-Za-zÇĞİÖŞÜçğıöşü]{2,12}'|'[A-Za-z]')(\s*;?\s*)$/);if(!d)return p;let t=d[2];return/^-?\d+$/.test(t)?t=String(+t+l+u%3):/^-?\d+\.\d+$/.test(t)?t=(+t+l*.1+u%3*.01).toFixed(t.split(".")[1].length):t.length===3&&t[0]==="'"?t="'"+String.fromCharCode(65+(t.charCodeAt(1)-65+l*3+26)%26)+"'":t=t[0]+_[(l+u)%_.length]+t[0],d[1]+t+d[3]}).join(`
+`):a}const Z=a=>!/[{%]|\$\{/.test(a)||!/^[fFrb]?["'`]/.test(a);function H(a,l){const p=C(),u=p.ornek(a),d=u.dil,t=p.satirlar(a,5,l);if(!u.parcalar.length||!t.length)return[];const m=O.has(d),h=I[d]||I.js,j=[],s=(i,r)=>P(u.parcalar[i].code,r),$=(i,r,k)=>{const y=s(i,k).split(`
+`),f=r.map(e=>y[e-1].trim());return r.forEach((e,g)=>{y[e-1]=U(y[e-1])+h(r.length>1?`${g+1}. eksik satırı buraya yaz`:"eksik satırı buraya yaz")}),{baslangic:y.join(`
+`),dogru:f}},M=(i,r,k)=>{const y=i[0].parca,f=i.map(g=>g.no).sort((g,z)=>g-z),e=$(y,f,r);j.push({tur:"eksik",dil:d,calisir:m,zor:!!k,baslik:f.length>1?"İki eksik satırı yaz":"Eksik satırı yaz",istek:f.length>1?"Programdan iki satır çıkarıldı. İşaretli yerlere sırasıyla şunları yapan satırları yaz:":"Programdan bir satır çıkarıldı. İşaretli yere şunu yapan satırı yaz:",niyetler:e.dogru.map(g=>p.niyet(g)),degerler:[...new Set(e.dogru.flatMap(g=>p.malzeme(g)))].filter(Z),parcalar:e.dogru.map(g=>p.karisikParcalar(g)),baslangic:e.baslangic,cozum:s(y,r),eksikSatirlar:e.dogru,stdin:u.parcalar[y].stdin||""})},o=u.parcalar.map((i,r)=>r).filter(i=>P(u.parcalar[i].code,1)!==u.parcalar[i].code);if(o.length){const i=o[o.length-1],r=s(i,0).split(`
+`),k=s(i,1).split(`
+`),y=r.map((f,e)=>f!==k[e]?{eski:f.trim(),yeni:k[e].trim()}:null).filter(Boolean);j.push({tur:"degistir",dil:d,calisir:m,baslik:"Değerleri değiştir",istek:"Bu program çalışıyor. Yalnızca şu değerleri değiştir, gerisine dokunma:",niyetler:y.map(f=>`${f.eski}  →  ${f.yeni}`),degerler:[],parcalar:[],baslangic:s(i,0),cozum:s(i,1),eksikSatirlar:y.map(f=>f.yeni),stdin:u.parcalar[i].stdin||""})}t.forEach((i,r)=>M([i],r+2));const q=t.find(i=>t.some(r=>r!==i&&r.parca===i.parca));q&&M([q,t.find(i=>i!==q&&i.parca===q.parca)],6,!0);const D=u.parcalar.map((i,r)=>({i:r,n:i.code.split(`
+`).filter(k=>k.trim()).length})).filter(i=>i.n>=1&&i.n<=8).sort((i,r)=>r.n-i.n)[0];if(D){const i=s(D.i,7),r=i.split(`
+`).filter(k=>k.trim());j.push({tur:"bastan",dil:d,calisir:m,zor:!0,baslik:"Baştan yaz",istek:"Editör boş. Aşağıdaki işleri sırayla yapan programı baştan yaz:",niyetler:r.filter(k=>!/^[{}]$/.test(k.trim())).map(k=>p.niyet(k.trim())),degerler:[...new Set(r.flatMap(k=>p.malzeme(k.trim())))].filter(Z),parcalar:[],baslangic:"",cozum:i,eksikSatirlar:r.map(k=>k.trim()),stdin:u.parcalar[D.i].stdin||""})}for(let i=8;j.length<7&&i<20;i++)M([t[i%t.length]],i);const B={degistir:0,eksik:1,bastan:3};return j.slice(0,9).sort((i,r)=>B[i.tur]+(i.zor?1:0)-(B[r.tur]+(r.zor?1:0))).slice(0,7)}const x=a=>String(a||"").replace(/\r/g,"").split(`
+`).map(l=>l.replace(/\s+$/,"")).join(`
+`).trim();function R(a,l){const p=C(),u=a.split(`
+`).map(h=>h.trim()).filter(Boolean),d=(h,j)=>h.filter(s=>p.ayni(s,j)).length,t=l.cozum.split(`
+`).map(h=>h.trim()).filter(Boolean);return l.eksikSatirlar.find(h=>d(u,h)<d(t,h))?{gecti:!1,mesaj:"Beklenen satırlardan biri bulunamadı ya da farklı yazılmış."}:{gecti:!0}}const F=(()=>{const a=new Map;return l=>(a.has(l.id)||a.set(l.id,H(l).length),a.get(l.id))})();function G(a,l,{no:p,bitince:u}={}){const d=K.KD,t=d.store,m=d.esc,h=K.KD_APP||{},j=C(),s=H(a),$=t.phase(a.id);if($.mini=$.mini||{},!s.length){l.innerHTML=`<div class="panel"><p>Bu derste küçük görev yok. <a href="#${a.id}/kodla/ileri">İleri görevlere geç</a></p></div>`;return}const M=e=>e===0||!!$.mini[e-1];let o=Number.isInteger(p)&&p>=0&&p<s.length&&M(p)?p:Math.max(0,s.findIndex((e,g)=>!$.mini[g]));o<0&&(o=0);const q={py:"python",c:"text/x-csrc",js:"javascript",html:"htmlmixed",jsx:"jsx",sql:"text/x-sql",css:"css"},D=async(e,g,z)=>{const S=e==="c"?await d.runC(g,{stdin:z}):e==="py"?await d.runPy(g,{stdin:z}):await d.run(g,{timeout:8e3,wait:300});return{cikti:(S.logs||[]).filter(A=>A.level!=="warn"&&A.level!=="error").map(A=>A.text).join(`
+`),hata:S.error||((S.logs||[]).find(A=>A.level==="error")||{}).text||""}},B=new Map,i=e=>(B.has(e)||B.set(e,D(s[e].dil,s[e].cozum,s[e].stdin)),B.get(e));let r=null,k=0,y=0;function f(){const e=s[o],g=++y;k=0;const z=t.state.code=t.state.code||{},S=`${a.id}:mini:${o}`,A=s.filter((c,n)=>$.mini[n]).length;l.innerHTML=`
+        <nav class="kg-sira" aria-label="Küçük görevler">${s.map((c,n)=>`<button type="button" class="kg-no ${n===o?"on":""} ${$.mini[n]?"ok":""}" data-k="${n}" ${M(n)?"":'disabled title="Önceki görevi bitirince açılır"'} aria-label="${n+1}. görev${$.mini[n]?", tamamlandı":M(n)?"":", kilitli"}">${$.mini[n]?"✓":n+1}</button>`).join("")}
+          <span class="kg-ozet">${A} / ${s.length} görev</span><a class="btn sm ghost kg-ileri" href="#${a.id}/kodla/ileri">İleri görevler</a></nav>
         <div class="kg">
           <section class="kg-sol">
-            <p class="kg-tur">Görev ${n + 1} · ${esc(g.baslik)}</p>
-            <p class="kg-istek">${esc(g.istek)}</p>
-            <ol class="kg-niyet ${g.tur === "degistir" ? "degisim" : ""}">${g.niyetler.map((x) => `<li>${g.tur === "degistir" ? `<code>${esc(x)}</code>` : esc(x)}</li>`).join("")}</ol>
-            ${g.degerler.length ? `<div class="al-malzeme"><i>Kullanacağın değerler</i>${g.degerler.map((x) => `<code>${esc(x)}</code>`).join("")}</div>` : ""}
-            ${g.calisir ? `<div class="kg-beklenen"><span>Beklenen çıktı${g.stdin ? ` <small>klavyeden girilen: ${esc(g.stdin.trim().replace(/\n/g, ", "))}</small>` : ""}</span><pre id="kg-beklenen">hesaplanıyor…</pre></div>` : ""}
+            <p class="kg-tur">Görev ${o+1} · ${m(e.baslik)}</p>
+            <p class="kg-istek">${m(e.istek)}</p>
+            <ol class="kg-niyet ${e.tur==="degistir"?"degisim":""}">${e.niyetler.map(c=>`<li>${e.tur==="degistir"?`<code>${m(c)}</code>`:m(c)}</li>`).join("")}</ol>
+            ${e.degerler.length?`<div class="al-malzeme"><i>Kullanacağın değerler</i>${e.degerler.map(c=>`<code>${m(c)}</code>`).join("")}</div>`:""}
+            ${e.calisir?`<div class="kg-beklenen"><span>Beklenen çıktı${e.stdin?` <small>klavyeden girilen: ${m(e.stdin.trim().replace(/\n/g,", "))}</small>`:""}</span><pre id="kg-beklenen">hesaplanıyor…</pre></div>`:""}
             <div class="kg-yardim" id="kg-yardim"></div>
             <div class="row"><button class="btn sm ghost" id="kg-ipucu">İpucu</button><button class="btn sm ghost" id="kg-coz" hidden>Çözümü göster</button></div>
           </section>
           <section class="kg-sag">
-            <header class="kg-cubuk"><span class="file">${esc({ py: "main.py", c: "main.c", js: "main.js", html: "index.html", jsx: "App.jsx", sql: "sorgu.sql" }[g.dil] || "kod")}</span><span class="spacer"></span><button class="btn sm ghost" id="kg-sifirla">Sıfırla</button><button class="btn primary" id="kg-denetle">Denetle</button></header>
+            <header class="kg-cubuk"><span class="file">${m({py:"main.py",c:"main.c",js:"main.js",html:"index.html",jsx:"App.jsx",sql:"sorgu.sql"}[e.dil]||"kod")}</span><span class="spacer"></span><button class="btn sm ghost" id="kg-sifirla">Sıfırla</button><button class="btn primary" id="kg-denetle">Denetle</button></header>
             <div class="kg-editor" id="kg-editor"></div>
             <div class="kg-sonuc" id="kg-sonuc" aria-live="polite"><p class="muted small">Yazınca “Denetle”ye bas. Tek bir beklenen çıktı var; kodun onu üretirse görev geçer.</p></div>
           </section>
-        </div>`;
-      const $ = (s) => stage.querySelector(s);
-      let kod = kayit[anahtar] != null ? kayit[anahtar] : g.baslangic;
-      const denetle = async () => {
-        const b = $("#kg-denetle"); if (!b || b.disabled) return;
-        b.disabled = true; $("#kg-sonuc").innerHTML = `<p class="muted small">${g.calisir ? "Çalıştırılıyor…" : "Denetleniyor…"}</p>`;
-        let sonuc;
-        try {
-          if (g.calisir) {
-            const [benimki, dogru] = await Promise.all([calistir(g.dil, kod, g.stdin), beklenenAl(n)]);
-            sonuc = benimki.hata ? { gecti: false, hata: benimki.hata, cikti: benimki.cikti } : { gecti: duz(benimki.cikti) === duz(dogru.cikti), cikti: benimki.cikti, beklenen: dogru.cikti };
-          } else sonuc = satirDenetle(kod, g);
-        } catch (e) { sonuc = { gecti: false, hata: String(e && e.message || e) }; }
-        if (benimNo !== benim || !stage.isConnected) return;
-        b.disabled = false; deneme++;
-        if (KD.bkt) KD.bkt.observe(p.id, sonuc.gecti, 0.5);
-        if (sonuc.gecti) {
-          const ilk = !ph.mini[n]; ph.mini[n] = true; S.save();
-          if (ilk) { S.addXP(15); if (A.renderBar) A.renderBar(); }
-          const son = n === G.length - 1;
-          $("#kg-sonuc").innerHTML = `<div class="kg-gecti"><b>Doğru${ilk ? " · +15 XP" : ""}</b>${sonuc.cikti != null ? `<pre>${esc(duz(sonuc.cikti))}</pre>` : ""}<div class="row"><button class="btn primary" id="kg-sonraki">${son ? "Dersi bitir: kartlara geç" : "Sonraki görev ›"}</button></div></div>`;
-          stage.querySelectorAll(".kg-no")[n].classList.add("ok"); stage.querySelectorAll(".kg-no")[n].textContent = "✓";
-          if (stage.querySelectorAll(".kg-no")[n + 1]) stage.querySelectorAll(".kg-no")[n + 1].disabled = false;
-          stage.querySelector(".kg-ozet").textContent = `${G.filter((_, k) => ph.mini[k]).length} / ${G.length} görev`;
-          if (A.celebrate && ilk && son) A.celebrate($(".kg-sag"));
-          $("#kg-sonraki").onclick = () => { if (son) location.hash = `#${p.id}/hatirla`; else { n++; history.replaceState(null, "", `#${p.id}/kodla/${n + 1}`); ciz(); } };
-          $("#kg-sonraki").focus({ preventScroll: true });
-          if (bitince) bitince(G.filter((_, k) => ph.mini[k]).length, G.length);
-          return;
-        }
-        $("#kg-sonuc").innerHTML = sonuc.hata ? `<div class="kg-kaldi"><b>Program çalışmadı</b><pre class="t-hata">${esc(sonuc.hata.slice(0, 600))}</pre></div>`
-          : sonuc.beklenen != null ? `<div class="kg-kaldi"><b>Çıktı beklenenle aynı değil</b><div class="kg-iki"><div><span>Seninki</span><pre>${esc(duz(sonuc.cikti) || "(çıktı yok)")}</pre></div><div><span>Beklenen</span><pre>${esc(duz(sonuc.beklenen))}</pre></div></div></div>`
-          : `<div class="kg-kaldi"><b>Henüz olmadı</b><p>${esc(sonuc.mesaj || "")}</p></div>`;
-        if (deneme >= 3) $("#kg-coz").hidden = false;
-      };
-      ed = A.makeEditor($("#kg-editor"), kod, (v) => { kod = v; kayit[anahtar] = v; S.save(); }, denetle, MOD[g.dil] || "javascript");
-      $("#kg-denetle").onclick = denetle;
-      $("#kg-sifirla").onclick = () => { kod = g.baslangic; delete kayit[anahtar]; S.save(); ed.set(kod); };
-      let ipucuNo = 0;
-      $("#kg-ipucu").onclick = () => {
-        const y = $("#kg-yardim");
-        if (ipucuNo === 0 && g.parcalar.length) y.innerHTML = g.parcalar.map((ps, i) => `<div class="al-malzeme"><i>${g.parcalar.length > 1 ? i + 1 + ". satırın parçaları (karışık)" : "Satırın parçaları (karışık)"}</i>${ps.map((x) => `<code>${esc(x)}</code>`).join("")}</div>`).join("");
-        else if (ipucuNo <= 1) y.innerHTML += `<p class="muted small">Bu satırı Alıştır adımında yazmıştın. <a href="#${p.id}/alistir">Alıştır'a dön</a> ya da <a href="#${p.id}/incele">KAM'in anlatımına bak</a>.</p>`;
-        ipucuNo++; if (ipucuNo >= 2) $("#kg-coz").hidden = false;
-      };
-      $("#kg-coz").onclick = () => { $("#kg-yardim").innerHTML = `<div class="al-bilgi"><span>Yazılması gereken${g.eksikSatirlar.length > 1 ? "ler" : ""}</span><pre class="kg-cozum">${esc(g.tur === "bastan" ? g.cozum : g.eksikSatirlar.join("\n"))}</pre><p class="muted small">Bakmak sorun değil. Kapatıp kendin yaz; kopyalamak yerine yazmak aklında tutar.</p></div>`; };
-      stage.querySelectorAll(".kg-no").forEach((b) => (b.onclick = () => { n = +b.dataset.k; history.replaceState(null, "", `#${p.id}/kodla/${n + 1}`); ciz(); }));
-      if (g.calisir) beklenenAl(n).then((r) => { const el = stage.querySelector("#kg-beklenen"); if (el && benimNo === benim) el.textContent = r.hata ? "(hesaplanamadı)" : duz(r.cikti) || "(çıktı yok)"; });
-    }
-    ciz();
-  }
-
-  const api = { uret, baslat, cesitle, satirDenetle, sayi, duz };
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-  kok.KD_KUCUK = api;
-})(typeof window !== "undefined" ? window : globalThis);
+        </div>`;const b=c=>l.querySelector(c);let L=z[S]!=null?z[S]:e.baslangic;const N=async()=>{const c=b("#kg-denetle");if(!c||c.disabled)return;c.disabled=!0,b("#kg-sonuc").innerHTML=`<p class="muted small">${e.calisir?"Çalıştırılıyor…":"Denetleniyor…"}</p>`;let n;try{if(e.calisir){const[v,w]=await Promise.all([D(e.dil,L,e.stdin),i(o)]);n=v.hata?{gecti:!1,hata:v.hata,cikti:v.cikti}:{gecti:x(v.cikti)===x(w.cikti),cikti:v.cikti,beklenen:w.cikti}}else n=R(L,e)}catch(v){n={gecti:!1,hata:String(v&&v.message||v)}}if(!(g!==y||!l.isConnected)){if(c.disabled=!1,k++,d.study?.record(a.short,n.gecti,"küçük görev",S),d.bkt&&d.bkt.observe(a.id,n.gecti,.5),n.gecti){const v=!$.mini[o];$.mini[o]=!0,t.save(),v&&(t.addXP(15),h.renderBar&&h.renderBar());const w=o===s.length-1;b("#kg-sonuc").innerHTML=`<div class="kg-gecti"><b>Doğru${v?" · +15 XP":""}</b>${n.cikti!=null?`<pre>${m(x(n.cikti))}</pre>`:""}<div class="row"><button class="btn primary" id="kg-sonraki">${w?"Dersi bitir: kartlara geç":"Sonraki görev ›"}</button></div></div>`,l.querySelectorAll(".kg-no")[o].classList.add("ok"),l.querySelectorAll(".kg-no")[o].textContent="✓",l.querySelectorAll(".kg-no")[o+1]&&(l.querySelectorAll(".kg-no")[o+1].disabled=!1),l.querySelector(".kg-ozet").textContent=`${s.filter((X,E)=>$.mini[E]).length} / ${s.length} görev`,h.celebrate&&v&&w&&h.celebrate(b(".kg-sag")),b("#kg-sonraki").onclick=()=>{w?location.hash=`#${a.id}/hatirla`:(o++,history.replaceState(null,"",`#${a.id}/kodla/${o+1}`),f())},b("#kg-sonraki").focus({preventScroll:!0}),u&&u(s.filter((X,E)=>$.mini[E]).length,s.length);return}b("#kg-sonuc").innerHTML=n.hata?`<div class="kg-kaldi"><b>Program çalışmadı</b><pre class="t-hata">${m(n.hata.slice(0,600))}</pre></div>`:n.beklenen!=null?`<div class="kg-kaldi"><b>Çıktı beklenenle aynı değil</b><div class="kg-iki"><div><span>Seninki</span><pre>${m(x(n.cikti)||"(çıktı yok)")}</pre></div><div><span>Beklenen</span><pre>${m(x(n.beklenen))}</pre></div></div></div>`:`<div class="kg-kaldi"><b>Henüz olmadı</b><p>${m(n.mesaj||"")}</p></div>`,k>=3&&(b("#kg-coz").hidden=!1)}};r=h.makeEditor(b("#kg-editor"),L,c=>{L=c,z[S]=c,t.save()},N,q[e.dil]||"javascript"),b("#kg-denetle").onclick=N,b("#kg-sifirla").onclick=()=>{L=e.baslangic,delete z[S],t.save(),r.set(L)};let T=0;b("#kg-ipucu").onclick=()=>{const c=b("#kg-yardim");T===0&&e.parcalar.length?c.innerHTML=e.parcalar.map((n,v)=>`<div class="al-malzeme"><i>${e.parcalar.length>1?v+1+". satırın parçaları (karışık)":"Satırın parçaları (karışık)"}</i>${n.map(w=>`<code>${m(w)}</code>`).join("")}</div>`).join(""):T<=1&&(c.innerHTML+=`<p class="muted small">Bu satırı Alıştır adımında yazmıştın. <a href="#${a.id}/alistir">Alıştır'a dön</a> ya da <a href="#${a.id}/incele">KAM'in anlatımına bak</a>.</p>`),T++,T>=2&&(b("#kg-coz").hidden=!1)},b("#kg-coz").onclick=()=>{b("#kg-yardim").innerHTML=`<div class="al-bilgi"><span>Yazılması gereken${e.eksikSatirlar.length>1?"ler":""}</span><pre class="kg-cozum">${m(e.tur==="bastan"?e.cozum:e.eksikSatirlar.join(`
+`))}</pre><p class="muted small">Bakmak sorun değil. Kapatıp kendin yaz; kopyalamak yerine yazmak aklında tutar.</p></div>`},l.querySelectorAll(".kg-no").forEach(c=>c.onclick=()=>{o=+c.dataset.k,history.replaceState(null,"",`#${a.id}/kodla/${o+1}`),f()}),e.calisir&&i(o).then(c=>{const n=l.querySelector("#kg-beklenen");n&&g===y&&(n.textContent=c.hata?"(hesaplanamadı)":x(c.cikti)||"(çıktı yok)")})}f()}const Y={uret:H,baslat:G,cesitle:P,satirDenetle:R,sayi:F,duz:x};typeof module<"u"&&module.exports&&(module.exports=Y),K.KD_KUCUK=Y})(typeof window<"u"?window:globalThis);

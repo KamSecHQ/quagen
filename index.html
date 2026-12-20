@@ -2,21 +2,29 @@
 <html lang="tr" class="q3d">
 <head>
   <script>window.QUAGEN_STATIK = true; window.QUAGEN_BULUT = {"url":"https://lalqdppmjirelxngliim.supabase.co","anahtar":"sb_publishable_4_QRTlzAS4J74myS9klBng_SNF8kN42"};</script>
-  <script src="assets/js/bulut.js?v=7f5de8db"></script>
+  <script src="assets/js/bulut.js?v=017b826f"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1530" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/img/ikon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/ikon-apple-180.png" />
+  <meta name="apple-mobile-web-app-title" content="QUAGEN" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>QUAGEN — Ücretsiz yazılım okulu</title>
   <meta name="description" content="QUAGEN, Türkçe ve ücretsiz bir yazılım okulu. Python, C, JavaScript, siber güvenlik, Linux ve ağ; videosuz, yapay zekâ öğretmen KAM ile, tarayıcında." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/tokens.css?v=1cc11b9f" />
-  <link rel="stylesheet" href="assets/css/landing.css?v=bb0f359c" />
-  <link rel="stylesheet" href="assets/css/kam.css?v=62b1991c" />
-  <link rel="stylesheet" href="assets/css/cam.css?v=e13c68f2" />
-  <link rel="stylesheet" href="assets/css/quagen3d.css?v=3d0bf7ce" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=457d8f97" />
+  <link rel="stylesheet" href="assets/css/landing.css?v=c5b4116d" />
+  <link rel="stylesheet" href="assets/css/kam.css?v=6ebd11b5" />
+  <link rel="stylesheet" href="assets/css/cam.css?v=cbc4dc3e" />
+  <link rel="stylesheet" href="assets/css/quagen3d.css?v=499a202c" />
   <script>(function () { var t = "light"; try { if (localStorage.getItem("quagen-tema") === "dark") t = "dark"; } catch (e) {} document.documentElement.dataset.theme = t; })();</script>
   <link rel="prefetch" href="nextgen.html" />
+  <link rel="stylesheet" href="assets/css/giris.css?v=82c3f092" />
 </head>
 <body>
   <a class="skip" href="#ana">İçeriğe geç</a>
@@ -36,8 +44,8 @@
       <button class="nav-tema" id="tema" aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="nav-sag">
-      <a href="nextgen.html" class="ng-git" id="ng-git"><span class="ng-git-ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="currentColor"/></svg></span><span>NextGen'e git</span><svg class="ng-git-ok" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a href="hesap.html#kayit" class="btn btn-ink nav-kayit" id="nav-login"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ücretsiz başla</span></a>
+      <a href="nextgen.html" class="ng-git" id="ng-git" aria-label="Derslere git"><span class="ng-git-ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="currentColor"/></svg></span><span>Derslere git</span><svg class="ng-git-ok" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="hesap.html#kayit" class="btn btn-ink nav-kayit" id="nav-login" aria-label="Ücretsiz kayıt ol"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ücretsiz başla</span></a>
       </div>
     </div>
   </header>
@@ -48,18 +56,26 @@
       <div class="hero-ust">
         <div class="hero-yazi">
           <h1 class="hero-h" id="hero-h">Yazılımı sıfırdan, <em>kendi hızında</em> öğren.</h1>
-          <p class="lead">QUAGEN, Türkçe ve ücretsiz bir yazılım okulu. Video izlemezsin: süper zekâ asistanın KAM konuyu anlatır, kodu tarayıcında sen yazarsın.</p>
+          <p class="lead">Kodu tarayıcında yaz, sonucunu hemen gör. KAM ile takıldığın adımı tekrar çalış. Türkçe ve ücretsiz.</p>
           <div class="hero-git">
             <a href="hesap.html?sonra=nextgen.html#kayit" class="btn btn-marker btn-lg js-basla">Ücretsiz başla</a>
             <a href="#programlar" class="btn btn-line btn-lg">Programları incele</a>
           </div>
           <ul class="hero-guven" aria-label="Başlamak için gerekenler">
-            <li>Kurulum yok</li><li>Kart bilgisi yok</li><li>Ön bilgi gerekmez</li>
+            <li>90 ders</li><li>270 kodlama görevi</li><li>25 proje</li>
           </ul>
         </div>
-        <div class="hero-kure">
+        <section class="ilk" aria-label="Üyeliksiz ders">
+          <div class="ilk-bas"><span>QUAGEN &nbsp; / &nbsp; İlk ders</span><span>2 dk · Üyelik gerekmez</span></div>
+          <h2>Bu kod ne yazdırır?</h2>
+          <div class="ilk-dil"></div><pre id="ilk-kod"></pre>
+          <div id="ilk-sec"></div><div id="ilk-son" role="status">Bir cevap seç, sonra kodu kendin değiştir.</div>
+          <div class="ilk-editor" hidden><label for="ilk-yaz">İki sayıyı veya işlem işaretini değiştir.</label><input id="ilk-yaz" spellcheck="false"><button id="ilk-run">Çalıştır</button><output></output></div>
+          <a id="ilk-yol" href="nextgen.html?dil=py#seviye">Seviyemi ölç →</a>
+          <div class="hero-kure">
           <span class="kam-av dev" id="kam-dev" aria-hidden="true"><b></b><b></b></span>
         </div>
+        </section>
       </div>
     </section>
 
@@ -73,9 +89,9 @@
         <a class="cam program" href="nextgen.html?dil=py#panel"><span class="p-tur">Dil</span><h3>Python</h3><p>İlk dil için en rahatı. Değişkenlerden başlar, bir veri raporu aracıyla biter.</p><span class="p-olcu">20 ders · 60 görev</span><b>Programa git</b></a>
         <a class="cam program" href="nextgen.html?dil=js#panel"><span class="p-tur">Dil</span><h3>JavaScript ve Web</h3><p>Dilin temeli, web sayfaları, React, algoritmalar ve sunucu tarafı.</p><span class="p-olcu">50 ders · 150 görev</span><b>Programa git</b></a>
         <a class="cam program" href="nextgen.html?dil=c#panel"><span class="p-tur">Dil</span><h3>C</h3><p>Bilgisayarın içini anlamak isteyenlere: işaretçiler, bellek, yapılar.</p><span class="p-olcu">20 ders · 60 görev</span><b>Programa git</b></a>
-        <a class="cam program" href="nextgen.html#lab"><span class="p-tur">Lab</span><h3>Siber Güvenlik</h3><p>Kayıt inceleme, kodlamalar, izinler, web günlükleri. Her konuda bir bayrak bulursun.</p><span class="p-olcu">8 lab</span><b>Lablara git</b></a>
-        <a class="cam program" href="nextgen.html#lab"><span class="p-tur">Lab</span><h3>Linux ve Komut Satırı</h3><p>Dosya kurmak, büyük dosyayı özetlemek, metin dönüştürmek, betik yazmak.</p><span class="p-olcu">6 lab</span><b>Lablara git</b></a>
-        <a class="cam program" href="nextgen.html#lab"><span class="p-tur">Lab</span><h3>Ağ Temelleri</h3><p>IP adresi, DNS, portlar, HTTP. Bir isteğin yolculuğunu komut satırından izlersin.</p><span class="p-olcu">7 lab</span><b>Lablara git</b></a>
+        <a class="cam program" href="nextgen.html#lab/siber"><span class="p-tur">Lab</span><h3>Siber Güvenlik</h3><p>Kayıt inceleme, kodlamalar, izinler, web günlükleri. Her konuda bir bayrak bulursun.</p><span class="p-olcu">8 lab</span><b>Lablara git</b></a>
+        <a class="cam program" href="nextgen.html#lab/linux"><span class="p-tur">Lab</span><h3>Linux ve Komut Satırı</h3><p>Dosya kurmak, büyük dosyayı özetlemek, metin dönüştürmek, betik yazmak.</p><span class="p-olcu">6 lab</span><b>Lablara git</b></a>
+        <a class="cam program" href="nextgen.html#lab/ag"><span class="p-tur">Lab</span><h3>Ağ Temelleri</h3><p>IP adresi, DNS, portlar, HTTP. Bir isteğin yolculuğunu komut satırından izlersin.</p><span class="p-olcu">7 lab</span><b>Lablara git</b></a>
       </div>
       <p class="program-not">Sırada: Web Güvenliği, Veri Analizi, Veritabanları ve SQL.</p>
     </section>
@@ -85,7 +101,7 @@
       <div class="kam-bolum">
         <div class="kam-yan">
           <span class="kam-av" aria-hidden="true"><b></b><b></b></span>
-          <h2>Süper zekâ asistanın KAM.</h2>
+          <h2>Öğrenme rehberin KAM.</h2>
           <p>Dersin her adımında yanında. Konuyu anlatır, takıldığında yol gösterir, sana göre plan yapar.</p>
           <a href="hesap.html?sonra=nextgen.html#kayit" class="btn btn-marker btn-lg js-basla">Ücretsiz başla</a>
         </div>
@@ -171,6 +187,8 @@
         <details><summary>Bir şey kurmam gerekiyor mu?</summary><p>Hayır. JavaScript, Python ve C kodun tarayıcında çalışır. İlk C ya da Python çalıştırmasında derleyici bir kez indirilir; bu birkaç saniye sürebilir.</p></details>
         <details><summary>Günde ne kadar zaman ayırmalıyım?</summary><p>Düzenli 15–30 dakika, hafta sonu yapılan beş saatlik bir maratondan daha iyi sonuç verir. KAM ilk girişte ne kadar zamanın olduğunu sorar ve planı ona göre kurar.</p></details>
         <details><summary>İlerlemem nerede saklanıyor?</summary><p>Hesap açmazsan kendi tarayıcında. Ücretsiz hesap açarsan ilerlemen hesabına kaydedilir ve başka cihazda kaldığın yerden devam edersin.</p></details>
+        <details id="gizlilik"><summary>Hangi veriler saklanır?</summary><p>Ders ilerlemen, tercihler ve kod taslakların bu cihazda saklanır ve oturum açtığında hesabınla eşitlenir. Materyal aracında dosyan tarayıcıda işlenir. Portföyünü herkese açmak ve sonuç paylaşmak isteğe bağlıdır. Ortak cihazda işin bitince çıkış yap.</p></details>
+        <details id="destek"><summary>Destek ve iletişim</summary><p>Dersle ilgili yardım için KAM’i aç. Bir hata bildirmek için <a href="https://github.com/KamSecHQ/quagen/issues/new" target="_blank" rel="noopener">destek kaydı oluştur</a>. Sayfanın adını ve gördüğün hatayı yaz. Kayıt herkese açıktır, kişisel bilgilerini paylaşma.</p></details>
         <details><summary>Ücretli mi?</summary><p>Hayır. Tüm dersler, Pratik ve Kütüphane ücretsiz.</p></details>
       </div>
     </section>
@@ -190,7 +208,7 @@
       <a href="#programlar">Programlar</a>
       <a href="#bilim">Bilim</a>
       <a href="hesap.html#kayit">Ücretsiz başla</a>
-      <span class="foot-c">© 2026 QUAGEN</span>
+      <a href="#gizlilik">Gizlilik</a><a href="#destek">Destek ve iletişim</a><span class="foot-c">© 2026 QUAGEN</span>
     </div>
   </footer>
 
@@ -214,10 +232,6 @@
   </div>
 
   <script>window.KD_FORCE_LANG = "js";</script>
-  <script src="assets/js/engine.js?v=228fa445"></script>
-  <script src="assets/js/tur.js?v=1b134430"></script>
-  <script src="assets/js/landing.js?v=6bb13838"></script>
-  <script src="assets/js/quagen3d.js?v=4a324f64"></script>
-  <script src="assets/js/gecis.js?v=062d5fa7"></script>
+  <script src="assets/js/paket-b2b6d095e7.js?v=b2b6d095"></script>
 </body>
 </html>

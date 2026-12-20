@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "QUAGEN — Ücretsiz yazılım okulu",
+  "short_name": "QUAGEN",
+  "description": "Türkçe ve ücretsiz yazılım okulu: tarayıcıda çalışan editör, otomatik testler, yapay zekâ öğretmen KAM ve aralıklı tekrar.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./nextgen.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1530",
+  "theme_color": "#0b1530",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "assets/img/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/img/ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Derse devam et", "short_name": "NextGen", "url": "./nextgen.html", "icons": [{ "src": "assets/img/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Günlük pratik", "short_name": "Pratik", "url": "./pratik.html", "icons": [{ "src": "assets/img/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Kütüphane", "short_name": "Kütüphane", "url": "./rehber.html", "icons": [{ "src": "assets/img/ikon-192.png", "sizes": "192x192" }] }
+  ]
+}

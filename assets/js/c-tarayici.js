@@ -1,21 +1,5 @@
-/* QUAGEN — tarayıcıda C derleyicisi
- * Gerçek clang 22 (YoWASP, WebAssembly) bir modül worker'ında C kodunu wasm32-wasi'ye derler; program ayrı ve
- * sonlandırılabilir bir worker'da küçük bir WASI katmanıyla çalışır. Kod hiçbir sunucuya gönderilmez.
- * İlk kullanımda derleyici bir kez indirilir (~22 MB, sonra tarayıcı önbelleğinde).
- *
- * Bellek denetimi: AddressSanitizer WebAssembly'de yok. Onun yerine
- *  - UBSan tuzak modu (-fsanitize=undefined -fsanitize-trap=undefined): işaretli taşma, sabit dizi sınırı, sıfıra bölme…
- *  - engine.js PRELUDE'undaki KD_TARAYICI bloğu: blok sonu bekçi baytları (taşma), çift free, geçersiz free,
- *    serbest bırakılan belleği zehirleme (use-after-free okumaları çöp değer verir).
- */
-(function (KD) {
-  const SURUM = "22.0.0-git20542-10";
-  const CDN = `https://cdn.jsdelivr.net/npm/@yowasp/clang@${SURUM}/gen/bundle.js`;
-  const BAYRAKLAR = ["-std=c11", "-O0", "-Wall", "-Wextra", "-Wno-unused-parameter", "-fno-color-diagnostics",
-    "-fsanitize=undefined", "-fsanitize-trap=undefined", "-DKD_TARAYICI=1", "-Wl,-z,stack-size=1048576", "-lm"];
-
-  const DERLEYICI_SRC = `
-import { runClang } from ${JSON.stringify(CDN)};
+(function(x){const h="https://cdn.jsdelivr.net/npm/@yowasp/clang@22.0.0-git20542-10/gen/bundle.js",v=["-std=c11","-O0","-Wall","-Wextra","-Wno-unused-parameter","-fno-color-diagnostics","-fsanitize=undefined","-fsanitize-trap=undefined","-DKD_TARAYICI=1","-Wl,-z,stack-size=1048576","-lm"],_=`
+import { runClang } from ${JSON.stringify(h)};
 onmessage = async (e) => {
   const { id, kod, bayraklar } = e.data;
   const dec = new TextDecoder();
@@ -30,10 +14,7 @@ onmessage = async (e) => {
     if (err && typeof err.code === "number") postMessage({ id, tip: "bitti", ok: false, cikti });
     else postMessage({ id, tip: "bitti", hata: String((err && err.message) || err) });
   }
-};`;
-
-  /* Program çalıştırıcı: en küçük WASI preview1 katmanı (stdout/stderr/stdin, saat, rastgele, çıkış) */
-  const CALISTIRICI_SRC = `
+};`,U=`
 onmessage = async (e) => {
   const { wasm, stdin, maxCikti } = e.data;
   const enc = new TextEncoder(), dec = new TextDecoder();
@@ -97,91 +78,4 @@ onmessage = async (e) => {
   } catch (x) {
     postMessage({ stdout: out, stderr: err + (err && !err.endsWith("\\n") ? "\\n" : "") + "[wasm] " + ((x && x.message) || x), exitCode: 134, trap: String((x && x.message) || x) });
   }
-};`;
-
-  let derleyici = null, derleyiciUrl = null, calistiriciUrl = null, sayac = 0;
-  const bekleyen = new Map();
-  const dinleyiciler = new Set();
-  const durum = { yuklendi: false, done: 0, total: 0 };
-  const yay = () => dinleyiciler.forEach((f) => { try { f(durum); } catch (_) {} });
-
-  function derleyiciAl() {
-    if (derleyici) return derleyici;
-    derleyiciUrl = derleyiciUrl || URL.createObjectURL(new Blob([DERLEYICI_SRC], { type: "text/javascript" }));
-    derleyici = new Worker(derleyiciUrl, { type: "module" });
-    derleyici.onmessage = (e) => {
-      const m = e.data, b = bekleyen.get(m.id);
-      if (m.tip === "ilerleme") { durum.done = m.done; durum.total = m.total; yay(); return; }
-      if (!durum.yuklendi) { durum.yuklendi = true; yay(); }
-      if (b) { bekleyen.delete(m.id); b(m); }
-    };
-    derleyici.onerror = (e) => {
-      if (e.preventDefault) e.preventDefault();
-      for (const [id, b] of bekleyen) { bekleyen.delete(id); b({ hata: "C derleyicisi yüklenemedi (" + (e.message || "ağ hatası") + "). İnternet bağlantını kontrol edip tekrar dene." }); }
-      derleyici.terminate(); derleyici = null;
-    };
-    return derleyici;
-  }
-
-  /* kod → { ok, cikti (derleyici mesajları), wasm } | { hata } */
-  function derle(kod) {
-    return new Promise((resolve) => {
-      const id = ++sayac;
-      const zaman = setTimeout(() => { if (bekleyen.has(id)) { bekleyen.delete(id); resolve({ hata: "C derleyicisi zamanında yanıt vermedi. Bağlantı yavaşsa birkaç saniye sonra tekrar dene." }); } }, durum.yuklendi ? 30000 : 240000);
-      bekleyen.set(id, (m) => { clearTimeout(zaman); resolve(m); });
-      derleyiciAl().postMessage({ id, kod, bayraklar: BAYRAKLAR });
-    });
-  }
-
-  /* wasm programını çalıştır → sunucudaki /api/c/run ile aynı biçimde bir koşu sonucu */
-  function calistir(wasm, stdin, limitMs = 4000) {
-    return new Promise((resolve) => {
-      calistiriciUrl = calistiriciUrl || URL.createObjectURL(new Blob([CALISTIRICI_SRC], { type: "text/javascript" }));
-      const w = new Worker(calistiriciUrl);
-      const bitir = (s) => { clearTimeout(z); w.terminate(); resolve(s); };
-      const z = setTimeout(() => bitir({ stdout: "", stderr: "", exitCode: null, timedOut: true }), limitMs);
-      w.onmessage = (e) => bitir(e.data);
-      w.onerror = (e) => { if (e.preventDefault) e.preventDefault(); bitir({ stdout: "", stderr: "[wasm] " + (e.message || "çalıştırma hatası"), exitCode: 134, trap: e.message }); };
-      const kopya = wasm.slice();
-      w.postMessage({ wasm: kopya, stdin, maxCikti: 64000 }, [kopya.buffer]);
-    });
-  }
-
-  /* LP64 uyumu: WebAssembly'de long 32 bittir, macOS/Linux'ta (ve müfredatta) 64 bit. Derlemeden önce long → long long,
-     biçim belirteçleri %ld → %lld olarak çevrilir. Satır sayısı değişmez; hata satır numaraları doğru kalır. */
-  function lp64(kod) {
-    const parcalar = String(kod).split(/("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\*[\s\S]*?\*\/|\/\/[^\n]*)/);
-    return parcalar.map((p, i) => {
-      if (i % 2 === 1) return p[0] === '"' ? p.replace(/%([-+ #0]*\d*(?:\.\d+)?)l(?!l)([diouxX])/g, "%$1ll$2") : p;
-      return p.replace(/\b(long\s+long|long\s+double)\b|\blong\b/g, (m, ikili) => (ikili ? m : "long long"));
-    }).join("");
-  }
-
-  /* Sunucu biçimiyle aynı yanıt: { ok, compile: { ok, output }, runs: [...] } | { netError } */
-  async function calistirHepsi(kod, runs) {
-    const d = await derle(lp64(kod));
-    if (d.hata) return { netError: d.hata };
-    if (!d.ok) return { ok: false, compile: { ok: false, output: d.cikti.trim() } };
-    const sonuc = [];
-    for (const r of runs) sonuc.push(await calistir(d.wasm, r.stdin || ""));
-    return { ok: true, compile: { ok: true, output: d.cikti.trim() }, runs: sonuc, tarayici: true };
-  }
-
-  /* İlk indirmede küçük bir ilerleme kutusu (yalnızca bir kez, sonra önbellekte) */
-  let kutu = null;
-  dinleyiciler.add((d) => {
-    if (typeof document === "undefined") return;
-    if (d.yuklendi) { if (kutu) { kutu.style.opacity = "0"; setTimeout(() => kutu && kutu.remove(), 400); kutu = null; } return; }
-    if (!d.total) return;
-    if (!kutu) {
-      kutu = document.createElement("div");
-      kutu.setAttribute("role", "status");
-      kutu.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:12px 16px;border-radius:14px;background:var(--surface,#fff);color:var(--ink,#13213a);border:1px solid var(--rule,#dfe3ea);box-shadow:0 12px 32px rgba(0,0,0,.18);font:600 14px/1.4 var(--sans,system-ui);min-width:280px;transition:opacity .3s";
-      kutu.innerHTML = '<div>C derleyicisi hazırlanıyor <span style="font-weight:500;opacity:.7">· yalnızca ilk sefer</span></div><div style="margin-top:8px;height:6px;border-radius:9px;background:var(--sunken,#eceff3);overflow:hidden"><i style="display:block;height:100%;width:0;background:var(--pass,#11805b);transition:width .2s"></i></div>';
-      document.body.append(kutu);
-    }
-    kutu.querySelector("i").style.width = Math.round((d.done / d.total) * 100) + "%";
-  });
-
-  KD.cTarayici = { derle, calistir, calistirHepsi, lp64, durum, dinle(f) { dinleyiciler.add(f); return () => dinleyiciler.delete(f); }, hazirla() { derleyiciAl(); } };
-})(window.KD);
+};`;let s=null,f=null,m=null,C=0;const d=new Map,u=new Set,l={yuklendi:!1,done:0,total:0},p=()=>u.forEach(e=>{try{e(l)}catch{}});function g(){return s||(f=f||URL.createObjectURL(new Blob([_],{type:"text/javascript"})),s=new Worker(f,{type:"module"}),s.onmessage=e=>{const r=e.data,t=d.get(r.id);if(r.tip==="ilerleme"){l.done=r.done,l.total=r.total,p();return}l.yuklendi||(l.yuklendi=!0,p()),t&&(d.delete(r.id),t(r))},s.onerror=e=>{e.preventDefault&&e.preventDefault();for(const[r,t]of d)d.delete(r),t({hata:"C derleyicisi yüklenemedi ("+(e.message||"ağ hatası")+"). İnternet bağlantını kontrol edip tekrar dene."});s.terminate(),s=null},s)}function y(e){return new Promise(r=>{const t=++C,a=setTimeout(()=>{d.has(t)&&(d.delete(t),r({hata:"C derleyicisi zamanında yanıt vermedi. Bağlantı yavaşsa birkaç saniye sonra tekrar dene."}))},l.yuklendi?3e4:24e4);d.set(t,i=>{clearTimeout(a),r(i)}),g().postMessage({id:t,kod:e,bayraklar:v})})}function k(e,r,t=4e3){return new Promise(a=>{m=m||URL.createObjectURL(new Blob([U],{type:"text/javascript"}));const i=new Worker(m),c=o=>{clearTimeout(M),i.terminate(),a(o)},M=setTimeout(()=>c({stdout:"",stderr:"",exitCode:null,timedOut:!0}),t);i.onmessage=o=>c(o.data),i.onerror=o=>{o.preventDefault&&o.preventDefault(),c({stdout:"",stderr:"[wasm] "+(o.message||"çalıştırma hatası"),exitCode:134,trap:o.message})};const w=e.slice();i.postMessage({wasm:w,stdin:r,maxCikti:64e3},[w.buffer])})}function b(e){return String(e).split(/("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\*[\s\S]*?\*\/|\/\/[^\n]*)/).map((t,a)=>a%2===1?t[0]==='"'?t.replace(/%([-+ #0]*\d*(?:\.\d+)?)l(?!l)([diouxX])/g,"%$1ll$2"):t:t.replace(/\b(long\s+long|long\s+double)\b|\blong\b/g,(i,c)=>c?i:"long long")).join("")}async function z(e,r){const t=await y(b(e));if(t.hata)return{netError:t.hata};if(!t.ok)return{ok:!1,compile:{ok:!1,output:t.cikti.trim()}};const a=[];for(const i of r)a.push(await k(t.wasm,i.stdin||""));return{ok:!0,compile:{ok:!0,output:t.cikti.trim()},runs:a,tarayici:!0}}let n=null;u.add(e=>{if(!(typeof document>"u")){if(e.yuklendi){n&&(n.style.opacity="0",setTimeout(()=>n&&n.remove(),400),n=null);return}e.total&&(n||(n=document.createElement("div"),n.setAttribute("role","status"),n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:12px 16px;border-radius:14px;background:var(--surface,#fff);color:var(--ink,#13213a);border:1px solid var(--rule,#dfe3ea);box-shadow:0 12px 32px rgba(0,0,0,.18);font:600 14px/1.4 var(--sans,system-ui);min-width:280px;transition:opacity .3s",n.innerHTML='<div>C derleyicisi hazırlanıyor <span style="font-weight:500;opacity:.7">· yalnızca ilk sefer</span></div><div style="margin-top:8px;height:6px;border-radius:9px;background:var(--sunken,#eceff3);overflow:hidden"><i style="display:block;height:100%;width:0;background:var(--pass,#11805b);transition:width .2s"></i></div>',document.body.append(n)),n.querySelector("i").style.width=Math.round(e.done/e.total*100)+"%")}}),x.cTarayici={derle:y,calistir:k,calistirHepsi:z,lp64:b,durum:l,dinle(e){return u.add(e),()=>u.delete(e)},hazirla(){g()}}})(window.KD);

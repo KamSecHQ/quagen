@@ -1,204 +1,24 @@
-/* QUAGEN — "Sorular" adımı: KAM'in anlatımından sonra, alıştırmadan önce 10 seçmeli soru.
- * Her soruda 5 şık vardır. Bazı sorularda birden fazla doğru şık bulunur; bu, soruda açıkça yazılır.
- * Sorular dersin kendi içeriğinden üretilir (çözümlü örnek, KAM'in açıklamaları, tekrar kartları, tahmin sorusu):
- *   anlam  → gösterilen satır ne yapar?                 satir  → şu işi hangi satır yapar?
- *   bosluk → boşluğa hangi sözcük gelir?                kart   → dersin kavram sorusu
- *   hatasiz→ hangi satırlar hatasız yazılmış? (çoklu)   gecer  → hangileri bu dersin örneğinde geçer? (çoklu) */
-(function (kok) {
-  const AL = () => kok.KD_ALISTIR || (typeof require === "function" ? require("./alistir.js") : null);
-  const dilOf = (p) => p.language || "js";
-  /* Tohumlu karıştırma: aynı ders her açılışta aynı soruları verir (gözden geçirilebilir, sınanabilir) */
-  function rasgele(tohum) { let t = tohum >>> 0; return () => { t = (t + 0x6d2b79f5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
-  const tohumOf = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-  const karistir = (l, r) => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  /* Şıklar ve sorular kısa olmalı: yalnızca ilk cümle, o da uzunsa kelime sınırında kesilir */
-  const kisalt = (s, n = 78) => { s = String(s).trim(); const ilk = (s.match(/^.*?[.!?](?=\s|$)/) || [s])[0].trim(); const t = ilk.length >= 18 ? ilk : s; return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "").replace(/[,;:]$/, "") + "…" : t; };
-  const uzun = (s, n = 200) => { s = String(s).trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
-
-  /* Bir satırı küçük ama gerçek bir yazım hatasıyla bozar; bozamazsa null */
-  function boz(satir, r) {
-    const yollar = [];
-    if (/;$/.test(satir)) yollar.push(() => satir.slice(0, -1));
-    if (/:$/.test(satir)) yollar.push(() => satir.slice(0, -1));
-    if (/\)/.test(satir)) yollar.push(() => { const i = satir.lastIndexOf(")"); return satir.slice(0, i) + satir.slice(i + 1); });
-    if (/"/.test(satir)) yollar.push(() => { const i = satir.lastIndexOf('"'); return satir.slice(0, i) + satir.slice(i + 1); });
-    if (/\bprintf\b/.test(satir)) yollar.push(() => satir.replace("printf", "print"));
-    if (/\bconsole\.log\b/.test(satir)) yollar.push(() => satir.replace("console.log", "console.Log"));
-    if (/^print\(/.test(satir)) yollar.push(() => satir.replace(/^print/, "Print"));
-    if (/^(int|double|char|long|const|let) /.test(satir)) yollar.push(() => satir.replace(/^(\w+) /, (m, k) => k[0].toUpperCase() + k.slice(1) + " "));
-    if (/<\/\w+>$/.test(satir)) yollar.push(() => satir.replace(/<\/(\w+)>$/, "<$1>"));
-    if (/ = /.test(satir) && !/==/.test(satir) && !/^(for|if|while)/.test(satir)) yollar.push(() => satir.replace(" = ", " == "));
-    if (!yollar.length) return null;
-    const y = yollar[Math.floor(r() * yollar.length)]();
-    return y !== satir ? y : null;
-  }
-  const NEDEN = (asil, bozuk) => (bozuk.length < asil.length ? "bir karakter eksik" : /==/.test(bozuk) && !/==/.test(asil) ? "atama yerine karşılaştırma (==) yazılmış" : "bir sözcük yanlış yazılmış");
-
-  function uret(p, mufredat, adet = 10) {
-    const al = AL(), tum = mufredat || kok.KD_CURRICULUM || [];
-    const r = rasgele(tohumOf(p.id));
-    const O = al.ornek(p);
-    const komsu = tum.filter((q) => dilOf(q) === dilOf(p) && q.id !== p.id && q.example).sort((a, b) => Math.abs(a.no - p.no) - Math.abs(b.no - p.no) || ((a.track || "") === (p.track || "") ? -1 : 1));
-
-    /* (satır, açıklama) çiftleri: KAM'in tek ya da iki satır için yaptığı açıklamalar en nettir */
-    const ciftler = [];
-    O.parcalar.forEach((ex) => { const kodSatir = ex.code.split("\n"); (ex.steps || []).forEach((s) => { const l = (s.lines || []).map((no) => (kodSatir[no - 1] || "").trim()).filter((t) => t.length >= 4 && t.length <= 70 && /[A-Za-z]{2}/.test(t) && !/^[{}]$/.test(t)); if (l.length && s.text) ciftler.push({ satir: l[0], satirlar: l, aciklama: s.text, n: (s.lines || []).length, dar: (s.lines || []).length <= 2 }); }); });
-    /* Aynı satır birden çok açıklamada geçiyorsa en dar (en özel) açıklama kalır; bir satır bir kez sorulur */
-    ciftler.sort((a, b) => a.n - b.n);
-    for (let i = ciftler.length - 1; i >= 0; i--) if (ciftler.findIndex((x) => x.satir === ciftler[i].satir) !== i) ciftler.splice(i, 1);
-    const yakin = komsu.slice(0, 4);                       // çeldiriciler yakın derslerden: ne çok kolay ne de görülmemiş konu
-    const benimSatirlar = al.satirlar(p, 8, tum).map((x) => x.satir);
-    const digerAciklama = yakin.flatMap((q) => (q.example.steps || []).map((s) => s.text)).filter(Boolean);
-    const digerSatir = yakin.flatMap((q) => al.satirlar(q, 5, tum).map((x) => x.satir));
-    const benzersiz = (l) => [...new Map(l.map((x) => [x.replace(/\s+/g, " ").trim(), x])).values()];
-    const sorular = [];
-    const sik5 = (dogrular, yanlislar, sirali) => {
-      const d = benzersiz(dogrular), y = benzersiz(yanlislar).filter((x) => !d.some((k) => k.replace(/\s+/g, " ").trim() === x.replace(/\s+/g, " ").trim()));
-      if (d.length + y.length < 5) return null;
-      const secenekler = karistir([...d.map((t) => ({ t, d: true })), ...(sirali ? y : karistir(y, r)).slice(0, 5 - d.length).map((t) => ({ t, d: false }))], r);
-      return secenekler;
-    };
-    const ekle = (tur, soru, kod, secenekler, neden, kodSik) => { if (secenekler && secenekler.length === 5) sorular.push({ tur, soru, kod: kod || "", secenekler: secenekler.map((s) => s.t), dogru: secenekler.map((s, i) => (s.d ? i : -1)).filter((i) => i >= 0), neden, kodSik: !!kodSik }); };
-
-    /* 1. Anlam: bu satır ne yapar? */
-    const digerBenim = (c) => ciftler.filter((x) => x !== c).map((x) => kisalt(x.aciklama));
-    const anlamIcin = karistir(ciftler, r).sort((a, b) => b.dar - a.dar).slice(0, 3);
-    anlamIcin.forEach((c) => ekle("anlam", "Bu satır ne yapar?", c.satirlar.slice(0, 2).join("\n"), sik5([kisalt(c.aciklama)], [...digerBenim(c), ...digerAciklama.map((x) => kisalt(x))]), uzun(c.aciklama)));
-    /* 2. Satır: şu işi hangi satır yapar? */
-    /* Aynı satır hem "ne yapar" hem "hangi satır" olarak sorulmasın: önce kullanılmamış açıklamalar */
-    const satirIcin = [...karistir(ciftler.filter((c) => !anlamIcin.includes(c)), r), ...karistir(anlamIcin.filter((c) => c.dar), r)].slice(0, 2);
-    satirIcin.forEach((c) => ekle("satir", "Hangi satır?\n" + kisalt(c.aciklama, 96), "", sik5([c.satir], [...benimSatirlar.filter((s) => !c.satirlar.includes(s)), ...digerSatir]), "Doğru satır: `" + c.satir + "`", true));
-    /* 3. Boşluk: hangi sözcük gelir? Çeldiriciler tartışmasız yanlıştır: doğru sözcüğün yanlış yazımları
-          (büyük harf, eksik harf) ve başka işe yarayan sözcükler. Aynı türden geçerli bir seçenek (int yerine double) konmaz. */
-    const kategori = (x) => (/^%/.test(x) ? "bicim" : al.SOZLUK.get(x) || "");
-    const sozcukHavuzu = [...new Set([...benimSatirlar, ...digerSatir].flatMap((s) => [...al.parcalar(s)]).filter((x) => al.SOZLUK.has(x) || /^%/.test(x)))];
-    let bs = 0;
-    for (const s of benimSatirlar) {
-      if (bs >= 2) break;
-      const b = al.boslukSec(s, bs); if (!b || !/^[A-Za-z%]/.test(b.bos) || !kategori(b.bos)) continue;   // HTML etiketi sorulmaz: <H1> de geçerlidir
-      const yanlisYazim = /^%/.test(b.bos) ? ["%" + b.bos.slice(1).toUpperCase(), "&" + b.bos.slice(1), b.bos.slice(1)] : [b.bos[0].toUpperCase() + b.bos.slice(1), b.bos.length > 3 ? b.bos.slice(0, -1) : b.bos + b.bos.slice(-1), b.bos.toUpperCase()];
-      const baska = karistir(sozcukHavuzu.filter((x) => x !== b.bos && kategori(x) !== kategori(b.bos) && /^[A-Za-z%]/.test(x)), r);
-      const sec = sik5([b.bos], [...yanlisYazim.slice(0, 2), ...baska.slice(0, 2), yanlisYazim[2], ...baska.slice(2)].filter((x) => x && x !== b.bos), true);
-      if (!sec) continue;
-      ekle("bosluk", "Boşluğa ne gelir?", b.on + "_____" + b.son, sec, "Satırın tamamı: `" + s + "`", true); bs++;
-    }
-    /* 4. Kartlar: dersin kavram soruları */
-    const digerKart = yakin.flatMap((q) => (q.cards || []).map((c) => kisalt(c.a)));
-    (p.cards || []).forEach((c) => ekle("kart", kisalt(c.q, 110), "", sik5([kisalt(c.a)], [...(p.cards || []).filter((x) => x !== c).map((x) => kisalt(x.a)), ...digerKart]), uzun(c.a, 240)));
-    /* 5. Çoklu: hangileri hatasız yazılmış? */
-    const coklu = (tohumEk) => {
-      const rr = rasgele(tohumOf(p.id + tohumEk)), kaynak = karistir(benimSatirlar.filter((s) => s.length <= 60), rr);
-      const nDogru = 2 + Math.floor(rr() * 2), dogrular = [], bozuklar = [];
-      for (const s of kaynak) { if (dogrular.length < nDogru) dogrular.push(s); else { const b = boz(s, rr); if (b) bozuklar.push({ b, s }); } }
-      for (const s of karistir(digerSatir.filter((x) => x.length <= 60), rr)) { if (bozuklar.length >= 5 - dogrular.length) break; const b = boz(s, rr); if (b && !dogrular.includes(b)) bozuklar.push({ b, s }); }
-      if (dogrular.length < 2 || bozuklar.length < 5 - dogrular.length) return;
-      const kullan = bozuklar.slice(0, 5 - dogrular.length);
-      const sec = karistir([...dogrular.map((t) => ({ t, d: true })), ...kullan.map((x) => ({ t: x.b, d: false }))], rr);
-      if (new Set(sec.map((x) => x.t)).size < 5) return;
-      ekle("hatasiz", `Hangileri hatasız?\nBirden fazla doğru şık var: ${dogrular.length} tanesini işaretle.`, "", sec, "Hatalı olanlar: " + kullan.map((x) => "`" + x.b + "` (" + NEDEN(x.s, x.b) + ")").join("; "), true);
-    };
-    coklu("a"); coklu("b"); coklu("c");
-    /* 6. Çoklu: hangileri bu dersin örneğinde geçer? */
-    { const d = karistir(benimSatirlar, r).slice(0, 2), sec = sik5(d, digerSatir.filter((s) => !benimSatirlar.includes(s)));
-      if (sec && d.length === 2) ekle("gecer", "Hangileri bu derste geçti?\nBirden fazla doğru şık var: 2 tanesini işaretle.", "", sec, "Bu derste geçenler: " + d.map((x) => "`" + x + "`").join(" ve "), true); }
-    /* Tahmin sorusu (5 şıklıysa) en başa */
-    /* Sıra: önce anlam, sonra tanıma, sonra çoklu; türler karışık ama kolaydan zora */
-    /* Okuması az, koda bakması çok sorular önce; düz metinli olanlar (anlam, kart) en çok dört tane */
-    const sira = ["bosluk", "satir", "hatasiz", "kart", "bosluk", "anlam", "gecer", "satir", "kart", "hatasiz", "anlam", "hatasiz", "kart", "anlam"];
-    const kalan = sorular.slice(), secilen = [];
-    for (const t of sira) { if (secilen.length >= adet) break; const i = kalan.findIndex((s) => s.tur === t); if (i >= 0) secilen.push(kalan.splice(i, 1)[0]); }
-    while (secilen.length < adet && kalan.length) secilen.push(kalan.shift());
-    /* Yine de eksikse (çok kısa örnekli dersler) farklı karışımlı çoklu sorularla tamamlanır */
-    for (let k = 0; secilen.length < adet && k < 6; k++) { const once = sorular.length; coklu("x" + k); if (sorular.length > once && !secilen.some((q) => q.secenekler.join("|") === sorular[sorular.length - 1].secenekler.join("|"))) secilen.push(sorular[sorular.length - 1]); }
-    return secilen;
-  }
-
-  /* ------------------------------------------------------------------ ekran */
-  function baslat(p, stage, { bitince } = {}) {
-    const KD = kok.KD, S = KD.store, esc = KD.esc, md = KD.md || esc, A = kok.KD_APP || {};
-    const dil = AL().ornek(p).dil || KD.lang;
-    const vurgu = (s) => (KD.hlDoc ? KD.hlDoc(s, A.hlLang ? A.hlLang(dil) : dil).join("\n") : esc(s));
-    const sorular = uret(p), ph = S.phase(p.id);
-    const YUZ = '<span class="kam-av" aria-hidden="true"><b></b><b></b></span>';
-    if (!sorular.length) { ph.quiz = { skor: 0, n: 0 }; S.save(); stage.innerHTML = `<div class="panel"><p>Bu derste soru yok. <a href="#${p.id}/alistir">Alıştırmaya geç</a></p></div>`; return; }
-    const durum = sorular.map(() => ({ secili: new Set(), bitti: false, dogru: false }));
-    let n = 0;
-    const HARF = "ABCDE";
-    stage.innerHTML = `<div class="al sr-kutu">
-      <header class="al-ust">${YUZ}<div class="al-kam"><p class="al-tur"><span class="r-soru" id="sr-rozet"></span></p><b id="sr-baslik"></b><p id="sr-soz"></p></div><span class="al-sayac" id="sr-sayac"></span></header>
+(function(E){const R=()=>E.KD_ALISTIR||(typeof require=="function"?require("./alistir.js"):null),Y=s=>s.language||"js";function Z(s){let l=s>>>0;return()=>{l=l+1831565813>>>0;let a=Math.imul(l^l>>>15,1|l);return a=a+Math.imul(a^a>>>7,61|a)^a,((a^a>>>14)>>>0)/4294967296}}const P=s=>{let l=2166136261;for(const a of String(s))l=Math.imul(l^a.charCodeAt(0),16777619);return l>>>0},v=(s,l)=>{const a=s.slice();for(let i=a.length-1;i>0;i--){const b=Math.floor(l()*(i+1));[a[i],a[b]]=[a[b],a[i]]}return a},A=(s,l=78)=>{s=String(s).trim();const a=(s.match(/^.*?[.!?](?=\s|$)/)||[s])[0].trim(),i=a.length>=18?a:s;return i.length>l?i.slice(0,l-1).replace(/\s+\S*$/,"").replace(/[,;:]$/,"")+"…":i},N=(s,l=200)=>(s=String(s).trim(),s.length>l?s.slice(0,l-1).replace(/\s+\S*$/,"")+"…":s);function T(s,l){const a=[];if(/;$/.test(s)&&a.push(()=>s.slice(0,-1)),/:$/.test(s)&&a.push(()=>s.slice(0,-1)),/\)/.test(s)&&a.push(()=>{const b=s.lastIndexOf(")");return s.slice(0,b)+s.slice(b+1)}),/"/.test(s)&&a.push(()=>{const b=s.lastIndexOf('"');return s.slice(0,b)+s.slice(b+1)}),/\bprintf\b/.test(s)&&a.push(()=>s.replace("printf","print")),/\bconsole\.log\b/.test(s)&&a.push(()=>s.replace("console.log","console.Log")),/^print\(/.test(s)&&a.push(()=>s.replace(/^print/,"Print")),/^(int|double|char|long|const|let) /.test(s)&&a.push(()=>s.replace(/^(\w+) /,(b,k)=>k[0].toUpperCase()+k.slice(1)+" ")),/<\/\w+>$/.test(s)&&a.push(()=>s.replace(/<\/(\w+)>$/,"<$1>")),/ = /.test(s)&&!/==/.test(s)&&!/^(for|if|while)/.test(s)&&a.push(()=>s.replace(" = "," == ")),!a.length)return null;const i=a[Math.floor(l()*a.length)]();return i!==s?i:null}const G=(s,l)=>l.length<s.length?"bir karakter eksik":/==/.test(l)&&!/==/.test(s)?"atama yerine karşılaştırma (==) yazılmış":"bir sözcük yanlış yazılmış";function X(s,l,a=10){const i=R(),b=l||E.KD_CURRICULUM||[],k=Z(P(s.id)),x=i.ornek(s),B=b.filter(t=>Y(t)===Y(s)&&t.id!==s.id&&t.example).sort((t,e)=>Math.abs(t.no-s.no)-Math.abs(e.no-s.no)||((t.track||"")===(s.track||"")?-1:1)),z=[];x.parcalar.forEach(t=>{const e=t.code.split(`
+`);(t.steps||[]).forEach(u=>{const h=(u.lines||[]).map(c=>(e[c-1]||"").trim()).filter(c=>c.length>=4&&c.length<=70&&/[A-Za-z]{2}/.test(c)&&!/^[{}]$/.test(c));h.length&&u.text&&z.push({satir:h[0],satirlar:h,aciklama:u.text,n:(u.lines||[]).length,dar:(u.lines||[]).length<=2})})}),z.sort((t,e)=>t.n-e.n);for(let t=z.length-1;t>=0;t--)z.findIndex(e=>e.satir===z[t].satir)!==t&&z.splice(t,1);const I=B.slice(0,4),d=i.satirlar(s,8,b).map(t=>t.satir),L=I.flatMap(t=>(t.example.steps||[]).map(e=>e.text)).filter(Boolean),j=I.flatMap(t=>i.satirlar(t,5,b).map(e=>e.satir)),S=t=>[...new Map(t.map(e=>[e.replace(/\s+/g," ").trim(),e])).values()],p=[],_=(t,e,u)=>{const h=S(t),c=S(e).filter(y=>!h.some(q=>q.replace(/\s+/g," ").trim()===y.replace(/\s+/g," ").trim()));return h.length+c.length<5?null:v([...h.map(y=>({t:y,d:!0})),...(u?c:v(c,k)).slice(0,5-h.length).map(y=>({t:y,d:!1}))],k)},o=(t,e,u,h,c,$)=>{h&&h.length===5&&p.push({tur:t,soru:e,kod:u||"",secenekler:h.map(y=>y.t),dogru:h.map((y,q)=>y.d?q:-1).filter(y=>y>=0),neden:c,kodSik:!!$})},U=t=>z.filter(e=>e!==t).map(e=>A(e.aciklama)),w=v(z,k).sort((t,e)=>e.dar-t.dar).slice(0,3);w.forEach(t=>o("anlam","Bu satır ne yapar?",t.satirlar.slice(0,2).join(`
+`),_([A(t.aciklama)],[...U(t),...L.map(e=>A(e))]),N(t.aciklama))),[...v(z.filter(t=>!w.includes(t)),k),...v(w.filter(t=>t.dar),k)].slice(0,2).forEach(t=>o("satir",`Hangi satır?
+`+A(t.aciklama,96),"",_([t.satir],[...d.filter(e=>!t.satirlar.includes(e)),...j]),"Doğru satır: `"+t.satir+"`",!0));const C=t=>/^%/.test(t)?"bicim":i.SOZLUK.get(t)||"",O=[...new Set([...d,...j].flatMap(t=>[...i.parcalar(t)]).filter(t=>i.SOZLUK.has(t)||/^%/.test(t)))];let n=0;for(const t of d){if(n>=2)break;const e=i.boslukSec(t,n);if(!e||!/^[A-Za-z%]/.test(e.bos)||!C(e.bos))continue;const u=/^%/.test(e.bos)?["%"+e.bos.slice(1).toUpperCase(),"&"+e.bos.slice(1),e.bos.slice(1)]:[e.bos[0].toUpperCase()+e.bos.slice(1),e.bos.length>3?e.bos.slice(0,-1):e.bos+e.bos.slice(-1),e.bos.toUpperCase()],h=v(O.filter($=>$!==e.bos&&C($)!==C(e.bos)&&/^[A-Za-z%]/.test($)),k),c=_([e.bos],[...u.slice(0,2),...h.slice(0,2),u[2],...h.slice(2)].filter($=>$&&$!==e.bos),!0);c&&(o("bosluk","Boşluğa ne gelir?",e.on+"_____"+e.son,c,"Satırın tamamı: `"+t+"`",!0),n++)}const r=I.flatMap(t=>(t.cards||[]).map(e=>A(e.a)));(s.cards||[]).forEach(t=>o("kart",A(t.q,110),"",_([A(t.a)],[...(s.cards||[]).filter(e=>e!==t).map(e=>A(e.a)),...r]),N(t.a,240)));const g=t=>{const e=Z(P(s.id+t)),u=v(d.filter(m=>m.length<=60),e),h=2+Math.floor(e()*2),c=[],$=[];for(const m of u)if(c.length<h)c.push(m);else{const D=T(m,e);D&&$.push({b:D,s:m})}for(const m of v(j.filter(D=>D.length<=60),e)){if($.length>=5-c.length)break;const D=T(m,e);D&&!c.includes(D)&&$.push({b:D,s:m})}if(c.length<2||$.length<5-c.length)return;const y=$.slice(0,5-c.length),q=v([...c.map(m=>({t:m,d:!0})),...y.map(m=>({t:m.b,d:!1}))],e);new Set(q.map(m=>m.t)).size<5||o("hatasiz",`Hangileri hatasız?
+Birden fazla doğru şık var: ${c.length} tanesini işaretle.`,"",q,"Hatalı olanlar: "+y.map(m=>"`"+m.b+"` ("+G(m.s,m.b)+")").join("; "),!0)};g("a"),g("b"),g("c");{const t=v(d,k).slice(0,2),e=_(t,j.filter(u=>!d.includes(u)));e&&t.length===2&&o("gecer",`Hangileri bu derste geçti?
+Birden fazla doğru şık var: 2 tanesini işaretle.`,"",e,"Bu derste geçenler: "+t.map(u=>"`"+u+"`").join(" ve "),!0)}const K=["bosluk","satir","hatasiz","kart","bosluk","anlam","gecer","satir","kart","hatasiz","anlam","hatasiz","kart","anlam"],M=p.slice(),f=[];for(const t of K){if(f.length>=a)break;const e=M.findIndex(u=>u.tur===t);e>=0&&f.push(M.splice(e,1)[0])}for(;f.length<a&&M.length;)f.push(M.shift());for(let t=0;f.length<a&&t<6;t++){const e=p.length;g("x"+t),p.length>e&&!f.some(u=>u.secenekler.join("|")===p[p.length-1].secenekler.join("|"))&&f.push(p[p.length-1])}return f}function J(s,l,{bitince:a}={}){const i=E.KD,b=i.store,k=i.esc,x=i.md||k,B=E.KD_APP||{},z=R().ornek(s).dil||i.lang,I=n=>i.hlDoc?i.hlDoc(n,B.hlLang?B.hlLang(z):z).join(`
+`):k(n),d=X(s),L=b.phase(s.id),j='<span class="kam-av" aria-hidden="true"><b></b><b></b></span>';if(!d.length){L.quiz={skor:0,n:0},b.save(),l.innerHTML=`<div class="panel"><p>Bu derste soru yok. <a href="#${s.id}/alistir">Alıştırmaya geç</a></p></div>`;return}const S=d.map(()=>({secili:new Set,bitti:!1,dogru:!1}));let p=0;const _="ABCDE";l.innerHTML=`<div class="al sr-kutu">
+      <header class="al-ust">${j}<div class="al-kam"><p class="al-tur"><span class="r-soru" id="sr-rozet"></span></p><b id="sr-baslik"></b><p id="sr-soz"></p></div><span class="al-sayac" id="sr-sayac"></span></header>
       <ol class="al-adimlar" id="sr-adimlar" aria-label="Sorular"></ol>
-      <div class="al-govde" id="sr-govde"></div></div>`;
-    const $ = (s) => stage.querySelector(s), govde = $("#sr-govde");
-    const noktalar = () => { $("#sr-adimlar").innerHTML = sorular.map((_, k) => `<li class="${durum[k].bitti ? (durum[k].dogru ? "ok" : "hata") : ""} ${k === n ? "on" : ""}"><button type="button" data-k="${k}" aria-label="${k + 1}. soru"></button></li>`).join(""); stage.querySelectorAll("#sr-adimlar button").forEach((b) => (b.onclick = () => git(+b.dataset.k))); };
-    const git = (k) => { if (k < 0) return; if (k >= sorular.length) return bitir(); n = k; ciz(); };
-
-    function ciz() {
-      const q = sorular[n], d = durum[n], cok = q.dogru.length > 1;
-      const [soruMetni, notu] = q.soru.split("\n");
-      $("#sr-rozet").textContent = cok ? "Birden fazla doğru" : "Tek doğru";
-      $("#sr-rozet").className = cok ? "r-coklu" : "r-soru";
-      $("#sr-baslik").textContent = `Soru ${n + 1}`;
-      $("#sr-soz").textContent = cok ? `Bu soruda ${q.dogru.length} doğru şık var; hepsini işaretle.` : "Tek bir doğru şık var.";
-      $("#sr-sayac").textContent = `${n + 1} / ${sorular.length}`;
-      noktalar();
-      govde.innerHTML = `
-        <p class="sr-soru">${md(soruMetni)}</p>
-        ${notu ? `<p class="sr-not">${md(notu)}</p>` : ""}
-        ${q.kod ? `<pre class="al-kod sr-kod"><code>${q.tur === "bosluk" ? esc(q.kod).replace("_____", '<span class="al-bos">_____</span>') : vurgu(q.kod)}</code></pre>` : ""}
-        <div class="sr-siklar" role="${cok ? "group" : "radiogroup"}" aria-label="Şıklar">${q.secenekler.map((t, i) => {
-          const sec = d.secili.has(i), dogruMu = q.dogru.includes(i);
-          const sinif = d.bitti ? (dogruMu ? "dogru" : sec ? "yanlis" : "") : sec ? "secili" : "";
-          return `<button type="button" class="sr-sik ${sinif}" data-i="${i}" role="${cok ? "checkbox" : "radio"}" aria-checked="${sec}" ${d.bitti ? "disabled" : ""}><span class="sr-harf">${HARF[i]}</span><span class="sr-metin ${q.kodSik ? "kod" : ""}">${q.kodSik ? esc(t) : md(t)}</span></button>`;
-        }).join("")}</div>
-        <p class="al-geri ${d.bitti ? (d.dogru ? "dogru" : "yanlis") : ""}" id="sr-geri" aria-live="polite">${d.bitti ? (d.dogru ? "Doğru." : "Yanlış. Doğru şık" + (cok ? "lar" : "") + ": " + q.dogru.map((i) => HARF[i]).join(", ") + ".") : ""}</p>
-        ${d.bitti ? `<div class="al-bilgi"><span>Açıklama</span><p>${md(q.neden)}</p></div>` : ""}
+      <div class="al-govde" id="sr-govde"></div></div>`;const o=n=>l.querySelector(n),U=o("#sr-govde"),w=()=>{o("#sr-adimlar").innerHTML=d.map((n,r)=>`<li class="${S[r].bitti?S[r].dogru?"ok":"hata":""} ${r===p?"on":""}"><button type="button" data-k="${r}" aria-label="${r+1}. soru"></button></li>`).join(""),l.querySelectorAll("#sr-adimlar button").forEach(n=>n.onclick=()=>H(+n.dataset.k))},H=n=>{if(!(n<0)){if(n>=d.length)return O();p=n,C()}};function C(){const n=d[p],r=S[p],g=n.dogru.length>1,[K,M]=n.soru.split(`
+`);o("#sr-rozet").textContent=g?"Birden fazla doğru":"Tek doğru",o("#sr-rozet").className=g?"r-coklu":"r-soru",o("#sr-baslik").textContent=`Soru ${p+1}`,o("#sr-soz").textContent=g?`Bu soruda ${n.dogru.length} doğru şık var; hepsini işaretle.`:"Tek bir doğru şık var.",o("#sr-sayac").textContent=`${p+1} / ${d.length}`,w(),U.innerHTML=`
+        <p class="sr-soru">${x(K)}</p>
+        ${M?`<p class="sr-not">${x(M)}</p>`:""}
+        ${n.kod?`<pre class="al-kod sr-kod"><code>${n.tur==="bosluk"?k(n.kod).replace("_____",'<span class="al-bos">_____</span>'):I(n.kod)}</code></pre>`:""}
+        <div class="sr-siklar" role="${g?"group":"radiogroup"}" aria-label="Şıklar">${n.secenekler.map((f,t)=>{const e=r.secili.has(t),u=n.dogru.includes(t);return`<button type="button" class="sr-sik ${r.bitti?u?"dogru":e?"yanlis":"":e?"secili":""}" data-i="${t}" role="${g?"checkbox":"radio"}" aria-checked="${e}" ${r.bitti?"disabled":""}><span class="sr-harf">${_[t]}</span><span class="sr-metin ${n.kodSik?"kod":""}">${n.kodSik?k(f):x(f)}</span></button>`}).join("")}</div>
+        <p class="al-geri ${r.bitti?r.dogru?"dogru":"yanlis":""}" id="sr-geri" aria-live="polite">${r.bitti?r.dogru?"Doğru.":"Yanlış. Doğru şık"+(g?"lar":"")+": "+n.dogru.map(f=>_[f]).join(", ")+".":""}</p>
+        ${r.bitti?`<div class="al-bilgi"><span>Açıklama</span><p>${x(n.neden)}</p></div>`:""}
         <div class="al-alt">
-          <button type="button" class="btn sm" id="sr-onceki" ${n === 0 ? "disabled" : ""}>‹ Önceki</button>
+          <button type="button" class="btn sm" id="sr-onceki" ${p===0?"disabled":""}>‹ Önceki</button>
           <span class="spacer"></span>
-          ${d.bitti ? "" : `<button type="button" class="btn primary" id="sr-denetle" ${d.secili.size ? "" : "disabled"}>Denetle</button>`}
-          <button type="button" class="btn sm ${d.bitti ? "primary" : ""}" id="sr-sonraki">${n === sorular.length - 1 ? "Bitir" : "Sonraki ›"}</button>
-        </div>`;
-      stage.querySelectorAll(".sr-sik").forEach((b) => (b.onclick = () => {
-        const i = +b.dataset.i;
-        if (cok) { if (d.secili.has(i)) d.secili.delete(i); else d.secili.add(i); } else { d.secili.clear(); d.secili.add(i); }
-        ciz();
-        const yeni = stage.querySelector(`.sr-sik[data-i="${i}"]`); if (yeni) yeni.focus({ preventScroll: true });
-      }));
-      $("#sr-onceki").onclick = () => git(n - 1);
-      $("#sr-sonraki").onclick = () => git(n + 1);
-      if ($("#sr-denetle")) $("#sr-denetle").onclick = () => {
-        d.bitti = true;
-        d.dogru = d.secili.size === q.dogru.length && q.dogru.every((i) => d.secili.has(i));
-        if (KD.bkt) KD.bkt.observe(p.id, d.dogru, 0.2);
-        ciz();
-        $("#sr-sonraki").focus({ preventScroll: true });
-      };
-    }
-    function bitir() {
-      const cevaplanan = durum.filter((d) => d.bitti).length, dogru = durum.filter((d) => d.dogru).length;
-      const tamam = cevaplanan === sorular.length;
-      const ilk = !ph.quiz && tamam;
-      if (tamam) { ph.quiz = { skor: Math.max(dogru, (ph.quiz || {}).skor || 0), n: sorular.length }; S.save(); }
-      if (ilk) { S.addXP(15); if (A.renderBar) A.renderBar(); }
-      n = sorular.length; noktalar();
-      $("#sr-rozet").textContent = "Sonuç"; $("#sr-rozet").className = "r-ozet";
-      $("#sr-baslik").textContent = tamam ? `${sorular.length} sorudan ${dogru} doğru` : "Henüz bitmedi";
-      $("#sr-soz").textContent = !tamam ? `${sorular.length - cevaplanan} soru cevapsız. Dönüp cevaplayabilir ya da alıştırmaya geçebilirsin.`
-        : dogru >= sorular.length - 1 ? "Konu oturmuş. Şimdi satırları elinle yazma zamanı."
-        : dogru >= Math.ceil(sorular.length * 0.6) ? "İyi. Yanlış yaptıklarının açıklamasına bir göz at; sonra alıştırmaya geç."
-        : "Bu ilk seferde normal. Yanlışlarının açıklamalarını oku; istersen KAM'in anlatımına bir kez daha dön.";
-      $("#sr-sayac").textContent = ilk ? "+15 XP" : "";
-      const yanlislar = durum.map((d, k) => (d.bitti && !d.dogru ? k : -1)).filter((k) => k >= 0), bos = durum.findIndex((d) => !d.bitti);
-      govde.innerHTML = `${yanlislar.length ? `<div class="al-bilgi"><span>Yanlış yaptıkların</span><p>${yanlislar.map((k) => `<button type="button" class="sr-don" data-k="${k}">Soru ${k + 1}</button>`).join("")}</p></div>` : ""}
-        <div class="al-alt">${bos >= 0 ? `<button class="btn" id="sr-bos">Cevaplamadıklarıma dön</button>` : `<a class="btn ghost" href="#${p.id}/incele">KAM'in anlatımına dön</a>`}<span class="spacer"></span><a class="btn primary" href="#${p.id}/alistir">Alıştırmaya geç</a></div>`;
-      stage.querySelectorAll(".sr-don").forEach((b) => (b.onclick = () => git(+b.dataset.k)));
-      if ($("#sr-bos")) $("#sr-bos").onclick = () => git(bos);
-      if (tamam && bitince) bitince();
-    }
-    ciz();
-  }
-
-  const api = { uret, baslat, boz };
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-  kok.KD_SORULAR = api;
-})(typeof window !== "undefined" ? window : globalThis);
+          ${r.bitti?"":`<button type="button" class="btn primary" id="sr-denetle" ${r.secili.size?"":"disabled"}>Denetle</button>`}
+          <button type="button" class="btn sm ${r.bitti?"primary":""}" id="sr-sonraki">${p===d.length-1?"Bitir":"Sonraki ›"}</button>
+        </div>`,l.querySelectorAll(".sr-sik").forEach(f=>f.onclick=()=>{const t=+f.dataset.i;g?r.secili.has(t)?r.secili.delete(t):r.secili.add(t):(r.secili.clear(),r.secili.add(t)),C();const e=l.querySelector(`.sr-sik[data-i="${t}"]`);e&&e.focus({preventScroll:!0})}),o("#sr-onceki").onclick=()=>H(p-1),o("#sr-sonraki").onclick=()=>H(p+1),o("#sr-denetle")&&(o("#sr-denetle").onclick=()=>{r.bitti=!0,r.dogru=r.secili.size===n.dogru.length&&n.dogru.every(f=>r.secili.has(f)),i.study?.record(s.short,r.dogru,"soru",s.id+"-"+p),i.bkt&&i.bkt.observe(s.id,r.dogru,.2),C(),o("#sr-sonraki").focus({preventScroll:!0})})}function O(){const n=S.filter(t=>t.bitti).length,r=S.filter(t=>t.dogru).length,g=n===d.length,K=!L.quiz&&g;g&&(L.quiz={skor:Math.max(r,(L.quiz||{}).skor||0),n:d.length},b.save()),K&&(b.addXP(15),B.renderBar&&B.renderBar()),p=d.length,w(),o("#sr-rozet").textContent="Sonuç",o("#sr-rozet").className="r-ozet",o("#sr-baslik").textContent=g?`${d.length} sorudan ${r} doğru`:"Henüz bitmedi",o("#sr-soz").textContent=g?r>=d.length-1?"Konu oturmuş. Şimdi satırları elinle yazma zamanı.":r>=Math.ceil(d.length*.6)?"İyi. Yanlış yaptıklarının açıklamasına bir göz at; sonra alıştırmaya geç.":"Bu ilk seferde normal. Yanlışlarının açıklamalarını oku; istersen KAM'in anlatımına bir kez daha dön.":`${d.length-n} soru cevapsız. Dönüp cevaplayabilir ya da alıştırmaya geçebilirsin.`,o("#sr-sayac").textContent=K?"+15 XP":"";const M=S.map((t,e)=>t.bitti&&!t.dogru?e:-1).filter(t=>t>=0),f=S.findIndex(t=>!t.bitti);U.innerHTML=`${M.length?`<div class="al-bilgi"><span>Yanlış yaptıkların</span><p>${M.map(t=>`<button type="button" class="sr-don" data-k="${t}">Soru ${t+1}</button>`).join("")}</p></div>`:""}
+        <div class="al-alt">${f>=0?'<button class="btn" id="sr-bos">Cevaplamadıklarıma dön</button>':`<a class="btn ghost" href="#${s.id}/incele">KAM'in anlatımına dön</a>`}<span class="spacer"></span><a class="btn primary" href="#${s.id}/alistir">Alıştırmaya geç</a></div>`,l.querySelectorAll(".sr-don").forEach(t=>t.onclick=()=>H(+t.dataset.k)),o("#sr-bos")&&(o("#sr-bos").onclick=()=>H(f)),g&&a&&a()}C()}const F={uret:X,baslat:J,boz:T};typeof module<"u"&&module.exports&&(module.exports=F),E.KD_SORULAR=F})(typeof window<"u"?window:globalThis);

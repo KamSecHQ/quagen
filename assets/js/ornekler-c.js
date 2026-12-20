@@ -1,19 +1,12 @@
-/* QUAGEN — görev başına benzer çözümlü örnek: C temelleri (Ders 1–10) ve İleri C (Ders 11–20)
- * Her örnek kendi main'i olan, derlenip çalışan tam bir programdır.
- */
-(function () {
-  const k = (s, ...v) => String.raw(s, ...v).replace(/^\n/, "").replace(/\s+$/, "");
-  window.KD_ORNEKLER = Object.assign(window.KD_ORNEKLER || {}, {
-  /* ---------- C Ders 1–10 ---------- */
-  c1c1: { t: "İki satırlık kartvizit", c: k`
+(function(){const i=(n,...a)=>String.raw(n,...a).replace(/^\n/,"").replace(/\s+$/,"");window.KD_ORNEKLER=Object.assign(window.KD_ORNEKLER||{},{c1c1:{t:"İki satırlık kartvizit",c:i`
 #include <stdio.h>
 
 int main(void) {
     printf("Ada Lovelace\n");
     printf("Programci\n");
     return 0;
-}`, n: "Her printf bir metin yazar; satır sonu için \\n şart. Metin tırnak içinde, satır noktalı virgülle biter." },
-  c1c2: { t: "Fark ve bölüm", stdin: "17 5\n", c: k`
+}`,n:"Her printf bir metin yazar; satır sonu için \\n şart. Metin tırnak içinde, satır noktalı virgülle biter."},c1c2:{t:"Fark ve bölüm",stdin:`17 5
+`,c:i`
 #include <stdio.h>
 
 int main(void) {
@@ -22,8 +15,8 @@ int main(void) {
     printf("Fark: %d\n", a - b);
     printf("Bolum: %d\n", a / b);
     return 0;
-}`, n: "scanf'e değişkenin adresi (&a) verilir. %d yer tutucusu, virgülden sonraki değerle sırayla doldurulur." },
-  c1c3: { t: "Kilometreyi mile çevir", stdin: "42.5\n", c: k`
+}`,n:"scanf'e değişkenin adresi (&a) verilir. %d yer tutucusu, virgülden sonraki değerle sırayla doldurulur."},c1c3:{t:"Kilometreyi mile çevir",stdin:`42.5
+`,c:i`
 #include <stdio.h>
 
 int main(void) {
@@ -31,8 +24,7 @@ int main(void) {
     scanf("%lf", &km);
     printf("%.2f mil\n", km * 0.621371);
     return 0;
-}`, n: "Ondalıklı sayı double'dır: scanf'te %lf ile okunur, printf'te %.1f (bir basamak) ya da %.2f ile yazılır." },
-  c2c1: { t: "İşaret fonksiyonu", c: k`
+}`,n:"Ondalıklı sayı double'dır: scanf'te %lf ile okunur, printf'te %.1f (bir basamak) ya da %.2f ile yazılır."},c2c1:{t:"İşaret fonksiyonu",c:i`
 #include <stdio.h>
 
 int isaret(int x) {
@@ -44,8 +36,7 @@ int isaret(int x) {
 int main(void) {
     printf("%d %d %d\n", isaret(42), isaret(-7), isaret(0));
     return 0;
-}`, n: "Her durumu ayrı bir if ile ele al ve değeri return et. Negatif sayının mutlak değeri -x'tir." },
-  c2c2: { t: "Vücut ısısı değerlendirme", c: k`
+}`,n:"Her durumu ayrı bir if ile ele al ve değeri return et. Negatif sayının mutlak değeri -x'tir."},c2c2:{t:"Vücut ısısı değerlendirme",c:i`
 #include <stdio.h>
 
 char ates_durumu(double derece) {
@@ -57,8 +48,7 @@ char ates_durumu(double derece) {
 int main(void) {
     printf("%c %c %c\n", ates_durumu(39.4), ates_durumu(37.8), ates_durumu(36.6));
     return 0;
-}`, n: "char tek tırnakla yazılır: 'A'. Eşikleri büyükten küçüğe sırala; ilk tutan döner." },
-  c2c3: { t: "Yanlış 'hafta sonu indirimi'", c: k`
+}`,n:"char tek tırnakla yazılır: 'A'. Eşikleri büyükten küçüğe sırala; ilk tutan döner."},c2c3:{t:"Yanlış 'hafta sonu indirimi'",c:i`
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -73,8 +63,7 @@ bool indirim_var(bool vip, bool hafta_sonu, bool bayram) {
 int main(void) {
     printf("%d %d %d\n", indirim_var(false, true, true), indirim_var(true, false, true), indirim_var(false, true, false));
     return 0;
-}`, n: "Birbirini geçersiz kılan kurallarda en özel/en güçlü kuralı önce kontrol et ve erken return yap. Sıra yanlışsa genel kural özel olanı yutar." },
-  c3c1: { t: "Büyük toplam: int yetmeyince", c: k`
+}`,n:"Birbirini geçersiz kılan kurallarda en özel/en güçlü kuralı önce kontrol et ve erken return yap. Sıra yanlışsa genel kural özel olanı yutar."},c3c1:{t:"Büyük toplam: int yetmeyince",c:i`
 #include <stdio.h>
 
 long kareler_toplami(int n) {
@@ -86,8 +75,7 @@ long kareler_toplami(int n) {
 int main(void) {
     printf("%ld\n", kareler_toplami(100000));
     return 0;
-}`, n: "Sonuç 2 milyarı aşabiliyorsa biriktiren değişken ve dönüş türü long olmalı; çarpmadan önce (long) ile genişlet." },
-  c3c2: { t: "Basamak sayısı", c: k`
+}`,n:"Sonuç 2 milyarı aşabiliyorsa biriktiren değişken ve dönüş türü long olmalı; çarpmadan önce (long) ile genişlet."},c3c2:{t:"Basamak sayısı",c:i`
 #include <stdio.h>
 
 int basamak_sayisi(int n) {
@@ -103,8 +91,7 @@ int basamak_sayisi(int n) {
 int main(void) {
     printf("%d %d %d\n", basamak_sayisi(7), basamak_sayisi(-4096), basamak_sayisi(0));
     return 0;
-}`, n: "n % 10 son basamağı verir, n / 10 onu atar. Döngüde ikisini birlikte kullanarak basamakları tek tek işlersin." },
-  c3c3: { t: "Tam kare mi? (kareköke kadar)", c: k`
+}`,n:"n % 10 son basamağı verir, n / 10 onu atar. Döngüde ikisini birlikte kullanarak basamakları tek tek işlersin."},c3c3:{t:"Tam kare mi? (kareköke kadar)",c:i`
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -119,8 +106,7 @@ bool tam_kare_mi(int n) {
 int main(void) {
     printf("%d %d %d\n", tam_kare_mi(49), tam_kare_mi(50), tam_kare_mi(2147395600));
     return 0;
-}`, n: "Döngüyü i * i <= n koşuluyla kurarsan en fazla √n adım atar. i * i'nin int sınırını aşmaması için i'yi long tanımla." },
-  c4c1: { t: "EKOK (EBOB'u kullanarak)", c: k`
+}`,n:"Döngüyü i * i <= n koşuluyla kurarsan en fazla √n adım atar. i * i'nin int sınırını aşmaması için i'yi long tanımla."},c4c1:{t:"EKOK (EBOB'u kullanarak)",c:i`
 #include <stdio.h>
 
 int ebob_dongu(int a, int b) {
@@ -133,8 +119,7 @@ long ekok(int a, int b) { return (long)a / ebob_dongu(a, b) * b; }
 int main(void) {
     printf("%ld\n", ekok(12, 18));
     return 0;
-}`, n: "Buradaki EBOB döngüyle yazıldı. Görevde aynı kuralı özyinelemeyle yaz: temel durum b == 0, aksi halde (b, a % b) ile kendini çağır." },
-  c4c2: { t: "Hızlı çarpma (yarıya bölerek)", c: k`
+}`,n:"Buradaki EBOB döngüyle yazıldı. Görevde aynı kuralı özyinelemeyle yaz: temel durum b == 0, aksi halde (b, a % b) ile kendini çağır."},c4c2:{t:"Hızlı çarpma (yarıya bölerek)",c:i`
 #include <stdio.h>
 
 /* a * b'yi yalnızca toplama ve yarıya bölme ile hesaplar: O(log b) çağrı */
@@ -148,8 +133,7 @@ long carp(long a, int b) {
 int main(void) {
     printf("%ld\n", carp(123456, 1000));
     return 0;
-}`, n: "Problemi yarıya böl, yarının sonucunu BİR KEZ hesaplayıp iki kez kullan. Üs almada toplama yerine çarpma gelir." },
-  c4c3: { t: "Bitmeyen geri sayım", c: k`
+}`,n:"Problemi yarıya böl, yarının sonucunu BİR KEZ hesaplayıp iki kez kullan. Üs almada toplama yerine çarpma gelir."},c4c3:{t:"Bitmeyen geri sayım",c:i`
 #include <stdio.h>
 
 /* Hatalı sürüm temel durumu n == 0 diye yazmıştı: negatif girdide hiç durmuyordu (yığın taşması). */
@@ -161,8 +145,7 @@ int geri_say(int n) {
 int main(void) {
     printf("%d %d\n", geri_say(10), geri_say(7));
     return 0;
-}`, n: "stack-overflow raporu, özyinelemenin durmadığını söyler. İki soru sor: temel durum var mı ve her çağrı ona gerçekten yaklaşıyor mu?" },
-  c5c1: { t: "Dizinin ortalaması", c: k`
+}`,n:"stack-overflow raporu, özyinelemenin durmadığını söyler. İki soru sor: temel durum var mı ve her çağrı ona gerçekten yaklaşıyor mu?"},c5c1:{t:"Dizinin ortalaması",c:i`
 #include <stdio.h>
 
 double ortalama(const int *d, int n) {
@@ -176,8 +159,7 @@ int main(void) {
     int notlar[] = {70, 85, 92};
     printf("%.2f\n", ortalama(notlar, 3));
     return 0;
-}`, n: "Fonksiyon dizinin boyutunu bilemez; n ayrıca verilir. Geçerli indeksler 0 ile n − 1 arasıdır: i < n." },
-  c5c2: { t: "Diziyi sola kaydır", c: k`
+}`,n:"Fonksiyon dizinin boyutunu bilemez; n ayrıca verilir. Geçerli indeksler 0 ile n − 1 arasıdır: i < n."},c5c2:{t:"Diziyi sola kaydır",c:i`
 #include <stdio.h>
 
 void sola_kaydir(int *d, int n) {
@@ -192,8 +174,7 @@ int main(void) {
     sola_kaydir(d, 4);
     printf("%d %d %d %d\n", d[0], d[1], d[2], d[3]);
     return 0;
-}`, n: "Yerinde değişiklikte kaybolacak değeri önce bir değişkende sakla. Ters çevirmede baştan (i) ve sondan (n − 1 − i) elemanları takas edersin." },
-  c5c3: { t: "İki hatalı 'en küçük'", c: k`
+}`,n:"Yerinde değişiklikte kaybolacak değeri önce bir değişkende sakla. Ters çevirmede baştan (i) ve sondan (n − 1 − i) elemanları takas edersin."},c5c3:{t:"İki hatalı 'en küçük'",c:i`
 #include <stdio.h>
 
 /* Hatalı sürüm: int en = 0;  for (i = 0; i <= n; i++)
@@ -211,8 +192,7 @@ int main(void) {
     int d[] = {8, 3, 5};
     printf("%d\n", en_kucuk(d, 3));
     return 0;
-}`, n: "Sanitizer'ın gösterdiği satırdaki indekse bak: sınır koşulu < mi <= mi? Başlangıç değerini sabit bir sayı yerine ilk elemandan al." },
-  c6c1: { t: "Bir karakteri say", c: k`
+}`,n:"Sanitizer'ın gösterdiği satırdaki indekse bak: sınır koşulu < mi <= mi? Başlangıç değerini sabit bir sayı yerine ilk elemandan al."},c6c1:{t:"Bir karakteri say",c:i`
 #include <stdio.h>
 
 int karakter_say(const char *s, char aranan) {
@@ -226,8 +206,7 @@ int karakter_say(const char *s, char aranan) {
 int main(void) {
     printf("%d\n", karakter_say("programlama", 'a'));
     return 0;
-}`, n: "C metinleri '\\0' ile biter. Uzunluğu bilmeden dolaşmak için koşul: s[i] != '\\0'." },
-  c6c2: { t: "Boşlukları alt çizgi yap", c: k`
+}`,n:"C metinleri '\\0' ile biter. Uzunluğu bilmeden dolaşmak için koşul: s[i] != '\\0'."},c6c2:{t:"Boşlukları alt çizgi yap",c:i`
 #include <stdio.h>
 
 void bosluk_degistir(char *s) {
@@ -241,8 +220,7 @@ int main(void) {
     bosluk_degistir(ad);
     printf("%s\n", ad);
     return 0;
-}`, n: "Karakterler sayıdır: 'a' <= c && c <= 'z' aralığını sınayabilir, c - 'a' + 'A' ile büyük harfe çevirebilirsin." },
-  c6c3: { t: "İki metin aynı mı?", c: k`
+}`,n:"Karakterler sayıdır: 'a' <= c && c <= 'z' aralığını sınayabilir, c - 'a' + 'A' ile büyük harfe çevirebilirsin."},c6c3:{t:"İki metin aynı mı?",c:i`
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -258,8 +236,7 @@ bool ayni_mi(const char *a, const char *b) {
 int main(void) {
     printf("%d %d\n", ayni_mi("kod", "kod"), ayni_mi("kod", "kodla"));
     return 0;
-}`, n: "Karakterleri çift çift karşılaştır, ilk farkta false dön. Palindromda çiftler baştan (i) ve sondan (j) gelir; i < j oldukça sürer." },
-  c7c1: { t: "İkiye katla (çağıranın değişkeni)", c: k`
+}`,n:"Karakterleri çift çift karşılaştır, ilk farkta false dön. Palindromda çiftler baştan (i) ve sondan (j) gelir; i < j oldukça sürer."},c7c1:{t:"İkiye katla (çağıranın değişkeni)",c:i`
 #include <stdio.h>
 
 void ikiye_katla(int *x) {
@@ -271,8 +248,7 @@ int main(void) {
     ikiye_katla(&puan);
     printf("%d\n", puan);
     return 0;
-}`, n: "Parametre kopyadır; çağıranın değişkenini değiştirmek için adresini (&x) verir, fonksiyonda *p ile değere ulaşırsın. p = ... yalnızca yerel kopyayı değiştirir." },
-  c7c2: { t: "Bölüm ve kalan (çıktı parametreleri)", c: k`
+}`,n:"Parametre kopyadır; çağıranın değişkenini değiştirmek için adresini (&x) verir, fonksiyonda *p ile değere ulaşırsın. p = ... yalnızca yerel kopyayı değiştirir."},c7c2:{t:"Bölüm ve kalan (çıktı parametreleri)",c:i`
 #include <stdio.h>
 
 void bol(int a, int b, int *bolum, int *kalan) {
@@ -285,8 +261,7 @@ int main(void) {
     bol(17, 5, &q, &r);
     printf("%d kalan %d\n", q, r);
     return 0;
-}`, n: "C'de fonksiyon tek değer döndürür; birden fazla sonuç için çağıran adres verir, fonksiyon *adres = değer ile oraya yazar." },
-  c7c3: { t: "İlk negatif elemanın adresi", c: k`
+}`,n:"C'de fonksiyon tek değer döndürür; birden fazla sonuç için çağıran adres verir, fonksiyon *adres = değer ile oraya yazar."},c7c3:{t:"İlk negatif elemanın adresi",c:i`
 #include <stdio.h>
 
 int *ilk_negatif(int *d, int n) {
@@ -302,8 +277,7 @@ int main(void) {
     if (p != NULL) *p = 0;               /* dönen işaretçiyle elemanı değiştir */
     printf("%d %d %d\n", d[0], d[1], d[2]);
     return 0;
-}`, n: "&d[i] elemanın adresidir. 'Yok' durumunu NULL ile bildir; çağıran, işaretçiyi kullanmadan önce NULL mı diye bakar." },
-  c8c1: { t: "Kitap oluştur (güvenli kopya)", c: k`
+}`,n:"&d[i] elemanın adresidir. 'Yok' durumunu NULL ile bildir; çağıran, işaretçiyi kullanmadan önce NULL mı diye bakar."},c8c1:{t:"Kitap oluştur (güvenli kopya)",c:i`
 #include <stdio.h>
 
 typedef struct {
@@ -322,8 +296,7 @@ int main(void) {
     Kitap k = kitap_olustur("Cok uzun bir kitap basligi", 320);
     printf("[%s] %d\n", k.baslik, k.sayfa);
     return 0;
-}`, n: "Sabit boyutlu char dizisine kopyalarken snprintf(hedef, sizeof hedef, \"%s\", kaynak) kullan: fazlasını kırpar ve metni sonlandırır." },
-  c8c2: { t: "Toplam stok değeri", c: k`
+}`,n:'Sabit boyutlu char dizisine kopyalarken snprintf(hedef, sizeof hedef, "%s", kaynak) kullan: fazlasını kırpar ve metni sonlandırır.'},c8c2:{t:"Toplam stok değeri",c:i`
 #include <stdio.h>
 
 typedef struct {
@@ -342,8 +315,7 @@ int main(void) {
     Urun u[] = {{"kalem", 10, 12.5}, {"defter", 4, 45.0}};
     printf("%.2f\n", stok_degeri(u, 2));
     return 0;
-}`, n: "Struct dizisinde elemanın alanına u[i].alan ile erişilir. Ortalama için toplamı n'e böl; n == 0 durumunu ayrıca ele al." },
-  c8c3: { t: "Fiyata göre sırala (eklemeli)", c: k`
+}`,n:"Struct dizisinde elemanın alanına u[i].alan ile erişilir. Ortalama için toplamı n'e böl; n == 0 durumunu ayrıca ele al."},c8c3:{t:"Fiyata göre sırala (eklemeli)",c:i`
 #include <stdio.h>
 
 typedef struct { const char *ad; int fiyat; } Urun;
@@ -365,8 +337,7 @@ int main(void) {
     fiyata_gore_sirala(u, 3);
     printf("%s %s %s\n", u[0].ad, u[1].ad, u[2].ad);
     return 0;
-}`, n: "Eklemeli sıralama: sıradaki elemanı al, kendinden büyükleri bir sağa kaydır, boşalan yere koy. Struct'lar = ile bütün olarak kopyalanır." },
-  c9c1: { t: "Dizinin kopyası (malloc)", c: k`
+}`,n:"Eklemeli sıralama: sıradaki elemanı al, kendinden büyükleri bir sağa kaydır, boşalan yere koy. Struct'lar = ile bütün olarak kopyalanır."},c9c1:{t:"Dizinin kopyası (malloc)",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -384,8 +355,7 @@ int main(void) {
     printf("%d %d %d\n", k[0], k[1], k[2]);
     free(k);
     return 0;
-}`, n: "malloc(n * sizeof *p) n elemanlık yer ayırır; NULL kontrolü yap, doldur, işaretçiyi döndür. Yerel dizinin adresini döndüremezsin." },
-  c9c2: { t: "Metni tekrar et ('\\0' için yer)", c: k`
+}`,n:"malloc(n * sizeof *p) n elemanlık yer ayırır; NULL kontrolü yap, doldur, işaretçiyi döndür. Yerel dizinin adresini döndüremezsin."},c9c2:{t:"Metni tekrar et ('\\0' için yer)",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -406,8 +376,7 @@ int main(void) {
     printf("%s\n", t);
     free(t);
     return 0;
-}`, n: "Metin için ayrılan bellek her zaman uzunluk + 1'dir. heap-buffer-overflow raporu çoğunlukla bu eksik baytı gösterir." },
-  c9c3: { t: "Büyüyen yığın (realloc)", c: k`
+}`,n:"Metin için ayrılan bellek her zaman uzunluk + 1'dir. heap-buffer-overflow raporu çoğunlukla bu eksik baytı gösterir."},c9c3:{t:"Büyüyen yığın (realloc)",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -432,8 +401,7 @@ int main(void) {
     printf("%d eleman, kapasite %d, tepe %.1f\n", y.boyut, y.kapasite, y.veri[y.boyut - 1]);
     yigin_temizle(&y);
     return 0;
-}`, n: "Dolunca kapasiteyi iki katına çıkar. realloc sonucunu önce geçici değişkene al; temizlerken free edip alanları sıfırla." },
-  c10c1: { t: "Sona ekle", c: k`
+}`,n:"Dolunca kapasiteyi iki katına çıkar. realloc sonucunu önce geçici değişkene al; temizlerken free edip alanları sıfırla."},c10c1:{t:"Sona ekle",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -458,8 +426,7 @@ int main(void) {
     printf("\n");
     while (bas != NULL) { Dugum *s = bas->sonraki; free(bas); bas = s; }
     return 0;
-}`, n: "Yeni düğüm: malloc, alanları doldur, bağla. Başa eklemek daha kolaydır: yeni düğümün 'sonraki'si eski baş olur ve yeni düğüm döner." },
-  c10c2: { t: "Toplam ve güvenli silme", c: k`
+}`,n:"Yeni düğüm: malloc, alanları doldur, bağla. Başa eklemek daha kolaydır: yeni düğümün 'sonraki'si eski baş olur ve yeni düğüm döner."},c10c2:{t:"Toplam ve güvenli silme",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -487,8 +454,7 @@ int main(void) {
     printf("%d\n", toplam(b));
     hepsini_sil(b);
     return 0;
-}`, n: "Listeyi dolaşma iskeleti: for (d = bas; d != NULL; d = d->sonraki). Silerken düğümü free etmeden önce 'sonraki'yi sakla; yoksa serbest belleği okursun." },
-  c10c3: { t: "Listede ikişerli takas (yerinde)", c: k`
+}`,n:"Listeyi dolaşma iskeleti: for (d = bas; d != NULL; d = d->sonraki). Silerken düğümü free etmeden önce 'sonraki'yi sakla; yoksa serbest belleği okursun."},c10c3:{t:"Listede ikişerli takas (yerinde)",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -510,10 +476,7 @@ int main(void) {
     for (Dugum *p = ikiserli_takas(&d[0]); p != NULL; p = p->sonraki) printf("%d ", p->deger);
     printf("\n");
     return 0;
-}`, n: "Bir okun yönünü değiştirmeden önce gösterdiği düğümü bir değişkende sakla. Ters çevirmede üç işaretçi yeter: önceki, şimdiki, sonraki." },
-
-  /* ---------- C Ders 11–20 ---------- */
-  c11c1: { t: "Tek mi? (bit işlemiyle)", c: k`
+}`,n:"Bir okun yönünü değiştirmeden önce gösterdiği düğümü bir değişkende sakla. Ters çevirmede üç işaretçi yeter: önceki, şimdiki, sonraki."},c11c1:{t:"Tek mi? (bit işlemiyle)",c:i`
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -525,8 +488,7 @@ int main(void) {
     printf("%d %d\n", tek_mi(7), tek_mi(10));
     printf("%u\n", 12u & (12u - 1u));   /* 1100 & 1011 = 1000: en sağdaki 1 silindi */
     return 0;
-}`, n: "& ile maskeleyip tek bir biti sınarsın. x & (x − 1) en sağdaki 1'i siler; sonucun ne zaman 0 olacağını düşün." },
-  c11c2: { t: "En yüksek bitin konumu", c: k`
+}`,n:"& ile maskeleyip tek bir biti sınarsın. x & (x − 1) en sağdaki 1'i siler; sonucun ne zaman 0 olacağını düşün."},c11c2:{t:"En yüksek bitin konumu",c:i`
 #include <stdio.h>
 
 int en_yuksek_bit(unsigned x) {
@@ -541,8 +503,7 @@ int en_yuksek_bit(unsigned x) {
 int main(void) {
     printf("%d %d %d\n", en_yuksek_bit(1), en_yuksek_bit(8), en_yuksek_bit(255));
     return 0;
-}`, n: "while (x) { ...; x >>= 1; } sayıyı bit bit tüketir. Her turda x & 1 ile son bite bakıp sayabilirsin." },
-  c11c3: { t: "Baytın iki yarısını takas et", c: k`
+}`,n:"while (x) { ...; x >>= 1; } sayıyı bit bit tüketir. Her turda x & 1 ile son bite bakıp sayabilirsin."},c11c3:{t:"Baytın iki yarısını takas et",c:i`
 #include <stdio.h>
 
 unsigned char yarim_takas(unsigned char b) {
@@ -552,8 +513,7 @@ unsigned char yarim_takas(unsigned char b) {
 int main(void) {
     printf("%02X %02X\n", yarim_takas(0xAB), yarim_takas(0x0F));
     return 0;
-}`, n: "<< sola, >> sağa kaydırır; | parçaları birleştirir. Sonucu bit bit kurmak için: sonuc = (sonuc << 1) | (b & 1), sonra b >>= 1." },
-  c12c1: { t: "Hep 'yüksek' çıkan öncelik", c: k`
+}`,n:"<< sola, >> sağa kaydırır; | parçaları birleştirir. Sonucu bit bit kurmak için: sonuc = (sonuc << 1) | (b & 1), sonra b >>= 1."},c12c1:{t:"Hep 'yüksek' çıkan öncelik",c:i`
 #include <stdio.h>
 
 /* Hatalı sürümde break'ler yoktu: her değer en alttaki atamaya kadar düşüyordu. */
@@ -570,8 +530,7 @@ const char *oncelik_adi(int o) {
 int main(void) {
     printf("%s %s %s\n", oncelik_adi(0), oncelik_adi(2), oncelik_adi(7));
     return 0;
-}`, n: "switch eşleşen case'ten başlar ve break görene kadar alttakileri de çalıştırır. Her case'i break ya da return ile bitir." },
-  c12c2: { t: "Asansör durum makinesi", c: k`
+}`,n:"switch eşleşen case'ten başlar ve break görene kadar alttakileri de çalıştırır. Her case'i break ya da return ile bitir."},c12c2:{t:"Asansör durum makinesi",c:i`
 #include <stdio.h>
 
 typedef enum { BEKLIYOR, YUKARI, ASAGI } Durum;
@@ -588,8 +547,7 @@ Durum sonraki_durum(Durum d, int hedef, int kat) {
 int main(void) {
     printf("%d %d %d\n", sonraki_durum(BEKLIYOR, 5, 1), sonraki_durum(YUKARI, 5, 5), sonraki_durum(ASAGI, 1, 3));
     return 0;
-}`, n: "enum durumlara ad verir; switch her durum için bir sonraki durumu döndürür. Durumlar bir çemberse her case bir sonrakini verir." },
-  c12c3: { t: "Birim dönüştürücü", c: k`
+}`,n:"enum durumlara ad verir; switch her durum için bir sonraki durumu döndürür. Durumlar bir çemberse her case bir sonrakini verir."},c12c3:{t:"Birim dönüştürücü",c:i`
 #include <stdio.h>
 
 double donustur(double deger, char birim) {
@@ -604,8 +562,7 @@ double donustur(double deger, char birim) {
 int main(void) {
     printf("%.1f %.2f %.1f\n", donustur(2.5, 'k'), donustur(180, 'c'), donustur(1, 'x'));
     return 0;
-}`, n: "switch char değerleriyle çalışır: case '+':. Geçersiz girdiyi default ile, sıfıra bölmeyi case içinde ayrıca kontrol et." },
-  c13c1: { t: "Koşula uyanları say (geri çağırma)", c: k`
+}`,n:"switch char değerleriyle çalışır: case '+':. Geçersiz girdiyi default ile, sıfıra bölmeyi case içinde ayrıca kontrol et."},c13c1:{t:"Koşula uyanları say (geri çağırma)",c:i`
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -622,8 +579,7 @@ int main(void) {
     int d[] = {4, -3, 8, -6, 5};
     printf("%d %d\n", say(d, 5, cift_mi), say(d, 5, negatif_mi));
     return 0;
-}`, n: "Fonksiyon işaretçisi parametresi normal fonksiyon gibi çağrılır: f(x). Çağırırken fonksiyonun adını parantezsiz verirsin." },
-  c13c2: { t: "Mutlak değere göre sırala", c: k`
+}`,n:"Fonksiyon işaretçisi parametresi normal fonksiyon gibi çağrılır: f(x). Çağırırken fonksiyonun adını parantezsiz verirsin."},c13c2:{t:"Mutlak değere göre sırala",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -639,8 +595,7 @@ int main(void) {
     qsort(d, 4, sizeof d[0], mutlaga_gore);
     printf("%d %d %d %d\n", d[0], d[1], d[2], d[3]);
     return 0;
-}`, n: "Karşılaştırıcıda void * önce gerçek türe çevrilir. (x > y) − (x < y) artan sıra verir; azalan için işaretleri ters çevir." },
-  c13c3: { t: "Noktaları x'e göre sırala", c: k`
+}`,n:"Karşılaştırıcıda void * önce gerçek türe çevrilir. (x > y) − (x < y) artan sıra verir; azalan için işaretleri ters çevir."},c13c3:{t:"Noktaları x'e göre sırala",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -656,8 +611,7 @@ int main(void) {
     qsort(n, 3, sizeof n[0], x_e_gore);
     printf("(%d,%d) (%d,%d) (%d,%d)\n", n[0].x, n[0].y, n[1].x, n[1].y, n[2].x, n[2].y);
     return 0;
-}`, n: "Struct sıralarken void *'ı const Tur *'a çevir, sonra istediğin alanı karşılaştır. Metin alanları için strcmp sonucunu doğrudan döndür." },
-  c14c1: { t: "Yanlış 'iki katı' makrosu", c: k`
+}`,n:"Struct sıralarken void *'ı const Tur *'a çevir, sonra istediğin alanı karşılaştır. Metin alanları için strcmp sonucunu doğrudan döndür."},c14c1:{t:"Yanlış 'iki katı' makrosu",c:i`
 #include <stdio.h>
 
 /* Hatalı: #define IKI_KATI(x) x + x     →  3 * IKI_KATI(2) = 3 * 2 + 2 = 8 */
@@ -666,8 +620,7 @@ int main(void) {
 int main(void) {
     printf("%d %d\n", 3 * IKI_KATI(2), IKI_KATI(1 + 1));
     return 0;
-}`, n: "Makro metin yerleştirir. İki kural: her parametreyi (x) ve tüm ifadeyi ((...)) paranteze al." },
-  c14c2: { t: "Son elemanın indeksi", c: k`
+}`,n:"Makro metin yerleştirir. İki kural: her parametreyi (x) ve tüm ifadeyi ((...)) paranteze al."},c14c2:{t:"Son elemanın indeksi",c:i`
 #include <stdio.h>
 #include <stddef.h>
 
@@ -677,8 +630,7 @@ int main(void) {
     int a[] = {4, 8, 15, 16, 23, 42};
     printf("%zu %d\n", SON_INDEKS(a), a[SON_INDEKS(a)]);
     return 0;
-}`, n: "sizeof(d) dizinin toplam baytı, sizeof((d)[0]) bir elemanın baytıdır; bölümleri eleman sayısını verir." },
-  c14c3: { t: "Mutlak değer: makro ve inline", c: k`
+}`,n:"sizeof(d) dizinin toplam baytı, sizeof((d)[0]) bir elemanın baytıdır; bölümleri eleman sayısını verir."},c14c3:{t:"Mutlak değer: makro ve inline",c:i`
 #include <stdio.h>
 
 #define MUTLAK(x) ((x) < 0 ? -(x) : (x))
@@ -691,8 +643,7 @@ int main(void) {
     int m = mutlak_guvenli(i++);        /* i bir kez artar; makroda iki kez değerlendirilirdi */
     printf("%d %d\n", m, i);
     return 0;
-}`, n: "Makroda parametre birden çok kez geçiyorsa i++ gibi argümanlar birden çok kez çalışır. static inline fonksiyonda bu olmaz." },
-  c15c1: { t: "Onaltılık metni sayıya çevir", c: k`
+}`,n:"Makroda parametre birden çok kez geçiyorsa i++ gibi argümanlar birden çok kez çalışır. static inline fonksiyonda bu olmaz."},c15c1:{t:"Onaltılık metni sayıya çevir",c:i`
 #include <stdio.h>
 #include <ctype.h>
 
@@ -709,8 +660,7 @@ int hex_oku(const char *s) {
 int main(void) {
     printf("%d %d %d\n", hex_oku("ff"), hex_oku("1A"), hex_oku("10 kalan"));
     return 0;
-}`, n: "Basamak biriktirme: n = n * taban + basamak. Onluk sayıda basamak = c − '0'. İlk uygun olmayan karakterde dur." },
-  c15c2: { t: "Cümle say", c: k`
+}`,n:"Basamak biriktirme: n = n * taban + basamak. Onluk sayıda basamak = c − '0'. İlk uygun olmayan karakterde dur."},c15c2:{t:"Cümle say",c:i`
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -731,8 +681,7 @@ int cumle_say(const char *s) {
 int main(void) {
     printf("%d\n", cumle_say("Merhaba. Nasilsin?  Iyiyim!.."));
     return 0;
-}`, n: "Durumlu tarama: tek bir bool ile 'içinde miyim' bilgisini tut. Art arda gelen ayraçlar böylece bir kez sayılır." },
-  c15c3: { t: "Açılı parantezler dengeli mi? (sayaçla)", c: k`
+}`,n:"Durumlu tarama: tek bir bool ile 'içinde miyim' bilgisini tut. Art arda gelen ayraçlar böylece bir kez sayılır."},c15c3:{t:"Açılı parantezler dengeli mi? (sayaçla)",c:i`
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -751,8 +700,7 @@ bool acili_dengeli(const char *s) {
 int main(void) {
     printf("%d %d %d\n", acili_dengeli("<a<b>>"), acili_dengeli("><"), acili_dengeli("<<>"));
     return 0;
-}`, n: "Tek tür parantezde sayaç yeter. Birden çok türde hangi türün açıldığını hatırlaman gerekir: açılanı diziye (yığına) it, kapanışta tepedekiyle karşılaştır." },
-  c16c1: { t: "Basit toplam hash'i", c: k`
+}`,n:"Tek tür parantezde sayaç yeter. Birden çok türde hangi türün açıldığını hatırlaman gerekir: açılanı diziye (yığına) it, kapanışta tepedekiyle karşılaştır."},c16c1:{t:"Basit toplam hash'i",c:i`
 #include <stdio.h>
 
 unsigned long toplam_hash(const char *s) {
@@ -765,8 +713,7 @@ int main(void) {
     printf("%lu %lu\n", toplam_hash("ab"), toplam_hash("ba"));
     printf("kova: %lu\n", toplam_hash("elma") % 16);
     return 0;
-}`, n: "Hash: bir başlangıç değeri, her karakterde 'çarp ve ekle'. Çarpma sayesinde karakterlerin sırası sonucu değiştirir." },
-  c16c2: { t: "Tam sayı kümesi (zincirleme)", c: k`
+}`,n:"Hash: bir başlangıç değeri, her karakterde 'çarp ve ekle'. Çarpma sayesinde karakterlerin sırası sonucu değiştirir."},c16c2:{t:"Tam sayı kümesi (zincirleme)",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -798,8 +745,7 @@ int main(void) {
     printf("%d %d %d\n", k.boyut, kume_var(&k, 13), kume_var(&k, 4));
     for (int i = 0; i < KOVA; i++) while (k.kovalar[i]) { Eleman *s = k.kovalar[i]->sonraki; free(k.kovalar[i]); k.kovalar[i] = s; }
     return 0;
-}`, n: "Kova = hash % KOVA. Aramada o kovanın listesini dolaş; eklemede önce ara, yoksa yeni düğümü kovanın başına bağla. Metin anahtarlarında strcmp ve anahtarın kopyası gerekir." },
-  c16c3: { t: "Kopyalı metin dizisini temizle", c: k`
+}`,n:"Kova = hash % KOVA. Aramada o kovanın listesini dolaş; eklemede önce ara, yoksa yeni düğümü kovanın başına bağla. Metin anahtarlarında strcmp ve anahtarın kopyası gerekir."},c16c3:{t:"Kopyalı metin dizisini temizle",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -829,8 +775,7 @@ int main(void) {
     liste_sil(&l);
     printf("%d\n", l.boyut);
     return 0;
-}`, n: "Her malloc'un bir free'si olmalı: iç içe yapılarda önce içtekileri, sonra kabı serbest bırak ve alanları sıfırla." },
-  c17c1: { t: "Ağaçta en küçük değer", c: k`
+}`,n:"Her malloc'un bir free'si olmalı: iç içe yapılarda önce içtekileri, sonra kabı serbest bırak ve alanları sıfırla."},c17c1:{t:"Ağaçta en küçük değer",c:i`
 #include <stdio.h>
 
 typedef struct Dal { int deger; struct Dal *sol, *sag; } Dal;
@@ -845,8 +790,7 @@ int main(void) {
     Dal d3 = {3, &d1, &d4}, kok = {5, &d3, &d8};
     printf("%d\n", en_kucuk(&kok));
     return 0;
-}`, n: "BST kuralı: küçükler solda, büyükler sağda. Eklerken aynı kuralla in: boş yere (NULL) varınca yeni düğümü orada oluştur ve döndür." },
-  c17c2: { t: "Düğüm sayısı ve toplam (gezinti)", c: k`
+}`,n:"BST kuralı: küçükler solda, büyükler sağda. Eklerken aynı kuralla in: boş yere (NULL) varınca yeni düğümü orada oluştur ve döndür."},c17c2:{t:"Düğüm sayısı ve toplam (gezinti)",c:i`
 #include <stdio.h>
 
 typedef struct Dal { int deger; struct Dal *sol, *sag; } Dal;
@@ -870,8 +814,7 @@ int main(void) {
     sirali_yazdir(&kok);
     printf("\n");
     return 0;
-}`, n: "Sol → kendisi → sağ sırası değerleri küçükten büyüğe verir. Yazdırmak yerine bir diziye yazacaksan indeksi parametre olarak taşı ve geri döndür." },
-  c17c3: { t: "Yaprak sayısı", c: k`
+}`,n:"Sol → kendisi → sağ sırası değerleri küçükten büyüğe verir. Yazdırmak yerine bir diziye yazacaksan indeksi parametre olarak taşı ve geri döndür."},c17c3:{t:"Yaprak sayısı",c:i`
 #include <stdio.h>
 
 typedef struct Dal { int deger; struct Dal *sol, *sag; } Dal;
@@ -887,8 +830,7 @@ int main(void) {
     Dal d3 = {3, &d1, &d4}, kok = {5, &d3, &d8};
     printf("%d\n", yaprak_say(&kok));
     return 0;
-}`, n: "Ağaç özyinelemesi: boş ağacın cevabı + alt ağaçların cevaplarını birleştir. Silerken önce çocukları, en son düğümün kendisini free et." },
-  c18c1: { t: "Dairesel tampon: son 3 ölçüm", c: k`
+}`,n:"Ağaç özyinelemesi: boş ağacın cevabı + alt ağaçların cevaplarını birleştir. Silerken önce çocukları, en son düğümün kendisini free et."},c18c1:{t:"Dairesel tampon: son 3 ölçüm",c:i`
 #include <stdio.h>
 
 #define KAP 3
@@ -907,8 +849,7 @@ int main(void) {
     for (int i = 0; i < t.adet; i++) printf("%d ", t.veri[(bas + i) % KAP]);
     printf("\n");
     return 0;
-}`, n: "% KAP indeksi dizinin sonundan başa sarar. Kuyrukta baş ve eleman sayısını tut: son = (bas + boyut) % KAP; dolu ve boş durumları reddet." },
-  c18c2: { t: "Bir fazla okuyan sayaç", c: k`
+}`,n:"% KAP indeksi dizinin sonundan başa sarar. Kuyrukta baş ve eleman sayısını tut: son = (bas + boyut) % KAP; dolu ve boş durumları reddet."},c18c2:{t:"Bir fazla okuyan sayaç",c:i`
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -928,8 +869,7 @@ int main(void) {
     for (int i = 0; i < 5; i++) kabul += kutu_ekle(&k, i);
     printf("%d kabul, %d eleman\n", kabul, k.adet);
     return 0;
-}`, n: "N elemanlı dizide son geçerli indeks N − 1'dir. Doluluk kontrolü >= ile yapılır; > bir eleman fazlasına izin verir." },
-  c18c3: { t: "Önek (prefix) toplama makinesi", c: k`
+}`,n:"N elemanlı dizide son geçerli indeks N − 1'dir. Doluluk kontrolü >= ile yapılır; > bir eleman fazlasına izin verir."},c18c3:{t:"Önek (prefix) toplama makinesi",c:i`
 #include <stdio.h>
 #include <ctype.h>
 
@@ -954,8 +894,7 @@ int topla_makinesi(const char *s) {
 int main(void) {
     printf("%d\n", topla_makinesi("12 30 8 +"));
     return 0;
-}`, n: "Sayı görünce it, işleç görünce çek-hesapla-it. İki işlenenli işleçlerde sıraya dikkat: önce çekilen sağdaki (b), sonra çekilen soldaki (a)." },
-  c19c1: { t: "Tek blok matris", c: k`
+}`,n:"Sayı görünce it, işleç görünce çek-hesapla-it. İki işlenenli işleçlerde sıraya dikkat: önce çekilen sağdaki (b), sonra çekilen soldaki (a)."},c19c1:{t:"Tek blok matris",c:i`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -972,8 +911,7 @@ int main(void) {
     printf("%.1f %.1f\n", m[0], m[1 * sutun + 2]);
     free(m);
     return 0;
-}`, n: "calloc sıfırlar. int ** biçiminde önce satır işaretçileri dizisi, sonra her satır ayrı ayrılır; silerken ters sırada: önce satırlar, sonra dizi." },
-  c19c2: { t: "Matris × vektör", c: k`
+}`,n:"calloc sıfırlar. int ** biçiminde önce satır işaretçileri dizisi, sonra her satır ayrı ayrılır; silerken ters sırada: önce satırlar, sonra dizi."},c19c2:{t:"Matris × vektör",c:i`
 #include <stdio.h>
 
 void matris_vektor(const int *m, const int *v, int *sonuc, int n) {
@@ -989,8 +927,7 @@ int main(void) {
     matris_vektor(m, v, s, 2);
     printf("%d %d\n", s[0], s[1]);
     return 0;
-}`, n: "Tek dizide (i, j) elemanı m[i * n + j]'dir. Matris çarpımında üçüncü bir döngü (k) gelir: toplam += a[i][k] * b[k][j]." },
-  c19c3: { t: "Satırları yerinde ters çevir (aynalama)", c: k`
+}`,n:"Tek dizide (i, j) elemanı m[i * n + j]'dir. Matris çarpımında üçüncü bir döngü (k) gelir: toplam += a[i][k] * b[k][j]."},c19c3:{t:"Satırları yerinde ters çevir (aynalama)",c:i`
 #include <stdio.h>
 
 void ayna(int *m, int n) {
@@ -1008,8 +945,9 @@ int main(void) {
     ayna(m, 3);
     printf("%d %d %d | %d %d %d\n", m[0], m[1], m[2], m[3], m[4], m[5]);
     return 0;
-}`, n: "Yerinde takasta her çifti yalnızca BİR kez takas et. Transpozede bu, köşegenin bir tarafını dolaşmak demektir: j = i + 1'den başla." },
-  c20c1: { t: "Sesli harf ve rakam sayacı", stdin: "Quagen 2026!\nC ile 3 satir.\n", c: k`
+}`,n:"Yerinde takasta her çifti yalnızca BİR kez takas et. Transpozede bu, köşegenin bir tarafını dolaşmak demektir: j = i + 1'den başla."},c20c1:{t:"Sesli harf ve rakam sayacı",stdin:`Quagen 2026!
+C ile 3 satir.
+`,c:i`
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>
@@ -1022,8 +960,8 @@ int main(void) {
     }
     printf("sesli: %d\nrakam: %d\n", sesli, rakam);
     return 0;
-}`, n: "while ((c = getchar()) != EOF) girdiyi karakter karakter okur. Tek döngüde birden çok sayacı birlikte güncelleyebilirsin." },
-  c20c2: { t: "En uzun kelime", stdin: "kisa bir cumle icindeki enuzunkelime burada\n", c: k`
+}`,n:"while ((c = getchar()) != EOF) girdiyi karakter karakter okur. Tek döngüde birden çok sayacı birlikte güncelleyebilirsin."},c20c2:{t:"En uzun kelime",stdin:`kisa bir cumle icindeki enuzunkelime burada
+`,c:i`
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>
@@ -1043,8 +981,11 @@ int main(void) {
     } while (c != EOF);                                  /* EOF'ta son kelime de işlenir */
     printf("%s %zu\n", en, strlen(en));
     return 0;
-}`, n: "Harfleri bir tamponda biriktir; harf olmayan karakter (ya da EOF) kelimeyi bitirir. do-while sayesinde girdinin sonundaki kelime kaçmaz." },
-  c20c3: { t: "En pahalı iki ürün (qsort)", stdin: "kalem 12\ndefter 45\nsilgi 6\ncanta 450\n", c: k`
+}`,n:"Harfleri bir tamponda biriktir; harf olmayan karakter (ya da EOF) kelimeyi bitirir. do-while sayesinde girdinin sonundaki kelime kaçmaz."},c20c3:{t:"En pahalı iki ürün (qsort)",stdin:`kalem 12
+defter 45
+silgi 6
+canta 450
+`,c:i`
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1064,6 +1005,4 @@ int main(void) {
     qsort(u, n, sizeof u[0], pahalidan);
     for (int i = 0; i < n && i < 2; i++) printf("%s %d\n", u[i].ad, u[i].fiyat);
     return 0;
-}`, n: "Çok ölçütlü karşılaştırıcı: birinci ölçüt farklıysa ona göre, eşitse ikinciye göre karar ver. Sıraladıktan sonra ilk k satırı yazdır." }
-  });
-})();
+}`,n:"Çok ölçütlü karşılaştırıcı: birinci ölçüt farklıysa ona göre, eşitse ikinciye göre karar ver. Sıraladıktan sonra ilk k satırı yazdır."}})})();

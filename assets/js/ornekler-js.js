@@ -1,48 +1,33 @@
-/* QUAGEN — görev başına "benzer çözümlü örnek": JavaScript temelleri, Algoritmalar, Backend
- * Her örnek, görevle aynı tekniği FARKLI bir problemde çözülmüş gösterir (worked example → practice).
- * Biçim: { t: başlık, c: çalıştırılabilir kod, n: göreve taşınacak fikir }
- * Kod bloklarında #{ → ${ ve ‵ → ` olarak çevrilir (şablon metinleri için).
- */
-(function () {
-  const k = (s, ...v) => String.raw(s, ...v).replace(/^\n/, "").replace(/\s+$/, "").replace(/#\{/g, "${").replace(/‵/g, "`");
-  window.KD_ORNEKLER = Object.assign(window.KD_ORNEKLER || {}, {
-  /* ---------- Ders 1–10: JavaScript temelleri ---------- */
-  p1c1: { t: "Vedalaşma metni", c: k`
+(function(){const e=(a,...i)=>String.raw(a,...i).replace(/^\n/,"").replace(/\s+$/,"").replace(/#\{/g,"${").replace(/‵/g,"`");window.KD_ORNEKLER=Object.assign(window.KD_ORNEKLER||{},{p1c1:{t:"Vedalaşma metni",c:e`
 function vedalas(isim) {
   return ‵Hoşça kal, #{isim}!‵;
 }
-console.log(vedalas("Ayşe"));`, n: "Ters tırnak içinde ${...} değişkenin değerini metne yerleştirir. Sabit kısım aynı kalır, yalnızca değişen kısım süslü paranteze girer." },
-  p1c2: { t: "Sayı mı, değil mi?", c: k`
+console.log(vedalas("Ayşe"));`,n:"Ters tırnak içinde ${...} değişkenin değerini metne yerleştirir. Sabit kısım aynı kalır, yalnızca değişen kısım süslü paranteze girer."},p1c2:{t:"Sayı mı, değil mi?",c:e`
 function sayiMi(deger) {
   return typeof deger === "number";
 }
 console.log(typeof 42, typeof "42");
-console.log(sayiMi(42), sayiMi("42"));`, n: "typeof bir değerin tipini metin olarak verir. Görevde bu metnin kendisini döndürmen yeterli." },
-  p1c3: { t: "Kilometreyi mile çevir", c: k`
+console.log(sayiMi(42), sayiMi("42"));`,n:"typeof bir değerin tipini metin olarak verir. Görevde bu metnin kendisini döndürmen yeterli."},p1c3:{t:"Kilometreyi mile çevir",c:e`
 function kmToMil(km) {
   return km * 0.621371;
 }
-console.log(kmToMil(10));`, n: "Formülü olduğu gibi ifadeye çevir ve return ile döndür. İşlem önceliği matematikteki gibidir: önce çarpma/bölme, sonra toplama." },
-  p2c1: { t: "Üçe bölünüyor mu?", c: k`
+console.log(kmToMil(10));`,n:"Formülü olduğu gibi ifadeye çevir ve return ile döndür. İşlem önceliği matematikteki gibidir: önce çarpma/bölme, sonra toplama."},p2c1:{t:"Üçe bölünüyor mu?",c:e`
 function uceBolunurMu(n) {
   return n % 3 === 0;
 }
-console.log(uceBolunurMu(9), uceBolunurMu(10));`, n: "% bölümden kalanı verir. Kalan 0 ise sayı tam bölünüyordur; karşılaştırmanın sonucu zaten true ya da false'tur." },
-  p2c2: { t: "Hava durumu etiketi", c: k`
+console.log(uceBolunurMu(9), uceBolunurMu(10));`,n:"% bölümden kalanı verir. Kalan 0 ise sayı tam bölünüyordur; karşılaştırmanın sonucu zaten true ya da false'tur."},p2c2:{t:"Hava durumu etiketi",c:e`
 function havaDurumu(derece) {
   if (derece >= 30) return "sıcak";
   if (derece >= 15) return "ılık";
   if (derece >= 0) return "serin";
   return "soğuk";
 }
-console.log(havaDurumu(32), havaDurumu(18), havaDurumu(-4));`, n: "Koşulları en yüksek eşikten başlayarak sırala: ilk doğru olan döner, diğerlerine bakılmaz." },
-  p2c3: { t: "İndirim hakkı var mı?", c: k`
+console.log(havaDurumu(32), havaDurumu(18), havaDurumu(-4));`,n:"Koşulları en yüksek eşikten başlayarak sırala: ilk doğru olan döner, diğerlerine bakılmaz."},p2c3:{t:"İndirim hakkı var mı?",c:e`
 // Öğrenciler indirim alır; ama 30 yaşından büyükse almaz; ama engelliyse her durumda alır.
 function indirimVarMi(ogrenci, yas, engelli) {
   return engelli || (ogrenci && yas <= 30);
 }
-console.log(indirimVarMi(true, 22, false), indirimVarMi(true, 40, false), indirimVarMi(false, 40, true));`, n: "“Ama” ile birbirini geçersiz kılan kuralları && ve || ile tek ifadede birleştir; en güçlü kural (her durumda geçerli olan) en dışta durur." },
-  p3c1: { t: "Çift sayıların toplamı", c: k`
+console.log(indirimVarMi(true, 22, false), indirimVarMi(true, 40, false), indirimVarMi(false, 40, true));`,n:"“Ama” ile birbirini geçersiz kılan kuralları && ve || ile tek ifadede birleştir; en güçlü kural (her durumda geçerli olan) en dışta durur."},p3c1:{t:"Çift sayıların toplamı",c:e`
 function ciftToplam(n) {
   let toplam = 0;
   for (let i = 2; i <= n; i += 2) {
@@ -50,8 +35,7 @@ function ciftToplam(n) {
   }
   return toplam;
 }
-console.log(ciftToplam(10));`, n: "Biriktirme kalıbı: döngüden önce toplam = 0, döngüde toplam += ..., döngüden sonra return." },
-  p3c2: { t: "Üs alma (döngüyle)", c: k`
+console.log(ciftToplam(10));`,n:"Biriktirme kalıbı: döngüden önce toplam = 0, döngüde toplam += ..., döngüden sonra return."},p3c2:{t:"Üs alma (döngüyle)",c:e`
 function us(taban, kuvvet) {
   let sonuc = 1;
   for (let i = 0; i < kuvvet; i++) {
@@ -59,8 +43,7 @@ function us(taban, kuvvet) {
   }
   return sonuc;
 }
-console.log(us(2, 10), us(5, 0));`, n: "Çarparak biriktirirken başlangıç değeri 1'dir (çarpmanın etkisiz elemanı). Döngü hiç dönmezse sonuç 1 kalır." },
-  p3c3: { t: "Tek / çift etiketleri", c: k`
+console.log(us(2, 10), us(5, 0));`,n:"Çarparak biriktirirken başlangıç değeri 1'dir (çarpmanın etkisiz elemanı). Döngü hiç dönmezse sonuç 1 kalır."},p3c3:{t:"Tek / çift etiketleri",c:e`
 function tekCift(n) {
   const sonuc = [];
   for (let i = 1; i <= n; i++) {
@@ -69,19 +52,16 @@ function tekCift(n) {
   }
   return sonuc;
 }
-console.log(tekCift(5));`, n: "Boş dizi oluştur, döngüde koşula göre push et, sonunda diziyi döndür. Birden çok koşul varsa en özel olanı önce kontrol et." },
-  p4c1: { t: "İki katı (arrow)", c: k`
+console.log(tekCift(5));`,n:"Boş dizi oluştur, döngüde koşula göre push et, sonunda diziyi döndür. Birden çok koşul varsa en özel olanı önce kontrol et."},p4c1:{t:"İki katı (arrow)",c:e`
 const ikiKati = (x) => x * 2;
-console.log(ikiKati(21));`, n: "Arrow function: (parametre) => ifade. Tek ifade varsa süslü parantez ve return yazılmaz, sonuç kendiliğinden döner." },
-  p4c2: { t: "En küçük (Math.min olmadan)", c: k`
+console.log(ikiKati(21));`,n:"Arrow function: (parametre) => ifade. Tek ifade varsa süslü parantez ve return yazılmaz, sonuç kendiliğinden döner."},p4c2:{t:"En küçük (Math.min olmadan)",c:e`
 function enKucuk(a, b, c) {
   let en = a;
   if (b < en) en = b;
   if (c < en) en = c;
   return en;
 }
-console.log(enKucuk(7, 3, 5));`, n: "İlkini aday seç, diğerlerini sırayla onunla karşılaştır; daha iyisini bulunca adayı değiştir." },
-  p4c3: { t: "Kumbara fabrikası", c: k`
+console.log(enKucuk(7, 3, 5));`,n:"İlkini aday seç, diğerlerini sırayla onunla karşılaştır; daha iyisini bulunca adayı değiştir."},p4c3:{t:"Kumbara fabrikası",c:e`
 function kumbaraOlustur() {
   let toplam = 0;
   return function (miktar) {
@@ -92,8 +72,7 @@ function kumbaraOlustur() {
 const benim = kumbaraOlustur();
 const senin = kumbaraOlustur();
 benim(10);
-console.log(benim(5), senin(1));`, n: "İç fonksiyon, dış fonksiyonun değişkenini hatırlar (closure). Her çağrı yeni ve bağımsız bir değişken oluşturur." },
-  p5c1: { t: "Dizideki en büyük sayı", c: k`
+console.log(benim(5), senin(1));`,n:"İç fonksiyon, dış fonksiyonun değişkenini hatırlar (closure). Her çağrı yeni ve bağımsız bir değişken oluşturur."},p5c1:{t:"Dizideki en büyük sayı",c:e`
 function enBuyuk(dizi) {
   let en = -Infinity;
   for (const x of dizi) {
@@ -101,8 +80,7 @@ function enBuyuk(dizi) {
   }
   return en;
 }
-console.log(enBuyuk([3, 9, 4]));`, n: "for...of diziyi eleman eleman dolaşır. Döngüden önce bir başlangıç değeri, içinde güncelleme: toplama için de aynı iskelet." },
-  p5c2: { t: "Her elemanı iki kez yaz", c: k`
+console.log(enBuyuk([3, 9, 4]));`,n:"for...of diziyi eleman eleman dolaşır. Döngüden önce bir başlangıç değeri, içinde güncelleme: toplama için de aynı iskelet."},p5c2:{t:"Her elemanı iki kez yaz",c:e`
 function ikile(dizi) {
   const sonuc = [];
   for (let i = 0; i < dizi.length; i++) {
@@ -110,8 +88,7 @@ function ikile(dizi) {
   }
   return sonuc;
 }
-console.log(ikile([1, 2, 3]));`, n: "Yeni dizi kur, indeksle dolaş, push et. Ters çevirmek için döngüyü sondan (length - 1) başa doğru çalıştırman yeter." },
-  p5c3: { t: "Ortak elemanlar", c: k`
+console.log(ikile([1, 2, 3]));`,n:"Yeni dizi kur, indeksle dolaş, push et. Ters çevirmek için döngüyü sondan (length - 1) başa doğru çalıştırman yeter."},p5c3:{t:"Ortak elemanlar",c:e`
 function ortaklar(a, b) {
   const sonuc = [];
   for (const x of a) {
@@ -119,21 +96,18 @@ function ortaklar(a, b) {
   }
   return sonuc;
 }
-console.log(ortaklar([1, 2, 2, 3], [2, 3, 4]));`, n: "includes ile 'daha önce ekledim mi?' diye sor. Yalnızca eklenmemiş olanı push edersen sıra korunur, tekrar oluşmaz." },
-  p6c1: { t: "Ürün nesnesi", c: k`
+console.log(ortaklar([1, 2, 2, 3], [2, 3, 4]));`,n:"includes ile 'daha önce ekledim mi?' diye sor. Yalnızca eklenmemiş olanı push edersen sıra korunur, tekrar oluşmaz."},p6c1:{t:"Ürün nesnesi",c:e`
 function urunOlustur(ad, fiyat) {
   return { ad, fiyat, stokta: true };
 }
-console.log(urunOlustur("kalem", 12));`, n: "{ ad, fiyat } kısa yazımı, { ad: ad, fiyat: fiyat } ile aynıdır: değişken adı anahtar olur." },
-  p6c2: { t: "Değerlerin toplamı", c: k`
+console.log(urunOlustur("kalem", 12));`,n:"{ ad, fiyat } kısa yazımı, { ad: ad, fiyat: fiyat } ile aynıdır: değişken adı anahtar olur."},p6c2:{t:"Değerlerin toplamı",c:e`
 function degerToplam(nesne) {
   let toplam = 0;
   for (const deger of Object.values(nesne)) toplam += deger;
   return toplam;
 }
 console.log(Object.keys({ a: 1, b: 2 }));
-console.log(degerToplam({ elma: 3, armut: 5 }));`, n: "Object.keys anahtarları, Object.values değerleri dizi olarak verir. Dizi olduğu için length ve döngü kullanabilirsin." },
-  p6c3: { t: "Kelime frekansı", c: k`
+console.log(degerToplam({ elma: 3, armut: 5 }));`,n:"Object.keys anahtarları, Object.values değerleri dizi olarak verir. Dizi olduğu için length ve döngü kullanabilirsin."},p6c3:{t:"Kelime frekansı",c:e`
 function kelimeFrekansi(cumle) {
   const sayac = {};
   for (const kelime of cumle.split(" ")) {
@@ -141,49 +115,41 @@ function kelimeFrekansi(cumle) {
   }
   return sayac;
 }
-console.log(kelimeFrekansi("kod yaz kod oku"));`, n: "Sayma kalıbı: sayac[x] = (sayac[x] || 0) + 1. İlk görüşte undefined || 0 → 0 olur. Bir metnin karakterleri de for...of ile dolaşılır." },
-  p7c1: { t: "KDV'li fiyatlar (map)", c: k`
+console.log(kelimeFrekansi("kod yaz kod oku"));`,n:"Sayma kalıbı: sayac[x] = (sayac[x] || 0) + 1. İlk görüşte undefined || 0 → 0 olur. Bir metnin karakterleri de for...of ile dolaşılır."},p7c1:{t:"KDV'li fiyatlar (map)",c:e`
 function kdvli(fiyatlar) {
   return fiyatlar.map((f) => f * 1.2);
 }
-console.log(kdvli([10, 50, 100]));`, n: "map her elemanı fonksiyondan geçirip aynı uzunlukta yeni bir dizi verir. Fonksiyonun döndürdüğü şey yeni elemandır." },
-  p7c2: { t: "Pahalı ürünlerin adları", c: k`
+console.log(kdvli([10, 50, 100]));`,n:"map her elemanı fonksiyondan geçirip aynı uzunlukta yeni bir dizi verir. Fonksiyonun döndürdüğü şey yeni elemandır."},p7c2:{t:"Pahalı ürünlerin adları",c:e`
 function pahalilar(urunler) {
   return urunler.filter((u) => u.fiyat > 100).map((u) => u.ad);
 }
-console.log(pahalilar([{ ad: "kalem", fiyat: 12 }, { ad: "çanta", fiyat: 450 }]));`, n: "Önce filter ile seç, sonra map ile yalnızca istediğin alanı al. İkisi zincirlenebilir." },
-  p7c3: { t: "Toplam süre (reduce)", c: k`
+console.log(pahalilar([{ ad: "kalem", fiyat: 12 }, { ad: "çanta", fiyat: 450 }]));`,n:"Önce filter ile seç, sonra map ile yalnızca istediğin alanı al. İkisi zincirlenebilir."},p7c3:{t:"Toplam süre (reduce)",c:e`
 function toplamSure(dersler) {
   return dersler.reduce((toplam, d) => toplam + d.saat * d.hafta, 0);
 }
-console.log(toplamSure([{ saat: 2, hafta: 4 }, { saat: 3, hafta: 2 }]));`, n: "reduce(fonksiyon, başlangıç): birikim her turda güncellenir. Başlangıç değerini (0) vermeyi unutma; boş dizide o döner." },
-  p8c1: { t: "Aynı kelime mi?", c: k`
+console.log(toplamSure([{ saat: 2, hafta: 4 }, { saat: 3, hafta: 2 }]));`,n:"reduce(fonksiyon, başlangıç): birikim her turda güncellenir. Başlangıç değerini (0) vermeyi unutma; boş dizide o döner."},p8c1:{t:"Aynı kelime mi?",c:e`
 function ayniMi(a, b) {
   const temizle = (s) => s.toLowerCase().replaceAll(" ", "");
   return temizle(a) === temizle(b);
 }
 console.log(ayniMi("Kod Yaz", "kodyaz"));
-console.log("abc".split("").reverse().join(""));`, n: "Karşılaştırmadan önce iki tarafı aynı biçime getir (küçük harf, boşluksuz). Metni ters çevirmek: split → reverse → join." },
-  p8c2: { t: "Sesli harf say", c: k`
+console.log("abc".split("").reverse().join(""));`,n:"Karşılaştırmadan önce iki tarafı aynı biçime getir (küçük harf, boşluksuz). Metni ters çevirmek: split → reverse → join."},p8c2:{t:"Sesli harf say",c:e`
 function sesliSay(metin) {
   return metin.toLowerCase().split("").filter((c) => "aeıioöuü".includes(c)).length;
 }
 console.log(sesliSay("Merhaba Dünya"));
-console.log("  çok   boşluk  ".trim().split(/\s+/));`, n: "Böl, süz, say. Kelimeler için trim() ve split(/\\s+/) fazla boşlukları doğru ele alır; boş metni ayrıca kontrol et." },
-  p8c3: { t: "Her kelimeyi ters çevir", c: k`
+console.log("  çok   boşluk  ".trim().split(/\s+/));`,n:"Böl, süz, say. Kelimeler için trim() ve split(/\\s+/) fazla boşlukları doğru ele alır; boş metni ayrıca kontrol et."},p8c3:{t:"Her kelimeyi ters çevir",c:e`
 function kelimeleriTersle(cumle) {
   return cumle.split(" ").map((k) => k.split("").reverse().join("")).join(" ");
 }
 console.log(kelimeleriTersle("kod yaz"));
-console.log("m" + "erhaba", "merhaba"[0].toUpperCase(), "merhaba".slice(1));`, n: "Kelimelere böl → her kelimeyi dönüştür → boşlukla birleştir. İlk harf kelime[0], gerisi kelime.slice(1)." },
-  p9c1: { t: "Karekök (negatifse hata)", c: k`
+console.log("m" + "erhaba", "merhaba"[0].toUpperCase(), "merhaba".slice(1));`,n:"Kelimelere böl → her kelimeyi dönüştür → boşlukla birleştir. İlk harf kelime[0], gerisi kelime.slice(1)."},p9c1:{t:"Karekök (negatifse hata)",c:e`
 function guvenliKarekok(x) {
   if (x < 0) throw new Error("Negatif sayının karekökü alınamaz");
   return Math.sqrt(x);
 }
 console.log(guvenliKarekok(16));
-try { guvenliKarekok(-1); } catch (e) { console.log("Yakalandı:", e.message); }`, n: "Geçersiz girdiyi fonksiyonun başında kontrol et ve throw new Error(mesaj) ile durdur. Mesaj testlerde birebir karşılaştırılır." },
-  p9c2: { t: "Güvenli sayı çevirme", c: k`
+try { guvenliKarekok(-1); } catch (e) { console.log("Yakalandı:", e.message); }`,n:"Geçersiz girdiyi fonksiyonun başında kontrol et ve throw new Error(mesaj) ile durdur. Mesaj testlerde birebir karşılaştırılır."},p9c2:{t:"Güvenli sayı çevirme",c:e`
 function sayiyaCevir(metin) {
   try {
     const n = BigInt(metin);      // geçersiz metinde hata fırlatır
@@ -192,8 +158,7 @@ function sayiyaCevir(metin) {
     return null;
   }
 }
-console.log(sayiyaCevir("42"), sayiyaCevir("kırk iki"));`, n: "Hata fırlatabilecek satırı try içine al; catch bloğunda programı çökertmeden yedek değeri döndür." },
-  p9c3: { t: "İki hatalı 'en uzun kelime'", c: k`
+console.log(sayiyaCevir("42"), sayiyaCevir("kırk iki"));`,n:"Hata fırlatabilecek satırı try içine al; catch bloğunda programı çökertmeden yedek değeri döndür."},p9c3:{t:"İki hatalı 'en uzun kelime'",c:e`
 // Hatalı sürüm: (1) i <= uzunluk ile dizi dışına çıkıyor, (2) boş dizide çöküyor.
 // function enUzun(k) { let en = k[0]; for (let i = 0; i <= k.length; i++) if (k[i].length > en.length) en = k[i]; return en; }
 function enUzun(kelimeler) {
@@ -204,29 +169,23 @@ function enUzun(kelimeler) {
   }
   return en;
 }
-console.log(enUzun(["kod", "algoritma", "js"]), JSON.stringify(enUzun([])));`, n: "Hata mesajını oku: 'Cannot read properties of undefined' çoğunlukla dizi sınırının aşıldığını gösterir. Sonra uç durumu (boş dizi) dene." },
-  p10c1: { t: "Gecikmeli selam", c: k`
+console.log(enUzun(["kod", "algoritma", "js"]), JSON.stringify(enUzun([])));`,n:"Hata mesajını oku: 'Cannot read properties of undefined' çoğunlukla dizi sınırının aşıldığını gösterir. Sonra uç durumu (boş dizi) dene."},p10c1:{t:"Gecikmeli selam",c:e`
 function gecikmeliSelam(ms) {
   return new Promise((resolve) => {
     setTimeout(() => resolve("Merhaba!"), ms);
   });
 }
-gecikmeliSelam(100).then((mesaj) => console.log(mesaj));`, n: "new Promise((resolve) => ...) içinde iş bitince resolve(değer) çağrılır. setTimeout'un ikinci argümanı bekleme süresidir." },
-  p10c2: { t: "Gelen metni büyüt", c: k`
+gecikmeliSelam(100).then((mesaj) => console.log(mesaj));`,n:"new Promise((resolve) => ...) içinde iş bitince resolve(değer) çağrılır. setTimeout'un ikinci argümanı bekleme süresidir."},p10c2:{t:"Gelen metni büyüt",c:e`
 async function buyukHarf(metinPromise) {
   const metin = await metinPromise;
   return metin.toUpperCase();
 }
-buyukHarf(Promise.resolve("quagen")).then(console.log);`, n: "await, Promise'in değerini bekleyip verir. async fonksiyonun return ettiği değer kendiliğinden Promise'e sarılır." },
-  p10c3: { t: "En büyüğünü paralel bul", c: k`
+buyukHarf(Promise.resolve("quagen")).then(console.log);`,n:"await, Promise'in değerini bekleyip verir. async fonksiyonun return ettiği değer kendiliğinden Promise'e sarılır."},p10c3:{t:"En büyüğünü paralel bul",c:e`
 async function enBuyuk(promiseler) {
   const degerler = await Promise.all(promiseler);
   return Math.max(...degerler);
 }
-enBuyuk([Promise.resolve(3), Promise.resolve(9), Promise.resolve(4)]).then(console.log);`, n: "Promise.all hepsini aynı anda bekler ve sonuçları aynı sırada bir dizi olarak verir. Sonrası normal dizi işlemidir." },
-
-  /* ---------- Ders 31–40: Algoritmalar ---------- */
-  p31c1: { t: "Tek geçişte en büyük iki sayı", c: k`
+enBuyuk([Promise.resolve(3), Promise.resolve(9), Promise.resolve(4)]).then(console.log);`,n:"Promise.all hepsini aynı anda bekler ve sonuçları aynı sırada bir dizi olarak verir. Sonrası normal dizi işlemidir."},p31c1:{t:"Tek geçişte en büyük iki sayı",c:e`
 function enBuyukIki(dizi) {
   let bir = -Infinity, iki = -Infinity;
   for (const x of dizi) {
@@ -235,8 +194,7 @@ function enBuyukIki(dizi) {
   }
   return [bir, iki];
 }
-console.log(enBuyukIki([4, 9, 2, 7]));`, n: "Sıralamak (O(n log n)) yerine diziyi bir kez dolaşıp gereken değerleri değişkenlerde tut: O(n)." },
-  p31c2: { t: "İki dizinin ortak elemanı var mı?", c: k`
+console.log(enBuyukIki([4, 9, 2, 7]));`,n:"Sıralamak (O(n log n)) yerine diziyi bir kez dolaşıp gereken değerleri değişkenlerde tut: O(n)."},p31c2:{t:"İki dizinin ortak elemanı var mı?",c:e`
 function ortakVarMi(a, b) {
   const gorulen = new Set(a);
   for (const x of b) {
@@ -244,8 +202,7 @@ function ortakVarMi(a, b) {
   }
   return false;
 }
-console.log(ortakVarMi([1, 2, 3], [9, 3]), ortakVarMi([1], [2]));`, n: "Set.has ortalama O(1)'dir. 'Daha önce gördüm mü?' sorusunu iç içe döngü yerine Set'e sor." },
-  p31c3: { t: "Farkı hedef olan çift", c: k`
+console.log(ortakVarMi([1, 2, 3], [9, 3]), ortakVarMi([1], [2]));`,n:"Set.has ortalama O(1)'dir. 'Daha önce gördüm mü?' sorusunu iç içe döngü yerine Set'e sor."},p31c3:{t:"Farkı hedef olan çift",c:e`
 function farkCifti(dizi, hedef) {
   const konum = new Map();              // değer → indeks
   for (let j = 0; j < dizi.length; j++) {
@@ -255,8 +212,7 @@ function farkCifti(dizi, hedef) {
   }
   return null;
 }
-console.log(farkCifti([1, 8, 5, 3], 2));`, n: "Her elemanda 'bana lazım olan eş' değerini hesapla ve Map'te ara; bulamazsan kendini Map'e ekle. Tek geçiş, O(n)." },
-  p32c1: { t: "Aynı rakamlardan mı oluşuyor?", c: k`
+console.log(farkCifti([1, 8, 5, 3], 2));`,n:"Her elemanda 'bana lazım olan eş' değerini hesapla ve Map'te ara; bulamazsan kendini Map'e ekle. Tek geçiş, O(n)."},p32c1:{t:"Aynı rakamlardan mı oluşuyor?",c:e`
 function ayniRakamlar(a, b) {
   const say = (n) => {
     const s = {};
@@ -266,8 +222,7 @@ function ayniRakamlar(a, b) {
   const x = say(a), y = say(b);
   return Object.keys(x).length === Object.keys(y).length && Object.keys(x).every((r) => x[r] === y[r]);
 }
-console.log(ayniRakamlar(1232, 2213), ayniRakamlar(112, 122));`, n: "İki şeyin 'aynı parçalardan' oluştuğunu anlamak için her birinin frekans tablosunu çıkar ve tabloları karşılaştır." },
-  p32c2: { t: "İlk tekrar eden karakter", c: k`
+console.log(ayniRakamlar(1232, 2213), ayniRakamlar(112, 122));`,n:"İki şeyin 'aynı parçalardan' oluştuğunu anlamak için her birinin frekans tablosunu çıkar ve tabloları karşılaştır."},p32c2:{t:"İlk tekrar eden karakter",c:e`
 function ilkTekrarEden(metin) {
   const gorulen = new Set();
   for (let i = 0; i < metin.length; i++) {
@@ -276,8 +231,7 @@ function ilkTekrarEden(metin) {
   }
   return -1;
 }
-console.log(ilkTekrarEden("kodlama"), ilkTekrarEden("abc"));`, n: "Görevde iki geçiş gerekir: önce tüm karakterleri say, sonra baştan dolaşıp sayısı 1 olan ilk karakteri bul." },
-  p32c3: { t: "Uzunluğa göre grupla", c: k`
+console.log(ilkTekrarEden("kodlama"), ilkTekrarEden("abc"));`,n:"Görevde iki geçiş gerekir: önce tüm karakterleri say, sonra baştan dolaşıp sayısı 1 olan ilk karakteri bul."},p32c3:{t:"Uzunluğa göre grupla",c:e`
 function uzunlugaGoreGrupla(kelimeler) {
   const gruplar = new Map();
   for (const k of kelimeler) {
@@ -287,8 +241,7 @@ function uzunlugaGoreGrupla(kelimeler) {
   }
   return [...gruplar.values()];
 }
-console.log(uzunlugaGoreGrupla(["kod", "yaz", "test", "oku", "java"]));`, n: "Gruplama kalıbı: her eleman için bir anahtar üret, Map'te o anahtarın listesine ekle. Anagramlar için anahtar: harflerin sıralanmış hâli." },
-  p33c1: { t: "Sıralı dizide farkı hedef olan çift", c: k`
+console.log(uzunlugaGoreGrupla(["kod", "yaz", "test", "oku", "java"]));`,n:"Gruplama kalıbı: her eleman için bir anahtar üret, Map'te o anahtarın listesine ekle. Anagramlar için anahtar: harflerin sıralanmış hâli."},p33c1:{t:"Sıralı dizide farkı hedef olan çift",c:e`
 function farkIkili(dizi, hedef) {
   let i = 0, j = 1;
   while (j < dizi.length) {
@@ -300,8 +253,7 @@ function farkIkili(dizi, hedef) {
   }
   return null;
 }
-console.log(farkIkili([1, 3, 6, 10, 15], 4));`, n: "Dizi sıralıysa iki işaretçi yeter: sonuç küçükse birini, büyükse diğerini oynat. Toplam için işaretçiler iki uçtan başlar." },
-  p33c2: { t: "Sıralı dizilerin ortak elemanları", c: k`
+console.log(farkIkili([1, 3, 6, 10, 15], 4));`,n:"Dizi sıralıysa iki işaretçi yeter: sonuç küçükse birini, büyükse diğerini oynat. Toplam için işaretçiler iki uçtan başlar."},p33c2:{t:"Sıralı dizilerin ortak elemanları",c:e`
 function kesisim(a, b) {
   const sonuc = [];
   let i = 0, j = 0;
@@ -312,8 +264,7 @@ function kesisim(a, b) {
   }
   return sonuc;
 }
-console.log(kesisim([1, 3, 5, 7], [3, 4, 5, 8]));`, n: "Her dizinin başında bir işaretçi tut; küçük olanı ilerlet. Birleştirmede küçük olanı sonuca ekleyip ilerletir, sonunda kalanları eklersin." },
-  p33c3: { t: "Sıralı dizide en yakın çift toplamı", c: k`
+console.log(kesisim([1, 3, 5, 7], [3, 4, 5, 8]));`,n:"Her dizinin başında bir işaretçi tut; küçük olanı ilerlet. Birleştirmede küçük olanı sonuca ekleyip ilerletir, sonunda kalanları eklersin."},p33c3:{t:"Sıralı dizide en yakın çift toplamı",c:e`
 function enYakinToplam(dizi, hedef) {
   let i = 0, j = dizi.length - 1, en = Infinity;
   while (i < j) {
@@ -324,8 +275,7 @@ function enYakinToplam(dizi, hedef) {
   }
   return en;
 }
-console.log(enYakinToplam([1, 4, 7, 12], 10));`, n: "İki uçtan başla, her adımda en iyi sonucu güncelle ve 'umut vadetmeyen' ucu içeri kaydır. Görevde kısa duvar olan ucu kaydırırsın." },
-  p34c1: { t: "k'lı pencerelerin en küçük toplamı", c: k`
+console.log(enYakinToplam([1, 4, 7, 12], 10));`,n:"İki uçtan başla, her adımda en iyi sonucu güncelle ve 'umut vadetmeyen' ucu içeri kaydır. Görevde kısa duvar olan ucu kaydırırsın."},p34c1:{t:"k'lı pencerelerin en küçük toplamı",c:e`
 function minPencere(dizi, k) {
   if (k > dizi.length) return null;
   let toplam = 0;
@@ -337,8 +287,7 @@ function minPencere(dizi, k) {
   }
   return en;
 }
-console.log(minPencere([4, 2, 1, 7, 8, 1], 3));`, n: "Pencereyi baştan toplamak yerine kaydır: yeni giren elemanı ekle, pencereden çıkanı çıkar. Her adım O(1)." },
-  p34c2: { t: "En fazla 2 farklı karakterli en uzun parça", c: k`
+console.log(minPencere([4, 2, 1, 7, 8, 1], 3));`,n:"Pencereyi baştan toplamak yerine kaydır: yeni giren elemanı ekle, pencereden çıkanı çıkar. Her adım O(1)."},p34c2:{t:"En fazla 2 farklı karakterli en uzun parça",c:e`
 function enUzunIkiFarkli(metin) {
   const sayac = new Map();
   let sol = 0, en = 0;
@@ -353,8 +302,7 @@ function enUzunIkiFarkli(metin) {
   }
   return en;
 }
-console.log(enUzunIkiFarkli("aabcbbb"));`, n: "Değişken boyutlu pencere: sağı genişlet, kural bozulunca solu daralt, her adımda uzunluğu ölç." },
-  p34c3: { t: "Toplamı en fazla hedef olan en uzun parça", c: k`
+console.log(enUzunIkiFarkli("aabcbbb"));`,n:"Değişken boyutlu pencere: sağı genişlet, kural bozulunca solu daralt, her adımda uzunluğu ölç."},p34c3:{t:"Toplamı en fazla hedef olan en uzun parça",c:e`
 function enUzunAltDizi(hedef, dizi) {
   let sol = 0, toplam = 0, en = 0;
   for (let sag = 0; sag < dizi.length; sag++) {
@@ -364,8 +312,7 @@ function enUzunAltDizi(hedef, dizi) {
   }
   return en;
 }
-console.log(enUzunAltDizi(7, [2, 1, 5, 1, 3]));`, n: "Aynı iskelet 'en kısa' için de çalışır: koşul sağlandığı sürece soldan daralt ve her daraltmada en kısa uzunluğu güncelle." },
-  p35c1: { t: "HTML etiketleri dengeli mi?", c: k`
+console.log(enUzunAltDizi(7, [2, 1, 5, 1, 3]));`,n:"Aynı iskelet 'en kısa' için de çalışır: koşul sağlandığı sürece soldan daralt ve her daraltmada en kısa uzunluğu güncelle."},p35c1:{t:"HTML etiketleri dengeli mi?",c:e`
 function etiketlerDengeli(etiketler) {
   const yigin = [];
   for (const e of etiketler) {
@@ -374,8 +321,7 @@ function etiketlerDengeli(etiketler) {
   }
   return yigin.length === 0;
 }
-console.log(etiketlerDengeli(["div", "p", "/p", "/div"]), etiketlerDengeli(["div", "p", "/div"]));`, n: "Açılanı yığına it; kapanış gelince tepedekini çıkar ve eşleşiyor mu bak. Sonunda yığın boş olmalı." },
-  p35c2: { t: "Maks yığın", c: k`
+console.log(etiketlerDengeli(["div", "p", "/p", "/div"]), etiketlerDengeli(["div", "p", "/div"]));`,n:"Açılanı yığına it; kapanış gelince tepedekini çıkar ve eşleşiyor mu bak. Sonunda yığın boş olmalı."},p35c2:{t:"Maks yığın",c:e`
 class MaksYigin {
   constructor() { this.veri = []; this.maksler = []; }
   ekle(x) {
@@ -388,8 +334,7 @@ class MaksYigin {
 }
 const y = new MaksYigin();
 y.ekle(3); y.ekle(8); y.ekle(5);
-console.log(y.maks()); y.cikar(); y.cikar(); console.log(y.maks());`, n: "İkinci bir yığında her seviyenin 'o ana kadarki en iyi' değerini tut: eleman çıkınca eski değer kendiliğinden geri gelir." },
-  p35c3: { t: "Kaç gün sonra daha sıcak?", c: k`
+console.log(y.maks()); y.cikar(); y.cikar(); console.log(y.maks());`,n:"İkinci bir yığında her seviyenin 'o ana kadarki en iyi' değerini tut: eleman çıkınca eski değer kendiliğinden geri gelir."},p35c3:{t:"Kaç gün sonra daha sıcak?",c:e`
 function dahaSicakGun(sicakliklar) {
   const sonuc = new Array(sicakliklar.length).fill(0);
   const yigin = [];                               // cevabını bekleyen günlerin indeksleri
@@ -402,23 +347,20 @@ function dahaSicakGun(sicakliklar) {
   }
   return sonuc;
 }
-console.log(dahaSicakGun([20, 22, 19, 25]));`, n: "Monoton yığın: cevabını bekleyenleri yığında tut; daha büyük bir eleman gelince bekleyenleri çöz. Her eleman bir kez girer, bir kez çıkar: O(n)." },
-  p36c1: { t: "Döngüsüz en büyük", c: k`
+console.log(dahaSicakGun([20, 22, 19, 25]));`,n:"Monoton yığın: cevabını bekleyenleri yığında tut; daha büyük bir eleman gelince bekleyenleri çöz. Her eleman bir kez girer, bir kez çıkar: O(n)."},p36c1:{t:"Döngüsüz en büyük",c:e`
 function enBuyuk(dizi) {
   if (dizi.length === 1) return dizi[0];                 // temel durum
   const kalaninEnBuyugu = enBuyuk(dizi.slice(1));        // daha küçük problem
   return dizi[0] > kalaninEnBuyugu ? dizi[0] : kalaninEnBuyugu;
 }
-console.log(enBuyuk([3, 9, 4]));`, n: "Özyineleme: (1) temel durum, (2) problemi küçült (ilk eleman + kalanlar), (3) sonuçları birleştir. Toplamda temel durum boş dizidir." },
-  p36c2: { t: "Merdiven çıkma yolları (memo)", c: k`
+console.log(enBuyuk([3, 9, 4]));`,n:"Özyineleme: (1) temel durum, (2) problemi küçült (ilk eleman + kalanlar), (3) sonuçları birleştir. Toplamda temel durum boş dizidir."},p36c2:{t:"Merdiven çıkma yolları (memo)",c:e`
 function merdiven(n, hafiza = {}) {
   if (n <= 1) return 1;
   if (hafiza[n] !== undefined) return hafiza[n];        // daha önce hesaplandıysa hazır
   hafiza[n] = merdiven(n - 1, hafiza) + merdiven(n - 2, hafiza);
   return hafiza[n];
 }
-console.log(merdiven(40));`, n: "Aynı alt problem tekrar tekrar çözülüyorsa sonucu bir nesnede sakla; fonksiyonun başında 'var mı?' diye bak." },
-  p36c3: { t: "İç içe dizideki sayıların toplamı", c: k`
+console.log(merdiven(40));`,n:"Aynı alt problem tekrar tekrar çözülüyorsa sonucu bir nesnede sakla; fonksiyonun başında 'var mı?' diye bak."},p36c3:{t:"İç içe dizideki sayıların toplamı",c:e`
 function derinToplam(dizi) {
   let toplam = 0;
   for (const x of dizi) {
@@ -427,8 +369,7 @@ function derinToplam(dizi) {
   }
   return toplam;
 }
-console.log(derinToplam([1, [2, [3, [4]]], 5]));`, n: "İç içe yapılarda her eleman için sor: dizi mi? Öyleyse aynı fonksiyonu onun için çağır, değilse doğrudan kullan." },
-  p37c1: { t: "Sıralı dizide var mı?", c: k`
+console.log(derinToplam([1, [2, [3, [4]]], 5]));`,n:"İç içe yapılarda her eleman için sor: dizi mi? Öyleyse aynı fonksiyonu onun için çağır, değilse doğrudan kullan."},p37c1:{t:"Sıralı dizide var mı?",c:e`
 function varMi(dizi, hedef) {
   let sol = 0, sag = dizi.length - 1;
   while (sol <= sag) {
@@ -439,8 +380,7 @@ function varMi(dizi, hedef) {
   }
   return false;
 }
-console.log(varMi([1, 4, 7, 9, 12], 9), varMi([1, 4, 7], 5));`, n: "Her adımda ortaya bak ve aralığın yarısını at. sol <= sag koşulu ve orta ± 1 güncellemeleri sonsuz döngüyü önler." },
-  p37c2: { t: "Son konum", c: k`
+console.log(varMi([1, 4, 7, 9, 12], 9), varMi([1, 4, 7], 5));`,n:"Her adımda ortaya bak ve aralığın yarısını at. sol <= sag koşulu ve orta ± 1 güncellemeleri sonsuz döngüyü önler."},p37c2:{t:"Son konum",c:e`
 function sonKonum(dizi, hedef) {
   let sol = 0, sag = dizi.length - 1, cevap = -1;
   while (sol <= sag) {
@@ -451,8 +391,7 @@ function sonKonum(dizi, hedef) {
   }
   return cevap;
 }
-console.log(sonKonum([1, 2, 2, 2, 5], 2));`, n: "Bulunca durma: adayı kaydet ve aramaya istediğin yönde devam et. İlk konum için sola (sag = orta - 1) devam edersin." },
-  p37c3: { t: "Bölme işareti olmadan tam bölüm", c: k`
+console.log(sonKonum([1, 2, 2, 2, 5], 2));`,n:"Bulunca durma: adayı kaydet ve aramaya istediğin yönde devam et. İlk konum için sola (sag = orta - 1) devam edersin."},p37c3:{t:"Bölme işareti olmadan tam bölüm",c:e`
 function tamBolum(a, b) {
   let sol = 0, sag = a, cevap = 0;
   while (sol <= sag) {
@@ -462,8 +401,7 @@ function tamBolum(a, b) {
   }
   return cevap;
 }
-console.log(tamBolum(47, 5));`, n: "Cevap aralığında ikili arama: 'x uygun mu?' sorusu bir noktaya kadar evet, sonra hayırsa en büyük evet'i ara. Karekök için koşul orta * orta <= n." },
-  p38c1: { t: "Seçmeli sıralama (azalan)", c: k`
+console.log(tamBolum(47, 5));`,n:"Cevap aralığında ikili arama: 'x uygun mu?' sorusu bir noktaya kadar evet, sonra hayırsa en büyük evet'i ara. Karekök için koşul orta * orta <= n."},p38c1:{t:"Seçmeli sıralama (azalan)",c:e`
 function azalanSirala(dizi) {
   const d = [...dizi];                             // orijinali değiştirme
   for (let i = 0; i < d.length; i++) {
@@ -473,15 +411,13 @@ function azalanSirala(dizi) {
   }
   return d;
 }
-console.log(azalanSirala([3, 9, 1, 7]));`, n: "Bu O(n²)'dir ve 20.000 elemanda yavaş kalır. Görev için birleştirmeli sıralama gerekir: ikiye böl, yarıları sırala, sıralı yarıları birleştir (Ders 33)." },
-  p38c2: { t: "En uzun k kelime", c: k`
+console.log(azalanSirala([3, 9, 1, 7]));`,n:"Bu O(n²)'dir ve 20.000 elemanda yavaş kalır. Görev için birleştirmeli sıralama gerekir: ikiye böl, yarıları sırala, sıralı yarıları birleştir (Ders 33)."},p38c2:{t:"En uzun k kelime",c:e`
 function enUzunK(kelimeler, k) {
   return [...kelimeler]
     .sort((a, b) => b.length - a.length || a.localeCompare(b))   // uzunluk azalan; eşitse alfabetik
     .slice(0, k);
 }
-console.log(enUzunK(["kod", "algoritma", "veri", "test"], 2));`, n: "Çok ölçütlü sıralama: birinci ölçüt 0 (eşit) verirse || ikinci ölçüte düşer. Görevde önce frekansları say, sonra bu kalıpla sırala." },
-  p38c3: { t: "Çakışan toplantı var mı?", c: k`
+console.log(enUzunK(["kod", "algoritma", "veri", "test"], 2));`,n:"Çok ölçütlü sıralama: birinci ölçüt 0 (eşit) verirse || ikinci ölçüte düşer. Görevde önce frekansları say, sonra bu kalıpla sırala."},p38c3:{t:"Çakışan toplantı var mı?",c:e`
 function cakismaVarMi(toplantilar) {
   const s = [...toplantilar].sort((a, b) => a[0] - b[0]);     // başlangıca göre sırala
   for (let i = 1; i < s.length; i++) {
@@ -489,8 +425,7 @@ function cakismaVarMi(toplantilar) {
   }
   return false;
 }
-console.log(cakismaVarMi([[9, 10], [13, 15], [9.5, 11]]));`, n: "Aralık problemlerinde önce başlangıca göre sırala; sonra her aralığı yalnızca bir öncekiyle karşılaştırmak yeter." },
-  p39c1: { t: "Listenin uzunluğu ve son düğümü", c: k`
+console.log(cakismaVarMi([[9, 10], [13, 15], [9.5, 11]]));`,n:"Aralık problemlerinde önce başlangıca göre sırala; sonra her aralığı yalnızca bir öncekiyle karşılaştırmak yeter."},p39c1:{t:"Listenin uzunluğu ve son düğümü",c:e`
 function sonDugum(bas) {
   let dugum = bas, uzunluk = 0, son = null;
   while (dugum !== null) {
@@ -501,8 +436,7 @@ function sonDugum(bas) {
   return { uzunluk, son: son && son.deger };
 }
 const liste = { deger: 1, sonraki: { deger: 2, sonraki: { deger: 3, sonraki: null } } };
-console.log(sonDugum(liste));`, n: "Bağlı listede dolaşma: dugum = dugum.sonraki. Ters çevirirken okun yönünü değiştirmeden önce 'sonraki'yi bir değişkende sakla." },
-  p39c2: { t: "Sondan ikinci düğüm (iki işaretçi)", c: k`
+console.log(sonDugum(liste));`,n:"Bağlı listede dolaşma: dugum = dugum.sonraki. Ters çevirirken okun yönünü değiştirmeden önce 'sonraki'yi bir değişkende sakla."},p39c2:{t:"Sondan ikinci düğüm (iki işaretçi)",c:e`
 function sondanK(bas, k) {
   let hizli = bas, yavas = bas;
   for (let i = 0; i < k; i++) hizli = hizli.sonraki;   // hızlı, k adım önde başlar
@@ -513,8 +447,7 @@ function sondanK(bas, k) {
   return yavas.deger;
 }
 const liste = { deger: 1, sonraki: { deger: 2, sonraki: { deger: 3, sonraki: { deger: 4, sonraki: null } } } };
-console.log(sondanK(liste, 2));`, n: "İki işaretçi farklı hızda ya da aralıkla ilerler. Orta için: hızlı iki adım, yavaş bir adım atar; hızlı sona varınca yavaş ortadadır." },
-  p39c3: { t: "Listede tekrar eden değer var mı?", c: k`
+console.log(sondanK(liste, 2));`,n:"İki işaretçi farklı hızda ya da aralıkla ilerler. Orta için: hızlı iki adım, yavaş bir adım atar; hızlı sona varınca yavaş ortadadır."},p39c3:{t:"Listede tekrar eden değer var mı?",c:e`
 function tekrarVarMi(bas) {
   const gorulen = new Set();
   for (let d = bas; d !== null; d = d.sonraki) {
@@ -524,15 +457,13 @@ function tekrarVarMi(bas) {
   return false;
 }
 const liste = { deger: 1, sonraki: { deger: 2, sonraki: { deger: 1, sonraki: null } } };
-console.log(tekrarVarMi(liste));`, n: "Döngü için değerleri değil düğümlerin kendisini Set'e koy. Belleksiz çözüm: hızlı ve yavaş işaretçi; döngü varsa bir gün karşılaşırlar." },
-  p40c1: { t: "Ağaçtaki düğüm sayısı", c: k`
+console.log(tekrarVarMi(liste));`,n:"Döngü için değerleri değil düğümlerin kendisini Set'e koy. Belleksiz çözüm: hızlı ve yavaş işaretçi; döngü varsa bir gün karşılaşırlar."},p40c1:{t:"Ağaçtaki düğüm sayısı",c:e`
 function dugumSayisi(kok) {
   if (kok === null) return 0;                               // temel durum: boş ağaç
   return 1 + dugumSayisi(kok.sol) + dugumSayisi(kok.sag);   // kendim + sol + sağ
 }
 const agac = { deger: 1, sol: { deger: 2, sol: null, sag: null }, sag: { deger: 3, sol: { deger: 4, sol: null, sag: null }, sag: null } };
-console.log(dugumSayisi(agac));`, n: "Ağaç özyinelemesi: boş ağaç için cevap, sonra sol ve sağ alt ağacın cevaplarını birleştir. Derinlikte birleştirme: 1 + max(sol, sağ)." },
-  p40c2: { t: "Her seviyedeki düğüm sayısı", c: k`
+console.log(dugumSayisi(agac));`,n:"Ağaç özyinelemesi: boş ağaç için cevap, sonra sol ve sağ alt ağacın cevaplarını birleştir. Derinlikte birleştirme: 1 + max(sol, sağ)."},p40c2:{t:"Her seviyedeki düğüm sayısı",c:e`
 function seviyeSayilari(kok) {
   if (!kok) return [];
   const sonuc = [];
@@ -549,8 +480,7 @@ function seviyeSayilari(kok) {
   return sonuc;
 }
 const agac = { deger: 1, sol: { deger: 2, sol: null, sag: null }, sag: { deger: 3, sol: { deger: 4, sol: null, sag: null }, sag: null } };
-console.log(seviyeSayilari(agac));`, n: "Genişlik öncelikli gezinti: bir seviyenin düğümlerini işle, çocuklarını bir sonraki seviye olarak topla." },
-  p40c3: { t: "Ulaşılabilir mi?", c: k`
+console.log(seviyeSayilari(agac));`,n:"Genişlik öncelikli gezinti: bir seviyenin düğümlerini işle, çocuklarını bir sonraki seviye olarak topla."},p40c3:{t:"Ulaşılabilir mi?",c:e`
 function ulasilirMi(graf, bas, son) {
   const gorulen = new Set([bas]);
   const kuyruk = [bas];
@@ -563,10 +493,7 @@ function ulasilirMi(graf, bas, son) {
   }
   return false;
 }
-console.log(ulasilirMi({ a: ["b"], b: ["c", "a"], c: [], d: ["a"] }, "a", "c"), ulasilirMi({ a: ["b"], b: [] }, "b", "a"));`, n: "BFS: kuyruk + görülenler kümesi (döngüde takılmamak için). En kısa yol için kuyruğa düğümle birlikte uzaklığını da koy." },
-
-  /* ---------- Ders 41–50: Backend ---------- */
-  p41c1: { t: "Dosya adı kalıbı", c: k`
+console.log(ulasilirMi({ a: ["b"], b: ["c", "a"], c: [], d: ["a"] }, "a", "c"), ulasilirMi({ a: ["b"], b: [] }, "b", "a"));`,n:"BFS: kuyruk + görülenler kümesi (döngüde takılmamak için). En kısa yol için kuyruğa düğümle birlikte uzaklığını da koy."},p41c1:{t:"Dosya adı kalıbı",c:e`
 // "rapor-:yil.pdf" kalıbı "rapor-2026.pdf" ile eşleşir ve { yil: "2026" } verir.
 function adEslestir(kalip, ad) {
   const k = kalip.split("-"), a = ad.split("-");
@@ -578,8 +505,7 @@ function adEslestir(kalip, ad) {
   }
   return params;
 }
-console.log(adEslestir("rapor-:yil-:ay", "rapor-2026-11"), adEslestir("rapor-:yil", "fatura-2026"));`, n: "Kalıbı ve girdiyi aynı ayraçtan böl, parçaları sırayla karşılaştır: ':' ile başlayan parça değişkendir, diğerleri birebir tutmalı." },
-  p41c2: { t: "Komut yönlendirici", c: k`
+console.log(adEslestir("rapor-:yil-:ay", "rapor-2026-11"), adEslestir("rapor-:yil", "fatura-2026"));`,n:"Kalıbı ve girdiyi aynı ayraçtan böl, parçaları sırayla karşılaştır: ':' ile başlayan parça değişkendir, diğerleri birebir tutmalı."},p41c2:{t:"Komut yönlendirici",c:e`
 function komutYonlendirici(komutlar) {
   return function (girdi) {
     const [ad, ...args] = girdi.split(" ");
@@ -590,8 +516,7 @@ function komutYonlendirici(komutlar) {
   };
 }
 const calistir = komutYonlendirici([{ ad: "topla", argSayisi: 2, isle: ([a, b]) => ({ durum: "tamam", sonuc: Number(a) + Number(b) }) }]);
-console.log(calistir("topla 2 3"), calistir("sil"), calistir("topla 2"));`, n: "Yönlendirici, tabloyu hatırlayan bir fonksiyon döndürür. Önce en genel hatayı (hiç eşleşme yok), sonra daha özel hatayı kontrol et." },
-  p41c3: { t: "Çerez (cookie) başlığını ayrıştır", c: k`
+console.log(calistir("topla 2 3"), calistir("sil"), calistir("topla 2"));`,n:"Yönlendirici, tabloyu hatırlayan bir fonksiyon döndürür. Önce en genel hatayı (hiç eşleşme yok), sonra daha özel hatayı kontrol et."},p41c3:{t:"Çerez (cookie) başlığını ayrıştır",c:e`
 function cerezAyristir(baslik) {
   const sonuc = {};
   if (!baslik) return sonuc;
@@ -601,8 +526,7 @@ function cerezAyristir(baslik) {
   }
   return sonuc;
 }
-console.log(cerezAyristir("tema=koyu; ad=Ay%C5%9Fe"), cerezAyristir(""));`, n: "Önce büyük ayraçtan, sonra küçük ayraçtan böl; değerleri decodeURIComponent ile çöz. Sorgu dizesinde ayraçlar ?, & ve = olur." },
-  p42c1: { t: "Kurallarla ürün doğrulama", c: k`
+console.log(cerezAyristir("tema=koyu; ad=Ay%C5%9Fe"), cerezAyristir(""));`,n:"Önce büyük ayraçtan, sonra küçük ayraçtan böl; değerleri decodeURIComponent ile çöz. Sorgu dizesinde ayraçlar ?, & ve = olur."},p42c1:{t:"Kurallarla ürün doğrulama",c:e`
 function urunDogrula(urun, kurallar) {
   const hatalar = [];
   for (const [alan, kural] of Object.entries(kurallar)) {
@@ -612,8 +536,7 @@ function urunDogrula(urun, kurallar) {
   }
   return hatalar;
 }
-console.log(urunDogrula({ fiyat: -5 }, { ad: { zorunlu: true }, fiyat: { enAz: 0 } }));`, n: "Şemayı dolaş, her alan için kuralları sırayla dene, ilk hatada o alanı bırak (continue). Hataları fırlatma, dizide topla." },
-  p42c2: { t: "Fonksiyon borusu (pipe)", c: k`
+console.log(urunDogrula({ fiyat: -5 }, { ad: { zorunlu: true }, fiyat: { enAz: 0 } }));`,n:"Şemayı dolaş, her alan için kuralları sırayla dene, ilk hatada o alanı bırak (continue). Hataları fırlatma, dizide topla."},p42c2:{t:"Fonksiyon borusu (pipe)",c:e`
 function boru(...adimlar) {
   return function (deger) {
     let sonuc = deger;
@@ -622,8 +545,7 @@ function boru(...adimlar) {
   };
 }
 const temizle = boru((s) => s.trim(), (s) => s.toLowerCase(), (s) => s.replaceAll(" ", "-"));
-console.log(temizle("  Merhaba Dünya "));`, n: "Ara katman zincirinde her katman, 'sonraki'yi çağırıp çağırmamaya kendisi karar verir: sonraki = () => katmanlar[i + 1](istek, ...) biçiminde iç içe kur." },
-  p42c3: { t: "Bakım modu katmanı", c: k`
+console.log(temizle("  Merhaba Dünya "));`,n:"Ara katman zincirinde her katman, 'sonraki'yi çağırıp çağırmamaya kendisi karar verir: sonraki = () => katmanlar[i + 1](istek, ...) biçiminde iç içe kur."},p42c3:{t:"Bakım modu katmanı",c:e`
 function bakimModu(acik) {
   return function (istek, sonraki) {
     if (acik && istek.yol !== "/saglik") return { status: 503, body: { hata: "Bakımdayız" } };
@@ -631,22 +553,19 @@ function bakimModu(acik) {
   };
 }
 const katman = bakimModu(true);
-console.log(katman({ yol: "/kurslar" }, () => ({ status: 200 })), katman({ yol: "/saglik" }, () => ({ status: 200 })));`, n: "Ayar alan fonksiyon, asıl katmanı döndürür. Katman ya erken bir yanıt döndürür ya da sonraki() ile zinciri sürdürür." },
-  p43c1: { t: "Baytları onaltılık metne çevir", c: k`
+console.log(katman({ yol: "/kurslar" }, () => ({ status: 200 })), katman({ yol: "/saglik" }, () => ({ status: 200 })));`,n:"Ayar alan fonksiyon, asıl katmanı döndürür. Katman ya erken bir yanıt döndürür ya da sonraki() ile zinciri sürdürür."},p43c1:{t:"Baytları onaltılık metne çevir",c:e`
 function hex(baytlar) {
   return [...baytlar].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 console.log(hex(new Uint8Array([0, 15, 255])));
-crypto.subtle.digest("SHA-1", new TextEncoder().encode("abc")).then((ozet) => console.log(hex(new Uint8Array(ozet))));`, n: "digest bir ArrayBuffer döndürür: new Uint8Array(...) ile baytlara çevir. Her bayt iki haneli olmalı: padStart(2, \"0\")." },
-  p43c2: { t: "HMAC ile mesaj imzalama", c: k`
+crypto.subtle.digest("SHA-1", new TextEncoder().encode("abc")).then((ozet) => console.log(hex(new Uint8Array(ozet))));`,n:'digest bir ArrayBuffer döndürür: new Uint8Array(...) ile baytlara çevir. Her bayt iki haneli olmalı: padStart(2, "0").'},p43c2:{t:"HMAC ile mesaj imzalama",c:e`
 async function imzala(mesaj, gizli) {
   const enc = new TextEncoder();
   const anahtar = await crypto.subtle.importKey("raw", enc.encode(gizli), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const imza = await crypto.subtle.sign("HMAC", anahtar, enc.encode(mesaj));
   return [...new Uint8Array(imza)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-imzala("merhaba", "gizli-anahtar").then((i) => console.log(i.slice(0, 16) + "…"));`, n: "Web Crypto iki adımdır: importKey ile anahtarı içe al, sonra işlemi yap. PBKDF2'de importKey(..., \"PBKDF2\", false, [\"deriveBits\"]) ve deriveBits kullanılır." },
-  p43c3: { t: "Süreli bağlantı (imzalı)", c: k`
+imzala("merhaba", "gizli-anahtar").then((i) => console.log(i.slice(0, 16) + "…"));`,n:`Web Crypto iki adımdır: importKey ile anahtarı içe al, sonra işlemi yap. PBKDF2'de importKey(..., "PBKDF2", false, ["deriveBits"]) ve deriveBits kullanılır.`},p43c3:{t:"Süreli bağlantı (imzalı)",c:e`
 const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 async function imza(metin, gizli) {
   const enc = new TextEncoder();
@@ -658,75 +577,62 @@ async function baglantiGecerli(baglanti, gizli) {
   const [dosya, gelen] = baglanti.split("?imza=");
   return gelen === (await imza(dosya, gizli));            // imzayı yeniden hesapla ve karşılaştır
 }
-baglantiUret("/rapor.pdf", "s3cr3t").then(async (b) => console.log(await baglantiGecerli(b, "s3cr3t"), await baglantiGecerli(b.replace("rapor", "maas"), "s3cr3t")));`, n: "İmzalı veri = veri + imza. Doğrularken gelen imzaya güvenme: veriden imzayı yeniden üret ve gelenle karşılaştır." },
-  p44c1: { t: "Frontend kurslarının adları", sql: true, c: k`
+baglantiUret("/rapor.pdf", "s3cr3t").then(async (b) => console.log(await baglantiGecerli(b, "s3cr3t"), await baglantiGecerli(b.replace("rapor", "maas"), "s3cr3t")));`,n:"İmzalı veri = veri + imza. Doğrularken gelen imzaya güvenme: veriden imzayı yeniden üret ve gelenle karşılaştır."},p44c1:{t:"Frontend kurslarının adları",sql:!0,c:e`
 SELECT ad
 FROM kurslar
 WHERE kategori = 'frontend'
-ORDER BY ad;`, n: "SELECT ile yalnızca istenen sütunu seç, WHERE ile süz, ORDER BY ile sırala. Metinler tek tırnak içinde yazılır." },
-  p44c2: { t: "Uzun kurslar, en uzundan kısaya", sql: true, c: k`
+ORDER BY ad;`,n:"SELECT ile yalnızca istenen sütunu seç, WHERE ile süz, ORDER BY ile sırala. Metinler tek tırnak içinde yazılır."},p44c2:{t:"Uzun kurslar, en uzundan kısaya",sql:!0,c:e`
 SELECT ad, sure
 FROM kurslar
 WHERE sure > 20
-ORDER BY sure DESC;`, n: "Karşılaştırmada > 'büyük', >= 'büyük ya da eşit' demektir. DESC büyükten küçüğe sıralar." },
-  p44c3: { t: "Puanı girilmemiş kayıtlar", sql: true, c: k`
+ORDER BY sure DESC;`,n:"Karşılaştırmada > 'büyük', >= 'büyük ya da eşit' demektir. DESC büyükten küçüğe sıralar."},p44c3:{t:"Puanı girilmemiş kayıtlar",sql:!0,c:e`
 -- Hatalı: WHERE puan = NULL hiçbir satır döndürmez; NULL hiçbir şeye eşit değildir.
 SELECT ogrenci_id, kurs_id
 FROM kayitlar
-WHERE puan IS NULL;`, n: "NULL 'bilinmiyor' demektir; = ile karşılaştırılamaz. Boş değerler IS NULL, dolu değerler IS NOT NULL ile bulunur." },
-  p45c1: { t: "Kategori başına kurs sayısı", sql: true, c: k`
+WHERE puan IS NULL;`,n:"NULL 'bilinmiyor' demektir; = ile karşılaştırılamaz. Boş değerler IS NULL, dolu değerler IS NOT NULL ile bulunur."},p45c1:{t:"Kategori başına kurs sayısı",sql:!0,c:e`
 SELECT kategori, COUNT(*) AS adet
 FROM kurslar
 GROUP BY kategori
-ORDER BY adet DESC, kategori ASC;`, n: "GROUP BY satırları gruplar, COUNT(*) her grubu sayar. Gruplamadan ÖNCE süzmek için WHERE kullanılır." },
-  p45c2: { t: "Kategori başına ortalama süre", sql: true, c: k`
+ORDER BY adet DESC, kategori ASC;`,n:"GROUP BY satırları gruplar, COUNT(*) her grubu sayar. Gruplamadan ÖNCE süzmek için WHERE kullanılır."},p45c2:{t:"Kategori başına ortalama süre",sql:!0,c:e`
 SELECT kategori, ROUND(AVG(sure), 1) AS ortalama
 FROM kurslar
 GROUP BY kategori
-ORDER BY ortalama DESC;`, n: "AVG ortalamayı hesaplar, ROUND(x, 1) bir ondalığa yuvarlar. AS ile verdiğin adı ORDER BY'da kullanabilirsin." },
-  p45c3: { t: "Birden çok öğrencisi olan şehirler", sql: true, c: k`
+ORDER BY ortalama DESC;`,n:"AVG ortalamayı hesaplar, ROUND(x, 1) bir ondalığa yuvarlar. AS ile verdiğin adı ORDER BY'da kullanabilirsin."},p45c3:{t:"Birden çok öğrencisi olan şehirler",sql:!0,c:e`
 SELECT sehir, COUNT(*) AS adet
 FROM ogrenciler
 WHERE sehir IS NOT NULL
 GROUP BY sehir
 HAVING COUNT(*) >= 2
-ORDER BY sehir;`, n: "WHERE satırları gruplamadan önce, HAVING grupları gruplamadan sonra süzer. Grup sayısına koşul HAVING ile verilir." },
-  p46c1: { t: "SQL kursuna kayıtlı öğrenciler", sql: true, c: k`
+ORDER BY sehir;`,n:"WHERE satırları gruplamadan önce, HAVING grupları gruplamadan sonra süzer. Grup sayısına koşul HAVING ile verilir."},p46c1:{t:"SQL kursuna kayıtlı öğrenciler",sql:!0,c:e`
 SELECT o.ad
 FROM kayitlar k
 JOIN ogrenciler o ON o.id = k.ogrenci_id
 JOIN kurslar ku ON ku.id = k.kurs_id
 WHERE ku.ad = 'SQL'
-ORDER BY o.ad;`, n: "JOIN ... ON iki tabloyu ortak sütun üzerinden birleştirir. Tablolara kısa ad (o, k) verip sütunları o.ad biçiminde yaz." },
-  p46c2: { t: "Kimsenin 95 ve üzeri almadığı kurslar", sql: true, c: k`
+ORDER BY o.ad;`,n:"JOIN ... ON iki tabloyu ortak sütun üzerinden birleştirir. Tablolara kısa ad (o, k) verip sütunları o.ad biçiminde yaz."},p46c2:{t:"Kimsenin 95 ve üzeri almadığı kurslar",sql:!0,c:e`
 SELECT ku.ad
 FROM kurslar ku
 LEFT JOIN kayitlar k ON k.kurs_id = ku.id AND k.puan >= 95
 WHERE k.kurs_id IS NULL
-ORDER BY ku.ad;`, n: "LEFT JOIN soldaki tüm satırları tutar; eşleşme yoksa sağ taraf NULL gelir. 'Eşi olmayanlar' = sağ tarafı NULL olanlar." },
-  p46c3: { t: "Şehir başına toplam kayıt", sql: true, c: k`
+ORDER BY ku.ad;`,n:"LEFT JOIN soldaki tüm satırları tutar; eşleşme yoksa sağ taraf NULL gelir. 'Eşi olmayanlar' = sağ tarafı NULL olanlar."},p46c3:{t:"Şehir başına toplam kayıt",sql:!0,c:e`
 SELECT o.sehir, COUNT(*) AS kayit
 FROM kayitlar k
 JOIN ogrenciler o ON o.id = k.ogrenci_id
 WHERE o.sehir IS NOT NULL
 GROUP BY o.sehir
-ORDER BY kayit DESC;`, n: "Önce JOIN ile gereken sütunları yan yana getir, sonra GROUP BY ile özetle. Toplam para için COUNT yerine SUM(sütun) kullanılır." },
-  p47c1: { t: "Yeni öğrenci ekle", sql: true, c: k`
+ORDER BY kayit DESC;`,n:"Önce JOIN ile gereken sütunları yan yana getir, sonra GROUP BY ile özetle. Toplam para için COUNT yerine SUM(sütun) kullanılır."},p47c1:{t:"Yeni öğrenci ekle",sql:!0,c:e`
 INSERT INTO ogrenciler (id, ad, sehir, yas, kayit_tarihi)
 VALUES (9, 'Selin', 'Antalya', 26, '2026-05-01');
-SELECT * FROM ogrenciler WHERE id = 9;`, n: "Sütun listesindeki sıra ile VALUES içindeki sıra birebir eşleşmeli. Sütunları her zaman açıkça yaz." },
-  p47c2: { t: "İzmirli öğrencilerin yaşını güncelle", sql: true, c: k`
+SELECT * FROM ogrenciler WHERE id = 9;`,n:"Sütun listesindeki sıra ile VALUES içindeki sıra birebir eşleşmeli. Sütunları her zaman açıkça yaz."},p47c2:{t:"İzmirli öğrencilerin yaşını güncelle",sql:!0,c:e`
 UPDATE ogrenciler
 SET yas = yas + 1
 WHERE sehir = 'İzmir';
-SELECT ad, sehir, yas FROM ogrenciler ORDER BY id;`, n: "UPDATE'te WHERE yazmazsan TÜM satırlar değişir. SET içinde sütunun eski değerini kullanabilirsin; yuvarlamak için ROUND." },
-  p47c3: { t: "Kursu kayıtlarıyla birlikte sil", sql: true, c: k`
+SELECT ad, sehir, yas FROM ogrenciler ORDER BY id;`,n:"UPDATE'te WHERE yazmazsan TÜM satırlar değişir. SET içinde sütunun eski değerini kullanabilirsin; yuvarlamak için ROUND."},p47c3:{t:"Kursu kayıtlarıyla birlikte sil",sql:!0,c:e`
 BEGIN;
 DELETE FROM kayitlar WHERE kurs_id = 6;
 DELETE FROM kurslar WHERE id = 6;
 COMMIT;
-SELECT COUNT(*) AS kalan_kurs FROM kurslar;`, n: "BEGIN … COMMIT arasındaki komutlar ya hep birlikte uygulanır ya hiç. Önce bağımlı satırları (çocuk), sonra asıl satırı sil." },
-  p48c1: { t: "Siparişler tablosu", sql: true, c: k`
+SELECT COUNT(*) AS kalan_kurs FROM kurslar;`,n:"BEGIN … COMMIT arasındaki komutlar ya hep birlikte uygulanır ya hiç. Önce bağımlı satırları (çocuk), sonra asıl satırı sil."},p48c1:{t:"Siparişler tablosu",sql:!0,c:e`
 CREATE TABLE siparisler (
   id INTEGER PRIMARY KEY,
   ogrenci_id INTEGER NOT NULL REFERENCES ogrenciler(id),
@@ -734,26 +640,22 @@ CREATE TABLE siparisler (
   durum TEXT NOT NULL DEFAULT 'bekliyor'
 );
 INSERT INTO siparisler (ogrenci_id, tutar) VALUES (1, 1200);
-SELECT * FROM siparisler;`, n: "Kısıtlar sütun tanımının yanına yazılır: NOT NULL, REFERENCES tablo(sütun), CHECK (koşul). Aralık için CHECK (x BETWEEN a AND b)." },
-  p48c2: { t: "Benzersiz kupon kodu", sql: true, c: k`
+SELECT * FROM siparisler;`,n:"Kısıtlar sütun tanımının yanına yazılır: NOT NULL, REFERENCES tablo(sütun), CHECK (koşul). Aralık için CHECK (x BETWEEN a AND b)."},p48c2:{t:"Benzersiz kupon kodu",sql:!0,c:e`
 CREATE TABLE kuponlar (
   id INTEGER PRIMARY KEY,
   kod TEXT NOT NULL UNIQUE,
   indirim INTEGER
 );
 INSERT INTO kuponlar (kod, indirim) VALUES ('BAHAR', 20);
-SELECT * FROM kuponlar;`, n: "UNIQUE aynı değerin iki kez eklenmesini veritabanı düzeyinde engeller; NOT NULL ile birlikte kullanılabilir." },
-  p48c3: { t: "Şehre göre aramayı hızlandır", sql: true, c: k`
+SELECT * FROM kuponlar;`,n:"UNIQUE aynı değerin iki kez eklenmesini veritabanı düzeyinde engeller; NOT NULL ile birlikte kullanılabilir."},p48c3:{t:"Şehre göre aramayı hızlandır",sql:!0,c:e`
 CREATE INDEX idx_ogrenciler_sehir ON ogrenciler (sehir);
-EXPLAIN QUERY PLAN SELECT ad FROM ogrenciler WHERE sehir = 'İzmir';`, n: "CREATE INDEX ad ON tablo (sütun). EXPLAIN QUERY PLAN çıktısında SCAN yerine 'SEARCH ... USING INDEX' görürsen indeks kullanılıyor demektir." },
-  p49c1: { t: "'Daha fazla yükle' (imleçli)", c: k`
+EXPLAIN QUERY PLAN SELECT ad FROM ogrenciler WHERE sehir = 'İzmir';`,n:"CREATE INDEX ad ON tablo (sütun). EXPLAIN QUERY PLAN çıktısında SCAN yerine 'SEARCH ... USING INDEX' görürsen indeks kullanılıyor demektir."},p49c1:{t:"'Daha fazla yükle' (imleçli)",c:e`
 function dahaFazla(dizi, baslangic, adet) {
   const veri = dizi.slice(baslangic, baslangic + adet);
   const sonraki = baslangic + adet < dizi.length ? baslangic + adet : null;
   return { veri, sonraki };
 }
-console.log(dahaFazla(["a", "b", "c", "d", "e"], 0, 2), dahaFazla(["a", "b", "c"], 2, 2));`, n: "Sayfalamanın özü slice'tır. Sayfa numaralı sürümde başlangıç = (sayfa - 1) × boyut, toplam sayfa = Math.ceil(uzunluk / boyut)." },
-  p49c2: { t: "Süreli (TTL) önbellek", c: k`
+console.log(dahaFazla(["a", "b", "c", "d", "e"], 0, 2), dahaFazla(["a", "b", "c"], 2, 2));`,n:"Sayfalamanın özü slice'tır. Sayfa numaralı sürümde başlangıç = (sayfa - 1) × boyut, toplam sayfa = Math.ceil(uzunluk / boyut)."},p49c2:{t:"Süreli (TTL) önbellek",c:e`
 class SureliOnbellek {
   constructor(omurMs, saat) { this.omur = omurMs; this.saat = saat; this.veri = new Map(); }
   koy(anahtar, deger) { this.veri.set(anahtar, { deger, bitis: this.saat() + this.omur }); }
@@ -766,8 +668,7 @@ class SureliOnbellek {
 }
 let simdi = 0;
 const o = new SureliOnbellek(100, () => simdi);
-o.koy("a", 1); console.log(o.al("a")); simdi = 150; console.log(o.al("a"));`, n: "Map ekleme sırasını korur: en eski anahtar map.keys().next().value ile bulunur. LRU'da 'taze yapmak' = silip yeniden eklemek." },
-  p49c3: { t: "Sabit pencereli sayaç", c: k`
+o.koy("a", 1); console.log(o.al("a")); simdi = 150; console.log(o.al("a"));`,n:"Map ekleme sırasını korur: en eski anahtar map.keys().next().value ile bulunur. LRU'da 'taze yapmak' = silip yeniden eklemek."},p49c3:{t:"Sabit pencereli sayaç",c:e`
 function gunlukKota(limit, saat) {
   const sayac = new Map();                              // "kullanıcı|gün" → adet
   return function izinVer(kullanici) {
@@ -780,16 +681,14 @@ function gunlukKota(limit, saat) {
   };
 }
 const izin = gunlukKota(2, () => 1000);
-console.log(izin("ece"), izin("ece"), izin("ece"), izin("can"));`, n: "Kayan pencerede sayaç yerine her kullanıcının istek zamanlarını dizide tut; her istekte pencereden eski olanları at, kalanı say." },
-  p50c1: { t: "Şehre göre öğrenciler (parametreli sorgu)", db: true, c: k`
+console.log(izin("ece"), izin("ece"), izin("ece"), izin("can"));`,n:"Kayan pencerede sayaç yerine her kullanıcının istek zamanlarını dizide tut; her istekte pencereden eski olanları at, kalanı say."},p50c1:{t:"Şehre göre öğrenciler (parametreli sorgu)",db:!0,c:e`
 function ogrencileriListele(istek) {
   // Tehlikeli: "... WHERE sehir = '" + istek.sorgu.sehir + "'"  → SQL enjeksiyonu
   const satirlar = sorgu("SELECT id, ad FROM ogrenciler WHERE sehir = ? ORDER BY id", [istek.sorgu.sehir]);
   return { status: 200, body: satirlar };
 }
 console.log(ogrencileriListele({ sorgu: { sehir: "İzmir" } }));
-console.log(ogrencileriListele({ sorgu: { sehir: "x' OR '1'='1" } }));`, n: "Kullanıcıdan gelen değeri asla SQL metnine ekleme: yerine ? koy ve değeri ikinci argümanda dizi olarak ver." },
-  p50c2: { t: "Öğrenci ekle (doğrula → ekle → 201)", db: true, c: k`
+console.log(ogrencileriListele({ sorgu: { sehir: "x' OR '1'='1" } }));`,n:"Kullanıcıdan gelen değeri asla SQL metnine ekleme: yerine ? koy ve değeri ikinci argümanda dizi olarak ver."},p50c2:{t:"Öğrenci ekle (doğrula → ekle → 201)",db:!0,c:e`
 function ogrenciEkle(istek) {
   const { ad, yas } = istek.govde;
   const hatalar = [];
@@ -799,8 +698,7 @@ function ogrenciEkle(istek) {
   const { sonId } = calistir("INSERT INTO ogrenciler (ad, yas) VALUES (?, ?)", [ad.trim(), yas]);
   return { status: 201, body: { id: sonId, ad: ad.trim(), yas } };
 }
-console.log(ogrenciEkle({ govde: { ad: "Selin", yas: 26 } }), ogrenciEkle({ govde: { ad: "S", yas: -1 } }));`, n: "Uç noktanın iskeleti: girdiyi doğrula (hata varsa 400), veritabanına yaz, oluşan kaydı 201 ile döndür. calistir, eklenen satırın id'sini sonId olarak verir." },
-  p50c3: { t: "Öğrenci özeti (LEFT JOIN + 404)", db: true, c: k`
+console.log(ogrenciEkle({ govde: { ad: "Selin", yas: 26 } }), ogrenciEkle({ govde: { ad: "S", yas: -1 } }));`,n:"Uç noktanın iskeleti: girdiyi doğrula (hata varsa 400), veritabanına yaz, oluşan kaydı 201 ile döndür. calistir, eklenen satırın id'sini sonId olarak verir."},p50c3:{t:"Öğrenci özeti (LEFT JOIN + 404)",db:!0,c:e`
 function ogrenciOzeti(istek) {
   const [satir] = sorgu(
     "SELECT o.id, o.ad, COUNT(k.kurs_id) AS kursSayisi, MAX(k.puan) AS enYuksek " +
@@ -810,6 +708,4 @@ function ogrenciOzeti(istek) {
   if (!satir) return { status: 404, body: { hata: "Öğrenci bulunamadı" } };
   return { status: 200, body: satir };
 }
-console.log(ogrenciOzeti({ params: { id: "1" } }), ogrenciOzeti({ params: { id: "8" } }), ogrenciOzeti({ params: { id: "99" } }));`, n: "LEFT JOIN sayesinde hiç kaydı olmayan satır da gelir (sayı 0, toplama fonksiyonları NULL). Hiç satır gelmediyse kayıt yoktur: 404." }
-  });
-})();
+console.log(ogrenciOzeti({ params: { id: "1" } }), ogrenciOzeti({ params: { id: "8" } }), ogrenciOzeti({ params: { id: "99" } }));`,n:"LEFT JOIN sayesinde hiç kaydı olmayan satır da gelir (sayı 0, toplama fonksiyonları NULL). Hiç satır gelmediyse kayıt yoktur: 404."}})})();
