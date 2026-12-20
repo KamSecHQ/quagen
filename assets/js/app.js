@@ -186,6 +186,7 @@
     const GRUPLAR = [
       ["Çalış", [
         ["#panel", "panel", I.home, "Panel", "Bugünün planı", ""],
+        ...(LANG === "c" ? [["#c-final", "c-final", IK_KITAP, "Finale hazırlık", "14 günlük C programı", ""]] : []),
         ["#tekrar", "tekrar", I.cards, "Tekrar", due ? "Bugün " + due + " kart bekliyor" : "Bugünlük kart yok", `<span class="count" id="due-badge" ${due ? "" : "hidden"}>${due}</span>`],
         ["#karma", "karma", I.shuffle, "Karma antrenman", "Eski görevleri yeniden yaz", ""],
         ["pratik.html?dil=" + LANG, "pratik", IK_PRATIK, "Pratik", "Günde beş dakika", ""]
@@ -399,6 +400,7 @@
           <p class="lead">${todayXp >= goal ? "Bugünkü hedefini tamamladın. Bir tekrar turu öğrendiklerini kalıcı yapar." : todayXp ? `Bugün ${todayXp} XP topladın; hedefe ${goal - todayXp} XP kaldı.` : "Bugün henüz başlamadın. Kısa bir görev bile seriyi korur."}</p>
         </header>
 
+        ${LANG === "c" ? '<a href="#c-final" class="cf-banner"><strong>C finaline hazırlık</strong><span>14 günlük plan · Kod çıktısı soruları · 2 deneme</span><b>Başla →</b></a>' : ""}
         <section class="dash-grid">
           <div class="tile tile-continue">${cont}</div>
 
@@ -1407,6 +1409,7 @@
   function paletteItems() {
     const items = [
       { g: "Git", t: "Panel", h: "#panel" },
+      ...(LANG === "c" ? [{ g: "Git", t: "Finale hazırlık", sub: "C · Çıktı pratiği ve denemeler", h: "#c-final" }] : []),
       { g: "Git", t: "Tekrar", sub: `${KD.srs.due(ALL_CARDS).length} kart bekliyor`, h: "#tekrar" },
       { g: "Git", t: "Karma antrenman", h: "#karma/" + Date.now() },
       { g: "Git", t: "İçgörüler", sub: "Beceri haritası, hafıza ve kalibrasyon", h: "#icgoruler" },
@@ -1540,7 +1543,11 @@
   window.KD_APP = { nextTarget, mastery, renderBar, runSnippet, hlLang, makeEditor, toast, celebrate, openSettings: (sekme) => openSettings(sekme), due: () => KD.srs.due(ALL_CARDS).length };
   route();
   checkBadges();
-  if (!prefs().onboarded) setTimeout(KAM_VAR ? window.KAM.tanis : openOnboarding, document.documentElement.classList.contains("entering") ? 1800 : 300);
+  if (!prefs().onboarded) setTimeout(() => {
+    if (LANG === "c" && location.hash.split("/")[0] === "#c-final") return;
+    if (KAM_VAR) window.KAM.tanis();
+    else openOnboarding();
+  }, document.documentElement.classList.contains("entering") ? 1800 : 300);
 
   /* Ana sayfadan gelince giriş animasyonu */
   if (document.documentElement.classList.contains("entering")) {
