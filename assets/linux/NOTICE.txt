@@ -1,0 +1,25 @@
+QUAGEN Linux atölyesi · Bileşenler ve kaynaklar
+
+v86 0.5.494 (3d290f2) · BSD-2-Clause · v86-LICENSE.txt
+https://github.com/copy/v86/tree/3d290f2
+SeaBIOS · LGPL-3.0 · LGPL-3.0-only.txt
+https://github.com/copy/v86/tree/3d290f2/bios
+https://www.seabios.org/
+
+Alpine Linux v3.22 main/x86 paketleri
+Paket tariflerinde kaynak arşivi, yama ve derleme seçenekleri yer alır.
+
+Linux virt 6.12.123-r0 · GPL-2.0-only
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/f4d443edab33dbc5998130192b745f1f1e76bb89/main/linux-lts
+BusyBox static 1.37.0-r24 · GPL-2.0-only
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/e5808491252be4fa64843c0390813fd8d33edb40/main/busybox
+Bash 5.2.37-r0 · GPL-3.0-or-later
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/dfdce3cefb431614e410ac9bc3665d33ea45020c/main/bash
+GNU Readline 8.2.13-r1 · GPL-3.0-or-later
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/be0833caee3020f089f02c5d7223e971a9a11ffb/main/readline
+musl 1.2.5-r13 · MIT · musl-COPYRIGHT.txt
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl
+ncurses 6.5_p20250503-r0 · X11 · ncurses-COPYING.txt
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/3fefbe8dda8b3e85458edb190e2f3a69ad16035c/main/ncurses
+
+GPL metinleri bu klasördeki GPL-2.0-only.txt ve GPL-3.0-only.txt dosyalarındadır.

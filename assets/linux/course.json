@@ -1,0 +1,947 @@
+[
+  {
+    "title": "İlk oturum",
+    "topic": "Ortam ve yollar",
+    "intro": "Terminal, Linux’a yazıyla komut verdiğin yerdir. Komutunu $ işaretinden sonraki alana yazıp Enter’a bas. $ işaretini yazmana gerek yok.",
+    "steps": [
+      {
+        "task": "Çekirdeğin adını ve sürümünü birlikte göster. Önce adı seç, tek tire kullan.",
+        "hint": "uname sistem bilgilerini gösterir. -s çekirdeğin adını, -r sürümünü verir. İkisini -sr olarak birleştir. uname ile -sr arasında bir boşluk bırak.",
+        "command": "uname -sr",
+        "explain": "Bu sürüm sanal makinenin Linux çekirdeğine ait. Bilgisayarının işletim sisteminden bağımsızdır.",
+        "example": {
+          "command": "uname -s",
+          "why": "uname sistem bilgilerini verir. -s yalnızca çekirdeğin adını gösterir. Sürüm için -r kullanılır. İki seçeneği tek tireyle birleştirebilirsin.",
+          "result": "Linux"
+        }
+      },
+      {
+        "task": "Sayısal kullanıcı kimliğini göster.",
+        "hint": "id hangi kullanıcıyla çalıştığını gösterir. -u ekleyince yalnızca kullanıcı numaranı görürsün.",
+        "command": "id -u",
+        "explain": "1000 normal bir kullanıcı kimliğidir. Root kullanıcısının numarası 0 olur.",
+        "example": {
+          "command": "id -g",
+          "why": "id kimliğini gösterir. -g grup numarasını, -u kullanıcı numarasını seçer. İki sayı aynı olsa bile anlamları farklıdır.",
+          "result": "1000"
+        }
+      },
+      {
+        "task": "Bulunduğun dizinin tam yolunu seçenek kullanmadan göster.",
+        "hint": "Linux’ta klasörlere dizin denir. pwd, içinde bulunduğun dizinin tam adresini ekrana yazar.",
+        "command": "pwd",
+        "explain": "/home/ogrenci senin çalışma dizinin. Tam yollar / ile başlar.",
+        "example": {
+          "command": "pwd -P",
+          "why": "pwd bulunduğun klasörün tam yolunu yazar. -P gerçek yolu izler. Bu görevde seçenek kullanmadan normal yolu isteyeceksin.",
+          "result": "/home/ogrenci"
+        }
+      },
+      {
+        "task": "Buradaki dosya ve dizinleri listele.",
+        "hint": "ls bulunduğun dizindeki dosya ve klasörlerin adlarını listeler. İlk harf küçük L.",
+        "command": "ls",
+        "explain": "belgeler bir dizin, ders.txt ise normal bir dosyadır.",
+        "example": {
+          "command": "ls belgeler",
+          "why": "ls bir dizinin içindekileri listeler. Dizin adını çıkarırsan bulunduğun dizini listeler.",
+          "result": "hosgeldin.txt"
+        }
+      },
+      {
+        "task": "belgeler dizinine geç.",
+        "hint": "cd başka bir dizine geçer. Boşluktan sonra girmek istediğin klasörün adını yaz. İşlem başarılıysa satırın başındaki yol değişir.",
+        "command": "cd belgeler",
+        "explain": "Göreli yol kullandın. Terminalin istemi ve dosya gezginindeki konum değişti.",
+        "example": {
+          "command": "cd muzik",
+          "why": "cd ile başka bir klasöre geçersin. Örnekte muzik klasörü varsa satırın başındaki yol değişir.",
+          "result": "Yeni konum → ~/muzik"
+        }
+      },
+      {
+        "task": "hosgeldin.txt içeriğini göster.",
+        "hint": "cat bir dosyanın içeriğini terminalde gösterir. Az önce belgeler dizinine girdiğin için dosyanın adını yazman yeterli.",
+        "command": "cat hosgeldin.txt",
+        "explain": "cat dosyayı değiştirmeden içeriğini standart çıktıya aktarır.",
+        "example": {
+          "command": "cat not.txt",
+          "why": "cat bir metin dosyasını okur. Dosya adını bulunduğun klasöre göre yaz.",
+          "result": "Örnek dosyanın metni görünür."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dosya düzeni",
+    "topic": "Dosya ve klasörler",
+    "intro": "Dağınık ders notlarını düzenle. Asıl dosyaya dokunmadan bir kopya üzerinde çalış.",
+    "steps": [
+      {
+        "task": "arsiv adında bir dizin oluştur.",
+        "hint": "mkdir yeni bir dizin oluşturur. Boşluktan sonra dizinin adını yaz. Yeni klasörü Dosyalar bölümünde görebilirsin.",
+        "command": "mkdir arsiv",
+        "explain": "Boş dizin oluşturuldu. Artık içine dosya koyabilirsin.",
+        "example": {
+          "command": "mkdir proje",
+          "why": "mkdir boş bir dizin oluşturur. Boşluktan sonra yeni dizinin adı gelir.",
+          "result": "proje/"
+        }
+      },
+      {
+        "task": "arsiv içinde boş bir plan.txt oluştur.",
+        "hint": "touch henüz bulunmayan bir dosyayı boş olarak oluşturur. / işareti klasörle içindeki dosyanın adını ayırır.",
+        "command": "touch arsiv/plan.txt",
+        "explain": "touch olmayan dosyayı oluşturur, varsa zaman bilgisini günceller.",
+        "example": {
+          "command": "touch proje/liste.txt",
+          "why": "touch var olmayan bir dosyayı oluşturur. / klasörle dosya adını ayırır.",
+          "result": "proje/liste.txt · 0 bayt"
+        }
+      },
+      {
+        "task": "not.txt dosyasını aynı adla arsiv dizinine kopyala.",
+        "hint": "cp dosyayı kopyalar. Önce kopyalanacak dosyayı, sonra kopyanın gideceği dizini yaz. İlk dosya yerinde kalır.",
+        "command": "cp not.txt arsiv/",
+        "explain": "Kaynak yerinde kaldı. Kopya ayrı bir dosya.",
+        "example": {
+          "command": "cp oku.txt proje/",
+          "why": "cp kaynak dosyayı hedef klasöre kopyalar. Sondaki / hedefin dizin olduğunu vurgular.",
+          "result": "oku.txt ve proje/oku.txt"
+        }
+      },
+      {
+        "task": "Kopyanın adını ders.txt olarak değiştir.",
+        "hint": "mv bir dosyayı taşır veya yeniden adlandırır. İki yol da aynı klasörde olduğu için burada yalnızca dosyanın adı değişir.",
+        "command": "mv arsiv/not.txt arsiv/ders.txt",
+        "explain": "Aynı dizindeki taşıma, dosyayı yeniden adlandırır.",
+        "example": {
+          "command": "mv proje/a.txt proje/b.txt",
+          "why": "mv önce eski yolu, sonra yeni yolu alır. Klasör aynıysa yalnızca isim değişir.",
+          "result": "proje/b.txt"
+        }
+      },
+      {
+        "task": "Yalnızca başlangıçtaki gecici.txt taslağını sil.",
+        "hint": "rm adını verdiğin dosyayı siler. Dosya adını dikkatle kontrol et. Gerçek bir sistemde bu işlemi geri alamayabilirsin.",
+        "command": "rm gecici.txt",
+        "explain": "Bu oturumda yalnız alıştırma dosyası silindi. Makineyi sıfırlayınca geri gelir.",
+        "example": {
+          "command": "rm taslak.txt",
+          "why": "rm belirtilen dosyayı siler. Gerçek bir sistemde bu işlemi geri alamayabilirsin. Dosya adını dikkatle kontrol et.",
+          "result": "taslak.txt kaldırılır."
+        }
+      },
+      {
+        "task": "arsiv içeriğini uzun biçimde listele.",
+        "hint": "ls ile dosyaları listelersin. -l seçeneği izin, sahip ve boyut bilgilerini de gösterir. Sondaki arsiv hangi klasöre bakacağını belirtir.",
+        "command": "ls -l arsiv",
+        "explain": "Her satırda tür, izinler, sahip ve dosya boyutu gibi bilgiler görürsün.",
+        "example": {
+          "command": "ls -l proje",
+          "why": "ls komutunun -l seçeneği her satırda izin, sahip, boyut ve ad gibi bilgileri gösterir.",
+          "result": "Her dosya ayrı satırda listelenir."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Günlük dedektifi",
+    "topic": "Metin araçları",
+    "intro": "Bir uygulama yedi olay kaydetti. Tüm kaydı okumadan hataları ve tekrar sayılarını bul.",
+    "steps": [
+      {
+        "task": "olay.log dosyasının ilk iki satırını göster.",
+        "hint": "head dosyanın başını gösterir. -n 2 ile ilk iki satırı seç. En sona dosya adını yaz.",
+        "command": "head -n 2 olay.log",
+        "explain": "head dosyanın başlangıcından okur.",
+        "example": {
+          "command": "head -n 3 sistem.log",
+          "why": "head dosyanın başından okur. -n ardından gelen sayı kaç satır alınacağını belirler.",
+          "result": "İlk üç satır"
+        }
+      },
+      {
+        "task": "olay.log dosyasının son iki satırını göster.",
+        "hint": "tail dosyanın sonunu gösterir. -n 2 ile son iki satırı seçerek en yeni kayıtları oku.",
+        "command": "tail -n 2 olay.log",
+        "explain": "En yeni satırlar sona ekleniyorsa tail işini kolaylaştırır.",
+        "example": {
+          "command": "tail -n 4 sistem.log",
+          "why": "tail dosyanın sonundan okur. Yeni kayıtlar sona ekleniyorsa en son olayları bu yolla bulursun.",
+          "result": "Son dört satır"
+        }
+      },
+      {
+        "task": "ERROR geçen satırları süz.",
+        "hint": "grep yalnızca aradığın ifadeyi içeren satırları gösterir. Önce ERROR yaz, sonra dosya adını ekle. Büyük harfleri koru.",
+        "command": "grep ERROR olay.log",
+        "explain": "grep büyük ve küçük harfleri varsayılan olarak ayırt eder.",
+        "example": {
+          "command": "grep WARN sistem.log",
+          "why": "grep önce aranan metni, sonra dosya adını alır. Büyük ve küçük harfleri ayırır.",
+          "result": "Yalnızca WARN içeren satırlar"
+        }
+      },
+      {
+        "task": "Hataları süz ve kaç satır geldiğini bir boruyla say.",
+        "hint": "Dikey çizgi (|) soldaki komutun çıktısını sağdakine aktarır. grep hata satırlarını seçer, wc -l bu satırları sayar.",
+        "command": "grep ERROR olay.log | wc -l",
+        "explain": "İki eşleşme var. Boru, bir komutun çıktısını sonrakinin girdisine bağlar.",
+        "example": {
+          "command": "grep OK sistem.log | wc -l",
+          "why": "Dikey çizgi soldaki çıktıyı sağdaki komuta taşır. wc -l gelen satırları sayar.",
+          "result": "Üç eşleşme varsa 3"
+        }
+      },
+      {
+        "task": "Olay satırlarını sırala ve aynı satırları say.",
+        "hint": "sort aynı satırları yan yana getirir. | ile sonucu uniq -c komutuna gönder. Her satırın başında tekrar sayısını görürsün.",
+        "command": "sort olay.log | uniq -c",
+        "explain": "uniq yalnız bitişik tekrarları birleştirir. Önce sıraladığımız için iki istek yan yana geldi.",
+        "example": {
+          "command": "sort adlar.txt | uniq -c",
+          "why": "sort aynı satırları yan yana getirir. uniq -c art arda gelen eşit satırları sayar.",
+          "result": "Örneğin 2 Ada"
+        }
+      }
+    ]
+  },
+  {
+    "title": "İzinleri düzenle",
+    "topic": "Sahip, grup ve diğerleri",
+    "intro": "Bir taslağı önce kişisel tut, ardından grubun yalnızca okuyabilmesini sağla.",
+    "steps": [
+      {
+        "task": "taslak.txt izinlerini uzun biçimde incele.",
+        "hint": "ls -l dosyanın ayrıntılarını gösterir. İlk sütunda r okuma, w yazma, x çalıştırma iznini belirtir.",
+        "command": "ls -l taslak.txt",
+        "explain": "İlk karakter dosya türü. Sonraki üçlüler sırasıyla sahip, grup ve diğerlerinin izinleri.",
+        "example": {
+          "command": "ls -l rapor.txt",
+          "why": "Dosyanın ayrıntılarında r okuma, w yazma ve x çalıştırma iznidir. İlk üç izin sahibine aittir.",
+          "result": "-rw-r--r-- …"
+        }
+      },
+      {
+        "task": "Dosyayı sadece sahibinin okuyup yazabileceği hale getir.",
+        "hint": "chmod izinleri değiştirir. 600 içindeki 6, sahibine okuma (4) ve yazma (2) izni verir. İki sıfır grup ve diğer kullanıcıların erişimini kapatır.",
+        "command": "chmod 600 taslak.txt",
+        "explain": "6 = 4 + 2. İkinci ve üçüncü sıfır başka kullanıcıların erişimini kapatır.",
+        "example": {
+          "command": "chmod 640 rapor.txt",
+          "why": "Rakamlar sırasıyla sahip, grup ve diğerlerini temsil eder. Okuma 4, yazma 2, çalıştırma 1, izin yoksa 0. İzinler toplanır.",
+          "result": "Sahibi okur ve yazar, grup okur."
+        }
+      },
+      {
+        "task": "Gruba okuma iznini sembolik biçimde ekle.",
+        "hint": "chmod ile tek bir izni de değiştirebilirsin. g grubu, + eklemeyi, r okuma iznini belirtir. Diğer izinler korunur.",
+        "command": "chmod g+r taslak.txt",
+        "explain": "Sahip yazabilir, grup sadece okuyabilir. Diğerlerine erişim verilmedi.",
+        "example": {
+          "command": "chmod u+w rapor.txt",
+          "why": "u sahibi, g grubu belirtir. + izin ekler. w yazma, r okuma iznidir.",
+          "result": "Sahibine yazma izni eklenir."
+        }
+      },
+      {
+        "task": "Son izinleri sayısal biçimde doğrula.",
+        "hint": "stat dosya bilgilerini gösterir. -c ile çıktı biçimini seçersin. %a yalnızca izinlerin sayısal değerini yazdırır.",
+        "command": "stat -c %a taslak.txt",
+        "explain": "640 sonucu, rw-r----- gösterimine karşılık gelir.",
+        "example": {
+          "command": "stat -c %a rapor.txt",
+          "why": "stat dosyanın özelliklerini gösterir. -c ile biçim, %a ile sayısal izinler seçilir.",
+          "result": "Örneğin 640"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Canlı süreçler",
+    "topic": "PID ve kaynaklar",
+    "intro": "Sanal makinenin içinde çalışan programları gözle. Süreç kimlikleri her çalıştırmada farklı olabilir.",
+    "steps": [
+      {
+        "task": "Çalışan süreçleri seçenek kullanmadan listele.",
+        "hint": "Çalışan her programa süreç denir. ps süreçleri listeler. PID sütunundaki sayı her sürecin kimliğidir.",
+        "command": "ps",
+        "explain": "PID, her çalışan sürecin kimliğidir. init bu küçük sistemin ilk sürecidir.",
+        "example": {
+          "command": "ps -o pid",
+          "why": "ps süreçleri listeler. -o pid yalnızca süreç numaralarını seçer. Standart liste için seçenekleri kaldır.",
+          "result": "PID sütunu"
+        }
+      },
+      {
+        "task": "İlk sürecin adını proc üzerinden oku.",
+        "hint": "Linux çalışan süreçlerle ilgili bilgileri /proc altında sunar. cat ile 1 numaralı sürecin adını comm dosyasından oku.",
+        "command": "cat /proc/1/comm",
+        "explain": "proc, çekirdeğin anlık bilgilerini sunan sanal dosya sistemidir.",
+        "example": {
+          "command": "cat /proc/7/comm",
+          "why": "/proc içindeki numara süreç kimliğidir. comm dosyasında süreç adı bulunur. Örnekte 7 numaralı süreç okunur.",
+          "result": "Örneğin bash"
+        }
+      },
+      {
+        "task": "1 numaralı sürecin status dosyasında Uid satırını bul.",
+        "hint": "status dosyası süreç ayrıntılarını içerir. grep ile Uid satırını seçerek sürecin hangi kullanıcıya ait olduğunu gör.",
+        "command": "grep Uid /proc/1/status",
+        "explain": "Gerçek, etkin, kayıtlı ve dosya sistemi kullanıcı kimliklerinin tümü 1000.",
+        "example": {
+          "command": "grep Uid /proc/7/status",
+          "why": "status süreç bilgilerini tutar. Uid satırındaki ilk sayı gerçek kullanıcı kimliğidir.",
+          "result": "Uid: 1000 1000 1000 1000"
+        }
+      },
+      {
+        "task": "Süreçlerin tek bir anlık görüntüsünü al.",
+        "hint": "top işlemci ve bellek kullanımını gösterir. -b sonucu düz metin olarak verir. -n 1 komutun tek ölçümden sonra durmasını sağlar.",
+        "command": "top -b -n 1",
+        "explain": "Sürekli çalışan bir arayüz yerine tek ölçüm aldın. Değerler sanal makinenin içini gösterir.",
+        "example": {
+          "command": "top -b -n 2",
+          "why": "top işlemci ve bellek kullanımını izler. -b düz metin çıkışı verir. -n güncelleme sayısını sınırlar.",
+          "result": "İki ölçüm"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Bash ile düşün",
+    "topic": "Değişken, koşul ve döngü",
+    "intro": "Gerçek Bash içinde önce bir değeri genişlet, sonra koşul ve döngüleri tek satırda uygula. Her görev yeni bir Bash sürecinde çalışır.",
+    "steps": [
+      {
+        "task": "ad değişkenine Ada ata, aynı satırda echo ile yazdır.",
+        "hint": "ad=Ada ile bir değişkene değer verirsin. = çevresinde boşluk bırakma. Noktalı virgül iki komutu ayırır. echo \"$ad\" değeri ekrana yazar.",
+        "command": "ad=Ada; echo \"$ad\"",
+        "explain": "Çift tırnak içindeki $ad değişkenin değerine genişletilir.",
+        "example": {
+          "command": "renk=mavi; echo \"$renk\"",
+          "why": "Atamada = etrafında boşluk yoktur. Noktalı virgül iki komutu ayırır. $ ile değişkenin değeri okunur.",
+          "result": "mavi"
+        }
+      },
+      {
+        "task": "puan=75 ile başla. 60 ve üstü için Gecti yazdır.",
+        "hint": "if bir koşulu sınar. -ge büyük veya eşit anlamına gelir. Puan en az 60 ise then sonrasındaki komut çalışır. fi koşulu bitirir.",
+        "command": "puan=75; if [ \"$puan\" -ge 60 ]; then echo Gecti; fi",
+        "explain": "-ge sayısal olarak büyük veya eşit demektir. Köşeli parantezlerin çevresindeki boşluklar önemlidir.",
+        "example": {
+          "command": "notum=85; if [ \"$notum\" -ge 70 ]; then echo Iyi; fi",
+          "why": "if koşulu sınar. -ge büyük veya eşit demektir. Köşeli parantezlerin içindeki boşlukları koru. fi koşulu bitirir.",
+          "result": "Iyi"
+        }
+      },
+      {
+        "task": "i ile 1, 2 ve 3 değerlerini sırayla ekrana yaz.",
+        "hint": "for listedeki sayıları sırayla i değişkenine verir. do ile done arasındaki echo her turda o anki değeri yazdırır.",
+        "command": "for i in 1 2 3; do echo \"$i\"; done",
+        "explain": "Bash her turda i değişkenine sıradaki değeri atar.",
+        "example": {
+          "command": "for x in 4 5; do echo \"$x\"; done",
+          "why": "for listedeki değerleri sırayla değişkene verir. do ve done arasındaki komut her turda çalışır.",
+          "result": "4 ve 5 ayrı satırlarda"
+        }
+      },
+      {
+        "task": "Döngüyü bu kez sayilar.txt dosyasına yönlendir.",
+        "hint": "> çıktıyı ekrandan dosyaya yönlendirir. Döngünün ürettiği üç satır sayilar.txt içine yazılır. Dosya varsa eski içeriği silinir.",
+        "command": "for i in 1 2 3; do echo \"$i\"; done > sayilar.txt",
+        "explain": "Yönlendirme bütün döngünün standart çıktısını dosyaya gönderir.",
+        "example": {
+          "command": "for x in 4 5; do echo \"$x\"; done > liste.txt",
+          "why": "Döngüden sonra > eklemek tüm çıktıyı dosyaya yazar. Varsa dosyanın önceki içeriğinin yerine geçer.",
+          "result": "liste.txt içinde iki satır"
+        }
+      },
+      {
+        "task": "Sonucu dosyadan geri oku.",
+        "hint": "cat dosyanın içeriğini gösterir. Döngünün her sayıyı ayrı satıra yazıp yazmadığını kontrol et.",
+        "command": "cat sayilar.txt",
+        "explain": "Bash süreci bitse bile dosya bu çalışma oturumu boyunca kalır.",
+        "example": {
+          "command": "cat liste.txt",
+          "why": "Yönlendirme sonrası dosyayı okuyarak satırların doğru yazıldığını doğrula.",
+          "result": "Kaydedilen satırlar görünür."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Satış raporu",
+    "topic": "awk, sed ve yönlendirme",
+    "intro": "İkinci sütunda satış adedi var. Kalem satışlarını süz, toplamları hesapla ve dosyaya kaydet.",
+    "steps": [
+      {
+        "task": "satis.txt dosyasındaki satış tablosunu oku.",
+        "hint": "cat ile satış dosyasını oku. Her satırdaki ilk sözcük ürün adı, sonraki sayı ise miktardır.",
+        "command": "cat satis.txt",
+        "explain": "Her satırda önce ürün adı, ardından sayı var.",
+        "example": {
+          "command": "cat urun.txt",
+          "why": "Tabloyu işlemeden önce satır yapısını incele. Bu örnekte ad ve miktar boşlukla ayrılıyor.",
+          "result": "defter 4"
+        }
+      },
+      {
+        "task": "awk ile ilk sütunu yazdır.",
+        "hint": "awk satırları boşluklardan sütunlara ayırır. $1 ilk sütunu seçer. print bu sütundaki ürün adlarını yazdırır.",
+        "command": "awk '{print $1}' satis.txt",
+        "explain": "$1 ilk alanı, $2 ikinci alanı temsil eder.",
+        "example": {
+          "command": "awk '{print $2}' urun.txt",
+          "why": "awk satırı sütunlara ayırır. $2 ikinci, $1 ilk alandır. Programı tek tırnakla sar.",
+          "result": "defter 4 satırından 4"
+        }
+      },
+      {
+        "task": "sed ile kalem sözcüğünü ekranda pencil olarak değiştir.",
+        "hint": "sed içinde s/eski/yeni/ her satırdaki ilk eşleşmeyi değiştirir. Sonucu ekranda görürsün, kaynak dosya aynı kalır.",
+        "command": "sed 's/kalem/pencil/' satis.txt",
+        "explain": "sed varsayılan davranışında asıl dosyayı değiştirmez.",
+        "example": {
+          "command": "sed 's/mavi/blue/' renk.txt",
+          "why": "s/eski/yeni/ her satırdaki ilk eşleşmeyi değiştirir. Dosyanın kendisi korunur.",
+          "result": "mavi kalem → blue kalem"
+        }
+      },
+      {
+        "task": "Kalem satırlarını grep ile secim.txt dosyasına aktar.",
+        "hint": "grep kalem geçen satırları seçer. > bu satırları secim.txt dosyasına yazar. Dosya varsa içeriği yenilenir.",
+        "command": "grep kalem satis.txt > secim.txt",
+        "explain": "İki eşleşme ayrı bir dosyaya yazıldı.",
+        "example": {
+          "command": "grep kitap urun.txt > kitap.txt",
+          "why": "grep eşleşen satırları bulur. > bunları hedef dosyaya yazar.",
+          "result": "kitap.txt içinde eşleşen kayıtlar"
+        }
+      },
+      {
+        "task": "Seçimin ikinci sütunundaki değerleri t değişkeninde topla.",
+        "hint": "awk her satırda ikinci sütundaki miktarı ($2) t toplamına ekler. END tüm satırlar okunduğunda toplamı bir kez yazdırır.",
+        "command": "awk '{t+=$2} END {print t}' secim.txt",
+        "explain": "4 + 3 = 7. END bloğu bütün kayıtlar okunduktan sonra çalışır.",
+        "example": {
+          "command": "awk '{t+=$3} END {print t}' tablo.txt",
+          "why": "Her satırda t değerine üçüncü alan eklenir. END tüm kayıtlar bittikten sonra toplamı yazdırır.",
+          "result": "3 ve 5 için 8"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Sistem sağlığı",
+    "topic": "Bellek, depolama ve çalışma süresi",
+    "intro": "Bir makinenin ne kadar süredir çalıştığını, belleğini ve çalışma alanını incele.",
+    "steps": [
+      {
+        "task": "Çalışma süresini göster.",
+        "hint": "uptime sistemin ne kadar süredir açık olduğunu ve son dakikalardaki ortalama yükünü gösterir.",
+        "command": "uptime",
+        "explain": "Çalışma süresi son açılıştan beri geçen zamandır. Yük ortalaması işlemci yüzdesi değildir.",
+        "example": {
+          "command": "uptime | wc -l",
+          "why": "uptime sistemin açık kaldığı süreyi ve ortalama yükü gösterir. Borudan sonraki bölüm yalnızca satırları sayar. Asıl bilgiyi görmek için o kısmı kaldır.",
+          "result": "1"
+        }
+      },
+      {
+        "task": "Bellek kullanımını MiB cinsinden göster.",
+        "hint": "free bellek kullanımını gösterir. -m değerleri MiB cinsinden verir. Mem satırında toplam ve kullanılan belleği karşılaştır.",
+        "command": "free -m",
+        "explain": "Sanal RAM, işletim sistemi ile uygulamalar arasında paylaşılır.",
+        "example": {
+          "command": "free -k",
+          "why": "free bellek miktarını gösterir. -k KiB, -m MiB birimini seçer.",
+          "result": "Bellek tablosu"
+        }
+      },
+      {
+        "task": "Geçerli dizindeki dosyaların kapladığı alanı özetle.",
+        "hint": "du dosyaların kapladığı alanı ölçer. -s toplamı verir, -h birimleri okunur hâle getirir. Nokta bulunduğun dizini belirtir.",
+        "command": "du -sh .",
+        "explain": "du dizin içeriğini toplar. Küçük dosyalar için sonuç ayrılan bloklara göre değişir.",
+        "example": {
+          "command": "du -sh belgeler",
+          "why": "du dosyaların kapladığı alanı hesaplar. -s özet, -h okunabilir birim verir. Geçerli dizinin kısa adı noktadır.",
+          "result": "Örneğin 8K belgeler"
+        }
+      },
+      {
+        "task": "Çalışma alanının dosya sistemi kapasitesini gör.",
+        "hint": "df dosya sisteminin toplam ve boş alanını gösterir. -h okunabilir birimler seçer. Nokta, bulunduğun dizinin bağlı olduğu dosya sistemini seçer.",
+        "command": "df -h .",
+        "explain": "Bu dizin geçici bir bellek diskidir. Buradaki değişiklikler ana bilgisayara yazılmaz.",
+        "example": {
+          "command": "df -h /tmp",
+          "why": "df belirtilen yolun bulunduğu dosya sistemindeki boş alanı gösterir. -h okunabilir birimleri seçer.",
+          "result": "Toplam ve kullanılabilir alan"
+        }
+      },
+      {
+        "task": "Çekirdeğin bellek toplamını proc içinden doğrula.",
+        "hint": "Çekirdek bellek bilgilerini /proc/meminfo içinde sunar. grep ile toplam belleği gösteren MemTotal satırını seç.",
+        "command": "grep MemTotal /proc/meminfo",
+        "explain": "Kullanılabilir toplam, çekirdeğin kendine ayırdığı alandan dolayı tanımlanan RAM'den düşüktür.",
+        "example": {
+          "command": "grep MemFree /proc/meminfo",
+          "why": "Çekirdek bellek bilgilerini /proc/meminfo içinde sunar. MemFree boş alan, MemTotal toplam bellek alanıdır.",
+          "result": "MemFree satırı"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Vardiya teslimi",
+    "topic": "Uygulamalı proje",
+    "intro": "Bir destek ekibinin vardiya sonu raporunu hazırla. Orijinal kaydı koru ve sırayla sonuçları kontrol et.",
+    "steps": [
+      {
+        "task": "teslim dizinini kur.",
+        "hint": "mkdir ile rapor için bir klasör oluştur. Birazdan yazacağın dosyaları bu klasörde toplayacaksın.",
+        "command": "mkdir teslim",
+        "explain": "Dosyaları tek yerde toplayacağız.",
+        "example": {
+          "command": "mkdir rapor",
+          "why": "Önce rapor dosyalarının bulunacağı klasörü hazırla.",
+          "result": "rapor/"
+        }
+      },
+      {
+        "task": "olay.log içindeki ERROR satırlarını teslim/hata.txt içine yaz.",
+        "hint": "grep ile ERROR içeren satırları ayır. > işareti seçilen satırları teslim klasöründeki hata.txt dosyasına yazar.",
+        "command": "grep ERROR olay.log > teslim/hata.txt",
+        "explain": "İki hatalı olay kaydedildi.",
+        "example": {
+          "command": "grep WARN gun.log > rapor/uyari.txt",
+          "why": "Arama sonucu hedef klasörde yeni bir dosyaya yazılır.",
+          "result": "Yalnızca uyarılar"
+        }
+      },
+      {
+        "task": "Hata sayısını dosya adını yazmadan teslim/adet.txt içine kaydet.",
+        "hint": "wc -l satırları sayar. < sayılacak dosyayı, > sonucun yazılacağı dosyayı seçer. Ekranda sayı görünmemesi normaldir.",
+        "command": "wc -l < teslim/hata.txt > teslim/adet.txt",
+        "explain": "Standart girdi kullanıldığından dosya adı sonuca eklenmedi.",
+        "example": {
+          "command": "wc -l < giris.txt > toplam.txt",
+          "why": "< girdiyi dosyadan alır. > sonucu başka bir dosyaya yollar. Böylece sayının yanına kaynak adı eklenmez.",
+          "result": "toplam.txt içinde satır sayısı"
+        }
+      },
+      {
+        "task": "Hata dosyasını sadece sahibinin okuyup yazabileceği şekilde sınırla.",
+        "hint": "chmod 600 dosyayı yalnızca sahibinin okuyup yazabilmesini sağlar. Klasör adından sonra / ile dosyayı belirt.",
+        "command": "chmod 600 teslim/hata.txt",
+        "explain": "Olay ayrıntıları kişisel kalır.",
+        "example": {
+          "command": "chmod 400 rapor/not.txt",
+          "why": "Üç rakam sahibin, grubun ve diğerlerinin izinlerini belirler. Okuma 4 ve yazma 2 birlikte 6 eder.",
+          "result": "Yalnızca sahibi okur."
+        }
+      },
+      {
+        "task": "Teslim dizinini uzun biçimde kontrol et.",
+        "hint": "ls -l ile teslim klasörünün içeriğini ayrıntılı listele. İki dosyanın adını ve hata.txt için baştaki -rw------- izinlerini kontrol et.",
+        "command": "ls -l teslim",
+        "explain": "İki dosya ve izinler hazır. Vardiya raporunu tamamladın.",
+        "example": {
+          "command": "ls -l rapor",
+          "why": "Ayrıntılı listede dosyaları ve izinleri birlikte kontrol et.",
+          "result": "İzinler ve dosya adları"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Yollar ve arama",
+    "topic": "Dizin ağacı",
+    "intro": "Dosyaları iç içe klasörlerde ara. Nokta geçerli dizini, iki nokta üst dizini gösterir.",
+    "steps": [
+      {
+        "task": "Gizli dosyaları da göstererek bulunduğun dizini listele.",
+        "hint": "Noktayla başlayan adları görmek için ls komutunun -a seçeneğini kullan.",
+        "command": "ls -a",
+        "explain": "Listede .tercih dosyası da var.",
+        "example": {
+          "command": "ls -a arsiv",
+          "why": "Noktayla başlayan gizli dosyalar -a ile görünür. Dizin adı verilmezse mevcut dizin kullanılır.",
+          "result": "Gizli dosyalar da listelenir."
+        }
+      },
+      {
+        "task": "notlar dizinindeki tüm txt dosyalarını ls ve * ile listele.",
+        "hint": "Dizin adını / ile bitir. * herhangi bir metinle eşleşir.",
+        "command": "ls notlar/*.txt",
+        "explain": "Bash yıldızı iki dosya adına genişletti.",
+        "example": {
+          "command": "ls muzik/*.mp3",
+          "why": "Yıldız sıfır veya daha fazla karakterle eşleşir. Sondaki uzantı hangi dosyaların seçileceğini belirler.",
+          "result": "muzik altındaki mp3 dosyaları"
+        }
+      },
+      {
+        "task": "Geçerli dizinden başlayıp yalnızca normal dosyaları bul.",
+        "hint": "find ile nokta üzerinden ara. Türü -type f ile sınırla.",
+        "command": "find . -type f",
+        "explain": "Klasörler sonuç dışında kaldı.",
+        "example": {
+          "command": "find belgeler -type d",
+          "why": "find bir dizinin altını da tarar. -type d dizinleri, -type f normal dosyaları seçer. Nokta mevcut dizindir.",
+          "result": "Dizin yolları"
+        }
+      },
+      {
+        "task": "notlar içinde adında bahar geçenleri find ile ara. Deseni tek tırnakla sar.",
+        "hint": "-name sonrasında bahar sözcüğünün iki yanına yıldız koy.",
+        "command": "find notlar -name '*bahar*'",
+        "explain": "Tırnaklar, yıldızın yorumlanmasını find komutuna bırakır.",
+        "example": {
+          "command": "find muzik -name '*yaz*'",
+          "why": "-name dosya adını sınar. Yıldızlar aranan ifadenin iki yanında başka karakterlere izin verir. Tek tırnaklar deseni korur.",
+          "result": "Örneğin muzik/yaz01.mp3"
+        }
+      },
+      {
+        "task": "notlar altındaki txt dosyalarının satırlarını wc ile tek tek ve toplam olarak say.",
+        "hint": "wc komutunun -l seçeneğinin ardından dizin ve dosya desenini yaz.",
+        "command": "wc -l notlar/*.txt",
+        "explain": "İki dosyada toplam iki satır var.",
+        "example": {
+          "command": "wc -l gunluk/*.log",
+          "why": "Bash, deseni dosya adlarına açar. wc -l her dosya için satır sayısını ve birden çok dosyada toplamı verir.",
+          "result": "Dosya başına bir satır ve toplam"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Metin işleme",
+    "topic": "Sütunlar ve sıralama",
+    "intro": "Bir ürün listesini sütunlarına ayır, sırala ve özetle.",
+    "steps": [
+      {
+        "task": "stok.csv içinden virgülle ayrılan ikinci alanı seç.",
+        "hint": "cut için ayırıcıyı -d, alanı -f ile bitişik yaz.",
+        "command": "cut -d, -f2 stok.csv",
+        "explain": "Her satırın miktar sütununu seçtin.",
+        "example": {
+          "command": "cut -d, -f1 liste.csv",
+          "why": "cut satırdan alan seçer. -d, ayırıcının virgül olduğunu, -f1 ilk alanı belirtir.",
+          "result": "Ada,7 → Ada"
+        }
+      },
+      {
+        "task": "stok.txt dosyasını ikinci sütuna göre sayısal olarak küçükten büyüğe sırala.",
+        "hint": "sort için -k seçeneği ile sütunu ve n seçeneğini tek grupta yaz.",
+        "command": "sort -k2n stok.txt",
+        "explain": "3, 5 ve 12 sayı değerlerine göre sıralandı.",
+        "example": {
+          "command": "sort -k3n puan.txt",
+          "why": "-k3 üçüncü alanla sıralar. n sayısal karşılaştırma sağlar. Seçenekleri tek grupta yaz.",
+          "result": "2 önce, 10 sonra"
+        }
+      },
+      {
+        "task": "stok.csv içindeki ürün adlarını cut ile çıkar, ardından benzersiz ve sıralı göster.",
+        "hint": "İlk alanı seç ve | ile sort komutuna bağla. Tekrarsız liste için -u kullan.",
+        "command": "cut -d, -f1 stok.csv | sort -u",
+        "explain": "İki farklı ürün var.",
+        "example": {
+          "command": "cut -d, -f2 liste.csv | sort -u",
+          "why": "cut ile istediğin sütunu seç. sort -u sıralarken yinelenenleri de kaldırır.",
+          "result": "Tekrarsız değerler"
+        }
+      },
+      {
+        "task": "stok.txt içinde kitap ile başlayan satırları tek tırnaklı desenle bul.",
+        "hint": "grep deseninin başında ^ kullan.",
+        "command": "grep '^kitap' stok.txt",
+        "explain": "^ satır başlangıcını belirtir.",
+        "example": {
+          "command": "grep '^Ada' liste.txt",
+          "why": "Desenin başındaki ^ eşleşmeyi satırın başıyla sınırlar.",
+          "result": "Ada ile başlayan satırlar"
+        }
+      },
+      {
+        "task": "stok.txt dosyasında 5 ile biten satırları bul. Deseni tek tırnakla yaz.",
+        "hint": "grep deseninin sonuna $ koy.",
+        "command": "grep '5$' stok.txt",
+        "explain": "$ burada satır sonunu belirtir.",
+        "example": {
+          "command": "grep '7$' liste.txt",
+          "why": "Desenin sonundaki $ eşleşmeyi satırın sonuyla sınırlar.",
+          "result": "7 ile biten satırlar"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Çıktı ve hata akışları",
+    "topic": "Yönlendirme",
+    "intro": "Bir komutun normal çıktısı ve hata mesajı ayrı kanallardan gelir. İkisini farklı dosyalara yönlendirebilirsin.",
+    "steps": [
+      {
+        "task": "ilk.txt içeriğini cat ile kayit.txt dosyasına yaz.",
+        "hint": "Tek > ile hedef dosyayı baştan yaz.",
+        "command": "cat ilk.txt > kayit.txt",
+        "explain": "İlk satır kaydedildi.",
+        "example": {
+          "command": "cat a.txt > b.txt",
+          "why": "Tek > çıktı dosyasını baştan yazar. İçerik zaten varsa silinir.",
+          "result": "b.txt içeriği a.txt ile aynı olur."
+        }
+      },
+      {
+        "task": "son.txt içeriğini kayit.txt sonuna cat ile ekle.",
+        "hint": "İki büyüktür işareti var olan satırları korur.",
+        "command": "cat son.txt >> kayit.txt",
+        "explain": "İkinci satır eklendi.",
+        "example": {
+          "command": "cat a.txt >> b.txt",
+          "why": "Çift >> eski içeriği koruyup sonuna ekler.",
+          "result": "b.txt sonuna a.txt eklenir."
+        }
+      },
+      {
+        "task": "kayit.txt dosyasını ekranda göster.",
+        "hint": "İçeriği dosya adıyla cat komutuna ver.",
+        "command": "cat kayit.txt",
+        "explain": "İki satır da korunmuş.",
+        "example": {
+          "command": "cat b.txt",
+          "why": "Dosyayı okuyarak ekleme sırasını kontrol et.",
+          "result": "Önce eski, sonra yeni satırlar"
+        }
+      },
+      {
+        "task": "kayit.txt içeriğini cat ile oku, tee ile kopya.txt dosyasına ve ekrana gönder.",
+        "hint": "İki komutu | ile birleştir.",
+        "command": "cat kayit.txt | tee kopya.txt",
+        "explain": "tee aynı veriyi iki hedefe gönderdi.",
+        "example": {
+          "command": "cat a.txt | tee b.txt",
+          "why": "tee aldığı veriyi hem ekrana hem belirtilen dosyaya yazar.",
+          "result": "Aynı metin iki yerde"
+        }
+      },
+      {
+        "task": "Olmayan eksik.txt dosyasını cat ile oku. Hatayı hata.log içine yönlendir ve || ile echo Hata çalıştır.",
+        "hint": "Hata kanalının numarası 2. Yönlendirmeyi 2> şeklinde yaz.",
+        "command": "cat eksik.txt 2> hata.log || echo Hata",
+        "explain": "Hata ayrıntısı dosyada, özet ekranda.",
+        "example": {
+          "command": "cat yok.txt 2> sorun.log || echo Yok",
+          "why": "2 hata kanalıdır. 2> hatayı kaydeder. || sağdaki komutu yalnızca soldaki başarısız olursa çalıştırır.",
+          "result": "Yok"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Bash ile otomasyon",
+    "topic": "Hesap ve karar",
+    "intro": "Değişkenlerden yararlanarak küçük bir stok kontrolü yap. Her görev yeni bir kabukta başlar.",
+    "steps": [
+      {
+        "task": "adet değişkenine 4 ata, sonra echo ile aritmetik ifade içinde adet * 3 yazdır.",
+        "hint": "İlk komuttan sonra noktalı virgül kullan. İşlemi çift paranteze al.",
+        "command": "adet=4; echo $((adet * 3))",
+        "explain": "Bash çarpma işlemini yaptı.",
+        "example": {
+          "command": "sayi=5; echo $((sayi + 1))",
+          "why": "Çift parantez aritmetik işlemi yapar. İçeride değişkeni adıyla kullanabilirsin.",
+          "result": "6"
+        }
+      },
+      {
+        "task": "ad değişkenine Linux ata. echo ile çift tırnak içinde metnin uzunluğunu göster.",
+        "hint": "Uzunluk için süslü parantez içinde ad önüne # ekle.",
+        "command": "ad=Linux; echo \"${#ad}\"",
+        "explain": "Linux beş karakterdir.",
+        "example": {
+          "command": "isim=Ada; echo \"${#isim}\"",
+          "why": "Süslü parantezde # değişkendeki karakter sayısını verir.",
+          "result": "3"
+        }
+      },
+      {
+        "task": "mkdir ile veri dizinini oluştur ve başarılı olursa echo Hazir çalıştır.",
+        "hint": "Başarı durumunda devam etmek için && kullan.",
+        "command": "mkdir veri && echo Hazir",
+        "explain": "İkinci komut yalnızca ilk komut başarılı olunca çalıştı.",
+        "example": {
+          "command": "mkdir kutu && echo Tamam",
+          "why": "&& sağdaki komutu yalnızca ilki başarılı olursa çalıştırır.",
+          "result": "Tamam"
+        }
+      },
+      {
+        "task": "veri dizininin varlığını köşeli parantez içinde kontrol et ve başarılıysa echo Var çalıştır.",
+        "hint": "Dizin testi için -d, koşullu çalıştırma için && kullan.",
+        "command": "[ -d veri ] && echo Var",
+        "explain": "Dizin sınaması başarılı.",
+        "example": {
+          "command": "[ -d kutu ] && echo Evet",
+          "why": "-d belirtilen dizinin varlığını sınar. Köşeli parantezlerin çevresindeki boşlukları koru.",
+          "result": "Dizin varsa Evet"
+        }
+      },
+      {
+        "task": "i değişkeni 2 4 6 değerlerini alsın. Döngüde echo ile her i * 2 sonucunu göster.",
+        "hint": "for döngüsünün içinde aritmetik ifadeyi çift parantezle yaz.",
+        "command": "for i in 2 4 6; do echo $((i * 2)); done",
+        "explain": "Aynı işlem üç değere uygulandı.",
+        "example": {
+          "command": "for n in 1 2; do echo $((n + 1)); done",
+          "why": "Her turda değişken yenilenir. Aritmetik ifade bu değerle yeniden hesaplanır.",
+          "result": "2 ve 3"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Yedekleme projesi",
+    "topic": "Arşiv ve geri yükleme",
+    "intro": "Bir metin dosyasını arşivle, içindekileri denetle ve farklı bir klasöre geri yükle.",
+    "steps": [
+      {
+        "task": "plan.txt dosyasından plan.tar arşivini oluştur.",
+        "hint": "tar ile önce -cf, sonra arşiv adı ve kaynak dosyayı yaz.",
+        "command": "tar -cf plan.tar plan.txt",
+        "explain": "Arşiv hazır.",
+        "example": {
+          "command": "tar -cf not.tar not.txt",
+          "why": "tar birden çok dosyayı paketleyebilir. c oluşturur, f ardından arşiv adını bekler. En sona kaynağı yaz.",
+          "result": "not.tar"
+        }
+      },
+      {
+        "task": "plan.tar arşivinin içeriğini açmadan listele.",
+        "hint": "tar komutunda listeleme için -tf kullan.",
+        "command": "tar -tf plan.tar",
+        "explain": "Arşivde tek bir dosya bulunuyor.",
+        "example": {
+          "command": "tar -tf not.tar",
+          "why": "t arşivdekileri listeler. Dosyalar diske çıkarılmaz.",
+          "result": "not.txt"
+        }
+      },
+      {
+        "task": "yedek adlı klasörü oluştur.",
+        "hint": "mkdir ile hedef klasörü hazırla.",
+        "command": "mkdir yedek",
+        "explain": "Geri yükleme dizini hazır.",
+        "example": {
+          "command": "mkdir geri",
+          "why": "Geri yüklenecek dosyalar için ayrı bir hedef dizin oluştur.",
+          "result": "geri/"
+        }
+      },
+      {
+        "task": "plan.tar içeriğini yedek klasörüne çıkar.",
+        "hint": "tar ile -xf kullan. Arşiv adından sonra -C ve hedefi yaz.",
+        "command": "tar -xf plan.tar -C yedek",
+        "explain": "Asıl dosya korunarak kopya çıkarıldı.",
+        "example": {
+          "command": "tar -xf not.tar -C geri",
+          "why": "x dosyaları çıkarır. Büyük -C hedef dizini seçer.",
+          "result": "geri/not.txt"
+        }
+      },
+      {
+        "task": "plan.txt ve yedek/plan.txt dosyalarını cmp ile karşılaştır. Eşitse echo Ayni çalıştır.",
+        "hint": "İki dosyadan sonra && ile başarı mesajını bağla.",
+        "command": "cmp plan.txt yedek/plan.txt && echo Ayni",
+        "explain": "Yedek ile asıl dosyanın içeriği aynı.",
+        "example": {
+          "command": "cmp a.txt b.txt && echo Esit",
+          "why": "cmp aynı içeriği bulursa sessizce başarılı olur. && bu durumda mesajı yazdırır.",
+          "result": "Esit"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Uygulamalı final",
+    "topic": "Bağımsız çalışma",
+    "intro": "Görevleri yardımsız tamamla. Her adım tek bir komut biçimini sınar. Yanlış denemeler tekrar çalışacağın konuları belirler.",
+    "steps": [
+      {
+        "task": "Geçerli dizinin tam yolunu yazdır.",
+        "hint": "",
+        "command": "pwd",
+        "explain": "Tam yol doğrulandı.",
+        "example": null
+      },
+      {
+        "task": "sonuc adlı bir dizin kur.",
+        "hint": "",
+        "command": "mkdir sonuc",
+        "explain": "Dizin oluşturuldu.",
+        "example": null
+      },
+      {
+        "task": "satis.txt içindeki kalem satırlarını grep ile sonuc/kalem.txt içine kaydet.",
+        "hint": "",
+        "command": "grep kalem satis.txt > sonuc/kalem.txt",
+        "explain": "Filtre doğrulandı.",
+        "example": null
+      },
+      {
+        "task": "sonuc/kalem.txt dosyasındaki satırları wc ile say. Dosya adını doğrudan parametre ver.",
+        "hint": "",
+        "command": "wc -l sonuc/kalem.txt",
+        "explain": "İki kayıt bulundu.",
+        "example": null
+      },
+      {
+        "task": "satis.txt satırlarını ikinci alana göre sayısal, artan sırala. Tek bayrak grubunda -k2n kullan.",
+        "hint": "",
+        "command": "sort -k2n satis.txt",
+        "explain": "Sıralama tamamlandı.",
+        "example": null
+      },
+      {
+        "task": "sonuc/kalem.txt dosyasını sahibi okuyup yazabilsin, grup sadece okuyabilsin, diğerleri erişemesin. Sayısal biçimi kullan.",
+        "hint": "",
+        "command": "chmod 640 sonuc/kalem.txt",
+        "explain": "İzinler doğrulandı.",
+        "example": null
+      },
+      {
+        "task": "Bash ile i değişkenini 1 2 3 üzerinde döndür ve echo ile her değeri çift tırnak içinde yazdır.",
+        "hint": "",
+        "command": "for i in 1 2 3; do echo \"$i\"; done",
+        "explain": "Döngü tamamlandı.",
+        "example": null
+      },
+      {
+        "task": "Tüm satışları awk ile topla. t değişkenine ikinci alanı += ile ekle, END bloğunda yazdır.",
+        "hint": "",
+        "command": "awk '{t+=$2} END {print t}' satis.txt",
+        "explain": "Toplam satış 16.",
+        "example": null
+      },
+      {
+        "task": "sonuc içindeki normal dosyaları find ve tür filtresiyle listele.",
+        "hint": "",
+        "command": "find sonuc -type f",
+        "explain": "Çıktı dosyasını buldun.",
+        "example": null
+      },
+      {
+        "task": "sonuc klasöründen rapor.tar arşivi oluştur. -cf kullan.",
+        "hint": "",
+        "command": "tar -cf rapor.tar sonuc",
+        "explain": "Raporu arşivledin.",
+        "example": null
+      }
+    ]
+  }
+]

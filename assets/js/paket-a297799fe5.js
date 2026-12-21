@@ -6154,8 +6154,2898 @@ for sira, (ad, puan) in enumerate(ilk3, 1):
     print(f"{sira:<3}{ad:<8}{puan:>4}")
 `})],cards:[{id:"py20k1",q:"f-string'de sola/sağa yaslama ve genişlik?",a:"{x:<8} sola, {x:>8} sağa, {x:^8} ortaya; sayı genişliktir."},{id:"py20k2",q:"Standart girdiden CSV okumak?",a:"csv.DictReader(sys.stdin) — sys.stdin dosya gibi davranır."},{id:"py20k3",q:"İlk 3'ü almak için tüm listeyi sıralamak şart mı?",a:"Hayır; büyük veride heapq.nlargest(3, ...) O(n log 3)'tür. Küçük veride sorted(...)[:3] okunaklıdır."}]}];window.KD_CURRICULUM=(window.KD_CURRICULUM||[]).concat(i)})();
 ;
+/* assets/js/ornekler-js.js */
+(function(){const e=(a,...i)=>String.raw(a,...i).replace(/^\n/,"").replace(/\s+$/,"").replace(/#\{/g,"${").replace(/‵/g,"`");window.KD_ORNEKLER=Object.assign(window.KD_ORNEKLER||{},{p1c1:{t:"Vedalaşma metni",c:e`
+function vedalas(isim) {
+  return ‵Hoşça kal, #{isim}!‵;
+}
+console.log(vedalas("Ayşe"));`,n:"Ters tırnak içinde ${...} değişkenin değerini metne yerleştirir. Sabit kısım aynı kalır, yalnızca değişen kısım süslü paranteze girer."},p1c2:{t:"Sayı mı, değil mi?",c:e`
+function sayiMi(deger) {
+  return typeof deger === "number";
+}
+console.log(typeof 42, typeof "42");
+console.log(sayiMi(42), sayiMi("42"));`,n:"typeof bir değerin tipini metin olarak verir. Görevde bu metnin kendisini döndürmen yeterli."},p1c3:{t:"Kilometreyi mile çevir",c:e`
+function kmToMil(km) {
+  return km * 0.621371;
+}
+console.log(kmToMil(10));`,n:"Formülü olduğu gibi ifadeye çevir ve return ile döndür. İşlem önceliği matematikteki gibidir: önce çarpma/bölme, sonra toplama."},p2c1:{t:"Üçe bölünüyor mu?",c:e`
+function uceBolunurMu(n) {
+  return n % 3 === 0;
+}
+console.log(uceBolunurMu(9), uceBolunurMu(10));`,n:"% bölümden kalanı verir. Kalan 0 ise sayı tam bölünüyordur; karşılaştırmanın sonucu zaten true ya da false'tur."},p2c2:{t:"Hava durumu etiketi",c:e`
+function havaDurumu(derece) {
+  if (derece >= 30) return "sıcak";
+  if (derece >= 15) return "ılık";
+  if (derece >= 0) return "serin";
+  return "soğuk";
+}
+console.log(havaDurumu(32), havaDurumu(18), havaDurumu(-4));`,n:"Koşulları en yüksek eşikten başlayarak sırala: ilk doğru olan döner, diğerlerine bakılmaz."},p2c3:{t:"İndirim hakkı var mı?",c:e`
+// Öğrenciler indirim alır; ama 30 yaşından büyükse almaz; ama engelliyse her durumda alır.
+function indirimVarMi(ogrenci, yas, engelli) {
+  return engelli || (ogrenci && yas <= 30);
+}
+console.log(indirimVarMi(true, 22, false), indirimVarMi(true, 40, false), indirimVarMi(false, 40, true));`,n:"“Ama” ile birbirini geçersiz kılan kuralları && ve || ile tek ifadede birleştir; en güçlü kural (her durumda geçerli olan) en dışta durur."},p3c1:{t:"Çift sayıların toplamı",c:e`
+function ciftToplam(n) {
+  let toplam = 0;
+  for (let i = 2; i <= n; i += 2) {
+    toplam += i;
+  }
+  return toplam;
+}
+console.log(ciftToplam(10));`,n:"Biriktirme kalıbı: döngüden önce toplam = 0, döngüde toplam += ..., döngüden sonra return."},p3c2:{t:"Üs alma (döngüyle)",c:e`
+function us(taban, kuvvet) {
+  let sonuc = 1;
+  for (let i = 0; i < kuvvet; i++) {
+    sonuc *= taban;
+  }
+  return sonuc;
+}
+console.log(us(2, 10), us(5, 0));`,n:"Çarparak biriktirirken başlangıç değeri 1'dir (çarpmanın etkisiz elemanı). Döngü hiç dönmezse sonuç 1 kalır."},p3c3:{t:"Tek / çift etiketleri",c:e`
+function tekCift(n) {
+  const sonuc = [];
+  for (let i = 1; i <= n; i++) {
+    if (i % 2 === 0) sonuc.push("çift");
+    else sonuc.push(String(i));
+  }
+  return sonuc;
+}
+console.log(tekCift(5));`,n:"Boş dizi oluştur, döngüde koşula göre push et, sonunda diziyi döndür. Birden çok koşul varsa en özel olanı önce kontrol et."},p4c1:{t:"İki katı (arrow)",c:e`
+const ikiKati = (x) => x * 2;
+console.log(ikiKati(21));`,n:"Arrow function: (parametre) => ifade. Tek ifade varsa süslü parantez ve return yazılmaz, sonuç kendiliğinden döner."},p4c2:{t:"En küçük (Math.min olmadan)",c:e`
+function enKucuk(a, b, c) {
+  let en = a;
+  if (b < en) en = b;
+  if (c < en) en = c;
+  return en;
+}
+console.log(enKucuk(7, 3, 5));`,n:"İlkini aday seç, diğerlerini sırayla onunla karşılaştır; daha iyisini bulunca adayı değiştir."},p4c3:{t:"Kumbara fabrikası",c:e`
+function kumbaraOlustur() {
+  let toplam = 0;
+  return function (miktar) {
+    toplam += miktar;
+    return toplam;
+  };
+}
+const benim = kumbaraOlustur();
+const senin = kumbaraOlustur();
+benim(10);
+console.log(benim(5), senin(1));`,n:"İç fonksiyon, dış fonksiyonun değişkenini hatırlar (closure). Her çağrı yeni ve bağımsız bir değişken oluşturur."},p5c1:{t:"Dizideki en büyük sayı",c:e`
+function enBuyuk(dizi) {
+  let en = -Infinity;
+  for (const x of dizi) {
+    if (x > en) en = x;
+  }
+  return en;
+}
+console.log(enBuyuk([3, 9, 4]));`,n:"for...of diziyi eleman eleman dolaşır. Döngüden önce bir başlangıç değeri, içinde güncelleme: toplama için de aynı iskelet."},p5c2:{t:"Her elemanı iki kez yaz",c:e`
+function ikile(dizi) {
+  const sonuc = [];
+  for (let i = 0; i < dizi.length; i++) {
+    sonuc.push(dizi[i], dizi[i]);
+  }
+  return sonuc;
+}
+console.log(ikile([1, 2, 3]));`,n:"Yeni dizi kur, indeksle dolaş, push et. Ters çevirmek için döngüyü sondan (length - 1) başa doğru çalıştırman yeter."},p5c3:{t:"Ortak elemanlar",c:e`
+function ortaklar(a, b) {
+  const sonuc = [];
+  for (const x of a) {
+    if (b.includes(x) && !sonuc.includes(x)) sonuc.push(x);
+  }
+  return sonuc;
+}
+console.log(ortaklar([1, 2, 2, 3], [2, 3, 4]));`,n:"includes ile 'daha önce ekledim mi?' diye sor. Yalnızca eklenmemiş olanı push edersen sıra korunur, tekrar oluşmaz."},p6c1:{t:"Ürün nesnesi",c:e`
+function urunOlustur(ad, fiyat) {
+  return { ad, fiyat, stokta: true };
+}
+console.log(urunOlustur("kalem", 12));`,n:"{ ad, fiyat } kısa yazımı, { ad: ad, fiyat: fiyat } ile aynıdır: değişken adı anahtar olur."},p6c2:{t:"Değerlerin toplamı",c:e`
+function degerToplam(nesne) {
+  let toplam = 0;
+  for (const deger of Object.values(nesne)) toplam += deger;
+  return toplam;
+}
+console.log(Object.keys({ a: 1, b: 2 }));
+console.log(degerToplam({ elma: 3, armut: 5 }));`,n:"Object.keys anahtarları, Object.values değerleri dizi olarak verir. Dizi olduğu için length ve döngü kullanabilirsin."},p6c3:{t:"Kelime frekansı",c:e`
+function kelimeFrekansi(cumle) {
+  const sayac = {};
+  for (const kelime of cumle.split(" ")) {
+    sayac[kelime] = (sayac[kelime] || 0) + 1;
+  }
+  return sayac;
+}
+console.log(kelimeFrekansi("kod yaz kod oku"));`,n:"Sayma kalıbı: sayac[x] = (sayac[x] || 0) + 1. İlk görüşte undefined || 0 → 0 olur. Bir metnin karakterleri de for...of ile dolaşılır."},p7c1:{t:"KDV'li fiyatlar (map)",c:e`
+function kdvli(fiyatlar) {
+  return fiyatlar.map((f) => f * 1.2);
+}
+console.log(kdvli([10, 50, 100]));`,n:"map her elemanı fonksiyondan geçirip aynı uzunlukta yeni bir dizi verir. Fonksiyonun döndürdüğü şey yeni elemandır."},p7c2:{t:"Pahalı ürünlerin adları",c:e`
+function pahalilar(urunler) {
+  return urunler.filter((u) => u.fiyat > 100).map((u) => u.ad);
+}
+console.log(pahalilar([{ ad: "kalem", fiyat: 12 }, { ad: "çanta", fiyat: 450 }]));`,n:"Önce filter ile seç, sonra map ile yalnızca istediğin alanı al. İkisi zincirlenebilir."},p7c3:{t:"Toplam süre (reduce)",c:e`
+function toplamSure(dersler) {
+  return dersler.reduce((toplam, d) => toplam + d.saat * d.hafta, 0);
+}
+console.log(toplamSure([{ saat: 2, hafta: 4 }, { saat: 3, hafta: 2 }]));`,n:"reduce(fonksiyon, başlangıç): birikim her turda güncellenir. Başlangıç değerini (0) vermeyi unutma; boş dizide o döner."},p8c1:{t:"Aynı kelime mi?",c:e`
+function ayniMi(a, b) {
+  const temizle = (s) => s.toLowerCase().replaceAll(" ", "");
+  return temizle(a) === temizle(b);
+}
+console.log(ayniMi("Kod Yaz", "kodyaz"));
+console.log("abc".split("").reverse().join(""));`,n:"Karşılaştırmadan önce iki tarafı aynı biçime getir (küçük harf, boşluksuz). Metni ters çevirmek: split → reverse → join."},p8c2:{t:"Sesli harf say",c:e`
+function sesliSay(metin) {
+  return metin.toLowerCase().split("").filter((c) => "aeıioöuü".includes(c)).length;
+}
+console.log(sesliSay("Merhaba Dünya"));
+console.log("  çok   boşluk  ".trim().split(/\s+/));`,n:"Böl, süz, say. Kelimeler için trim() ve split(/\\s+/) fazla boşlukları doğru ele alır; boş metni ayrıca kontrol et."},p8c3:{t:"Her kelimeyi ters çevir",c:e`
+function kelimeleriTersle(cumle) {
+  return cumle.split(" ").map((k) => k.split("").reverse().join("")).join(" ");
+}
+console.log(kelimeleriTersle("kod yaz"));
+console.log("m" + "erhaba", "merhaba"[0].toUpperCase(), "merhaba".slice(1));`,n:"Kelimelere böl → her kelimeyi dönüştür → boşlukla birleştir. İlk harf kelime[0], gerisi kelime.slice(1)."},p9c1:{t:"Karekök (negatifse hata)",c:e`
+function guvenliKarekok(x) {
+  if (x < 0) throw new Error("Negatif sayının karekökü alınamaz");
+  return Math.sqrt(x);
+}
+console.log(guvenliKarekok(16));
+try { guvenliKarekok(-1); } catch (e) { console.log("Yakalandı:", e.message); }`,n:"Geçersiz girdiyi fonksiyonun başında kontrol et ve throw new Error(mesaj) ile durdur. Mesaj testlerde birebir karşılaştırılır."},p9c2:{t:"Güvenli sayı çevirme",c:e`
+function sayiyaCevir(metin) {
+  try {
+    const n = BigInt(metin);      // geçersiz metinde hata fırlatır
+    return Number(n);
+  } catch (e) {
+    return null;
+  }
+}
+console.log(sayiyaCevir("42"), sayiyaCevir("kırk iki"));`,n:"Hata fırlatabilecek satırı try içine al; catch bloğunda programı çökertmeden yedek değeri döndür."},p9c3:{t:"İki hatalı 'en uzun kelime'",c:e`
+// Hatalı sürüm: (1) i <= uzunluk ile dizi dışına çıkıyor, (2) boş dizide çöküyor.
+// function enUzun(k) { let en = k[0]; for (let i = 0; i <= k.length; i++) if (k[i].length > en.length) en = k[i]; return en; }
+function enUzun(kelimeler) {
+  if (kelimeler.length === 0) return "";          // düzeltme 2
+  let en = kelimeler[0];
+  for (let i = 0; i < kelimeler.length; i++) {      // düzeltme 1: <= yerine <
+    if (kelimeler[i].length > en.length) en = kelimeler[i];
+  }
+  return en;
+}
+console.log(enUzun(["kod", "algoritma", "js"]), JSON.stringify(enUzun([])));`,n:"Hata mesajını oku: 'Cannot read properties of undefined' çoğunlukla dizi sınırının aşıldığını gösterir. Sonra uç durumu (boş dizi) dene."},p10c1:{t:"Gecikmeli selam",c:e`
+function gecikmeliSelam(ms) {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve("Merhaba!"), ms);
+  });
+}
+gecikmeliSelam(100).then((mesaj) => console.log(mesaj));`,n:"new Promise((resolve) => ...) içinde iş bitince resolve(değer) çağrılır. setTimeout'un ikinci argümanı bekleme süresidir."},p10c2:{t:"Gelen metni büyüt",c:e`
+async function buyukHarf(metinPromise) {
+  const metin = await metinPromise;
+  return metin.toUpperCase();
+}
+buyukHarf(Promise.resolve("quagen")).then(console.log);`,n:"await, Promise'in değerini bekleyip verir. async fonksiyonun return ettiği değer kendiliğinden Promise'e sarılır."},p10c3:{t:"En büyüğünü paralel bul",c:e`
+async function enBuyuk(promiseler) {
+  const degerler = await Promise.all(promiseler);
+  return Math.max(...degerler);
+}
+enBuyuk([Promise.resolve(3), Promise.resolve(9), Promise.resolve(4)]).then(console.log);`,n:"Promise.all hepsini aynı anda bekler ve sonuçları aynı sırada bir dizi olarak verir. Sonrası normal dizi işlemidir."},p31c1:{t:"Tek geçişte en büyük iki sayı",c:e`
+function enBuyukIki(dizi) {
+  let bir = -Infinity, iki = -Infinity;
+  for (const x of dizi) {
+    if (x > bir) { iki = bir; bir = x; }
+    else if (x > iki) iki = x;
+  }
+  return [bir, iki];
+}
+console.log(enBuyukIki([4, 9, 2, 7]));`,n:"Sıralamak (O(n log n)) yerine diziyi bir kez dolaşıp gereken değerleri değişkenlerde tut: O(n)."},p31c2:{t:"İki dizinin ortak elemanı var mı?",c:e`
+function ortakVarMi(a, b) {
+  const gorulen = new Set(a);
+  for (const x of b) {
+    if (gorulen.has(x)) return true;
+  }
+  return false;
+}
+console.log(ortakVarMi([1, 2, 3], [9, 3]), ortakVarMi([1], [2]));`,n:"Set.has ortalama O(1)'dir. 'Daha önce gördüm mü?' sorusunu iç içe döngü yerine Set'e sor."},p31c3:{t:"Farkı hedef olan çift",c:e`
+function farkCifti(dizi, hedef) {
+  const konum = new Map();              // değer → indeks
+  for (let j = 0; j < dizi.length; j++) {
+    const aranan = dizi[j] - hedef;     // dizi[j] - x = hedef  →  x = dizi[j] - hedef
+    if (konum.has(aranan)) return [konum.get(aranan), j];
+    konum.set(dizi[j], j);
+  }
+  return null;
+}
+console.log(farkCifti([1, 8, 5, 3], 2));`,n:"Her elemanda 'bana lazım olan eş' değerini hesapla ve Map'te ara; bulamazsan kendini Map'e ekle. Tek geçiş, O(n)."},p32c1:{t:"Aynı rakamlardan mı oluşuyor?",c:e`
+function ayniRakamlar(a, b) {
+  const say = (n) => {
+    const s = {};
+    for (const c of String(n)) s[c] = (s[c] || 0) + 1;
+    return s;
+  };
+  const x = say(a), y = say(b);
+  return Object.keys(x).length === Object.keys(y).length && Object.keys(x).every((r) => x[r] === y[r]);
+}
+console.log(ayniRakamlar(1232, 2213), ayniRakamlar(112, 122));`,n:"İki şeyin 'aynı parçalardan' oluştuğunu anlamak için her birinin frekans tablosunu çıkar ve tabloları karşılaştır."},p32c2:{t:"İlk tekrar eden karakter",c:e`
+function ilkTekrarEden(metin) {
+  const gorulen = new Set();
+  for (let i = 0; i < metin.length; i++) {
+    if (gorulen.has(metin[i])) return i;
+    gorulen.add(metin[i]);
+  }
+  return -1;
+}
+console.log(ilkTekrarEden("kodlama"), ilkTekrarEden("abc"));`,n:"Görevde iki geçiş gerekir: önce tüm karakterleri say, sonra baştan dolaşıp sayısı 1 olan ilk karakteri bul."},p32c3:{t:"Uzunluğa göre grupla",c:e`
+function uzunlugaGoreGrupla(kelimeler) {
+  const gruplar = new Map();
+  for (const k of kelimeler) {
+    const anahtar = k.length;
+    if (!gruplar.has(anahtar)) gruplar.set(anahtar, []);
+    gruplar.get(anahtar).push(k);
+  }
+  return [...gruplar.values()];
+}
+console.log(uzunlugaGoreGrupla(["kod", "yaz", "test", "oku", "java"]));`,n:"Gruplama kalıbı: her eleman için bir anahtar üret, Map'te o anahtarın listesine ekle. Anagramlar için anahtar: harflerin sıralanmış hâli."},p33c1:{t:"Sıralı dizide farkı hedef olan çift",c:e`
+function farkIkili(dizi, hedef) {
+  let i = 0, j = 1;
+  while (j < dizi.length) {
+    const fark = dizi[j] - dizi[i];
+    if (i !== j && fark === hedef) return [i, j];
+    if (fark < hedef) j++;
+    else i++;
+    if (i === j) j++;
+  }
+  return null;
+}
+console.log(farkIkili([1, 3, 6, 10, 15], 4));`,n:"Dizi sıralıysa iki işaretçi yeter: sonuç küçükse birini, büyükse diğerini oynat. Toplam için işaretçiler iki uçtan başlar."},p33c2:{t:"Sıralı dizilerin ortak elemanları",c:e`
+function kesisim(a, b) {
+  const sonuc = [];
+  let i = 0, j = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { sonuc.push(a[i]); i++; j++; }
+    else if (a[i] < b[j]) i++;
+    else j++;
+  }
+  return sonuc;
+}
+console.log(kesisim([1, 3, 5, 7], [3, 4, 5, 8]));`,n:"Her dizinin başında bir işaretçi tut; küçük olanı ilerlet. Birleştirmede küçük olanı sonuca ekleyip ilerletir, sonunda kalanları eklersin."},p33c3:{t:"Sıralı dizide en yakın çift toplamı",c:e`
+function enYakinToplam(dizi, hedef) {
+  let i = 0, j = dizi.length - 1, en = Infinity;
+  while (i < j) {
+    const t = dizi[i] + dizi[j];
+    if (Math.abs(t - hedef) < Math.abs(en - hedef)) en = t;
+    if (t < hedef) i++;
+    else j--;
+  }
+  return en;
+}
+console.log(enYakinToplam([1, 4, 7, 12], 10));`,n:"İki uçtan başla, her adımda en iyi sonucu güncelle ve 'umut vadetmeyen' ucu içeri kaydır. Görevde kısa duvar olan ucu kaydırırsın."},p34c1:{t:"k'lı pencerelerin en küçük toplamı",c:e`
+function minPencere(dizi, k) {
+  if (k > dizi.length) return null;
+  let toplam = 0;
+  for (let i = 0; i < k; i++) toplam += dizi[i];
+  let en = toplam;
+  for (let i = k; i < dizi.length; i++) {
+    toplam += dizi[i] - dizi[i - k];     // sağdan gireni ekle, soldan çıkanı çıkar
+    en = Math.min(en, toplam);
+  }
+  return en;
+}
+console.log(minPencere([4, 2, 1, 7, 8, 1], 3));`,n:"Pencereyi baştan toplamak yerine kaydır: yeni giren elemanı ekle, pencereden çıkanı çıkar. Her adım O(1)."},p34c2:{t:"En fazla 2 farklı karakterli en uzun parça",c:e`
+function enUzunIkiFarkli(metin) {
+  const sayac = new Map();
+  let sol = 0, en = 0;
+  for (let sag = 0; sag < metin.length; sag++) {
+    sayac.set(metin[sag], (sayac.get(metin[sag]) || 0) + 1);
+    while (sayac.size > 2) {                       // kural bozuldu: soldan daralt
+      const c = metin[sol++];
+      sayac.set(c, sayac.get(c) - 1);
+      if (sayac.get(c) === 0) sayac.delete(c);
+    }
+    en = Math.max(en, sag - sol + 1);
+  }
+  return en;
+}
+console.log(enUzunIkiFarkli("aabcbbb"));`,n:"Değişken boyutlu pencere: sağı genişlet, kural bozulunca solu daralt, her adımda uzunluğu ölç."},p34c3:{t:"Toplamı en fazla hedef olan en uzun parça",c:e`
+function enUzunAltDizi(hedef, dizi) {
+  let sol = 0, toplam = 0, en = 0;
+  for (let sag = 0; sag < dizi.length; sag++) {
+    toplam += dizi[sag];
+    while (toplam > hedef) toplam -= dizi[sol++];
+    en = Math.max(en, sag - sol + 1);
+  }
+  return en;
+}
+console.log(enUzunAltDizi(7, [2, 1, 5, 1, 3]));`,n:"Aynı iskelet 'en kısa' için de çalışır: koşul sağlandığı sürece soldan daralt ve her daraltmada en kısa uzunluğu güncelle."},p35c1:{t:"HTML etiketleri dengeli mi?",c:e`
+function etiketlerDengeli(etiketler) {
+  const yigin = [];
+  for (const e of etiketler) {
+    if (!e.startsWith("/")) yigin.push(e);        // açılış: yığına it
+    else if (yigin.pop() !== e.slice(1)) return false;   // kapanış: tepedekiyle eşleşmeli
+  }
+  return yigin.length === 0;
+}
+console.log(etiketlerDengeli(["div", "p", "/p", "/div"]), etiketlerDengeli(["div", "p", "/div"]));`,n:"Açılanı yığına it; kapanış gelince tepedekini çıkar ve eşleşiyor mu bak. Sonunda yığın boş olmalı."},p35c2:{t:"Maks yığın",c:e`
+class MaksYigin {
+  constructor() { this.veri = []; this.maksler = []; }
+  ekle(x) {
+    this.veri.push(x);
+    const onceki = this.maksler.length ? this.maksler[this.maksler.length - 1] : -Infinity;
+    this.maksler.push(Math.max(onceki, x));      // her seviye için o andaki maksimum
+  }
+  cikar() { this.maksler.pop(); return this.veri.pop(); }
+  maks() { return this.maksler[this.maksler.length - 1]; }
+}
+const y = new MaksYigin();
+y.ekle(3); y.ekle(8); y.ekle(5);
+console.log(y.maks()); y.cikar(); y.cikar(); console.log(y.maks());`,n:"İkinci bir yığında her seviyenin 'o ana kadarki en iyi' değerini tut: eleman çıkınca eski değer kendiliğinden geri gelir."},p35c3:{t:"Kaç gün sonra daha sıcak?",c:e`
+function dahaSicakGun(sicakliklar) {
+  const sonuc = new Array(sicakliklar.length).fill(0);
+  const yigin = [];                               // cevabını bekleyen günlerin indeksleri
+  for (let i = 0; i < sicakliklar.length; i++) {
+    while (yigin.length && sicakliklar[i] > sicakliklar[yigin[yigin.length - 1]]) {
+      const gun = yigin.pop();
+      sonuc[gun] = i - gun;
+    }
+    yigin.push(i);
+  }
+  return sonuc;
+}
+console.log(dahaSicakGun([20, 22, 19, 25]));`,n:"Monoton yığın: cevabını bekleyenleri yığında tut; daha büyük bir eleman gelince bekleyenleri çöz. Her eleman bir kez girer, bir kez çıkar: O(n)."},p36c1:{t:"Döngüsüz en büyük",c:e`
+function enBuyuk(dizi) {
+  if (dizi.length === 1) return dizi[0];                 // temel durum
+  const kalaninEnBuyugu = enBuyuk(dizi.slice(1));        // daha küçük problem
+  return dizi[0] > kalaninEnBuyugu ? dizi[0] : kalaninEnBuyugu;
+}
+console.log(enBuyuk([3, 9, 4]));`,n:"Özyineleme: (1) temel durum, (2) problemi küçült (ilk eleman + kalanlar), (3) sonuçları birleştir. Toplamda temel durum boş dizidir."},p36c2:{t:"Merdiven çıkma yolları (memo)",c:e`
+function merdiven(n, hafiza = {}) {
+  if (n <= 1) return 1;
+  if (hafiza[n] !== undefined) return hafiza[n];        // daha önce hesaplandıysa hazır
+  hafiza[n] = merdiven(n - 1, hafiza) + merdiven(n - 2, hafiza);
+  return hafiza[n];
+}
+console.log(merdiven(40));`,n:"Aynı alt problem tekrar tekrar çözülüyorsa sonucu bir nesnede sakla; fonksiyonun başında 'var mı?' diye bak."},p36c3:{t:"İç içe dizideki sayıların toplamı",c:e`
+function derinToplam(dizi) {
+  let toplam = 0;
+  for (const x of dizi) {
+    if (Array.isArray(x)) toplam += derinToplam(x);     // dizi ise içine in
+    else toplam += x;
+  }
+  return toplam;
+}
+console.log(derinToplam([1, [2, [3, [4]]], 5]));`,n:"İç içe yapılarda her eleman için sor: dizi mi? Öyleyse aynı fonksiyonu onun için çağır, değilse doğrudan kullan."},p37c1:{t:"Sıralı dizide var mı?",c:e`
+function varMi(dizi, hedef) {
+  let sol = 0, sag = dizi.length - 1;
+  while (sol <= sag) {
+    const orta = Math.floor((sol + sag) / 2);
+    if (dizi[orta] === hedef) return true;
+    if (dizi[orta] < hedef) sol = orta + 1;
+    else sag = orta - 1;
+  }
+  return false;
+}
+console.log(varMi([1, 4, 7, 9, 12], 9), varMi([1, 4, 7], 5));`,n:"Her adımda ortaya bak ve aralığın yarısını at. sol <= sag koşulu ve orta ± 1 güncellemeleri sonsuz döngüyü önler."},p37c2:{t:"Son konum",c:e`
+function sonKonum(dizi, hedef) {
+  let sol = 0, sag = dizi.length - 1, cevap = -1;
+  while (sol <= sag) {
+    const orta = Math.floor((sol + sag) / 2);
+    if (dizi[orta] === hedef) { cevap = orta; sol = orta + 1; }   // bulduk; daha sağda var mı?
+    else if (dizi[orta] < hedef) sol = orta + 1;
+    else sag = orta - 1;
+  }
+  return cevap;
+}
+console.log(sonKonum([1, 2, 2, 2, 5], 2));`,n:"Bulunca durma: adayı kaydet ve aramaya istediğin yönde devam et. İlk konum için sola (sag = orta - 1) devam edersin."},p37c3:{t:"Bölme işareti olmadan tam bölüm",c:e`
+function tamBolum(a, b) {
+  let sol = 0, sag = a, cevap = 0;
+  while (sol <= sag) {
+    const orta = Math.floor((sol + sag) / 2);
+    if (orta * b <= a) { cevap = orta; sol = orta + 1; }    // orta uygun; daha büyüğü var mı?
+    else sag = orta - 1;
+  }
+  return cevap;
+}
+console.log(tamBolum(47, 5));`,n:"Cevap aralığında ikili arama: 'x uygun mu?' sorusu bir noktaya kadar evet, sonra hayırsa en büyük evet'i ara. Karekök için koşul orta * orta <= n."},p38c1:{t:"Seçmeli sıralama (azalan)",c:e`
+function azalanSirala(dizi) {
+  const d = [...dizi];                             // orijinali değiştirme
+  for (let i = 0; i < d.length; i++) {
+    let en = i;
+    for (let j = i + 1; j < d.length; j++) if (d[j] > d[en]) en = j;
+    [d[i], d[en]] = [d[en], d[i]];
+  }
+  return d;
+}
+console.log(azalanSirala([3, 9, 1, 7]));`,n:"Bu O(n²)'dir ve 20.000 elemanda yavaş kalır. Görev için birleştirmeli sıralama gerekir: ikiye böl, yarıları sırala, sıralı yarıları birleştir (Ders 33)."},p38c2:{t:"En uzun k kelime",c:e`
+function enUzunK(kelimeler, k) {
+  return [...kelimeler]
+    .sort((a, b) => b.length - a.length || a.localeCompare(b))   // uzunluk azalan; eşitse alfabetik
+    .slice(0, k);
+}
+console.log(enUzunK(["kod", "algoritma", "veri", "test"], 2));`,n:"Çok ölçütlü sıralama: birinci ölçüt 0 (eşit) verirse || ikinci ölçüte düşer. Görevde önce frekansları say, sonra bu kalıpla sırala."},p38c3:{t:"Çakışan toplantı var mı?",c:e`
+function cakismaVarMi(toplantilar) {
+  const s = [...toplantilar].sort((a, b) => a[0] - b[0]);     // başlangıca göre sırala
+  for (let i = 1; i < s.length; i++) {
+    if (s[i][0] < s[i - 1][1]) return true;                   // önceki bitmeden başlıyor
+  }
+  return false;
+}
+console.log(cakismaVarMi([[9, 10], [13, 15], [9.5, 11]]));`,n:"Aralık problemlerinde önce başlangıca göre sırala; sonra her aralığı yalnızca bir öncekiyle karşılaştırmak yeter."},p39c1:{t:"Listenin uzunluğu ve son düğümü",c:e`
+function sonDugum(bas) {
+  let dugum = bas, uzunluk = 0, son = null;
+  while (dugum !== null) {
+    uzunluk++;
+    son = dugum;
+    dugum = dugum.sonraki;                 // bir sonraki düğüme geç
+  }
+  return { uzunluk, son: son && son.deger };
+}
+const liste = { deger: 1, sonraki: { deger: 2, sonraki: { deger: 3, sonraki: null } } };
+console.log(sonDugum(liste));`,n:"Bağlı listede dolaşma: dugum = dugum.sonraki. Ters çevirirken okun yönünü değiştirmeden önce 'sonraki'yi bir değişkende sakla."},p39c2:{t:"Sondan ikinci düğüm (iki işaretçi)",c:e`
+function sondanK(bas, k) {
+  let hizli = bas, yavas = bas;
+  for (let i = 0; i < k; i++) hizli = hizli.sonraki;   // hızlı, k adım önde başlar
+  while (hizli !== null) {
+    hizli = hizli.sonraki;
+    yavas = yavas.sonraki;
+  }
+  return yavas.deger;
+}
+const liste = { deger: 1, sonraki: { deger: 2, sonraki: { deger: 3, sonraki: { deger: 4, sonraki: null } } } };
+console.log(sondanK(liste, 2));`,n:"İki işaretçi farklı hızda ya da aralıkla ilerler. Orta için: hızlı iki adım, yavaş bir adım atar; hızlı sona varınca yavaş ortadadır."},p39c3:{t:"Listede tekrar eden değer var mı?",c:e`
+function tekrarVarMi(bas) {
+  const gorulen = new Set();
+  for (let d = bas; d !== null; d = d.sonraki) {
+    if (gorulen.has(d.deger)) return true;
+    gorulen.add(d.deger);
+  }
+  return false;
+}
+const liste = { deger: 1, sonraki: { deger: 2, sonraki: { deger: 1, sonraki: null } } };
+console.log(tekrarVarMi(liste));`,n:"Döngü için değerleri değil düğümlerin kendisini Set'e koy. Belleksiz çözüm: hızlı ve yavaş işaretçi; döngü varsa bir gün karşılaşırlar."},p40c1:{t:"Ağaçtaki düğüm sayısı",c:e`
+function dugumSayisi(kok) {
+  if (kok === null) return 0;                               // temel durum: boş ağaç
+  return 1 + dugumSayisi(kok.sol) + dugumSayisi(kok.sag);   // kendim + sol + sağ
+}
+const agac = { deger: 1, sol: { deger: 2, sol: null, sag: null }, sag: { deger: 3, sol: { deger: 4, sol: null, sag: null }, sag: null } };
+console.log(dugumSayisi(agac));`,n:"Ağaç özyinelemesi: boş ağaç için cevap, sonra sol ve sağ alt ağacın cevaplarını birleştir. Derinlikte birleştirme: 1 + max(sol, sağ)."},p40c2:{t:"Her seviyedeki düğüm sayısı",c:e`
+function seviyeSayilari(kok) {
+  if (!kok) return [];
+  const sonuc = [];
+  let kuyruk = [kok];
+  while (kuyruk.length) {
+    sonuc.push(kuyruk.length);                       // bu seviyede kaç düğüm var
+    const sonraki = [];
+    for (const d of kuyruk) {
+      if (d.sol) sonraki.push(d.sol);
+      if (d.sag) sonraki.push(d.sag);
+    }
+    kuyruk = sonraki;
+  }
+  return sonuc;
+}
+const agac = { deger: 1, sol: { deger: 2, sol: null, sag: null }, sag: { deger: 3, sol: { deger: 4, sol: null, sag: null }, sag: null } };
+console.log(seviyeSayilari(agac));`,n:"Genişlik öncelikli gezinti: bir seviyenin düğümlerini işle, çocuklarını bir sonraki seviye olarak topla."},p40c3:{t:"Ulaşılabilir mi?",c:e`
+function ulasilirMi(graf, bas, son) {
+  const gorulen = new Set([bas]);
+  const kuyruk = [bas];
+  while (kuyruk.length) {
+    const dugum = kuyruk.shift();
+    if (dugum === son) return true;
+    for (const komsu of graf[dugum] || []) {
+      if (!gorulen.has(komsu)) { gorulen.add(komsu); kuyruk.push(komsu); }
+    }
+  }
+  return false;
+}
+console.log(ulasilirMi({ a: ["b"], b: ["c", "a"], c: [], d: ["a"] }, "a", "c"), ulasilirMi({ a: ["b"], b: [] }, "b", "a"));`,n:"BFS: kuyruk + görülenler kümesi (döngüde takılmamak için). En kısa yol için kuyruğa düğümle birlikte uzaklığını da koy."},p41c1:{t:"Dosya adı kalıbı",c:e`
+// "rapor-:yil.pdf" kalıbı "rapor-2026.pdf" ile eşleşir ve { yil: "2026" } verir.
+function adEslestir(kalip, ad) {
+  const k = kalip.split("-"), a = ad.split("-");
+  if (k.length !== a.length) return null;
+  const params = {};
+  for (let i = 0; i < k.length; i++) {
+    if (k[i].startsWith(":")) params[k[i].slice(1)] = a[i];   // değişken parça
+    else if (k[i] !== a[i]) return null;                       // sabit parça tutmalı
+  }
+  return params;
+}
+console.log(adEslestir("rapor-:yil-:ay", "rapor-2026-11"), adEslestir("rapor-:yil", "fatura-2026"));`,n:"Kalıbı ve girdiyi aynı ayraçtan böl, parçaları sırayla karşılaştır: ':' ile başlayan parça değişkendir, diğerleri birebir tutmalı."},p41c2:{t:"Komut yönlendirici",c:e`
+function komutYonlendirici(komutlar) {
+  return function (girdi) {
+    const [ad, ...args] = girdi.split(" ");
+    const komut = komutlar.find((k) => k.ad === ad);
+    if (!komut) return { durum: "hata", mesaj: "Bilinmeyen komut" };
+    if (args.length < komut.argSayisi) return { durum: "hata", mesaj: "Eksik argüman" };
+    return komut.isle(args);
+  };
+}
+const calistir = komutYonlendirici([{ ad: "topla", argSayisi: 2, isle: ([a, b]) => ({ durum: "tamam", sonuc: Number(a) + Number(b) }) }]);
+console.log(calistir("topla 2 3"), calistir("sil"), calistir("topla 2"));`,n:"Yönlendirici, tabloyu hatırlayan bir fonksiyon döndürür. Önce en genel hatayı (hiç eşleşme yok), sonra daha özel hatayı kontrol et."},p41c3:{t:"Çerez (cookie) başlığını ayrıştır",c:e`
+function cerezAyristir(baslik) {
+  const sonuc = {};
+  if (!baslik) return sonuc;
+  for (const parca of baslik.split("; ")) {
+    const [ad, deger = ""] = parca.split("=");
+    sonuc[ad] = decodeURIComponent(deger);
+  }
+  return sonuc;
+}
+console.log(cerezAyristir("tema=koyu; ad=Ay%C5%9Fe"), cerezAyristir(""));`,n:"Önce büyük ayraçtan, sonra küçük ayraçtan böl; değerleri decodeURIComponent ile çöz. Sorgu dizesinde ayraçlar ?, & ve = olur."},p42c1:{t:"Kurallarla ürün doğrulama",c:e`
+function urunDogrula(urun, kurallar) {
+  const hatalar = [];
+  for (const [alan, kural] of Object.entries(kurallar)) {
+    const deger = urun[alan];
+    if (deger === undefined) { if (kural.zorunlu) hatalar.push(alan + " eksik"); continue; }
+    if (kural.enAz !== undefined && deger < kural.enAz) hatalar.push(alan + " en az " + kural.enAz + " olmalı");
+  }
+  return hatalar;
+}
+console.log(urunDogrula({ fiyat: -5 }, { ad: { zorunlu: true }, fiyat: { enAz: 0 } }));`,n:"Şemayı dolaş, her alan için kuralları sırayla dene, ilk hatada o alanı bırak (continue). Hataları fırlatma, dizide topla."},p42c2:{t:"Fonksiyon borusu (pipe)",c:e`
+function boru(...adimlar) {
+  return function (deger) {
+    let sonuc = deger;
+    for (const adim of adimlar) sonuc = adim(sonuc);
+    return sonuc;
+  };
+}
+const temizle = boru((s) => s.trim(), (s) => s.toLowerCase(), (s) => s.replaceAll(" ", "-"));
+console.log(temizle("  Merhaba Dünya "));`,n:"Ara katman zincirinde her katman, 'sonraki'yi çağırıp çağırmamaya kendisi karar verir: sonraki = () => katmanlar[i + 1](istek, ...) biçiminde iç içe kur."},p42c3:{t:"Bakım modu katmanı",c:e`
+function bakimModu(acik) {
+  return function (istek, sonraki) {
+    if (acik && istek.yol !== "/saglik") return { status: 503, body: { hata: "Bakımdayız" } };
+    return sonraki();
+  };
+}
+const katman = bakimModu(true);
+console.log(katman({ yol: "/kurslar" }, () => ({ status: 200 })), katman({ yol: "/saglik" }, () => ({ status: 200 })));`,n:"Ayar alan fonksiyon, asıl katmanı döndürür. Katman ya erken bir yanıt döndürür ya da sonraki() ile zinciri sürdürür."},p43c1:{t:"Baytları onaltılık metne çevir",c:e`
+function hex(baytlar) {
+  return [...baytlar].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+console.log(hex(new Uint8Array([0, 15, 255])));
+crypto.subtle.digest("SHA-1", new TextEncoder().encode("abc")).then((ozet) => console.log(hex(new Uint8Array(ozet))));`,n:'digest bir ArrayBuffer döndürür: new Uint8Array(...) ile baytlara çevir. Her bayt iki haneli olmalı: padStart(2, "0").'},p43c2:{t:"HMAC ile mesaj imzalama",c:e`
+async function imzala(mesaj, gizli) {
+  const enc = new TextEncoder();
+  const anahtar = await crypto.subtle.importKey("raw", enc.encode(gizli), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const imza = await crypto.subtle.sign("HMAC", anahtar, enc.encode(mesaj));
+  return [...new Uint8Array(imza)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+imzala("merhaba", "gizli-anahtar").then((i) => console.log(i.slice(0, 16) + "…"));`,n:`Web Crypto iki adımdır: importKey ile anahtarı içe al, sonra işlemi yap. PBKDF2'de importKey(..., "PBKDF2", false, ["deriveBits"]) ve deriveBits kullanılır.`},p43c3:{t:"Süreli bağlantı (imzalı)",c:e`
+const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+async function imza(metin, gizli) {
+  const enc = new TextEncoder();
+  const anahtar = await crypto.subtle.importKey("raw", enc.encode(gizli), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("HMAC", anahtar, enc.encode(metin)))));
+}
+async function baglantiUret(dosya, gizli) { return dosya + "?imza=" + (await imza(dosya, gizli)); }
+async function baglantiGecerli(baglanti, gizli) {
+  const [dosya, gelen] = baglanti.split("?imza=");
+  return gelen === (await imza(dosya, gizli));            // imzayı yeniden hesapla ve karşılaştır
+}
+baglantiUret("/rapor.pdf", "s3cr3t").then(async (b) => console.log(await baglantiGecerli(b, "s3cr3t"), await baglantiGecerli(b.replace("rapor", "maas"), "s3cr3t")));`,n:"İmzalı veri = veri + imza. Doğrularken gelen imzaya güvenme: veriden imzayı yeniden üret ve gelenle karşılaştır."},p44c1:{t:"Frontend kurslarının adları",sql:!0,c:e`
+SELECT ad
+FROM kurslar
+WHERE kategori = 'frontend'
+ORDER BY ad;`,n:"SELECT ile yalnızca istenen sütunu seç, WHERE ile süz, ORDER BY ile sırala. Metinler tek tırnak içinde yazılır."},p44c2:{t:"Uzun kurslar, en uzundan kısaya",sql:!0,c:e`
+SELECT ad, sure
+FROM kurslar
+WHERE sure > 20
+ORDER BY sure DESC;`,n:"Karşılaştırmada > 'büyük', >= 'büyük ya da eşit' demektir. DESC büyükten küçüğe sıralar."},p44c3:{t:"Puanı girilmemiş kayıtlar",sql:!0,c:e`
+-- Hatalı: WHERE puan = NULL hiçbir satır döndürmez; NULL hiçbir şeye eşit değildir.
+SELECT ogrenci_id, kurs_id
+FROM kayitlar
+WHERE puan IS NULL;`,n:"NULL 'bilinmiyor' demektir; = ile karşılaştırılamaz. Boş değerler IS NULL, dolu değerler IS NOT NULL ile bulunur."},p45c1:{t:"Kategori başına kurs sayısı",sql:!0,c:e`
+SELECT kategori, COUNT(*) AS adet
+FROM kurslar
+GROUP BY kategori
+ORDER BY adet DESC, kategori ASC;`,n:"GROUP BY satırları gruplar, COUNT(*) her grubu sayar. Gruplamadan ÖNCE süzmek için WHERE kullanılır."},p45c2:{t:"Kategori başına ortalama süre",sql:!0,c:e`
+SELECT kategori, ROUND(AVG(sure), 1) AS ortalama
+FROM kurslar
+GROUP BY kategori
+ORDER BY ortalama DESC;`,n:"AVG ortalamayı hesaplar, ROUND(x, 1) bir ondalığa yuvarlar. AS ile verdiğin adı ORDER BY'da kullanabilirsin."},p45c3:{t:"Birden çok öğrencisi olan şehirler",sql:!0,c:e`
+SELECT sehir, COUNT(*) AS adet
+FROM ogrenciler
+WHERE sehir IS NOT NULL
+GROUP BY sehir
+HAVING COUNT(*) >= 2
+ORDER BY sehir;`,n:"WHERE satırları gruplamadan önce, HAVING grupları gruplamadan sonra süzer. Grup sayısına koşul HAVING ile verilir."},p46c1:{t:"SQL kursuna kayıtlı öğrenciler",sql:!0,c:e`
+SELECT o.ad
+FROM kayitlar k
+JOIN ogrenciler o ON o.id = k.ogrenci_id
+JOIN kurslar ku ON ku.id = k.kurs_id
+WHERE ku.ad = 'SQL'
+ORDER BY o.ad;`,n:"JOIN ... ON iki tabloyu ortak sütun üzerinden birleştirir. Tablolara kısa ad (o, k) verip sütunları o.ad biçiminde yaz."},p46c2:{t:"Kimsenin 95 ve üzeri almadığı kurslar",sql:!0,c:e`
+SELECT ku.ad
+FROM kurslar ku
+LEFT JOIN kayitlar k ON k.kurs_id = ku.id AND k.puan >= 95
+WHERE k.kurs_id IS NULL
+ORDER BY ku.ad;`,n:"LEFT JOIN soldaki tüm satırları tutar; eşleşme yoksa sağ taraf NULL gelir. 'Eşi olmayanlar' = sağ tarafı NULL olanlar."},p46c3:{t:"Şehir başına toplam kayıt",sql:!0,c:e`
+SELECT o.sehir, COUNT(*) AS kayit
+FROM kayitlar k
+JOIN ogrenciler o ON o.id = k.ogrenci_id
+WHERE o.sehir IS NOT NULL
+GROUP BY o.sehir
+ORDER BY kayit DESC;`,n:"Önce JOIN ile gereken sütunları yan yana getir, sonra GROUP BY ile özetle. Toplam para için COUNT yerine SUM(sütun) kullanılır."},p47c1:{t:"Yeni öğrenci ekle",sql:!0,c:e`
+INSERT INTO ogrenciler (id, ad, sehir, yas, kayit_tarihi)
+VALUES (9, 'Selin', 'Antalya', 26, '2026-05-01');
+SELECT * FROM ogrenciler WHERE id = 9;`,n:"Sütun listesindeki sıra ile VALUES içindeki sıra birebir eşleşmeli. Sütunları her zaman açıkça yaz."},p47c2:{t:"İzmirli öğrencilerin yaşını güncelle",sql:!0,c:e`
+UPDATE ogrenciler
+SET yas = yas + 1
+WHERE sehir = 'İzmir';
+SELECT ad, sehir, yas FROM ogrenciler ORDER BY id;`,n:"UPDATE'te WHERE yazmazsan TÜM satırlar değişir. SET içinde sütunun eski değerini kullanabilirsin; yuvarlamak için ROUND."},p47c3:{t:"Kursu kayıtlarıyla birlikte sil",sql:!0,c:e`
+BEGIN;
+DELETE FROM kayitlar WHERE kurs_id = 6;
+DELETE FROM kurslar WHERE id = 6;
+COMMIT;
+SELECT COUNT(*) AS kalan_kurs FROM kurslar;`,n:"BEGIN … COMMIT arasındaki komutlar ya hep birlikte uygulanır ya hiç. Önce bağımlı satırları (çocuk), sonra asıl satırı sil."},p48c1:{t:"Siparişler tablosu",sql:!0,c:e`
+CREATE TABLE siparisler (
+  id INTEGER PRIMARY KEY,
+  ogrenci_id INTEGER NOT NULL REFERENCES ogrenciler(id),
+  tutar INTEGER NOT NULL CHECK (tutar > 0),
+  durum TEXT NOT NULL DEFAULT 'bekliyor'
+);
+INSERT INTO siparisler (ogrenci_id, tutar) VALUES (1, 1200);
+SELECT * FROM siparisler;`,n:"Kısıtlar sütun tanımının yanına yazılır: NOT NULL, REFERENCES tablo(sütun), CHECK (koşul). Aralık için CHECK (x BETWEEN a AND b)."},p48c2:{t:"Benzersiz kupon kodu",sql:!0,c:e`
+CREATE TABLE kuponlar (
+  id INTEGER PRIMARY KEY,
+  kod TEXT NOT NULL UNIQUE,
+  indirim INTEGER
+);
+INSERT INTO kuponlar (kod, indirim) VALUES ('BAHAR', 20);
+SELECT * FROM kuponlar;`,n:"UNIQUE aynı değerin iki kez eklenmesini veritabanı düzeyinde engeller; NOT NULL ile birlikte kullanılabilir."},p48c3:{t:"Şehre göre aramayı hızlandır",sql:!0,c:e`
+CREATE INDEX idx_ogrenciler_sehir ON ogrenciler (sehir);
+EXPLAIN QUERY PLAN SELECT ad FROM ogrenciler WHERE sehir = 'İzmir';`,n:"CREATE INDEX ad ON tablo (sütun). EXPLAIN QUERY PLAN çıktısında SCAN yerine 'SEARCH ... USING INDEX' görürsen indeks kullanılıyor demektir."},p49c1:{t:"'Daha fazla yükle' (imleçli)",c:e`
+function dahaFazla(dizi, baslangic, adet) {
+  const veri = dizi.slice(baslangic, baslangic + adet);
+  const sonraki = baslangic + adet < dizi.length ? baslangic + adet : null;
+  return { veri, sonraki };
+}
+console.log(dahaFazla(["a", "b", "c", "d", "e"], 0, 2), dahaFazla(["a", "b", "c"], 2, 2));`,n:"Sayfalamanın özü slice'tır. Sayfa numaralı sürümde başlangıç = (sayfa - 1) × boyut, toplam sayfa = Math.ceil(uzunluk / boyut)."},p49c2:{t:"Süreli (TTL) önbellek",c:e`
+class SureliOnbellek {
+  constructor(omurMs, saat) { this.omur = omurMs; this.saat = saat; this.veri = new Map(); }
+  koy(anahtar, deger) { this.veri.set(anahtar, { deger, bitis: this.saat() + this.omur }); }
+  al(anahtar) {
+    const kayit = this.veri.get(anahtar);
+    if (!kayit) return undefined;
+    if (this.saat() > kayit.bitis) { this.veri.delete(anahtar); return undefined; }
+    return kayit.deger;
+  }
+}
+let simdi = 0;
+const o = new SureliOnbellek(100, () => simdi);
+o.koy("a", 1); console.log(o.al("a")); simdi = 150; console.log(o.al("a"));`,n:"Map ekleme sırasını korur: en eski anahtar map.keys().next().value ile bulunur. LRU'da 'taze yapmak' = silip yeniden eklemek."},p49c3:{t:"Sabit pencereli sayaç",c:e`
+function gunlukKota(limit, saat) {
+  const sayac = new Map();                              // "kullanıcı|gün" → adet
+  return function izinVer(kullanici) {
+    const gun = Math.floor(saat() / 86400000);
+    const anahtar = kullanici + "|" + gun;
+    const n = sayac.get(anahtar) || 0;
+    if (n >= limit) return false;
+    sayac.set(anahtar, n + 1);
+    return true;
+  };
+}
+const izin = gunlukKota(2, () => 1000);
+console.log(izin("ece"), izin("ece"), izin("ece"), izin("can"));`,n:"Kayan pencerede sayaç yerine her kullanıcının istek zamanlarını dizide tut; her istekte pencereden eski olanları at, kalanı say."},p50c1:{t:"Şehre göre öğrenciler (parametreli sorgu)",db:!0,c:e`
+function ogrencileriListele(istek) {
+  // Tehlikeli: "... WHERE sehir = '" + istek.sorgu.sehir + "'"  → SQL enjeksiyonu
+  const satirlar = sorgu("SELECT id, ad FROM ogrenciler WHERE sehir = ? ORDER BY id", [istek.sorgu.sehir]);
+  return { status: 200, body: satirlar };
+}
+console.log(ogrencileriListele({ sorgu: { sehir: "İzmir" } }));
+console.log(ogrencileriListele({ sorgu: { sehir: "x' OR '1'='1" } }));`,n:"Kullanıcıdan gelen değeri asla SQL metnine ekleme: yerine ? koy ve değeri ikinci argümanda dizi olarak ver."},p50c2:{t:"Öğrenci ekle (doğrula → ekle → 201)",db:!0,c:e`
+function ogrenciEkle(istek) {
+  const { ad, yas } = istek.govde;
+  const hatalar = [];
+  if (typeof ad !== "string" || ad.trim().length < 2) hatalar.push("ad en az 2 karakter");
+  if (typeof yas !== "number" || yas < 0) hatalar.push("yas 0 veya daha büyük olmalı");
+  if (hatalar.length) return { status: 400, body: { hatalar } };
+  const { sonId } = calistir("INSERT INTO ogrenciler (ad, yas) VALUES (?, ?)", [ad.trim(), yas]);
+  return { status: 201, body: { id: sonId, ad: ad.trim(), yas } };
+}
+console.log(ogrenciEkle({ govde: { ad: "Selin", yas: 26 } }), ogrenciEkle({ govde: { ad: "S", yas: -1 } }));`,n:"Uç noktanın iskeleti: girdiyi doğrula (hata varsa 400), veritabanına yaz, oluşan kaydı 201 ile döndür. calistir, eklenen satırın id'sini sonId olarak verir."},p50c3:{t:"Öğrenci özeti (LEFT JOIN + 404)",db:!0,c:e`
+function ogrenciOzeti(istek) {
+  const [satir] = sorgu(
+    "SELECT o.id, o.ad, COUNT(k.kurs_id) AS kursSayisi, MAX(k.puan) AS enYuksek " +
+    "FROM ogrenciler o LEFT JOIN kayitlar k ON k.ogrenci_id = o.id WHERE o.id = ? GROUP BY o.id",
+    [Number(istek.params.id)]
+  );
+  if (!satir) return { status: 404, body: { hata: "Öğrenci bulunamadı" } };
+  return { status: 200, body: satir };
+}
+console.log(ogrenciOzeti({ params: { id: "1" } }), ogrenciOzeti({ params: { id: "8" } }), ogrenciOzeti({ params: { id: "99" } }));`,n:"LEFT JOIN sayesinde hiç kaydı olmayan satır da gelir (sayı 0, toplama fonksiyonları NULL). Hiç satır gelmediyse kayıt yoktur: 404."}})})();
+;
+/* assets/js/ornekler-web.js */
+(function(){const e=(a,...n)=>String.raw(a,...n).replace(/^\n/,"").replace(/\s+$/,"").replace(/#\{/g,"${").replace(/‵/g,"`"),t=(a,n,r)=>({t:a,c:n,n:r,lang:"html"}),i=(a,n,r)=>({t:a,c:n,n:r,lang:"jsx"});window.KD_ORNEKLER=Object.assign(window.KD_ORNEKLER||{},{p11c1:t("Tarif sayfasını anlamlandır",e`
+<!-- Önce: <div class="ust">, <div class="yan">, <div class="govde"> -->
+<header><h1>Menemen</h1></header>
+<aside>Hazırlık: 10 dk</aside>
+<main>
+  <section><h2>Malzemeler</h2><p>Domates, biber, yumurta.</p></section>
+</main>`,"Her div'e 'bu ne işe yarıyor?' diye sor ve o işin etiketini kullan: üst bilgi header, gezinme nav, ana içerik main, alt bilgi footer."),p11c2:t("Haber sayfası",e`
+<h1>Okul Gazetesi</h1>
+<section>
+  <h2>Spor</h2>
+  <p>Okul takımı finale çıktı.</p>
+</section>
+<section>
+  <h2>Bilim</h2>
+  <p>Robot kulübü ödül aldı.</p>
+</section>`,"Sayfada tek bir h1 olur; alt bölümlerin başlıkları h2'dir. Kendi başına anlamlı içerikler (yazı, haber) için article kullanılır."),p11c3:t("İndirme bağlantısı ve açıklamalı görsel",e`
+<img src="https://picsum.photos/seed/dag/200/120" alt="Karlı bir dağ zirvesi" width="200" height="120">
+<p><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">MDN belgeleri (yeni sekme)</a></p>`,'Özellikler açılış etiketine ad="değer" olarak yazılır. alt görseli anlatır; target="_blank" kullanınca rel="noopener" ekle.'),p12c1:t("Tarif: adımlar ve malzemeler",e`
+<h2>Yapılışı</h2>
+<ol>
+  <li>Suyu kaynat</li>
+  <li>Makarnayı ekle</li>
+</ol>
+<h2>Malzemeler</h2>
+<ul>
+  <li>Makarna</li>
+  <li>Tuz</li>
+  <li>Su</li>
+</ul>`,"Sırası önemliyse ol (numaralı), önemsizse ul (madde işaretli). Her madde bir li içindedir."),p12c2:t("Fiyat tablosu",e`
+<table border="1" cellpadding="6">
+  <thead>
+    <tr><th>Ürün</th><th>Fiyat</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Kalem</td><td>12 ₺</td></tr>
+    <tr><td>Defter</td><td>45 ₺</td></tr>
+    <tr><td>Silgi</td><td>6 ₺</td></tr>
+  </tbody>
+</table>`,"Başlık satırı thead içinde ve hücreleri th; veri satırları tbody içinde ve hücreleri td. Her satır bir tr."),p12c3:t("İletişim formu",e`
+<form>
+  <label for="ad">Adın</label>
+  <input id="ad" name="ad" type="text" required minlength="2">
+  <label for="tel">Telefon</label>
+  <input id="tel" name="tel" type="tel" required>
+  <button>Gönder</button>
+</form>`,"label'ın for değeri, input'un id değeriyle aynı olmalı. Doğrulama kuralları özelliklerle verilir: type, required, minlength."),p13c1:t("Rozeti biçimlendir",e`
+<style>
+  .rozet { padding: 6px 14px; border-radius: 999px; background: #eef; display: inline-block; }
+  .rozet .sayi { color: #1d5fd1; font-weight: 700; }
+</style>
+<span class="rozet">Yeni mesaj <span class="sayi">3</span></span>`,"Seçici { özellik: değer; }. Nokta sınıfı seçer (.kart). Renkler #rrggbb, boyutlar px ile yazılır."),p13c2:t("200px olması gereken düğme",e`
+<style>
+  /* Sorun: width yalnızca içeriği ölçer; padding ve border genişliğe EKLENİR (200 + 40 + 4 = 244px). */
+  .dugme { width: 200px; padding: 20px; border: 2px solid #333; box-sizing: border-box; }
+</style>
+<div class="dugme">Tam 200px genişliğindeyim</div>
+<script>document.querySelector(".dugme").append(" → " + document.querySelector(".dugme").offsetWidth + "px");</script>`,"box-sizing: border-box, width değerine padding ve kenarlığı dahil eder. Böylece hiçbir şeyi silmeden toplam genişlik sabit kalır."),p13c3:t("Tablo satırlarını biçimlendir",e`
+<style>
+  .liste li:last-child { color: #c63434; }
+  .liste li:nth-child(odd) { background: #f1f5f9; }
+</style>
+<ul class="liste"><li>Bir</li><li>İki</li><li>Üç</li><li>Dört (son)</li></ul>`,"Sözde sınıflar HTML'e dokunmadan konuma göre seçer: :first-child, :last-child, :nth-child(odd / even / 3)."),p14c1:t("Sağ alta yerleştir",e`
+<style>
+  .alan { display: flex; justify-content: flex-end; align-items: flex-end; height: 140px; background: #eef2ff; }
+  .nokta { width: 40px; height: 40px; background: #4f46e5; border-radius: 50%; }
+</style>
+<div class="alan"><div class="nokta"></div></div>`,"display: flex kapsayıcıya verilir. justify-content yatayda, align-items dikeyde hizalar; ikisi de center olursa tam orta."),p14c2:t("Araç çubuğu",e`
+<style>
+  .cubuk { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #111; color: #fff; }
+  .eylemler { display: flex; gap: 8px; }
+  .eylemler button { padding: 6px 10px; }
+</style>
+<div class="cubuk"><b>Belgem</b><div class="eylemler"><button>Kaydet</button><button>Paylaş</button></div></div>`,"space-between ilk öğeyi sola, sonuncuyu sağa iter. İç grubu da flex yapıp gap ile aralık verirsin."),p14c3:t("Sarılan etiketler",e`
+<style>
+  .etiketler { display: flex; flex-wrap: wrap; gap: 8px; max-width: 260px; }
+  .etiket { flex: 1 1 90px; padding: 6px; background: #fde68a; text-align: center; }
+</style>
+<div class="etiketler"><span class="etiket">html</span><span class="etiket">css</span><span class="etiket">javascript</span><span class="etiket">react</span><span class="etiket">sql</span></div>`,"flex-wrap: wrap sığmayanı alt satıra indirir. flex: büyüme küçülme temel-genişlik; 1 1 90px = 90px'ten başla, boşluk varsa büyü."),p15c1:t("Takvim ızgarası",e`
+<style>
+  .takvim { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .takvim div { padding: 8px 0; background: #e0f2fe; text-align: center; }
+</style>
+<div class="takvim"><div>Pt</div><div>Sa</div><div>Ça</div><div>Pe</div><div>Cu</div><div>Ct</div><div>Pz</div><div>1</div><div>2</div><div>3</div></div>`,"repeat(N, 1fr) N eşit sütun demektir. gap hücreler arasındaki boşluktur."),p15c2:t("Panel düzeni",e`
+<style>
+  .panel { display: grid; grid-template-columns: 1fr 160px; gap: 8px; }
+  .panel > * { padding: 12px; background: #f1f5f9; }
+  .panel .baslik { grid-column: 1 / -1; background: #c7d2fe; }
+</style>
+<div class="panel"><div class="baslik">Başlık (tüm genişlik)</div><div>İçerik</div><div>Yan bilgi (160px)</div></div>`,"Sabit ve esnek sütunları karıştırabilirsin (160px 1fr). grid-column: 1 / -1 bir öğeyi ilk çizgiden son çizgiye yayar."),p15c3:t("Dar ekranda alt alta menü",e`
+<style>
+  .menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .menu a { padding: 8px; background: #dcfce7; text-align: center; }
+  @media (max-width: 500px) {
+    .menu { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+<nav class="menu"><a>Ana sayfa</a><a>Kurslar</a><a>Blog</a><a>İletişim</a></nav>
+<p>Önizlemeyi daralt: 500px altında iki sütuna iner.</p>`,"@media (max-width: X) { ... } içindeki kurallar yalnızca ekran X'ten dar olduğunda geçerlidir ve öncekileri ezer."),p16c1:t("Durum etiketini güncelle",e`
+<p id="durum">Bekleniyor…</p>
+<style>.tamam { color: #11805b; font-weight: 700; }</style>
+<script>
+  const durum = document.querySelector("#durum");
+  durum.textContent = "Yüklendi";
+  durum.classList.add("tamam");
+</script>`,"querySelector CSS seçicisiyle öğeyi bulur (# id, . sınıf). textContent metni, classList.add sınıfı değiştirir."),p16c2:t("Diziden seçenek üret",e`
+<select id="sehir"></select>
+<script>
+  const sehirler = ["Ankara", "İzmir", "Bursa"];
+  const secim = document.querySelector("#sehir");
+  for (const s of sehirler) {
+    const o = document.createElement("option");
+    o.textContent = s;
+    secim.append(o);
+  }
+</script>`,"Üç adım: createElement ile oluştur, textContent ile doldur, append ile ebeveyne ekle. Bunu dizinin her elemanı için tekrarla."),p16c3:t("Uzun kelimeleri işaretle",e`
+<p><span class="kelime">kod</span> <span class="kelime">algoritma</span> <span class="kelime">veri</span> <span class="kelime">değişken</span></p>
+<style>.uzun { background: #fde68a; }</style>
+<p id="sonuc"></p>
+<script>
+  function uzunlariIsaretle(sinir) {
+    let adet = 0;
+    for (const el of document.querySelectorAll(".kelime")) {
+      if (el.textContent.length > sinir) { el.classList.add("uzun"); adet++; }
+    }
+    return adet;
+  }
+  document.querySelector("#sonuc").textContent = uzunlariIsaretle(4) + " kelime işaretlendi";
+</script>`,"querySelectorAll eşleşen TÜM öğeleri verir; for...of ile dolaş, koşulu sağlayana sınıf ekle ve say."),p17c1:t("Beğeni düğmesi",e`
+<button id="begen">♥ Beğen</button> <span id="adet">0</span>
+<script>
+  let adet = 0;
+  document.querySelector("#begen").addEventListener("click", () => {
+    adet += 2;
+    document.querySelector("#adet").textContent = adet;
+  });
+</script>`,'addEventListener("click", fonksiyon): her tıklamada fonksiyon çalışır. İçinde durumu değiştir, sonra ekrana yaz.'),p17c2:t("Karakter sayacı",e`
+<textarea id="mesaj" placeholder="Mesajın"></textarea>
+<p id="sayac">0 / 50</p>
+<script>
+  const mesaj = document.querySelector("#mesaj");
+  mesaj.addEventListener("input", () => {
+    document.querySelector("#sayac").textContent = mesaj.value.length + " / 50";
+  });
+</script>`,"input olayı her tuş vuruşunda tetiklenir. Kutunun o anki içeriği .value ile okunur."),p17c3:t("Tek dinleyiciyle sekmeler",e`
+<div id="sekmeler"><button>Genel</button><button>Ayarlar</button><button>Yardım</button></div>
+<style>.secili { background: #111; color: #fff; }</style>
+<script>
+  document.querySelector("#sekmeler").addEventListener("click", (e) => {
+    if (e.target.tagName !== "BUTTON") return;         // boşluğa tıklandıysa yok say
+    e.target.classList.toggle("secili");
+  });
+</script>`,"Dinleyiciyi ebeveyne bağla; e.target tıklanan asıl öğedir. Böylece sonradan eklenen çocuklar da kendiliğinden çalışır."),p18c1:t("Kullanıcı adı kontrolü",e`
+<p id="s"></p>
+<script>
+  function kullaniciAdiGecerliMi(ad) {
+    if (ad.includes(" ")) return false;
+    if (ad.length < 3 || ad.length > 12) return false;
+    const ilk = ad[0];
+    return ilk.toLowerCase() !== ilk.toUpperCase();     // harfle başlamalı
+  }
+  document.querySelector("#s").textContent = ["ada", "a b", "9lives", "x"].map((a) => a + ": " + kullaniciAdiGecerliMi(a)).join(" · ");
+</script>`,'Kuralları tek tek, erken return ile kontrol et. E-posta için metni split("@") ile böl ve parçaların sayısına, boş olup olmadığına bak.'),p18c2:t("Yaş doğrulama",e`
+<form id="f"><label for="yas">Yaş</label> <input id="yas" type="number"> <button>Devam</button><p id="uyari" style="color:#c00"></p></form>
+<script>
+  document.querySelector("#f").addEventListener("submit", (e) => {
+    e.preventDefault();                                   // sayfa yenilenmesin
+    const yas = Number(document.querySelector("#yas").value);
+    const uyari = document.querySelector("#uyari");
+    if (yas < 18) { uyari.textContent = "18 yaşından büyük olmalısın"; return; }
+    uyari.textContent = "";
+    e.target.classList.add("onayli");
+    e.target.append(" ✓");
+  });
+</script>`,"submit olayında önce e.preventDefault(). Sonra değeri oku, geçersizse mesajı yaz ve çık; geçerliyse mesajı temizle."),p18c3:t("Formu sorgu dizesine çevir",e`
+<form id="arama"><input name="q" value="react"><select name="sira"><option selected>yeni</option><option>eski</option></select></form>
+<p id="s"></p>
+<script>
+  function sorguyaCevir(form) {
+    return [...new FormData(form)].map(([ad, deger]) => ad + "=" + encodeURIComponent(deger)).join("&");
+  }
+  document.querySelector("#s").textContent = sorguyaCevir(document.querySelector("#arama"));
+</script>`,"new FormData(form) alanları [name, değer] çiftleri olarak verir (işaretsiz kutular hariç). Object.fromEntries bu çiftleri nesneye çevirir."),p19c1:t("Kullanıcının rolü",e`
+<p id="s">Yükleniyor…</p>
+<script>
+  async function rolGetir(id) {
+    const res = await fetch("/api/kullanici/" + id);
+    const k = await res.json();
+    return k.rol;
+  }
+  rolGetir(2).then((rol) => (document.querySelector("#s").textContent = "Rol: " + rol));
+</script>`,"İki await: fetch yanıtı, res.json() gövdeyi verir. Gelen veri normal bir nesne ya da dizidir; dizi geldiyse map ile istediğin alanı al."),p19c2:t("Bulunamayan sayfayı ele al",e`
+<p id="s"></p>
+<script>
+  async function kursSayisi() {
+    const res = await fetch("/api/olmayan-adres");
+    if (!res.ok) return 0;                     // 404, 500… → yedek değer
+    return (await res.json()).length;
+  }
+  kursSayisi().then((n) => (document.querySelector("#s").textContent = "Kurs sayısı: " + n));
+</script>`,"fetch 404'te hata fırlatmaz; res.ok false olur. json() çağırmadan önce res.ok'u kontrol et."),p19c3:t("Kullanıcı kartını doldur",e`
+<div id="kart">Yükleniyor…</div>
+<script>
+  async function kartiGoster(id) {
+    const k = await (await fetch("/api/kullanici/" + id)).json();
+    const kart = document.querySelector("#kart");
+    kart.innerHTML = "";                        // önce eski içeriği temizle
+    const h = document.createElement("h3");
+    h.textContent = k.ad + " (" + k.rol + ")";
+    kart.append(h);
+  }
+  kartiGoster(1);
+</script>`,'Veriyi çek → kabı temizle (innerHTML = "") → her kayıt için öğe oluşturup ekle. Kullanıcı verisini textContent ile yaz.'),p20c1:t("Alışveriş listesine ekle",e`
+<ul id="l"></ul>
+<script>
+  const urunler = [];
+  function ciz() { document.querySelector("#l").innerHTML = urunler.map((u) => "<li>" + u.ad + " × " + u.adet + "</li>").join(""); }
+  function urunEkle(ad) {
+    if (ad.trim() === "") return;               // boş girdiyi yok say
+    urunler.push({ ad: ad.trim(), adet: 1 });
+    ciz();
+  }
+  urunEkle("süt"); urunEkle("   "); urunEkle("ekmek");
+</script>`,"Durum bir dizide durur; her değişiklikten sonra ekranı baştan çizen fonksiyonu çağır. Önce geçersiz girdiyi ele."),p20c2:t("Favori işareti",e`
+<ul id="l"></ul>
+<style>.fav { font-weight: 700; color: #b45309; } li { cursor: pointer; }</style>
+<script>
+  const filmler = [{ ad: "Matrix", fav: false }, { ad: "Inception", fav: true }];
+  function favDegistir(i) { filmler[i].fav = !filmler[i].fav; ciz(); }
+  function ciz() {
+    const l = document.querySelector("#l");
+    l.innerHTML = "";
+    filmler.forEach((f, i) => {
+      const li = document.createElement("li");
+      li.textContent = f.ad;
+      if (f.fav) li.classList.add("fav");
+      li.addEventListener("click", () => favDegistir(i));
+      l.append(li);
+    });
+  }
+  ciz();
+</script>`,"Çizim sırasında her satıra kendi indeksini bilen bir tıklama dinleyicisi bağla; dinleyici durumu değiştirip yeniden çizer."),p20c3:t("Not defteri: say, temizle, formdan ekle",e`
+<form id="f"><input id="n" placeholder="Not"><button>Ekle</button></form>
+<ul id="l"></ul><p id="ozet"></p><button id="sil">Önemsizleri sil</button>
+<script>
+  let notlar = [{ metin: "Sınav", onemli: true }, { metin: "Film", onemli: false }];
+  const onemliSayisi = () => notlar.filter((x) => x.onemli).length;
+  function ciz() {
+    document.querySelector("#l").innerHTML = notlar.map((x) => "<li>" + x.metin + "</li>").join("");
+    document.querySelector("#ozet").textContent = onemliSayisi() + " önemli not";
+  }
+  document.querySelector("#sil").addEventListener("click", () => { notlar = notlar.filter((x) => x.onemli); ciz(); });
+  document.querySelector("#f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const kutu = document.querySelector("#n");
+    if (kutu.value.trim()) notlar.push({ metin: kutu.value.trim(), onemli: false });
+    kutu.value = "";
+    ciz();
+  });
+  ciz();
+</script>`,"Sayma ve silme filter ile yapılır; özet her çizimde yeniden hesaplanır. Form gönderiminde: preventDefault, ekle, kutuyu boşalt, çiz."),p21c1:i("Karşılama kartı",e`
+function Karsilama() {
+  return (
+    <div>
+      <h2>Hoş geldin!</h2>
+      <p className="not">Bugün ne öğreneceksin?</p>
+    </div>
+  );
+}
+function App() { return <Karsilama />; }`,"Bileşen, JSX döndüren bir fonksiyondur. Birden çok öğe tek bir kapsayıcı içinde döner; class yerine className yazılır."),p21c2:i("Kitap kartı",e`
+const kitap = { ad: "Temiz Kod", yazar: "R. C. Martin", sayfa: 464 };
+function KitapKarti() {
+  return (
+    <article className="kitap">
+      <h3>{kitap.ad}</h3>
+      <p>{kitap.yazar} · {kitap.sayfa} sayfa</p>
+    </article>
+  );
+}
+function App() { return <KitapKarti />; }`,"Süslü parantez içine JavaScript ifadesi yazılır: {nesne.alan}. Sabit metinle değişkeni yan yana koyabilirsin."),p21c3:i("Üç JSX hatası düzeltildi",e`
+// Hatalı sürüm:  <div class="kutu"> <br> <input type="text"> </div> <p>Not</p>
+function Form() {
+  return (
+    <>
+      <div className="kutu">       {/* 1: class → className */}
+        <br />                      {/* 2: her etiket kapanmalı */}
+        <input type="text" />
+      </div>
+      <p>Not</p>                    {/* 3: iki kök öğe <>…</> ile sarılır */}
+    </>
+  );
+}
+function App() { return <Form />; }`,"JSX'in üç katı kuralı: className, kendini kapatan etiketler (<br />, <img />) ve tek kök öğe (ya da <>…</>)."),p22c1:i("Props ile rozet",e`
+function Rozet({ metin }) {
+  return <span style={{ background: "#fde68a", padding: "2px 8px", marginRight: 6 }}>{metin}</span>;
+}
+function App() {
+  return <p><Rozet metin="Yeni" /><Rozet metin="İndirim" /></p>;
+}`,"Props, bileşene dışarıdan verilen değerlerdir. Parametrede { ad } diye açarsın, JSX içinde {ad} diye kullanırsın."),p22c2:i("Uyarı kutusu (varsayılan tür)",e`
+function Uyari({ mesaj, tur = "bilgi", onKapat }) {
+  return (
+    <div className={"uyari uyari-" + tur} style={{ padding: 8, border: "1px solid #999", marginBottom: 6 }}>
+      {mesaj} <button onClick={onKapat}>×</button>
+    </div>
+  );
+}
+function App() {
+  return <><Uyari mesaj="Kaydedildi" onKapat={() => console.log("kapatıldı")} /><Uyari mesaj="Disk dolu" tur="hata" /></>;
+}`,`Varsayılan değer parametrede verilir: { tur = "bilgi" }. className bir ifadeyle kurulabilir; fonksiyon prop'u doğrudan onClick'e bağlanır.`),p22c3:i("children ile çerçeve",e`
+function Cerceve({ etiket, children }) {
+  return (
+    <fieldset style={{ marginBottom: 8 }}>
+      <legend>{etiket}</legend>
+      <div className="govde">{children}</div>
+    </fieldset>
+  );
+}
+function App() {
+  return <Cerceve etiket="Profil"><p>Ada Lovelace</p><button>Düzenle</button></Cerceve>;
+}`,"Bileşenin açılış ve kapanış etiketi arasına yazılan her şey children prop'u olarak gelir; onu istediğin yere {children} ile koyarsın."),p23c1:i("Beğeni sayacı",e`
+function App() {
+  const [begeni, setBegeni] = React.useState(0);
+  return (
+    <button onClick={() => setBegeni(begeni + 1)}>♥ {begeni}</button>
+  );
+}`,"useState [değer, değiştirici] verir. Olayı onClick={() => setX(...)} ile bağla; state değişince bileşen yeniden çizilir."),p23c2:i("Ayrıntıları aç / kapat",e`
+function App() {
+  const [detay, setDetay] = React.useState(false);
+  return (
+    <div>
+      <button onClick={() => setDetay(!detay)}>{detay ? "Daha az" : "Daha fazla"}</button>
+      {detay && <p>Kargo 2 gün içinde yola çıkar.</p>}
+    </div>
+  );
+}`,'kosul && <Öğe /> yalnızca koşul doğruyken render eder. Metin için üçlü işleç: {acik ? "A" : "B"}.'),p23c3:i("+2 neden +1 artıyor?",e`
+function App() {
+  const [puan, setPuan] = React.useState(10);
+  // Hatalı: setPuan(puan + 1); setPuan(puan + 1);  → ikisi de aynı eski değeri görür
+  const ikiArttir = () => { setPuan((p) => p + 1); setPuan((p) => p + 1); };
+  const azalt = () => setPuan((p) => Math.max(0, p - 5));     // alt sınır
+  return <p>{puan} <button onClick={ikiArttir}>+2</button> <button onClick={azalt}>−5</button></p>;
+}`,"Art arda güncellemelerde fonksiyon biçimini kullan: setX((onceki) => ...). Sınır gerekiyorsa Math.max / Math.min ile kırp."),p24c1:i("Etiket listesi",e`
+const etiketler = [{ id: 1, ad: "html" }, { id: 2, ad: "css" }, { id: 3, ad: "js" }];
+function App() {
+  return (
+    <ul>
+      {etiketler.map((e) => <li key={e.id}>{"#" + e.ad}</li>)}
+    </ul>
+  );
+}`,"Listeler map ile render edilir. Her öğeye benzersiz ve kalıcı bir key ver (id varsa id; metinler benzersizse metnin kendisi)."),p24c2:i("Mesaj kutusu + boş durum",e`
+function Mesajlar({ mesajlar }) {
+  if (mesajlar.length === 0) return <p className="bos">Yeni mesaj yok.</p>;
+  return <ol>{mesajlar.map((m) => <li key={m.id}>{m.kimden}: {m.metin}</li>)}</ol>;
+}
+function App() {
+  return <><Mesajlar mesajlar={[{ id: 1, kimden: "Ece", metin: "Selam" }]} /><Mesajlar mesajlar={[]} /></>;
+}`,"Boş durumu en başta erken return ile ele al; kalanı normal liste. Metni {a} ({b} saat) gibi parçalardan kurabilirsin."),p24c3:i("Stok özeti",e`
+function Stok({ urunler }) {
+  const tukenen = urunler.filter((u) => u.adet === 0).length;
+  return (
+    <div>
+      <ul>{urunler.map((u) => <li key={u.ad} className={u.adet === 0 ? "tukendi" : ""}>{u.ad}</li>)}</ul>
+      <p className="ozet">{tukenen}/{urunler.length} tükendi</p>
+    </div>
+  );
+}
+function App() { return <Stok urunler={[{ ad: "Kalem", adet: 3 }, { ad: "Silgi", adet: 0 }]} />; }`,`Koşullu sınıf: className={kosul ? "x" : ""}. Özet sayıyı state'te tutma; render sırasında filter ile hesapla.`),p25c1:i("Canlı fiyat hesabı",e`
+function App() {
+  const [adet, setAdet] = React.useState("");
+  return (
+    <div>
+      <input value={adet} onChange={(e) => setAdet(e.target.value)} placeholder="Adet" />
+      <p>{adet === "" ? "Adet gir" : "Tutar: " + Number(adet) * 12 + " ₺"}</p>
+    </div>
+  );
+}`,"Kontrollü input: value state'ten gelir, onChange state'i günceller. Ekrandaki diğer her şey o state'ten hesaplanır."),p25c2:i("Gönder düğmesini koşula bağla",e`
+function App() {
+  const [ad, setAd] = React.useState("");
+  const [kabul, setKabul] = React.useState(false);
+  const gecerli = ad.trim().length >= 3 && kabul;        // türetilmiş değer: ayrı state yok
+  return (
+    <form>
+      <input value={ad} onChange={(e) => setAd(e.target.value)} placeholder="Ad (en az 3 harf)" />
+      <label><input type="checkbox" checked={kabul} onChange={(e) => setKabul(e.target.checked)} /> Kabul ediyorum</label>
+      <button disabled={!gecerli}>Gönder</button>
+    </form>
+  );
+}`,"Doğrulama sonucunu state'te tutma: mevcut state'lerden her render'da hesapla ve disabled={!gecerli} olarak kullan."),p25c3:i("Yapılacak ekle",e`
+function App() {
+  const [isler, setIsler] = React.useState(["Kod yaz"]);
+  const [yeni, setYeni] = React.useState("");
+  const gonder = (e) => {
+    e.preventDefault();
+    const metin = yeni.trim();
+    if (!metin) return;
+    setIsler([...isler, metin]);       // diziyi değiştirme, yenisini kur
+    setYeni("");
+  };
+  return (
+    <form onSubmit={gonder}>
+      <input value={yeni} onChange={(e) => setYeni(e.target.value)} /><button>Ekle</button>
+      <ul>{isler.map((i) => <li key={i}>{i}</li>)}</ul>
+    </form>
+  );
+}`,"onSubmit'te preventDefault; trim ile kırp, boşsa çık. Diziye push yerine [...eski, yeni] ile yeni dizi ver, sonra kutuyu temizle."),p26c1:i("Konsola sayaç günlüğü",e`
+function App() {
+  const [tik, setTik] = React.useState(0);
+  const [gunluk, setGunluk] = React.useState("");
+  React.useEffect(() => {
+    setGunluk("Son tıklama sayısı: " + tik);      // tik her değiştiğinde çalışır
+  }, [tik]);
+  return <p><button onClick={() => setTik(tik + 1)}>Tıkla</button> {gunluk}</p>;
+}`,"useEffect(fonksiyon, [bağımlılıklar]): render'dan sonra ve yalnızca listedeki değerler değişince çalışır. document.title gibi dış dünyayı burada güncelle."),p26c2:i("Kullanıcıyı ilk yüklemede getir",e`
+function App() {
+  const [kullanici, setKullanici] = React.useState(null);
+  React.useEffect(() => {
+    fetch("/api/kullanici/1").then((r) => r.json()).then(setKullanici);
+  }, []);                                          // boş dizi: yalnızca ilk render'da
+  if (!kullanici) return <p>Yükleniyor…</p>;
+  return <h3>{kullanici.ad}</h3>;
+}`,"Boş bağımlılık dizisi 'bir kez çalış' demektir. Veri gelene kadar state null/boş kalır; ona göre 'yükleniyor' göster."),p26c3:i("Seçime bağlı veri",e`
+function Rol({ id }) {
+  const [rol, setRol] = React.useState("…");
+  React.useEffect(() => {
+    setRol("…");
+    fetch("/api/kullanici/" + id).then((r) => (r.ok ? r.json() : null)).then((k) => setRol(k ? k.rol : "bulunamadı"));
+  }, [id]);                                        // id değişince yeniden çek
+  return <p>Kullanıcı {id}: {rol}</p>;
+}
+function App() {
+  const [id, setId] = React.useState(1);
+  return <><button onClick={() => setId(id === 1 ? 2 : 1)}>Değiştir</button><Rol id={id} /></>;
+}`,"Effect'in kullandığı prop'u bağımlılık dizisine yaz; değişince effect yeniden çalışır. res.ok false ise hata durumunu göster."),p27c1:i("Ortak sayaç: state'i yukarı taşı",e`
+function Dugme({ onArttir }) { return <button onClick={onArttir}>+1</button>; }
+function Gosterge({ sayi }) { return <b> Toplam: {sayi}</b>; }
+function App() {
+  const [sayi, setSayi] = React.useState(0);        // state ortak ebeveynde
+  return <p><Dugme onArttir={() => setSayi(sayi + 1)} /><Gosterge sayi={sayi} /></p>;
+}`,"İki kardeş bileşen aynı veriyi kullanacaksa state en yakın ortak ebeveyne taşınır: değer aşağı prop olarak, değiştirici fonksiyon olarak iner."),p27c2:i("Oylama",e`
+function Aday({ ad, onOyVer }) { return <button className="oy" onClick={() => onOyVer(ad)}>{ad}</button>; }
+function App() {
+  const [oylar, setOylar] = React.useState([]);
+  return (
+    <div>
+      {["Kedi", "Köpek"].map((a) => <Aday key={a} ad={a} onOyVer={(x) => setOylar([...oylar, x])} />)}
+      <p>{oylar.length} oy · Kedi: {oylar.filter((o) => o === "Kedi").length}</p>
+    </div>
+  );
+}`,"Çocuk, olayı onX(veri) ile yukarı bildirir; ebeveyn state'i günceller. Toplam ve adet gibi özetler state'ten hesaplanır (reduce, length)."),p27c3:i("Tek seçimli sekmeler",e`
+function Sekme({ baslik, secili, onSec, children }) {
+  return <div><button onClick={onSec} style={{ fontWeight: secili ? 700 : 400 }}>{baslik}</button>{secili && <p>{children}</p>}</div>;
+}
+function App() {
+  const [secili, setSecili] = React.useState(0);
+  const sekmeler = [["Genel", "Genel ayarlar"], ["Gizlilik", "Gizlilik ayarları"]];
+  return <>{sekmeler.map(([b, icerik], i) => <Sekme key={b} baslik={b} secili={secili === i} onSec={() => setSecili(i)}>{icerik}</Sekme>)}</>;
+}`,"Her panelde ayrı 'açık' state'i yerine ebeveynde tek bir 'hangisi açık' index'i tut. Kapatmak için aynı index gelirse null yap."),p28c1:i("Ses düzeyi reducer'ı",e`
+function sesReducer(state, action) {
+  switch (action.type) {
+    case "ac": return { ...state, duzey: Math.min(10, state.duzey + 1) };
+    case "kis": return { ...state, duzey: Math.max(0, state.duzey - 1) };
+    case "sustur": return { ...state, duzey: 0 };
+    default: return state;                          // bilinmeyen action: aynı nesne
+  }
+}
+function App() {
+  const [s, dispatch] = React.useReducer(sesReducer, { duzey: 5 });
+  return <p>Ses: {s.duzey} <button onClick={() => dispatch({ type: "ac" })}>+</button><button onClick={() => dispatch({ type: "sustur" })}>Sustur</button></p>;
+}`,"Reducer (state, action) alır, YENİ state döndürür: { ...state, alan: yeni }. Her action bir case; default aynı state'i döndürür."),p28c2:i("Yapılacaklar reducer'ı",e`
+function islerReducer(state, action) {
+  switch (action.type) {
+    case "ekle": return { isler: [...state.isler, { id: action.id, metin: action.metin, bitti: false }] };
+    case "degistir": return { isler: state.isler.map((i) => (i.id === action.id ? { ...i, bitti: !i.bitti } : i)) };
+    case "sil": return { isler: state.isler.filter((i) => i.id !== action.id) };
+    default: return state;
+  }
+}
+function App() {
+  let s = { isler: [] };
+  s = islerReducer(s, { type: "ekle", id: 1, metin: "Kod yaz" });
+  s = islerReducer(s, { type: "degistir", id: 1 });
+  return <pre>{JSON.stringify(s, null, 1)}</pre>;
+}`,"Dizide değiştirmeden güncelleme: eklemek için [...dizi, yeni], birini değiştirmek için map, silmek için filter. 'Varsa güncelle, yoksa ekle' için önce some/find ile bak."),p28c3:i("Reducer'ı bileşene bağla",e`
+function sayacReducer(state, action) {
+  if (action.type === "arttir") return { adet: state.adet + action.miktar };
+  if (action.type === "sifirla") return { adet: 0 };
+  return state;
+}
+function App() {
+  const [state, dispatch] = React.useReducer(sayacReducer, { adet: 0 });
+  return (
+    <div>
+      {[1, 5].map((m) => <button key={m} onClick={() => dispatch({ type: "arttir", miktar: m })}>+{m}</button>)}
+      <b> {state.adet} </b>
+      <button onClick={() => dispatch({ type: "sifirla" })}>Sıfırla</button>
+    </div>
+  );
+}`,"useReducer(reducer, başlangıç) → [state, dispatch]. Olaylarda dispatch({ type, ...veri }) çağır; ekranı state'ten çiz."),p29c1:i("useAcKapa hook'u",e`
+function useAcKapa(baslangic = false) {
+  const [acik, setAcik] = React.useState(baslangic);
+  const degistir = () => setAcik((a) => !a);
+  return { acik, degistir };
+}
+function App() {
+  const menu = useAcKapa();
+  return <div><button onClick={menu.degistir}>Menü</button>{menu.acik && <ul><li>Profil</li><li>Çıkış</li></ul>}</div>;
+}`,"Custom hook, adı use ile başlayan ve içinde başka hook'lar kullanan fonksiyondur. State'i ve onu değiştiren fonksiyonları nesne olarak döndür."),p29c2:i("Dil context'i",e`
+const DilContext = React.createContext("tr");
+function Selam() {
+  const dil = React.useContext(DilContext);
+  return <p className={"dil-" + dil}>{dil === "tr" ? "Merhaba" : "Hello"}</p>;
+}
+function App() {
+  return <DilContext.Provider value="en"><Selam /></DilContext.Provider>;
+}`,"createContext bir kanal açar; Provider value ile değeri yayınlar; alttaki her bileşen useContext ile prop taşımadan okur."),p29c3:i("useKullanici: yükleme ve hata durumu olan hook",e`
+function useKullanici(id) {
+  const [durum, setDurum] = React.useState({ veri: null, yukleniyor: true, hata: null });
+  React.useEffect(() => {
+    setDurum({ veri: null, yukleniyor: true, hata: null });
+    fetch("/api/kullanici/" + id)
+      .then((r) => { if (!r.ok) throw new Error("Bulunamadı (" + r.status + ")"); return r.json(); })
+      .then((veri) => setDurum({ veri, yukleniyor: false, hata: null }))
+      .catch((e) => setDurum({ veri: null, yukleniyor: false, hata: e.message }));
+  }, [id]);
+  return durum;
+}
+function App() {
+  const { veri, yukleniyor, hata } = useKullanici(9);
+  return <p>{yukleniyor ? "Yükleniyor…" : hata ? hata : veri.ad}</p>;
+}`,"Üç durumu birlikte yönet: yükleniyor, veri, hata. res.ok değilse hata fırlat ve catch'te hata durumuna geç; bağımlılık dizisine url'yi yaz."),p30c1:i("Kullanıcı ara",e`
+function App() {
+  const [kurslar, setKurslar] = React.useState([]);
+  const [q, setQ] = React.useState("");
+  React.useEffect(() => { fetch("/api/kurslar").then((r) => r.json()).then(setKurslar); }, []);
+  const gorunen = kurslar.filter((k) => k.ad.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ara" />
+      <ul>{gorunen.map((k) => <li key={k.id}>{k.ad}</li>)}</ul>
+    </div>
+  );
+}`,"Süzülmüş listeyi state'te tutma: ham veri + arama metni state'tir, görünen liste her render'da filter ile hesaplanır."),p30c2:i("Seçili satırlar (id kümesi)",e`
+function App() {
+  const urunler = [{ id: 1, ad: "Kalem" }, { id: 2, ad: "Defter" }];
+  const [secili, setSecili] = React.useState([]);            // yalnızca id'ler
+  const degistir = (id) => setSecili(secili.includes(id) ? secili.filter((x) => x !== id) : [...secili, id]);
+  return (
+    <div>
+      {urunler.map((u) => <button key={u.id} onClick={() => degistir(u.id)}>{secili.includes(u.id) ? "☑" : "☐"} {u.ad}</button>)}
+      <p>{secili.length} seçili</p>
+    </div>
+  );
+}`,"Seçim/favori gibi işaretleri öğenin içinde değil, ayrı bir id listesinde tut: liste süzülse ya da sıralansa bile kaybolmaz."),p30c3:i("Sırala ve süz (orijinali bozmadan)",e`
+function App() {
+  const kisiler = [{ ad: "Zeynep", yas: 35 }, { ad: "Ali", yas: 19 }, { ad: "Ece", yas: 24 }];
+  const [sira, setSira] = React.useState("varsayilan");
+  const [genc, setGenc] = React.useState(false);
+  let liste = genc ? kisiler.filter((k) => k.yas < 30) : kisiler;
+  if (sira === "ad") liste = [...liste].sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+  if (sira === "yas") liste = [...liste].sort((a, b) => a.yas - b.yas);
+  return (
+    <div>
+      <select value={sira} onChange={(e) => setSira(e.target.value)}><option value="varsayilan">Varsayılan</option><option value="ad">Ad</option><option value="yas">Yaş</option></select>
+      <label><input type="checkbox" checked={genc} onChange={(e) => setGenc(e.target.checked)} /> 30 yaş altı</label>
+      <ul>{liste.map((k) => <li key={k.ad}>{k.ad} ({k.yas})</li>)}</ul>
+    </div>
+  );
+}`,"sort diziyi yerinde değiştirir; önce [...liste] ile kopyala. Süzme ve sıralama ayarları state, sonuç liste türetilmiş değerdir.")})})();
+;
+/* assets/js/ornekler-c.js */
+(function(){const i=(n,...a)=>String.raw(n,...a).replace(/^\n/,"").replace(/\s+$/,"");window.KD_ORNEKLER=Object.assign(window.KD_ORNEKLER||{},{c1c1:{t:"İki satırlık kartvizit",c:i`
+#include <stdio.h>
+
+int main(void) {
+    printf("Ada Lovelace\n");
+    printf("Programci\n");
+    return 0;
+}`,n:"Her printf bir metin yazar; satır sonu için \\n şart. Metin tırnak içinde, satır noktalı virgülle biter."},c1c2:{t:"Fark ve bölüm",stdin:`17 5
+`,c:i`
+#include <stdio.h>
+
+int main(void) {
+    int a, b;
+    scanf("%d %d", &a, &b);
+    printf("Fark: %d\n", a - b);
+    printf("Bolum: %d\n", a / b);
+    return 0;
+}`,n:"scanf'e değişkenin adresi (&a) verilir. %d yer tutucusu, virgülden sonraki değerle sırayla doldurulur."},c1c3:{t:"Kilometreyi mile çevir",stdin:`42.5
+`,c:i`
+#include <stdio.h>
+
+int main(void) {
+    double km;
+    scanf("%lf", &km);
+    printf("%.2f mil\n", km * 0.621371);
+    return 0;
+}`,n:"Ondalıklı sayı double'dır: scanf'te %lf ile okunur, printf'te %.1f (bir basamak) ya da %.2f ile yazılır."},c2c1:{t:"İşaret fonksiyonu",c:i`
+#include <stdio.h>
+
+int isaret(int x) {
+    if (x > 0) return 1;
+    if (x < 0) return -1;
+    return 0;
+}
+
+int main(void) {
+    printf("%d %d %d\n", isaret(42), isaret(-7), isaret(0));
+    return 0;
+}`,n:"Her durumu ayrı bir if ile ele al ve değeri return et. Negatif sayının mutlak değeri -x'tir."},c2c2:{t:"Vücut ısısı değerlendirme",c:i`
+#include <stdio.h>
+
+char ates_durumu(double derece) {
+    if (derece >= 39.0) return 'Y';   /* yüksek */
+    if (derece >= 37.5) return 'H';   /* hafif */
+    return 'N';                        /* normal */
+}
+
+int main(void) {
+    printf("%c %c %c\n", ates_durumu(39.4), ates_durumu(37.8), ates_durumu(36.6));
+    return 0;
+}`,n:"char tek tırnakla yazılır: 'A'. Eşikleri büyükten küçüğe sırala; ilk tutan döner."},c2c3:{t:"Yanlış 'hafta sonu indirimi'",c:i`
+#include <stdio.h>
+#include <stdbool.h>
+
+/* Kurallar: VIP her zaman indirim alır; hafta sonu herkes alır; ama bayram günü kimse (VIP hariç) alamaz.
+   Hatalı sürüm: return hafta_sonu || vip && !bayram;   → bayramda hafta sonu indirimi veriyordu. */
+bool indirim_var(bool vip, bool hafta_sonu, bool bayram) {
+    if (vip) return true;          /* en güçlü kural önce */
+    if (bayram) return false;
+    return hafta_sonu;
+}
+
+int main(void) {
+    printf("%d %d %d\n", indirim_var(false, true, true), indirim_var(true, false, true), indirim_var(false, true, false));
+    return 0;
+}`,n:"Birbirini geçersiz kılan kurallarda en özel/en güçlü kuralı önce kontrol et ve erken return yap. Sıra yanlışsa genel kural özel olanı yutar."},c3c1:{t:"Büyük toplam: int yetmeyince",c:i`
+#include <stdio.h>
+
+long kareler_toplami(int n) {
+    long toplam = 0;                  /* int olsaydı büyük n'de taşardı */
+    for (int i = 1; i <= n; i++) toplam += (long)i * i;
+    return toplam;
+}
+
+int main(void) {
+    printf("%ld\n", kareler_toplami(100000));
+    return 0;
+}`,n:"Sonuç 2 milyarı aşabiliyorsa biriktiren değişken ve dönüş türü long olmalı; çarpmadan önce (long) ile genişlet."},c3c2:{t:"Basamak sayısı",c:i`
+#include <stdio.h>
+
+int basamak_sayisi(int n) {
+    if (n < 0) n = -n;
+    int adet = 1;
+    while (n >= 10) {
+        n /= 10;          /* son basamağı at */
+        adet++;
+    }
+    return adet;
+}
+
+int main(void) {
+    printf("%d %d %d\n", basamak_sayisi(7), basamak_sayisi(-4096), basamak_sayisi(0));
+    return 0;
+}`,n:"n % 10 son basamağı verir, n / 10 onu atar. Döngüde ikisini birlikte kullanarak basamakları tek tek işlersin."},c3c3:{t:"Tam kare mi? (kareköke kadar)",c:i`
+#include <stdio.h>
+#include <stdbool.h>
+
+bool tam_kare_mi(int n) {
+    if (n < 0) return false;
+    for (long i = 0; i * i <= n; i++) {     /* i*i taşmasın diye long */
+        if (i * i == n) return true;
+    }
+    return false;
+}
+
+int main(void) {
+    printf("%d %d %d\n", tam_kare_mi(49), tam_kare_mi(50), tam_kare_mi(2147395600));
+    return 0;
+}`,n:"Döngüyü i * i <= n koşuluyla kurarsan en fazla √n adım atar. i * i'nin int sınırını aşmaması için i'yi long tanımla."},c4c1:{t:"EKOK (EBOB'u kullanarak)",c:i`
+#include <stdio.h>
+
+int ebob_dongu(int a, int b) {
+    while (b != 0) { int t = a % b; a = b; b = t; }
+    return a;
+}
+
+long ekok(int a, int b) { return (long)a / ebob_dongu(a, b) * b; }
+
+int main(void) {
+    printf("%ld\n", ekok(12, 18));
+    return 0;
+}`,n:"Buradaki EBOB döngüyle yazıldı. Görevde aynı kuralı özyinelemeyle yaz: temel durum b == 0, aksi halde (b, a % b) ile kendini çağır."},c4c2:{t:"Hızlı çarpma (yarıya bölerek)",c:i`
+#include <stdio.h>
+
+/* a * b'yi yalnızca toplama ve yarıya bölme ile hesaplar: O(log b) çağrı */
+long carp(long a, int b) {
+    if (b == 0) return 0;
+    long yari = carp(a, b / 2);
+    if (b % 2 == 0) return yari + yari;
+    return yari + yari + a;
+}
+
+int main(void) {
+    printf("%ld\n", carp(123456, 1000));
+    return 0;
+}`,n:"Problemi yarıya böl, yarının sonucunu BİR KEZ hesaplayıp iki kez kullan. Üs almada toplama yerine çarpma gelir."},c4c3:{t:"Bitmeyen geri sayım",c:i`
+#include <stdio.h>
+
+/* Hatalı sürüm temel durumu n == 0 diye yazmıştı: negatif girdide hiç durmuyordu (yığın taşması). */
+int geri_say(int n) {
+    if (n <= 0) return 0;             /* temel durum: her girdide ulaşılır */
+    return 1 + geri_say(n - 2);       /* her çağrı temel duruma yaklaşır */
+}
+
+int main(void) {
+    printf("%d %d\n", geri_say(10), geri_say(7));
+    return 0;
+}`,n:"stack-overflow raporu, özyinelemenin durmadığını söyler. İki soru sor: temel durum var mı ve her çağrı ona gerçekten yaklaşıyor mu?"},c5c1:{t:"Dizinin ortalaması",c:i`
+#include <stdio.h>
+
+double ortalama(const int *d, int n) {
+    if (n == 0) return 0;
+    long toplam = 0;
+    for (int i = 0; i < n; i++) toplam += d[i];
+    return (double)toplam / n;
+}
+
+int main(void) {
+    int notlar[] = {70, 85, 92};
+    printf("%.2f\n", ortalama(notlar, 3));
+    return 0;
+}`,n:"Fonksiyon dizinin boyutunu bilemez; n ayrıca verilir. Geçerli indeksler 0 ile n − 1 arasıdır: i < n."},c5c2:{t:"Diziyi sola kaydır",c:i`
+#include <stdio.h>
+
+void sola_kaydir(int *d, int n) {
+    if (n < 2) return;
+    int ilk = d[0];
+    for (int i = 0; i < n - 1; i++) d[i] = d[i + 1];
+    d[n - 1] = ilk;
+}
+
+int main(void) {
+    int d[] = {1, 2, 3, 4};
+    sola_kaydir(d, 4);
+    printf("%d %d %d %d\n", d[0], d[1], d[2], d[3]);
+    return 0;
+}`,n:"Yerinde değişiklikte kaybolacak değeri önce bir değişkende sakla. Ters çevirmede baştan (i) ve sondan (n − 1 − i) elemanları takas edersin."},c5c3:{t:"İki hatalı 'en küçük'",c:i`
+#include <stdio.h>
+
+/* Hatalı sürüm: int en = 0;  for (i = 0; i <= n; i++)
+   1) i <= n dizinin dışını okur (sanitizer: buffer-overflow)
+   2) en = 0 ile başlamak, tüm elemanlar pozitifken 0 döndürür */
+int en_kucuk(const int *d, int n) {
+    int en = d[0];                          /* ilk elemanla başla */
+    for (int i = 1; i < n; i++) {           /* i < n */
+        if (d[i] < en) en = d[i];
+    }
+    return en;
+}
+
+int main(void) {
+    int d[] = {8, 3, 5};
+    printf("%d\n", en_kucuk(d, 3));
+    return 0;
+}`,n:"Sanitizer'ın gösterdiği satırdaki indekse bak: sınır koşulu < mi <= mi? Başlangıç değerini sabit bir sayı yerine ilk elemandan al."},c6c1:{t:"Bir karakteri say",c:i`
+#include <stdio.h>
+
+int karakter_say(const char *s, char aranan) {
+    int adet = 0;
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] == aranan) adet++;
+    }
+    return adet;
+}
+
+int main(void) {
+    printf("%d\n", karakter_say("programlama", 'a'));
+    return 0;
+}`,n:"C metinleri '\\0' ile biter. Uzunluğu bilmeden dolaşmak için koşul: s[i] != '\\0'."},c6c2:{t:"Boşlukları alt çizgi yap",c:i`
+#include <stdio.h>
+
+void bosluk_degistir(char *s) {
+    for (; *s != '\0'; s++) {
+        if (*s == ' ') *s = '_';
+    }
+}
+
+int main(void) {
+    char ad[] = "ilk c programim";     /* dizi: değiştirilebilir */
+    bosluk_degistir(ad);
+    printf("%s\n", ad);
+    return 0;
+}`,n:"Karakterler sayıdır: 'a' <= c && c <= 'z' aralığını sınayabilir, c - 'a' + 'A' ile büyük harfe çevirebilirsin."},c6c3:{t:"İki metin aynı mı?",c:i`
+#include <stdio.h>
+#include <stdbool.h>
+
+bool ayni_mi(const char *a, const char *b) {
+    int i = 0;
+    while (a[i] != '\0' && b[i] != '\0') {
+        if (a[i] != b[i]) return false;
+        i++;
+    }
+    return a[i] == b[i];               /* ikisi de aynı anda bitmeli */
+}
+
+int main(void) {
+    printf("%d %d\n", ayni_mi("kod", "kod"), ayni_mi("kod", "kodla"));
+    return 0;
+}`,n:"Karakterleri çift çift karşılaştır, ilk farkta false dön. Palindromda çiftler baştan (i) ve sondan (j) gelir; i < j oldukça sürer."},c7c1:{t:"İkiye katla (çağıranın değişkeni)",c:i`
+#include <stdio.h>
+
+void ikiye_katla(int *x) {
+    *x = *x * 2;              /* adresteki DEĞERİ değiştir */
+}
+
+int main(void) {
+    int puan = 21;
+    ikiye_katla(&puan);
+    printf("%d\n", puan);
+    return 0;
+}`,n:"Parametre kopyadır; çağıranın değişkenini değiştirmek için adresini (&x) verir, fonksiyonda *p ile değere ulaşırsın. p = ... yalnızca yerel kopyayı değiştirir."},c7c2:{t:"Bölüm ve kalan (çıktı parametreleri)",c:i`
+#include <stdio.h>
+
+void bol(int a, int b, int *bolum, int *kalan) {
+    *bolum = a / b;
+    *kalan = a % b;
+}
+
+int main(void) {
+    int q, r;
+    bol(17, 5, &q, &r);
+    printf("%d kalan %d\n", q, r);
+    return 0;
+}`,n:"C'de fonksiyon tek değer döndürür; birden fazla sonuç için çağıran adres verir, fonksiyon *adres = değer ile oraya yazar."},c7c3:{t:"İlk negatif elemanın adresi",c:i`
+#include <stdio.h>
+
+int *ilk_negatif(int *d, int n) {
+    for (int i = 0; i < n; i++) {
+        if (d[i] < 0) return &d[i];     /* elemanın adresi */
+    }
+    return NULL;                          /* bulunamadı */
+}
+
+int main(void) {
+    int d[] = {4, -2, 7};
+    int *p = ilk_negatif(d, 3);
+    if (p != NULL) *p = 0;               /* dönen işaretçiyle elemanı değiştir */
+    printf("%d %d %d\n", d[0], d[1], d[2]);
+    return 0;
+}`,n:"&d[i] elemanın adresidir. 'Yok' durumunu NULL ile bildir; çağıran, işaretçiyi kullanmadan önce NULL mı diye bakar."},c8c1:{t:"Kitap oluştur (güvenli kopya)",c:i`
+#include <stdio.h>
+
+typedef struct {
+    char baslik[16];
+    int sayfa;
+} Kitap;
+
+Kitap kitap_olustur(const char *baslik, int sayfa) {
+    Kitap k;
+    snprintf(k.baslik, sizeof k.baslik, "%s", baslik);   /* taşmaz, '\0' ekler */
+    k.sayfa = sayfa;
+    return k;
+}
+
+int main(void) {
+    Kitap k = kitap_olustur("Cok uzun bir kitap basligi", 320);
+    printf("[%s] %d\n", k.baslik, k.sayfa);
+    return 0;
+}`,n:'Sabit boyutlu char dizisine kopyalarken snprintf(hedef, sizeof hedef, "%s", kaynak) kullan: fazlasını kırpar ve metni sonlandırır.'},c8c2:{t:"Toplam stok değeri",c:i`
+#include <stdio.h>
+
+typedef struct {
+    const char *ad;
+    int adet;
+    double fiyat;
+} Urun;
+
+double stok_degeri(const Urun *u, int n) {
+    double toplam = 0;
+    for (int i = 0; i < n; i++) toplam += u[i].adet * u[i].fiyat;
+    return toplam;
+}
+
+int main(void) {
+    Urun u[] = {{"kalem", 10, 12.5}, {"defter", 4, 45.0}};
+    printf("%.2f\n", stok_degeri(u, 2));
+    return 0;
+}`,n:"Struct dizisinde elemanın alanına u[i].alan ile erişilir. Ortalama için toplamı n'e böl; n == 0 durumunu ayrıca ele al."},c8c3:{t:"Fiyata göre sırala (eklemeli)",c:i`
+#include <stdio.h>
+
+typedef struct { const char *ad; int fiyat; } Urun;
+
+void fiyata_gore_sirala(Urun *u, int n) {
+    for (int i = 1; i < n; i++) {
+        Urun anahtar = u[i];                 /* struct'ın tamamı kopyalanır */
+        int j = i - 1;
+        while (j >= 0 && u[j].fiyat > anahtar.fiyat) {
+            u[j + 1] = u[j];
+            j--;
+        }
+        u[j + 1] = anahtar;
+    }
+}
+
+int main(void) {
+    Urun u[] = {{"defter", 45}, {"silgi", 6}, {"kalem", 12}};
+    fiyata_gore_sirala(u, 3);
+    printf("%s %s %s\n", u[0].ad, u[1].ad, u[2].ad);
+    return 0;
+}`,n:"Eklemeli sıralama: sıradaki elemanı al, kendinden büyükleri bir sağa kaydır, boşalan yere koy. Struct'lar = ile bütün olarak kopyalanır."},c9c1:{t:"Dizinin kopyası (malloc)",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+
+int *kopyala(const int *d, int n) {
+    int *yeni = malloc(n * sizeof *yeni);
+    if (yeni == NULL) return NULL;
+    for (int i = 0; i < n; i++) yeni[i] = d[i];
+    return yeni;                          /* belleği çağıran free eder */
+}
+
+int main(void) {
+    int d[] = {3, 1, 4};
+    int *k = kopyala(d, 3);
+    if (k == NULL) return 1;
+    printf("%d %d %d\n", k[0], k[1], k[2]);
+    free(k);
+    return 0;
+}`,n:"malloc(n * sizeof *p) n elemanlık yer ayırır; NULL kontrolü yap, doldur, işaretçiyi döndür. Yerel dizinin adresini döndüremezsin."},c9c2:{t:"Metni tekrar et ('\\0' için yer)",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* Hatalı sürüm malloc(strlen(s) * kez) ayırıyordu: sondaki '\0' için 1 bayt eksik → heap-buffer-overflow */
+char *tekrarla(const char *s, int kez) {
+    size_t uz = strlen(s);
+    char *yeni = malloc(uz * kez + 1);       /* +1: metin sonu */
+    if (yeni == NULL) return NULL;
+    for (int i = 0; i < kez; i++) memcpy(yeni + i * uz, s, uz);
+    yeni[uz * kez] = '\0';
+    return yeni;
+}
+
+int main(void) {
+    char *t = tekrarla("ab", 3);
+    if (t == NULL) return 1;
+    printf("%s\n", t);
+    free(t);
+    return 0;
+}`,n:"Metin için ayrılan bellek her zaman uzunluk + 1'dir. heap-buffer-overflow raporu çoğunlukla bu eksik baytı gösterir."},c9c3:{t:"Büyüyen yığın (realloc)",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { double *veri; int boyut, kapasite; } Yigin;
+
+void yigin_it(Yigin *y, double x) {
+    if (y->boyut == y->kapasite) {
+        int yeni_kap = y->kapasite == 0 ? 2 : y->kapasite * 2;
+        double *yeni = realloc(y->veri, yeni_kap * sizeof *yeni);
+        if (yeni == NULL) return;             /* eski blok hâlâ geçerli */
+        y->veri = yeni;
+        y->kapasite = yeni_kap;
+    }
+    y->veri[y->boyut++] = x;
+}
+
+void yigin_temizle(Yigin *y) { free(y->veri); y->veri = NULL; y->boyut = y->kapasite = 0; }
+
+int main(void) {
+    Yigin y = {0};
+    for (int i = 1; i <= 5; i++) yigin_it(&y, i * 1.5);
+    printf("%d eleman, kapasite %d, tepe %.1f\n", y.boyut, y.kapasite, y.veri[y.boyut - 1]);
+    yigin_temizle(&y);
+    return 0;
+}`,n:"Dolunca kapasiteyi iki katına çıkar. realloc sonucunu önce geçici değişkene al; temizlerken free edip alanları sıfırla."},c10c1:{t:"Sona ekle",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Dugum { int deger; struct Dugum *sonraki; } Dugum;
+
+Dugum *sona_ekle(Dugum *bas, int deger) {
+    Dugum *yeni = malloc(sizeof *yeni);
+    if (yeni == NULL) return bas;
+    yeni->deger = deger;
+    yeni->sonraki = NULL;
+    if (bas == NULL) return yeni;            /* boş liste: yeni düğüm baş olur */
+    Dugum *d = bas;
+    while (d->sonraki != NULL) d = d->sonraki;
+    d->sonraki = yeni;
+    return bas;
+}
+
+int main(void) {
+    Dugum *bas = NULL;
+    for (int i = 1; i <= 3; i++) bas = sona_ekle(bas, i * 10);
+    for (Dugum *d = bas; d != NULL; d = d->sonraki) printf("%d ", d->deger);
+    printf("\n");
+    while (bas != NULL) { Dugum *s = bas->sonraki; free(bas); bas = s; }
+    return 0;
+}`,n:"Yeni düğüm: malloc, alanları doldur, bağla. Başa eklemek daha kolaydır: yeni düğümün 'sonraki'si eski baş olur ve yeni düğüm döner."},c10c2:{t:"Toplam ve güvenli silme",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Dugum { int deger; struct Dugum *sonraki; } Dugum;
+
+int toplam(const Dugum *bas) {
+    int t = 0;
+    for (const Dugum *d = bas; d != NULL; d = d->sonraki) t += d->deger;
+    return t;
+}
+
+void hepsini_sil(Dugum *bas) {
+    while (bas != NULL) {
+        Dugum *sonraki = bas->sonraki;       /* free'den ÖNCE sakla */
+        free(bas);
+        bas = sonraki;
+    }
+}
+
+int main(void) {
+    Dugum *c = malloc(sizeof *c), *b = malloc(sizeof *b);
+    if (!b || !c) return 1;
+    c->deger = 5; c->sonraki = NULL;
+    b->deger = 7; b->sonraki = c;
+    printf("%d\n", toplam(b));
+    hepsini_sil(b);
+    return 0;
+}`,n:"Listeyi dolaşma iskeleti: for (d = bas; d != NULL; d = d->sonraki). Silerken düğümü free etmeden önce 'sonraki'yi sakla; yoksa serbest belleği okursun."},c10c3:{t:"Listede ikişerli takas (yerinde)",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Dugum { int deger; struct Dugum *sonraki; } Dugum;
+
+/* 1→2→3→4  ⇒  2→1→4→3 : yeni düğüm ayırmadan, yalnızca okları değiştirerek */
+Dugum *ikiserli_takas(Dugum *bas) {
+    if (bas == NULL || bas->sonraki == NULL) return bas;
+    Dugum *ikinci = bas->sonraki;
+    Dugum *kalan = ikinci->sonraki;          /* okları bozmadan önce sakla */
+    ikinci->sonraki = bas;
+    bas->sonraki = ikiserli_takas(kalan);
+    return ikinci;
+}
+
+int main(void) {
+    Dugum d[4];
+    for (int i = 0; i < 4; i++) { d[i].deger = i + 1; d[i].sonraki = i < 3 ? &d[i + 1] : NULL; }
+    for (Dugum *p = ikiserli_takas(&d[0]); p != NULL; p = p->sonraki) printf("%d ", p->deger);
+    printf("\n");
+    return 0;
+}`,n:"Bir okun yönünü değiştirmeden önce gösterdiği düğümü bir değişkende sakla. Ters çevirmede üç işaretçi yeter: önceki, şimdiki, sonraki."},c11c1:{t:"Tek mi? (bit işlemiyle)",c:i`
+#include <stdio.h>
+#include <stdbool.h>
+
+bool tek_mi(unsigned x) {
+    return (x & 1u) != 0;        /* en sağdaki bit 1 ise tek */
+}
+
+int main(void) {
+    printf("%d %d\n", tek_mi(7), tek_mi(10));
+    printf("%u\n", 12u & (12u - 1u));   /* 1100 & 1011 = 1000: en sağdaki 1 silindi */
+    return 0;
+}`,n:"& ile maskeleyip tek bir biti sınarsın. x & (x − 1) en sağdaki 1'i siler; sonucun ne zaman 0 olacağını düşün."},c11c2:{t:"En yüksek bitin konumu",c:i`
+#include <stdio.h>
+
+int en_yuksek_bit(unsigned x) {
+    int konum = -1;
+    while (x != 0) {
+        x >>= 1;                 /* bir bit sağa kaydır */
+        konum++;
+    }
+    return konum;
+}
+
+int main(void) {
+    printf("%d %d %d\n", en_yuksek_bit(1), en_yuksek_bit(8), en_yuksek_bit(255));
+    return 0;
+}`,n:"while (x) { ...; x >>= 1; } sayıyı bit bit tüketir. Her turda x & 1 ile son bite bakıp sayabilirsin."},c11c3:{t:"Baytın iki yarısını takas et",c:i`
+#include <stdio.h>
+
+unsigned char yarim_takas(unsigned char b) {
+    return (unsigned char)((b << 4) | (b >> 4));     /* 0xAB → 0xBA */
+}
+
+int main(void) {
+    printf("%02X %02X\n", yarim_takas(0xAB), yarim_takas(0x0F));
+    return 0;
+}`,n:"<< sola, >> sağa kaydırır; | parçaları birleştirir. Sonucu bit bit kurmak için: sonuc = (sonuc << 1) | (b & 1), sonra b >>= 1."},c12c1:{t:"Hep 'yüksek' çıkan öncelik",c:i`
+#include <stdio.h>
+
+/* Hatalı sürümde break'ler yoktu: her değer en alttaki atamaya kadar düşüyordu. */
+const char *oncelik_adi(int o) {
+    const char *ad = "bilinmiyor";
+    switch (o) {
+        case 0: ad = "dusuk"; break;
+        case 1: ad = "orta"; break;
+        case 2: ad = "yuksek"; break;
+    }
+    return ad;
+}
+
+int main(void) {
+    printf("%s %s %s\n", oncelik_adi(0), oncelik_adi(2), oncelik_adi(7));
+    return 0;
+}`,n:"switch eşleşen case'ten başlar ve break görene kadar alttakileri de çalıştırır. Her case'i break ya da return ile bitir."},c12c2:{t:"Asansör durum makinesi",c:i`
+#include <stdio.h>
+
+typedef enum { BEKLIYOR, YUKARI, ASAGI } Durum;
+
+Durum sonraki_durum(Durum d, int hedef, int kat) {
+    switch (d) {
+        case BEKLIYOR: return hedef > kat ? YUKARI : hedef < kat ? ASAGI : BEKLIYOR;
+        case YUKARI:
+        case ASAGI: return hedef == kat ? BEKLIYOR : d;
+    }
+    return BEKLIYOR;
+}
+
+int main(void) {
+    printf("%d %d %d\n", sonraki_durum(BEKLIYOR, 5, 1), sonraki_durum(YUKARI, 5, 5), sonraki_durum(ASAGI, 1, 3));
+    return 0;
+}`,n:"enum durumlara ad verir; switch her durum için bir sonraki durumu döndürür. Durumlar bir çemberse her case bir sonrakini verir."},c12c3:{t:"Birim dönüştürücü",c:i`
+#include <stdio.h>
+
+double donustur(double deger, char birim) {
+    switch (birim) {
+        case 'k': return deger * 1000.0;     /* km → m */
+        case 'c': return deger / 100.0;      /* cm → m */
+        case 'm': return deger;
+        default: return -1.0;                /* bilinmeyen birim */
+    }
+}
+
+int main(void) {
+    printf("%.1f %.2f %.1f\n", donustur(2.5, 'k'), donustur(180, 'c'), donustur(1, 'x'));
+    return 0;
+}`,n:"switch char değerleriyle çalışır: case '+':. Geçersiz girdiyi default ile, sıfıra bölmeyi case içinde ayrıca kontrol et."},c13c1:{t:"Koşula uyanları say (geri çağırma)",c:i`
+#include <stdio.h>
+#include <stdbool.h>
+
+bool cift_mi(int x) { return x % 2 == 0; }
+bool negatif_mi(int x) { return x < 0; }
+
+int say(const int *d, int n, bool (*kosul)(int)) {
+    int adet = 0;
+    for (int i = 0; i < n; i++) if (kosul(d[i])) adet++;
+    return adet;
+}
+
+int main(void) {
+    int d[] = {4, -3, 8, -6, 5};
+    printf("%d %d\n", say(d, 5, cift_mi), say(d, 5, negatif_mi));
+    return 0;
+}`,n:"Fonksiyon işaretçisi parametresi normal fonksiyon gibi çağrılır: f(x). Çağırırken fonksiyonun adını parantezsiz verirsin."},c13c2:{t:"Mutlak değere göre sırala",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+
+int mutlaga_gore(const void *a, const void *b) {
+    long x = *(const int *)a, y = *(const int *)b;
+    if (x < 0) x = -x;
+    if (y < 0) y = -y;
+    return (x > y) - (x < y);          /* taşmasız: -1, 0 ya da 1 */
+}
+
+int main(void) {
+    int d[] = {-9, 2, -1, 7};
+    qsort(d, 4, sizeof d[0], mutlaga_gore);
+    printf("%d %d %d %d\n", d[0], d[1], d[2], d[3]);
+    return 0;
+}`,n:"Karşılaştırıcıda void * önce gerçek türe çevrilir. (x > y) − (x < y) artan sıra verir; azalan için işaretleri ters çevir."},c13c3:{t:"Noktaları x'e göre sırala",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { int x, y; } Nokta;
+
+int x_e_gore(const void *a, const void *b) {
+    const Nokta *p = a, *q = b;
+    return (p->x > q->x) - (p->x < q->x);
+}
+
+int main(void) {
+    Nokta n[] = {{5, 1}, {2, 9}, {8, 3}};
+    qsort(n, 3, sizeof n[0], x_e_gore);
+    printf("(%d,%d) (%d,%d) (%d,%d)\n", n[0].x, n[0].y, n[1].x, n[1].y, n[2].x, n[2].y);
+    return 0;
+}`,n:"Struct sıralarken void *'ı const Tur *'a çevir, sonra istediğin alanı karşılaştır. Metin alanları için strcmp sonucunu doğrudan döndür."},c14c1:{t:"Yanlış 'iki katı' makrosu",c:i`
+#include <stdio.h>
+
+/* Hatalı: #define IKI_KATI(x) x + x     →  3 * IKI_KATI(2) = 3 * 2 + 2 = 8 */
+#define IKI_KATI(x) ((x) + (x))
+
+int main(void) {
+    printf("%d %d\n", 3 * IKI_KATI(2), IKI_KATI(1 + 1));
+    return 0;
+}`,n:"Makro metin yerleştirir. İki kural: her parametreyi (x) ve tüm ifadeyi ((...)) paranteze al."},c14c2:{t:"Son elemanın indeksi",c:i`
+#include <stdio.h>
+#include <stddef.h>
+
+#define SON_INDEKS(d) (sizeof(d) / sizeof((d)[0]) - 1)
+
+int main(void) {
+    int a[] = {4, 8, 15, 16, 23, 42};
+    printf("%zu %d\n", SON_INDEKS(a), a[SON_INDEKS(a)]);
+    return 0;
+}`,n:"sizeof(d) dizinin toplam baytı, sizeof((d)[0]) bir elemanın baytıdır; bölümleri eleman sayısını verir."},c14c3:{t:"Mutlak değer: makro ve inline",c:i`
+#include <stdio.h>
+
+#define MUTLAK(x) ((x) < 0 ? -(x) : (x))
+
+static inline int mutlak_guvenli(int x) { return x < 0 ? -x : x; }
+
+int main(void) {
+    int i = -3;
+    printf("%d %d\n", MUTLAK(-5), MUTLAK(2 - 9));
+    int m = mutlak_guvenli(i++);        /* i bir kez artar; makroda iki kez değerlendirilirdi */
+    printf("%d %d\n", m, i);
+    return 0;
+}`,n:"Makroda parametre birden çok kez geçiyorsa i++ gibi argümanlar birden çok kez çalışır. static inline fonksiyonda bu olmaz."},c15c1:{t:"Onaltılık metni sayıya çevir",c:i`
+#include <stdio.h>
+#include <ctype.h>
+
+int hex_oku(const char *s) {
+    int n = 0;
+    while (isxdigit((unsigned char)*s)) {
+        int basamak = isdigit((unsigned char)*s) ? *s - '0' : tolower((unsigned char)*s) - 'a' + 10;
+        n = n * 16 + basamak;
+        s++;
+    }
+    return n;
+}
+
+int main(void) {
+    printf("%d %d %d\n", hex_oku("ff"), hex_oku("1A"), hex_oku("10 kalan"));
+    return 0;
+}`,n:"Basamak biriktirme: n = n * taban + basamak. Onluk sayıda basamak = c − '0'. İlk uygun olmayan karakterde dur."},c15c2:{t:"Cümle say",c:i`
+#include <stdio.h>
+#include <stdbool.h>
+
+int cumle_say(const char *s) {
+    int adet = 0;
+    bool icinde = false;                 /* bir cümlenin içinde miyiz? */
+    for (; *s; s++) {
+        if (*s == '.' || *s == '!' || *s == '?') {
+            if (icinde) adet++;
+            icinde = false;
+        } else if (*s != ' ') {
+            icinde = true;
+        }
+    }
+    return adet;
+}
+
+int main(void) {
+    printf("%d\n", cumle_say("Merhaba. Nasilsin?  Iyiyim!.."));
+    return 0;
+}`,n:"Durumlu tarama: tek bir bool ile 'içinde miyim' bilgisini tut. Art arda gelen ayraçlar böylece bir kez sayılır."},c15c3:{t:"Açılı parantezler dengeli mi? (sayaçla)",c:i`
+#include <stdio.h>
+#include <stdbool.h>
+
+bool acili_dengeli(const char *s) {
+    int acik = 0;
+    for (; *s; s++) {
+        if (*s == '<') acik++;
+        else if (*s == '>') {
+            if (acik == 0) return false;     /* açılmadan kapandı */
+            acik--;
+        }
+    }
+    return acik == 0;
+}
+
+int main(void) {
+    printf("%d %d %d\n", acili_dengeli("<a<b>>"), acili_dengeli("><"), acili_dengeli("<<>"));
+    return 0;
+}`,n:"Tek tür parantezde sayaç yeter. Birden çok türde hangi türün açıldığını hatırlaman gerekir: açılanı diziye (yığına) it, kapanışta tepedekiyle karşılaştır."},c16c1:{t:"Basit toplam hash'i",c:i`
+#include <stdio.h>
+
+unsigned long toplam_hash(const char *s) {
+    unsigned long h = 0;
+    for (; *s; s++) h = h * 31 + (unsigned char)*s;
+    return h;
+}
+
+int main(void) {
+    printf("%lu %lu\n", toplam_hash("ab"), toplam_hash("ba"));
+    printf("kova: %lu\n", toplam_hash("elma") % 16);
+    return 0;
+}`,n:"Hash: bir başlangıç değeri, her karakterde 'çarp ve ekle'. Çarpma sayesinde karakterlerin sırası sonucu değiştirir."},c16c2:{t:"Tam sayı kümesi (zincirleme)",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+#define KOVA 8
+typedef struct Eleman { int deger; struct Eleman *sonraki; } Eleman;
+typedef struct { Eleman *kovalar[KOVA]; int boyut; } Kume;
+
+bool kume_var(const Kume *k, int x) {
+    for (const Eleman *e = k->kovalar[(unsigned)x % KOVA]; e; e = e->sonraki)
+        if (e->deger == x) return true;
+    return false;
+}
+
+void kume_ekle(Kume *k, int x) {
+    if (kume_var(k, x)) return;                 /* zaten var */
+    Eleman *e = malloc(sizeof *e);
+    if (!e) return;
+    unsigned kova = (unsigned)x % KOVA;
+    e->deger = x;
+    e->sonraki = k->kovalar[kova];              /* kovanın başına ekle */
+    k->kovalar[kova] = e;
+    k->boyut++;
+}
+
+int main(void) {
+    Kume k = {0};
+    kume_ekle(&k, 5); kume_ekle(&k, 13); kume_ekle(&k, 5);
+    printf("%d %d %d\n", k.boyut, kume_var(&k, 13), kume_var(&k, 4));
+    for (int i = 0; i < KOVA; i++) while (k.kovalar[i]) { Eleman *s = k.kovalar[i]->sonraki; free(k.kovalar[i]); k.kovalar[i] = s; }
+    return 0;
+}`,n:"Kova = hash % KOVA. Aramada o kovanın listesini dolaş; eklemede önce ara, yoksa yeni düğümü kovanın başına bağla. Metin anahtarlarında strcmp ve anahtarın kopyası gerekir."},c16c3:{t:"Kopyalı metin dizisini temizle",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct { char **adlar; int boyut; } Liste;
+
+void liste_ekle(Liste *l, const char *ad) {
+    char **yeni = realloc(l->adlar, (l->boyut + 1) * sizeof *yeni);
+    if (!yeni) return;
+    l->adlar = yeni;
+    l->adlar[l->boyut] = malloc(strlen(ad) + 1);
+    if (!l->adlar[l->boyut]) return;
+    strcpy(l->adlar[l->boyut++], ad);
+}
+
+void liste_sil(Liste *l) {
+    for (int i = 0; i < l->boyut; i++) free(l->adlar[i]);   /* önce her kopya */
+    free(l->adlar);                                          /* sonra dizi */
+    l->adlar = NULL;
+    l->boyut = 0;
+}
+
+int main(void) {
+    Liste l = {0};
+    liste_ekle(&l, "elma"); liste_ekle(&l, "armut");
+    printf("%d %s\n", l.boyut, l.adlar[1]);
+    liste_sil(&l);
+    printf("%d\n", l.boyut);
+    return 0;
+}`,n:"Her malloc'un bir free'si olmalı: iç içe yapılarda önce içtekileri, sonra kabı serbest bırak ve alanları sıfırla."},c17c1:{t:"Ağaçta en küçük değer",c:i`
+#include <stdio.h>
+
+typedef struct Dal { int deger; struct Dal *sol, *sag; } Dal;
+
+int en_kucuk(const Dal *kok) {
+    while (kok->sol != NULL) kok = kok->sol;     /* hep sola git */
+    return kok->deger;
+}
+
+int main(void) {
+    Dal d1 = {1, NULL, NULL}, d4 = {4, NULL, NULL}, d8 = {8, NULL, NULL};
+    Dal d3 = {3, &d1, &d4}, kok = {5, &d3, &d8};
+    printf("%d\n", en_kucuk(&kok));
+    return 0;
+}`,n:"BST kuralı: küçükler solda, büyükler sağda. Eklerken aynı kuralla in: boş yere (NULL) varınca yeni düğümü orada oluştur ve döndür."},c17c2:{t:"Düğüm sayısı ve toplam (gezinti)",c:i`
+#include <stdio.h>
+
+typedef struct Dal { int deger; struct Dal *sol, *sag; } Dal;
+
+int dugum_say(const Dal *kok) {
+    if (kok == NULL) return 0;
+    return dugum_say(kok->sol) + 1 + dugum_say(kok->sag);
+}
+
+void sirali_yazdir(const Dal *kok) {
+    if (kok == NULL) return;
+    sirali_yazdir(kok->sol);          /* önce sol */
+    printf("%d ", kok->deger);        /* sonra kendisi */
+    sirali_yazdir(kok->sag);          /* sonra sağ */
+}
+
+int main(void) {
+    Dal d1 = {1, NULL, NULL}, d4 = {4, NULL, NULL}, d8 = {8, NULL, NULL};
+    Dal d3 = {3, &d1, &d4}, kok = {5, &d3, &d8};
+    printf("%d dugum: ", dugum_say(&kok));
+    sirali_yazdir(&kok);
+    printf("\n");
+    return 0;
+}`,n:"Sol → kendisi → sağ sırası değerleri küçükten büyüğe verir. Yazdırmak yerine bir diziye yazacaksan indeksi parametre olarak taşı ve geri döndür."},c17c3:{t:"Yaprak sayısı",c:i`
+#include <stdio.h>
+
+typedef struct Dal { int deger; struct Dal *sol, *sag; } Dal;
+
+int yaprak_say(const Dal *kok) {
+    if (kok == NULL) return 0;
+    if (kok->sol == NULL && kok->sag == NULL) return 1;     /* yaprak */
+    return yaprak_say(kok->sol) + yaprak_say(kok->sag);
+}
+
+int main(void) {
+    Dal d1 = {1, NULL, NULL}, d4 = {4, NULL, NULL}, d8 = {8, NULL, NULL};
+    Dal d3 = {3, &d1, &d4}, kok = {5, &d3, &d8};
+    printf("%d\n", yaprak_say(&kok));
+    return 0;
+}`,n:"Ağaç özyinelemesi: boş ağacın cevabı + alt ağaçların cevaplarını birleştir. Silerken önce çocukları, en son düğümün kendisini free et."},c18c1:{t:"Dairesel tampon: son 3 ölçüm",c:i`
+#include <stdio.h>
+
+#define KAP 3
+typedef struct { int veri[KAP]; int sonraki, adet; } Tampon;
+
+void tampon_yaz(Tampon *t, int x) {
+    t->veri[t->sonraki] = x;
+    t->sonraki = (t->sonraki + 1) % KAP;      /* sona gelince başa sar */
+    if (t->adet < KAP) t->adet++;
+}
+
+int main(void) {
+    Tampon t = {0};
+    for (int i = 1; i <= 5; i++) tampon_yaz(&t, i * 10);
+    int bas = (t.sonraki - t.adet + KAP) % KAP;   /* en eski eleman */
+    for (int i = 0; i < t.adet; i++) printf("%d ", t.veri[(bas + i) % KAP]);
+    printf("\n");
+    return 0;
+}`,n:"% KAP indeksi dizinin sonundan başa sarar. Kuyrukta baş ve eleman sayısını tut: son = (bas + boyut) % KAP; dolu ve boş durumları reddet."},c18c2:{t:"Bir fazla okuyan sayaç",c:i`
+#include <stdio.h>
+#include <stdbool.h>
+
+#define KAP 3
+typedef struct { int veri[KAP]; int adet; } Kutu;
+
+/* Hatalı sürüm: if (k->adet > KAP) return false;  → adet == KAP iken veri[3]'e yazıyordu (taşma) */
+bool kutu_ekle(Kutu *k, int x) {
+    if (k->adet >= KAP) return false;      /* geçerli indeksler: 0 .. KAP-1 */
+    k->veri[k->adet++] = x;
+    return true;
+}
+
+int main(void) {
+    Kutu k = {0};
+    int kabul = 0;
+    for (int i = 0; i < 5; i++) kabul += kutu_ekle(&k, i);
+    printf("%d kabul, %d eleman\n", kabul, k.adet);
+    return 0;
+}`,n:"N elemanlı dizide son geçerli indeks N − 1'dir. Doluluk kontrolü >= ile yapılır; > bir eleman fazlasına izin verir."},c18c3:{t:"Önek (prefix) toplama makinesi",c:i`
+#include <stdio.h>
+#include <ctype.h>
+
+/* "3 4 5 +" → yığındaki tüm sayıları toplar. Sayıları oku, yığına it; '+' gelince hepsini çekip topla. */
+int topla_makinesi(const char *s) {
+    int yigin[32], ust = 0;
+    while (*s) {
+        if (isdigit((unsigned char)*s)) {
+            int n = 0;
+            while (isdigit((unsigned char)*s)) n = n * 10 + (*s++ - '0');   /* çok basamaklı sayı */
+            yigin[ust++] = n;
+        } else if (*s == '+') {
+            int t = 0;
+            while (ust > 0) t += yigin[--ust];
+            yigin[ust++] = t;
+            s++;
+        } else s++;
+    }
+    return ust > 0 ? yigin[0] : 0;
+}
+
+int main(void) {
+    printf("%d\n", topla_makinesi("12 30 8 +"));
+    return 0;
+}`,n:"Sayı görünce it, işleç görünce çek-hesapla-it. İki işlenenli işleçlerde sıraya dikkat: önce çekilen sağdaki (b), sonra çekilen soldaki (a)."},c19c1:{t:"Tek blok matris",c:i`
+#include <stdio.h>
+#include <stdlib.h>
+
+/* satir × sutun matrisi tek malloc ile: (i, j) → i * sutun + j */
+double *matris_tek(int satir, int sutun) {
+    return calloc((size_t)satir * sutun, sizeof(double));   /* sıfırlarla dolu */
+}
+
+int main(void) {
+    int satir = 2, sutun = 3;
+    double *m = matris_tek(satir, sutun);
+    if (m == NULL) return 1;
+    m[1 * sutun + 2] = 7.5;
+    printf("%.1f %.1f\n", m[0], m[1 * sutun + 2]);
+    free(m);
+    return 0;
+}`,n:"calloc sıfırlar. int ** biçiminde önce satır işaretçileri dizisi, sonra her satır ayrı ayrılır; silerken ters sırada: önce satırlar, sonra dizi."},c19c2:{t:"Matris × vektör",c:i`
+#include <stdio.h>
+
+void matris_vektor(const int *m, const int *v, int *sonuc, int n) {
+    for (int i = 0; i < n; i++) {
+        int t = 0;                              /* her satır için sıfırdan başla */
+        for (int j = 0; j < n; j++) t += m[i * n + j] * v[j];
+        sonuc[i] = t;
+    }
+}
+
+int main(void) {
+    int m[] = {1, 2, 3, 4}, v[] = {5, 6}, s[2];
+    matris_vektor(m, v, s, 2);
+    printf("%d %d\n", s[0], s[1]);
+    return 0;
+}`,n:"Tek dizide (i, j) elemanı m[i * n + j]'dir. Matris çarpımında üçüncü bir döngü (k) gelir: toplam += a[i][k] * b[k][j]."},c19c3:{t:"Satırları yerinde ters çevir (aynalama)",c:i`
+#include <stdio.h>
+
+void ayna(int *m, int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n / 2; j++) {       /* yalnızca yarısına kadar: yoksa geri takas olur */
+            int t = m[i * n + j];
+            m[i * n + j] = m[i * n + (n - 1 - j)];
+            m[i * n + (n - 1 - j)] = t;
+        }
+    }
+}
+
+int main(void) {
+    int m[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    ayna(m, 3);
+    printf("%d %d %d | %d %d %d\n", m[0], m[1], m[2], m[3], m[4], m[5]);
+    return 0;
+}`,n:"Yerinde takasta her çifti yalnızca BİR kez takas et. Transpozede bu, köşegenin bir tarafını dolaşmak demektir: j = i + 1'den başla."},c20c1:{t:"Sesli harf ve rakam sayacı",stdin:`Quagen 2026!
+C ile 3 satir.
+`,c:i`
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+int main(void) {
+    int c, sesli = 0, rakam = 0;
+    while ((c = getchar()) != EOF) {
+        if (isdigit(c)) rakam++;
+        else if (strchr("aeiouAEIOU", c) != NULL) sesli++;
+    }
+    printf("sesli: %d\nrakam: %d\n", sesli, rakam);
+    return 0;
+}`,n:"while ((c = getchar()) != EOF) girdiyi karakter karakter okur. Tek döngüde birden çok sayacı birlikte güncelleyebilirsin."},c20c2:{t:"En uzun kelime",stdin:`kisa bir cumle icindeki enuzunkelime burada
+`,c:i`
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+int main(void) {
+    char kelime[64], en[64] = "";
+    int c, u = 0;
+    do {
+        c = getchar();
+        if (c != EOF && isalpha(c)) {
+            if (u < 63) kelime[u++] = (char)c;          /* harfleri tamponda topla */
+        } else if (u > 0) {
+            kelime[u] = '\0';                            /* kelime bitti */
+            if (strlen(kelime) > strlen(en)) strcpy(en, kelime);
+            u = 0;
+        }
+    } while (c != EOF);                                  /* EOF'ta son kelime de işlenir */
+    printf("%s %zu\n", en, strlen(en));
+    return 0;
+}`,n:"Harfleri bir tamponda biriktir; harf olmayan karakter (ya da EOF) kelimeyi bitirir. do-while sayesinde girdinin sonundaki kelime kaçmaz."},c20c3:{t:"En pahalı iki ürün (qsort)",stdin:`kalem 12
+defter 45
+silgi 6
+canta 450
+`,c:i`
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct { char ad[32]; int fiyat; } Urun;
+
+static int pahalidan(const void *a, const void *b) {
+    const Urun *x = a, *y = b;
+    if (x->fiyat != y->fiyat) return (x->fiyat < y->fiyat) - (x->fiyat > y->fiyat);   /* fiyat azalan */
+    return strcmp(x->ad, y->ad);                                                       /* eşitse ada göre */
+}
+
+int main(void) {
+    Urun u[100];
+    int n = 0;
+    while (n < 100 && scanf("%31s %d", u[n].ad, &u[n].fiyat) == 2) n++;
+    qsort(u, n, sizeof u[0], pahalidan);
+    for (int i = 0; i < n && i < 2; i++) printf("%s %d\n", u[i].ad, u[i].fiyat);
+    return 0;
+}`,n:"Çok ölçütlü karşılaştırıcı: birinci ölçüt farklıysa ona göre, eşitse ikinciye göre karar ver. Sıraladıktan sonra ilk k satırı yazdır."}})})();
+;
+/* assets/js/ornekler-py.js */
+(function(){const a=(e,...r)=>String.raw(e,...r).replace(/^\n/,"").replace(/\s+$/,"");window.KD_ORNEKLER=Object.assign(window.KD_ORNEKLER||{},{py1c1:{t:"Çalışmayan selam",c:a`
+# Hatalı sürüm:  print("Selam, dünya!)   → tırnak kapanmamış (SyntaxError)
+print("Selam, dünya!")`,n:"Hata mesajının türünü oku: SyntaxError yazım kuralı, NameError tanımsız isim demektir. Python'da print küçük harfle yazılır; Print farklı bir isimdir."},py1c2:{t:"Doğum yılı hesaplayıcı",stdin:`Can
+17
+`,c:a`
+ad = input()
+yas = int(input())            # input() metin döndürür; sayıya çevir
+print(f"{ad}, {2026 - yas} yılında doğmuşsun.")`,n:"input() her zaman metin verir; hesap yapacaksan int(...) ile çevir. f-string içinde {ifade} hesaplanıp yerine konur."},py1c3:{t:"Kişi başı hesap",c:a`
+def kisi_basi(toplam, kisi):
+    return round(toplam / kisi, 2)
+
+print(kisi_basi(100, 3))
+print(kisi_basi(250.5, 4))`,n:"/ her zaman ondalıklı böler. round(x, 2) iki basamağa yuvarlar. print değil return kullan: testler dönen değere bakar."},py2c1:{t:"Herkese 'ucuz' diyen fiyat etiketi",c:a`
+# Hatalı sürüm önce "fiyat >= 0" koşuluna bakıyordu: her fiyat ilk koşulda takılıyordu.
+def fiyat_etiketi(fiyat):
+    if fiyat >= 1000:
+        return "pahalı"
+    elif fiyat >= 100:
+        return "orta"
+    else:
+        return "ucuz"
+
+print(fiyat_etiketi(2500), fiyat_etiketi(150), fiyat_etiketi(20))`,n:"if/elif zincirinde ilk doğru koşul çalışır, gerisine bakılmaz. En dar (en yüksek eşikli) koşulu en üste yaz."},py2c2:{t:"Ehliyet alabilir mi?",c:a`
+# 18 yaşını doldurmuş olmalı; ama sağlık raporu yoksa alamaz; 70 yaş üstü ek muayene de gerekir.
+def ehliyet_alabilir(yas, rapor, ek_muayene):
+    return yas >= 18 and rapor and (yas <= 70 or ek_muayene)
+
+print(ehliyet_alabilir(25, True, False), ehliyet_alabilir(75, True, False), ehliyet_alabilir(75, True, True))`,n:"Kuralları and / or ile tek ifadede birleştir; 'ama … hariç' kısmını parantezle grupla. Bölünebilirlik: yil % 4 == 0."},py2c3:{t:"Üç ve yediye göre etiket",c:a`
+def uc_yedi(n):
+    if n % 21 == 0:          # hem 3'e hem 7'ye bölünen: en özel durum önce
+        return "UçYedi"
+    if n % 3 == 0:
+        return "Üç"
+    if n % 7 == 0:
+        return "Yedi"
+    return str(n)            # sayıyı metne çevir
+
+print(uc_yedi(21), uc_yedi(9), uc_yedi(14), uc_yedi(5))`,n:"İki koşulu birden sağlayan durum en başta kontrol edilmeli; yoksa tekil koşullardan biri onu yakalar. Sayıyı metin olarak döndürmek için str(n)."},py3c1:{t:"Çift sayıların çarpımı",c:a`
+def cift_carpim(n):
+    sonuc = 1
+    for i in range(2, n + 1, 2):     # 2, 4, 6, ... n
+        sonuc *= i
+    return sonuc
+
+print(cift_carpim(6), cift_carpim(1))`,n:"Çarparak biriktirirken başlangıç 1'dir. range(baş, son, adım) son değeri dahil etmez; n'yi dahil etmek için n + 1 yaz."},py3c2:{t:"Garip ondalıklı 'basamak sayısı'",c:a`
+# Hatalı sürüm n = n / 10 yazıyordu: 123 / 10 = 12.3 → döngü çok uzun sürüyor ve sonuç yanlış çıkıyordu.
+def basamak_sayisi(n):
+    adet = 0
+    while n > 0:
+        n = n // 10          # tam sayı bölmesi: son basamağı atar
+        adet += 1
+    return adet
+
+print(basamak_sayisi(4096), basamak_sayisi(7))`,n:"/ ondalıklı, // tam sayı bölmesidir. Basamaklarla çalışırken n % 10 (son basamak) ve n // 10 (son basamağı at) ikilisini kullan."},py3c3:{t:"Tam bölen sayısı (kareköke kadar)",c:a`
+def bolen_sayisi(n):
+    adet = 0
+    i = 1
+    while i * i <= n:                 # yalnızca √n'e kadar
+        if n % i == 0:
+            adet += 1 if i * i == n else 2   # i ve n // i birlikte sayılır
+        i += 1
+    return adet
+
+print(bolen_sayisi(36), bolen_sayisi(97), bolen_sayisi(1_000_000_007))`,n:"Bölenler çift çift gelir (i ve n // i); bu yüzden i * i <= n'e kadar bakmak yeter. Asallıkta ilk bölende False dönüp çıkarsın."},py4c1:{t:"Esnek etiket",c:a`
+def etiketle(metin, on_ek="#", buyuk=False):
+    if buyuk:
+        metin = metin.upper()
+    return f"{on_ek}{metin}"
+
+print(etiketle("python"), etiketle("python", "@"), etiketle(buyuk=True, metin="kod"))`,n:"Varsayılan değerli parametreler sona yazılır ve çağrıda atlanabilir. İsimli argümanla sırayı değiştirebilirsin."},py4c2:{t:"Toplam ve adet (tek geçiş, demet)",c:a`
+def pozitif_ozet(sayilar):
+    toplam, adet = 0, 0
+    for x in sayilar:
+        if x > 0:
+            toplam += x
+            adet += 1
+    return toplam, adet              # demet döner
+
+t, a = pozitif_ozet([4, -2, 7, 0])
+print(t, a, type(pozitif_ozet([])).__name__)`,n:"Birden çok sonucu virgülle döndür: return a, b. Listeyi bir kez dolaşıp iki değişkeni birlikte güncelle; başlangıç için ilk elemanı kullanabilirsin."},py4c3:{t:"Hafızalı sayaç sözlüğü",c:a`
+# Hatalı sürüm:  def say(kelime, sayac={}):   → varsayılan sözlük tüm çağrılar arasında paylaşılıyordu.
+def say(kelime, sayac=None):
+    if sayac is None:
+        sayac = {}                   # her çağrıda yeni sözlük
+    sayac[kelime] = sayac.get(kelime, 0) + 1
+    return sayac
+
+print(say("a"), say("b"))
+ortak = {}
+say("x", ortak); say("x", ortak)
+print(ortak)`,n:"Liste ya da sözlük gibi değiştirilebilir bir varsayılan, fonksiyon tanımlanırken BİR KEZ oluşur. Varsayılanı None yap, içeride yenisini oluştur."},py5c1:{t:"Sıralı kopya (orijinal bozulmadan)",c:a`
+# Hatalı yaklaşım: liste.sort() çağıranın listesini de değiştirir ve None döndürür.
+def buyukten_kucuge(liste):
+    return sorted(liste, reverse=True)      # yeni liste
+
+a = [3, 1, 2]
+print(buyukten_kucuge(a), a)
+print(a[::2], a[:])                        # dilimler de yeni liste üretir`,n:"sort ve reverse listeyi yerinde değiştirir; sorted ve dilimleme ([::-1], [:]) yeni liste verir. Çağıranın verisini bozmamak için ikincileri kullan."},py5c2:{t:"İkinci en küçük",c:a`
+def ikinci_kucuk(liste):
+    farkli = sorted(set(liste))             # tekrarları at, sırala
+    if len(farkli) < 2:
+        return None
+    return farkli[1]
+
+print(ikinci_kucuk([4, 1, 1, 7]), ikinci_kucuk([5, 5]), ikinci_kucuk([]))`,n:"set tekrarları atar, sorted sıralar. Sondan saymak için negatif indeks: [-1] son, [-2] sondan ikinci. Yeterli eleman yoksa None."},py5c3:{t:"Ardışık çiftler",c:a`
+def ardisik_ciftler(liste):
+    sonuc = []
+    for i in range(len(liste) - 1):
+        sonuc.append(liste[i:i + 2])        # 2 elemanlık dilim
+    return sonuc
+
+print(ardisik_ciftler([1, 2, 3, 4]))
+print(list(range(0, 10, 4)))                # adımlı başlangıç indeksleri`,n:"Dilim liste[i:i + n], sonu aşsa bile hata vermez. Parçalara bölmek için başlangıçları range(0, len(liste), n) ile üret."},py6c1:{t:"Kısaltılmış ad",c:a`
+def kisalt(ad_soyad):
+    parcalar = ad_soyad.split()                         # tüm boşluklardan böl
+    return ". ".join(p[0].upper() for p in parcalar[:-1]) + ". " + parcalar[-1].title()
+
+print(kisalt("mustafa kemal atatürk"))
+print("  çok   boşluk ".split())`,n:'split() argümansız çağrılırsa fazla boşlukları yok sayar. Her kelimenin ilk harfi kelime[0]; parçaları "".join(...) ile birleştirirsin.'},py6c2:{t:"Aynı harflerden mi?",c:a`
+def ayni_harfler(a, b):
+    temizle = lambda s: sorted(c.lower() for c in s if c.isalpha())
+    return temizle(a) == temizle(b)
+
+print(ayni_harfler("Kelam!", "Melak"), ayni_harfler("kod", "dok."), ayni_harfler("ab", "abc"))
+print("kod"[::-1])`,n:"Karşılaştırmadan önce temizle: yalnızca harf/rakamları al (isalnum), küçült (lower). Ters çevirmek için [::-1]."},py6c3:{t:"Rakamları kaydır",c:a`
+def rakam_kaydir(metin, k):
+    sonuc = []
+    for c in metin:
+        if "0" <= c <= "9":
+            sonuc.append(chr((ord(c) - ord("0") + k) % 10 + ord("0")))   # 9'dan sonra 0'a sar
+        else:
+            sonuc.append(c)
+    return "".join(sonuc)
+
+print(rakam_kaydir("Oda 198", 3), rakam_kaydir(rakam_kaydir("42", 7), -7))`,n:'ord karakterin kodunu, chr koddan karakteri verir. (konum + kaydırma) % alfabe_boyu başa sarmayı sağlar; alfabe için 26, başlangıç ord("a").'},py7c1:{t:"Harf sayacı",c:a`
+def harf_say(metin):
+    sayac = {}
+    for c in metin.lower():
+        if c.isalpha():
+            sayac[c] = sayac.get(c, 0) + 1
+    return sayac
+
+print(harf_say("Ada da kod"))`,n:"Sayma kalıbı: sayac[x] = sayac.get(x, 0) + 1. get, anahtar yoksa hata vermeden 0 döndürür. Kelimeler için metin.lower().split() üzerinde dön."},py7c2:{t:"Yalnızca birinde olanlar",c:a`
+# Yavaş sürüm: her eleman için "x not in b" listeyi baştan tarar (O(n²)).
+def sadece_ilkinde(a, b):
+    return sorted(set(a) - set(b))          # küme farkı: O(n)
+
+print(sadece_ilkinde(["ece", "can", "ali"], ["ali", "zeynep"]))
+print({1, 2, 3} & {2, 3, 4}, {1, 2} | {2, 3})`,n:"Kümelerde fark (-), kesişim (&) ve birleşim (|) tek işlemdir ve hızlıdır. Sonucu sıralı liste istiyorsan sorted(...) ile sar."},py7c3:{t:"Uzunluğa göre grupla (KeyError'suz)",c:a`
+# Hatalı sürüm:  gruplar[len(k)].append(k)   → o uzunluk ilk kez görülünce KeyError
+def uzunluga_gore(kelimeler):
+    gruplar = {}
+    for k in kelimeler:
+        gruplar.setdefault(len(k), []).append(k)     # yoksa boş liste koy, sonra ekle
+    return gruplar
+
+print(uzunluga_gore(["kod", "veri", "yaz", "test"]))`,n:"Sözlükte olmayan anahtara [] ile erişmek KeyError verir. setdefault(anahtar, []) önce boş listeyi koyar, sonra o listeyi döndürür."},py8c1:{t:"Tek satırda uzun kelimeler",c:a`
+# Döngülü sürüm:
+#   sonuc = []
+#   for k in kelimeler:
+#       if len(k) > 3: sonuc.append(k.upper())
+def uzunlar(kelimeler):
+    return [k.upper() for k in kelimeler if len(k) > 3]
+
+print(uzunlar(["kod", "python", "veri", "js"]))`,n:"Kalıp: [ifade for öğe in kaynak if koşul]. Döngüdeki append'in içi 'ifade', if'i 'koşul' olur."},py8c2:{t:"Fiyatları kuruşa çevir (sözlük kavraması)",c:a`
+def kurusa_cevir(fiyatlar):
+    return {urun: round(tl * 100) for urun, tl in fiyatlar.items()}
+
+print(kurusa_cevir({"kalem": 12.5, "silgi": 6}))
+print({ad: len(ad) for ad in ["ada", "linus"]})`,n:"Sözlük kavraması: {anahtar: değer for k, v in d.items()}. Anahtar ile değerin yerini değiştirmek için ikisini ters sırada yaz."},py8c3:{t:"Ürünleri sırala: stok azalan, ad artan",c:a`
+def stok_sirasi(urunler):
+    sirali = sorted(urunler, key=lambda u: (-u[1], u[0]))
+    return [ad for ad, stok in sirali]
+
+print(stok_sirasi([("kalem", 5), ("defter", 9), ("silgi", 5)]))`,n:"key bir demet döndürürse sırayla karşılaştırılır. Sayısal ölçütü azalan yapmak için eksi işareti koy: (-puan, ad)."},py9c1:{t:"Güvenli liste erişimi",c:a`
+def guvenli_al(liste, indeks):
+    try:
+        return liste[indeks]
+    except IndexError:               # yalnızca beklenen hatayı yakala
+        return None
+
+print(guvenli_al([10, 20], 1), guvenli_al([10, 20], 5))`,n:"Hata çıkabilecek satırı try'a al, except ile YALNIZCA beklediğin istisnayı yakala. Sıfıra bölmenin istisnası ZeroDivisionError'dır."},py9c2:{t:"Not doğrulama",c:a`
+def not_dogrula(metin):
+    puan = float(metin)              # sayı değilse ValueError fırlatır
+    if not 0 <= puan <= 100:
+        raise ValueError("not 0 ile 100 arasında olmalı")
+    return puan
+
+print(not_dogrula(" 87.5 "))
+for girdi in ["yüz", "140"]:
+    try:
+        not_dogrula(girdi)
+    except ValueError as e:
+        print("geçersiz:", e)`,n:'int() ve float() geçersiz metinde zaten ValueError fırlatır. Kendi kuralın bozulunca raise ValueError("mesaj") ile sen fırlat.'},py9c3:{t:"Kirli veride en büyük sayı",c:a`
+def en_buyuk_gecerli(degerler):
+    en, hatali = None, 0
+    for d in degerler:
+        try:
+            sayi = float(d)
+        except ValueError:
+            hatali += 1              # atla ve say
+            continue
+        if en is None or sayi > en:
+            en = sayi
+    return en, hatali
+
+print(en_buyuk_gecerli(["3.5", "x", "12", ""]))`,n:"Döngünün içinde try/except kullanırsan bozuk bir değer tüm işlemi durdurmaz: hatalıyı say, continue ile sıradakine geç."},py10c1:{t:"Alışveriş fişi",stdin:`3
+süt 42.50
+ekmek 12
+peynir 189.90
+`,c:a`
+n = int(input())
+kalemler = []
+for _ in range(n):
+    ad, fiyat = input().split()
+    kalemler.append((ad, float(fiyat)))
+
+toplam = sum(f for _, f in kalemler)
+en_ad, en_fiyat = max(kalemler, key=lambda k: k[1])
+print(f"Toplam: {toplam:.2f} TL")
+print(f"En pahalı: {en_ad} ({en_fiyat:.2f})")`,n:"İlk satır adet, sonra o kadar satır: for _ in range(n). Satırı split ile parçala, sayıları çevir. {x:.2f} iki ondalık yazar."},py10c2:{t:"Müzik çalma listesi",stdin:`ekle Yalnız
+ekle Deli Mavi
+cal 2
+liste
+`,c:a`
+import sys
+
+sarkilar = []
+for satir in sys.stdin:
+    komut, _, arg = satir.strip().partition(" ")     # ilk boşluktan ikiye böl
+    if komut == "ekle":
+        sarkilar.append([arg.strip(), 0])
+    elif komut == "cal":
+        i = int(arg) - 1
+        if 0 <= i < len(sarkilar):
+            sarkilar[i][1] += 1
+        else:
+            print("Böyle bir şarkı yok")
+    elif komut == "liste":
+        for no, (ad, kez) in enumerate(sarkilar, 1):
+            print(f"{no}. {ad} ({kez} kez)")`,n:'for satir in sys.stdin girdiyi sonuna kadar okur. partition(" ") komutu ve argümanı ayırır. Durumu bir listede tut; enumerate(liste, 1) numaralar.'},py10c3:{t:"Stok takibi",stdin:`al 10
+sat 4
+sat 20
+al x
+stok
+`,c:a`
+import sys
+
+stok = 0
+for satir in sys.stdin:
+    parcalar = satir.split()
+    if not parcalar:
+        continue
+    if parcalar[0] == "stok":
+        print(f"Stok: {stok} adet")
+        continue
+    try:
+        adet = int(parcalar[1])
+        if adet <= 0:
+            raise ValueError
+    except (ValueError, IndexError):
+        print("Geçersiz adet")
+        continue
+    if parcalar[0] == "al":
+        stok += adet
+    elif parcalar[0] == "sat":
+        if adet > stok:
+            print("Stok yetersiz")
+        else:
+            stok -= adet`,n:"Sıra: komutu ayır → argümanı try/except ile doğrula (geçersizse mesaj yaz ve continue) → komutu uygula. Her kuralın ihlali için ayrı mesaj."},py11c1:{t:"Kumbara sınıfı",c:a`
+class Kumbara:
+    def __init__(self, sahip):
+        self.sahip = sahip
+        self.toplam = 0
+
+    def at(self, miktar):
+        if miktar <= 0:
+            raise ValueError("miktar pozitif olmalı")
+        self.toplam += miktar
+        return self.toplam
+
+k = Kumbara("Ece")
+k.at(20)
+print(k.sahip, k.at(5))`,n:"__init__ nesne oluşturulurken çalışır; self.x = ... nesneye özel veridir. Her metodun ilk parametresi self'tir; kural bozulunca raise."},py11c2:{t:"Zincirlenebilir metin kurucu",c:a`
+class Cumle:
+    def __init__(self):
+        self.kelimeler = []
+
+    def ekle(self, kelime):
+        self.kelimeler.append(kelime)
+        return self                     # zincirleme için nesnenin kendisi
+
+    def uzunluk(self):
+        return len(self.kelimeler)
+
+    def metin(self):
+        return " ".join(self.kelimeler) + "."
+
+c = Cumle().ekle("Kod").ekle("yazarak").ekle("öğren")
+print(c.metin(), c.uzunluk())`,n:"Bir metot return self yaparsa çağrılar zincirlenebilir: a.f().g(). Hesap metotları self'in alanlarını kullanıp değer döndürür."},py11c3:{t:"Ortak puan tablosu",c:a`
+# Hatalı sürüm:
+#   class Oyuncu:
+#       puanlar = []            ← sınıf gövdesinde: TÜM oyuncular aynı listeyi paylaşır
+class Oyuncu:
+    def __init__(self, ad):
+        self.ad = ad
+        self.puanlar = []       # her nesnenin kendi listesi
+
+    def puan_ekle(self, p):
+        self.puanlar.append(p)
+        return sum(self.puanlar)
+
+a, b = Oyuncu("a"), Oyuncu("b")
+a.puan_ekle(10)
+print(a.puanlar, b.puanlar)`,n:"Sınıf gövdesine yazılan liste tek bir listedir ve tüm nesnelerce paylaşılır. Nesneye özel listeyi __init__ içinde self.x = [] ile oluştur."},py12c1:{t:"Süre (dakika:saniye)",c:a`
+class Sure:
+    def __init__(self, dakika, saniye):
+        toplam = dakika * 60 + saniye
+        self.dakika, self.saniye = divmod(toplam, 60)     # her zaman normalleştir
+
+    def __repr__(self):
+        return f"{self.dakika}:{self.saniye:02d}"
+
+    def __add__(self, o):
+        return Sure(self.dakika + o.dakika, self.saniye + o.saniye)
+
+    def __eq__(self, o):
+        return isinstance(o, Sure) and (self.dakika, self.saniye) == (o.dakika, o.saniye)
+
+print(Sure(1, 50) + Sure(0, 25), Sure(0, 90) == Sure(1, 30))`,n:"__init__ içinde değeri standart biçime getirirsen (burada divmod, kesirde gcd) eşitlik ve yazdırma kendiliğinden doğru çalışır. __repr__ yazdırmayı, __add__ +'yı, __eq__ =='yi tanımlar."},py12c2:{t:"Sözlük anahtarı olamayan renk",c:a`
+class Renk:
+    def __init__(self, r, g, b):
+        self.r, self.g, self.b = r, g, b
+
+    def __eq__(self, o):
+        return isinstance(o, Renk) and (self.r, self.g, self.b) == (o.r, o.g, o.b)
+
+    def __hash__(self):                       # __eq__ varsa __hash__ de gerekir
+        return hash((self.r, self.g, self.b))
+
+adlar = {Renk(255, 0, 0): "kırmızı"}
+print(adlar[Renk(255, 0, 0)], len({Renk(0, 0, 0), Renk(0, 0, 0)}))`,n:"__eq__ tanımlayınca Python sınıfın hash'ini kaldırır (unhashable). Eşitlikte kullandığın alanların demetinden __hash__ üret."},py12c3:{t:"Sıralanabilir sürüm numarası",c:a`
+class Surum:
+    def __init__(self, metin):
+        self.metin = metin
+        self.parcalar = tuple(int(p) for p in metin.split("."))
+
+    def __lt__(self, o):                      # sorted, min, max bunu kullanır
+        return self.parcalar < o.parcalar
+
+    def __len__(self):
+        return len(self.parcalar)
+
+s = sorted([Surum("1.10.0"), Surum("1.2.5"), Surum("1.2")])
+print([x.metin for x in s], len(Surum("2.0.1")), max(s).metin)`,n:"sorted, min ve max yalnızca __lt__ (<) ister. Karşılaştırmayı demetlere bırak: (ölçüt1, ölçüt2) < (…). len() için __len__."},py13c1:{t:"En sık harfler",c:a`
+from collections import Counter
+
+def en_sik_harfler(metin, n):
+    harfler = [c for c in metin.lower() if c.isalpha()]
+    return Counter(harfler).most_common(n)
+
+print(en_sik_harfler("Kod yazarak ogren", 2))`,n:"Counter(liste) her elemanı sayar; most_common(n) en sık n tanesini (eleman, adet) çiftleri olarak, sıralı verir."},py13c2:{t:"Kafiye grupları",c:a`
+from collections import defaultdict
+
+def kafiye_gruplari(kelimeler):
+    gruplar = defaultdict(list)
+    for k in kelimeler:
+        gruplar[k[-2:]].append(k)             # anahtar: son iki harf
+    return sorted(sorted(g) for g in gruplar.values())
+
+print(kafiye_gruplari(["kalem", "gelen", "elem", "selen", "kod"]))`,n:'Gruplama = her eleman için bir anahtar + defaultdict(list). Anagramlarda anahtar, harflerin sıralanmış hâlidir: "".join(sorted(kelime)).'},py13c3:{t:"Kayan toplam (son k eleman)",c:a`
+from collections import deque
+
+def son_k_toplam(sayilar, k):
+    pencere = deque(maxlen=k)                 # dolunca en eskisi kendiliğinden düşer
+    toplam, sonuc = 0, []
+    for x in sayilar:
+        if len(pencere) == k:
+            toplam -= pencere[0]              # düşecek olanı önce çıkar
+        pencere.append(x)
+        toplam += x
+        sonuc.append(toplam)
+    return sonuc
+
+print(son_k_toplam([1, 2, 3, 4, 5], 2))`,n:"deque(maxlen=k) son k elemanı tutar. Her adımda yeniden toplamak yerine süren bir toplam tut: gireni ekle, düşeni çıkar."},py14c1:{t:"Sonsuz çift sayı üreteci",c:a`
+from itertools import islice
+
+def ciftler(baslangic=0):
+    n = baslangic
+    while True:                # sonsuz ama sorun değil: istendikçe üretir
+        yield n
+        n += 2
+
+print(list(islice(ciftler(), 5)), next(ciftler(10)))`,n:"yield değeri verir ve fonksiyonu olduğu yerde dondurur; bir sonraki istekte kaldığı yerden sürer. Durumu yerel değişkenlerde tut."},py14c2:{t:"Ardışık farklar",c:a`
+def farklar(dizi):
+    for i in range(len(dizi) - 1):
+        yield dizi[i + 1] - dizi[i]
+
+print(list(farklar([3, 8, 10, 20])), list(farklar([5])))`,n:"Üreteçte sonuç listesi kurmazsın; her değeri yield ile tek tek verirsin. Dilim üretmek için tuple(dizi[i:i + n])."},py14c3:{t:"İç içe sözlükteki tüm değerler",c:a`
+def degerler(veri):
+    for v in veri.values():
+        if isinstance(v, dict):
+            yield from degerler(v)      # alt üretecin tüm değerlerini aktar
+        else:
+            yield v
+
+print(list(degerler({"a": 1, "b": {"c": 2, "d": {"e": 3}}, "f": 4})))`,n:"Özyinelemeli üreteç: eleman bir kap ise yield from ile içine in, değilse elemanı yield et. Listelerde isinstance(x, list) ile sor."},py15c1:{t:"Selamlayıcı üreticisi",c:a`
+def selamlayici(selam):
+    def ic(ad):
+        return f"{selam}, {ad}!"       # selam dış fonksiyondan hatırlanır
+    return ic                           # çağırmadan döndür
+
+gunaydin = selamlayici("Günaydın")
+print(gunaydin("Ada"), selamlayici("Selam")("Can"))`,n:"İç fonksiyon, dış fonksiyonun parametresini hatırlar (kapanış). İç fonksiyonu parantezsiz döndürürsün; her çağrı kendi değerini taşır."},py15c2:{t:"Çağrıları kaydeden dekoratör",c:a`
+import functools
+
+def kaydet(f):
+    @functools.wraps(f)                         # adı ve belgeyi korur
+    def sarmalayici(*args, **kwargs):
+        sonuc = f(*args, **kwargs)
+        sarmalayici.gecmis.append((args, sonuc))
+        return sonuc
+    sarmalayici.gecmis = []                     # fonksiyon da bir nesnedir
+    return sarmalayici
+
+@kaydet
+def topla(a, b):
+    return a + b
+
+topla(1, 2); topla(5, 5)
+print(topla.gecmis, topla.__name__)`,n:"Dekoratör iskeleti: f al → *args, **kwargs alan sarmalayıcı yaz → içinde f'yi çağır → sarmalayıcıyı döndür. Durumu sarmalayıcının özelliğinde tutabilirsin."},py15c3:{t:"Yeniden deneme dekoratörü",c:a`
+import functools
+
+def uc_kez_dene(f):
+    @functools.wraps(f)
+    def sarmalayici(*args):
+        son_hata = None
+        for _ in range(3):
+            try:
+                return f(*args)
+            except ValueError as e:
+                son_hata = e
+        raise son_hata
+    return sarmalayici
+
+denemeler = []
+@uc_kez_dene
+def kararsiz(x):
+    denemeler.append(x)
+    if len(denemeler) < 3:
+        raise ValueError("henüz değil")
+    return x * 2
+
+print(kararsiz(21), len(denemeler))`,n:"Dekoratörün içindeki değişkenler çağrılar arasında yaşar. Önbellekte bu bir sözlüktür: anahtar args; args sözlükte yoksa hesapla ve sakla."},py16c1:{t:"Sütunun en büyük değeri",c:a`
+import csv, io
+
+def sutun_maks(csv_metni, sutun):
+    okuyucu = csv.DictReader(io.StringIO(csv_metni))      # her satır bir sözlük
+    return max(float(s[sutun]) for s in okuyucu if s[sutun])
+
+veri = "sehir,nufus\n\"Van, merkez\",1.1\nRize,0.3\nBolu,\n"
+print(sutun_maks(veri, "nufus"))`,n:"csv.DictReader başlık satırını anahtar yapar ve tırnaklı virgülleri doğru okur. CSV'de her değer metindir: sayı için float(...), boş hücreleri if ile atla."},py16c2:{t:"JSON sipariş özeti",c:a`
+import json
+
+def siparis_ozeti(metin):
+    siparisler = json.loads(metin)                       # JSON → liste/sözlük
+    return {
+        "adet": len(siparisler),
+        "toplam": round(sum(s["tutar"] for s in siparisler), 2),
+        "urunler": sorted({s["urun"] for s in siparisler}),
+    }
+
+print(siparis_ozeti('[{"urun": "kalem", "tutar": 12.5}, {"urun": "defter", "tutar": 45}, {"urun": "kalem", "tutar": 12.5}]'))`,n:"json.loads metni Python yapısına çevirir. Özetleri sum / len / round ile, tekrarsız sıralı listeyi sorted({...}) küme kavramasıyla çıkar."},py16c3:{t:"Sözlükleri sekmeli (TSV) metne yaz",c:a`
+import csv, io
+
+def tsv_yaz(kayitlar, sutunlar):
+    tampon = io.StringIO()                               # bellekte dosya
+    yazici = csv.DictWriter(tampon, fieldnames=sutunlar, delimiter="\t", lineterminator="\n")
+    yazici.writeheader()
+    yazici.writerows(kayitlar)
+    return tampon.getvalue()
+
+print(tsv_yaz([{"ad": "Ada", "sehir": "İzmir"}, {"ad": "Can", "sehir": "Van"}], ["ad", "sehir"]))`,n:"Yazarken io.StringIO'ya yaz, sonunda getvalue() ile metni al. DictWriter başlığı writeheader, satırları writerows ile yazar; lineterminator satır sonunu belirler."},py17c1:{t:"Etiketleri (#hashtag) ayıkla",c:a`
+import re
+
+def etiketler(metin):
+    return re.findall(r"#\w+", metin)
+
+print(etiketler("Bugün #python ve #veri_bilimi çalıştım! #100gün"))
+print(re.findall(r"[\w.]+@\w+", "a.b@x ve c@y"))`,n:"re.findall tüm eşleşmeleri liste olarak verir. \\w harf/rakam/alt çizgi, + 'bir ya da daha fazla', [...] karakter kümesidir. Grup gerekiyorsa (?:...) kullan."},py17c2:{t:"Ad Soyad → Soyad, Ad",c:a`
+import re
+
+def soyad_one(metin):
+    return re.sub(r"(\w+) (\w+)", r"\2, \1", metin)
+
+print(soyad_one("Ada Lovelace"))
+print(re.sub(r"(\d+):(\d+)", r"\2.\1", "Saat 14:30"))`,n:"Parantezler grup yakalar; değiştirme metninde \\1, \\2 o grupları geri yazar. Böylece parçaların sırasını değiştirebilirsin."},py17c3:{t:"Posta kodu doğrula",c:a`
+import re
+
+def posta_kodu_gecerli(s):
+    # search metnin bir yerinde eşleşme arar: "x34000y" de geçerdi. fullmatch TAMAMININ uymasını ister.
+    return re.fullmatch(r"\d{5}", s) is not None
+
+print(posta_kodu_gecerli("34000"), posta_kodu_gecerli("3400"), posta_kodu_gecerli("kod 34000"))`,n:"Doğrulamada re.fullmatch kullan: metnin başında ya da sonunda fazlalık varsa eşleşmez. {5} tam beş tekrar demektir."},py18c1:{t:"Yaş hesapla",c:a`
+from datetime import date
+
+def yas(dogum, bugun):
+    d, b = date.fromisoformat(dogum), date.fromisoformat(bugun)
+    return b.year - d.year - ((b.month, b.day) < (d.month, d.day))
+
+print(yas("2000-03-15", "2026-11-10"), yas("2000-12-01", "2026-11-10"))
+print((date(2026, 12, 31) - date(2026, 1, 1)).days)`,n:'date.fromisoformat("YYYY-AA-GG") metni tarihe çevirir. İki tarihi çıkarırsan timedelta gelir; gün sayısı .days ile okunur.'},py18c2:{t:"Hafta sonu mu?",c:a`
+from datetime import date
+
+def hafta_sonu_mu(tarih):
+    return date.fromisoformat(tarih).weekday() >= 5      # 0 = Pazartesi … 6 = Pazar
+
+AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+print(hafta_sonu_mu("2026-11-14"), hafta_sonu_mu("2026-11-10"), AYLAR[date.fromisoformat("2026-11-10").month - 1])`,n:"weekday() Pazartesi için 0 verir. Türkçe adlar için bir liste hazırla ve bu sayıyı indeks olarak kullan."},py18c3:{t:"Öğrenci dataclass'ı",c:a`
+from dataclasses import dataclass, field
+
+@dataclass
+class Ogrenci:
+    ad: str
+    sinif: int = 9
+    notlar: list = field(default_factory=list)     # her öğrenciye yeni liste
+
+    def ortalama(self):
+        return sum(self.notlar) / len(self.notlar) if self.notlar else 0
+
+a, b = Ogrenci("Ada"), Ogrenci("Can", 10)
+a.notlar.append(90)
+print(a, b.notlar, a.ortalama(), Ogrenci("x") == Ogrenci("x"))`,n:"@dataclass alanlardan __init__, __repr__ ve __eq__ üretir. Varsayılanı olan alanlar sona gelir; liste varsayılanı field(default_factory=list) ile verilir."},py19c1:{t:"En büyük 3 puan",c:a`
+import heapq
+
+def en_buyuk_k(puanlar, k):
+    return heapq.nlargest(k, puanlar)        # tümünü sıralamadan: O(n log k)
+
+print(en_buyuk_k([70, 95, 60, 88, 91], 3))
+h = [5, 1, 4]; heapq.heapify(h); print(heapq.heappop(h), h[0])`,n:"heapq.nlargest / nsmallest en büyük ya da en küçük k elemanı sıralı verir. heapify listeyi min-yığına çevirir: en küçük hep h[0]'dadır."},py19c2:{t:"Sıralı listede eklenecek konum",c:a`
+import bisect
+
+def kac_tane_kucuk(sirali, x):
+    return bisect.bisect_left(sirali, x)     # x'ten küçük eleman sayısı = x'in gireceği indeks
+
+notlar = [45, 60, 72, 72, 88]
+print(kac_tane_kucuk(notlar, 72), kac_tane_kucuk(notlar, 100), bisect.bisect_right(notlar, 72))`,n:"bisect_left O(log n)'de x'in gireceği en soldaki konumu verir. Eleman gerçekten var mı diye o konuma bak: i < len ve sirali[i] == x."},py19c3:{t:"Ulaşılabilen düğüm sayısı (BFS)",c:a`
+from collections import deque
+
+def ulasilan(graf, bas):
+    gorulen = {bas}
+    kuyruk = deque([bas])
+    while kuyruk:
+        dugum = kuyruk.popleft()
+        for komsu in graf.get(dugum, []):
+            if komsu not in gorulen:         # döngülerde takılmamak için
+                gorulen.add(komsu)
+                kuyruk.append(komsu)
+    return len(gorulen)
+
+print(ulasilan({"a": ["b", "c"], "b": ["a", "d"], "c": [], "d": [], "e": ["a"]}, "a"))`,n:"BFS = deque + görülenler kümesi. En kısa yol için kuyruğa (düğüm, uzaklık) çiftleri koy; hedefe ilk vardığında uzaklığı döndür."},py20c1:{t:"Satış özeti",stdin:`urun,adet,fiyat
+kalem,3,12.5
+defter,1,45
+`,c:a`
+import sys, csv
+
+satirlar = list(csv.DictReader(sys.stdin))            # sys.stdin dosya gibi okunur
+ciro = sum(int(s["adet"]) * float(s["fiyat"]) for s in satirlar)
+print(f"Satır: {len(satirlar)}")
+print(f"Ciro: {ciro:.2f}" if satirlar else "Ciro: -")`,n:"csv.DictReader(sys.stdin) standart girdiyi doğrudan okur. Boş veri için ayrı bir çıktı düşün: sıfıra bölmeden önce liste boş mu diye bak."},py20c2:{t:"Kategori raporu",stdin:`urun,kategori,fiyat
+kalem,kirtasiye,12
+elma,manav,30
+defter,kirtasiye,45
+`,c:a`
+import sys, csv
+from collections import defaultdict
+
+gruplar = defaultdict(list)
+for s in csv.DictReader(sys.stdin):
+    gruplar[s["kategori"]].append(float(s["fiyat"]))
+
+ozet = [(kat, len(f), sum(f)) for kat, f in gruplar.items()]
+for kat, adet, toplam in sorted(ozet, key=lambda t: (-t[2], t[0])):
+    print(f"{kat}: {adet} ürün, toplam {toplam:.2f}")`,n:"Üç adım: defaultdict(list) ile grupla → her grup için özet demeti kur → (-ölçüt, ad) anahtarıyla sırala ve yazdır."},py20c3:{t:"Hizalı fiyat listesi",stdin:`urun,fiyat
+kalem,12
+defter,45
+canta,450
+silgi,6
+`,c:a`
+import sys, csv
+
+urunler = [(s["urun"], int(s["fiyat"])) for s in csv.DictReader(sys.stdin)]
+ucuzlar = sorted(urunler, key=lambda t: (t[1], t[0]))[:3]
+print(f"{'Ürün':<10}{'Fiyat':>6}")
+for ad, fiyat in ucuzlar:
+    print(f"{ad:<10}{fiyat:>6}")`,n:"{x:<10} sola, {x:>6} sağa yaslar; sayı sütun genişliğidir. Başlık satırını da aynı genişliklerle yaz. İlk k için sıralayıp [:k] dilimini al."}})})();
+;
 /* assets/js/engine.js */
-window.KD=window.KD||{},function(i){i.statik=!!window.QUAGEN_STATIK,i.bulut=!!window.QUAGEN_BULUT_HAZIR,i.hesapYok=i.statik&&!i.bulut,i.portfoyUrl=e=>i.statik?new URL("portfolyo.html?u="+encodeURIComponent(e),location.href).href:location.origin+"/p/"+encodeURIComponent(e),i.LANGS=[{id:"js",ad:"JavaScript",kisa:"JS",aciklama:"Web'in dili. Tarayıcıdan sunucuya, React'ten algoritmalara beş parkur.",key:"kd-nextgen-v1"},{id:"c",ad:"C",kisa:"C",aciklama:"Bilgisayarın nasıl çalıştığını öğreten dil: bellek, işaretçiler, derleyici.",key:"kd-nextgen-c"},{id:"py",ad:"Python",kisa:"Py",aciklama:"Okunaklı ve çok yönlü: otomasyon, veri işleme ve yapay zekânın dili. Tarayıcında gerçek Python 3.12.",key:"kd-nextgen-py"}];const d=i.LANGS.map(e=>e.id);let f=null;const g=d.includes(window.KD_FORCE_LANG)?window.KD_FORCE_LANG:null;try{f=g||new URLSearchParams(location.search).get("dil")}catch{}if(!d.includes(f))try{f=localStorage.getItem("kd-lang")}catch{}if(d.includes(f)||(f="js"),!g)try{localStorage.setItem("kd-lang",f)}catch{}i.lang=f,i.langInfo=(e=f)=>i.LANGS.find(y=>y.id===e),i.readLangState=e=>{try{return JSON.parse(localStorage.getItem(i.langInfo(e).key)||"null")}catch{return null}},i.readProfile=()=>{try{return JSON.parse(localStorage.getItem("kd-profile")||"{}")}catch{return{}}}}(window.KD),function(i){const d=i.langInfo().key,f=["name","theme","font"],g=()=>({xp:0,streak:{count:0,last:null,best:0},phases:{},cards:{},code:{},mix:0,daily:{},stats:{reviews:0,hintless:0},badges:{},skills:{},calib:[],placed:{},placement:null,prefs:{name:"",goal:50,theme:"system",font:14,level:"",onboarded:!1}});let e;try{e=Object.assign(g(),JSON.parse(localStorage.getItem(d)||"{}"))}catch{e=g()}const y=(c=new Date)=>c.toLocaleDateString("sv");function m(c){try{e.updatedAt=Date.now(),localStorage.setItem(d,JSON.stringify(e));const k=i.readProfile();for(const o of f)k[o]=e.prefs[o];k.lastLang=i.lang,localStorage.setItem("kd-profile",JSON.stringify(k))}catch{}!(c&&c.sessiz)&&i.onSave&&i.onSave()}function h(c){return e.phases[c]||(e.phases[c]={predict:null,viewed:!1,passed:{},attempts:{},hintsUsed:{},explain:{}})}function t(){const c=y(),k=e.streak;if(k.last===c)return;const o=y(new Date(Date.now()-864e5)),p=new Date;p.setDate(p.getDate()-2);const n=e.prefs.protect&&k.last===y(p)&&k.count>=3&&(!k.used||Date.parse(c)-Date.parse(k.used)>=7*864e5);n&&(k.used=c),k.count=k.last===o||n?k.count+1:1,k.last=c,k.best=Math.max(k.best||0,k.count)}function l(c){e.xp+=c,t();const k=y();e.daily[k]=(e.daily[k]||0)+c,m(),i.emit&&i.emit("xp",c)}const r=g();for(const c of["daily","stats","badges","prefs","skills","placed"])e[c]=Object.assign({},r[c],e[c]||{});Array.isArray(e.calib)||(e.calib=[]);const a=i.readProfile();for(const c of f)a[c]!==void 0&&a[c]!==""&&(e.prefs[c]=a[c]);e.streak=Object.assign({best:0},e.streak),e.streak.best=Math.max(e.streak.best||0,e.streak.count||0),i.store={get state(){return e},save:m,phase:h,addXP:l,day:y,replace(c,k){e=Object.assign(g(),c);const o=i.readProfile();for(const p of f)o[p]!==void 0&&o[p]!==""&&(e.prefs[p]=o[p]);m(k)},reset(){const c=e.prefs;e=g(),e.prefs=c,m()}}}(window.KD),function(i){const d="kd-hesap-sahibi",f="kd-son-kullanici",g=function(r){try{if(!arguments.length){const a=JSON.parse(localStorage.getItem(f)||"null");return a&&a.id?a:null}r?localStorage.setItem(f,JSON.stringify(r)):localStorage.removeItem(f)}catch{}return null},e=r=>r.json().catch(()=>({})),y=(r,a="GET",c)=>fetch(r,{method:a,credentials:"same-origin",headers:c?{"Content-Type":"application/json"}:{},body:c?JSON.stringify(c):void 0}),m=r=>{if(!r||!r.phases)return 0;let a=0;for(const c in r.phases)a+=Object.keys((r.phases[c]||{}).passed||{}).length;return a*1e3+(r.xp||0)},h=new Set,t={kullanici:null,portfoy:null,durum:"yerel",dinle(r){return h.add(r),()=>h.delete(r)},yay(){h.forEach(r=>{try{r(t)}catch{}})},cevrimdisi:!1,async ben(){if(i.hesapYok)return t.kullanici=null,t.yay(),null;let r=!1;try{const a=await y("/api/auth/ben");if(a.ok){const c=await e(a);t.kullanici=c.kullanici,t.portfoy=c.portfoy||null}else t.kullanici=null,r=a.status===0||a.status>=500}catch{t.kullanici=null,r=!0}return t.kullanici?g(t.kullanici):r?t.kullanici=g():g(null),t.cevrimdisi=r&&!!t.kullanici,t.cevrimdisi&&(t.durum="cevrimdisi"),t.yay(),t.kullanici},async kayit(r){if(i.hesapYok)throw Object.assign(new Error("Bu demo sürümünde hesaplar kapalı. İlerlemen bu tarayıcıda saklanıyor."),{alanlar:{}});const a=await y("/api/auth/kayit","POST",r),c=await e(a);if(!a.ok)throw Object.assign(new Error(c.error||"Kayıt başarısız."),{alanlar:c.alanlar||{},status:a.status});return t.kullanici=c.kullanici,t.yay(),c.kullanici},async giris(r){if(i.hesapYok)throw Object.assign(new Error("Bu demo sürümünde hesaplar kapalı. İlerlemen bu tarayıcıda saklanıyor."),{alanlar:{}});const a=await y("/api/auth/giris","POST",r),c=await e(a);if(!a.ok)throw Object.assign(new Error(c.error||"Giriş başarısız."),{status:a.status});return t.kullanici=c.kullanici,t.yay(),c.kullanici},async cikis(){g(null);try{await t.yukleSimdi()}catch{}await y("/api/auth/cikis","POST",{});try{i.LANGS.forEach(r=>localStorage.removeItem(r.key)),localStorage.removeItem(d)}catch{}t.kullanici=null,t.yay()},async esitle(){if(!t.kullanici||t.cevrimdisi)return!1;t.durum="esitleniyor",t.yay();let r=null;try{r=localStorage.getItem(d)}catch{}if(r&&r!==t.kullanici.id)try{i.LANGS.forEach(a=>localStorage.removeItem(a.key))}catch{}try{localStorage.setItem(d,t.kullanici.id)}catch{}try{const a=await y("/api/ilerleme");if(!a.ok)throw new Error;const c=(await e(a)).ilerleme||{};let k=!1;for(const o of i.LANGS){const p=i.readLangState(o.id),n=c[o.id]&&c[o.id].durum,s=m(p),u=m(n);n&&(u>s||u===s&&(c[o.id].guncelleme||0)>(p&&p.updatedAt||0))?o.id===i.lang?(i.store.replace(n,{sessiz:!0}),k=!0):localStorage.setItem(o.key,JSON.stringify(n)):p&&s>0&&await y("/api/ilerleme/"+o.id,"PUT",{durum:p})}return t.durum="esitlendi",t.yay(),k}catch{return t.durum="hata",t.yay(),!1}},zamanlayici:null,planla(){t.kullanici&&(clearTimeout(t.zamanlayici),t.durum="esitleniyor",t.yay(),t.zamanlayici=setTimeout(()=>t.yukleSimdi().catch(()=>{t.durum="hata",t.yay()}),1500))},async yukleSimdi(){if(!t.kullanici||!i.store)return;clearTimeout(t.zamanlayici);let r;try{r=await y("/api/ilerleme/"+i.lang,"PUT",{durum:i.store.state})}catch{r={ok:!1,status:0}}!r.ok&&(r.status===0||r.status>=500)&&typeof navigator<"u"&&navigator.onLine===!1?(t.cevrimdisi=!0,t.durum="cevrimdisi"):(t.cevrimdisi=!1,t.durum=r.ok?"esitlendi":"hata"),t.yay()},async portfoyKaydet(r){const a=await y("/api/portfoy","PUT",r),c=await e(a);if(!a.ok)throw new Error(c.error||"Portföy kaydedilemedi.");return t.portfoy=c.portfoy,t.yay(),c.portfoy},async hesapSil(r){const a=await y("/api/hesap","DELETE",{parola:r}),c=await e(a);if(!a.ok)throw new Error(c.error||"Hesap silinemedi.");try{i.LANGS.forEach(k=>localStorage.removeItem(k.key)),localStorage.removeItem(d)}catch{}g(null),t.kullanici=null,t.yay()}};i.hesap=t,i.onSave=()=>t.planla();const l=()=>{if(t.kullanici&&t.durum==="esitleniyor"&&i.store)try{clearTimeout(t.zamanlayici);const r=JSON.stringify({durum:i.store.state});fetch("/api/ilerleme/"+i.lang,{method:"PUT",keepalive:r.length<=6e4,credentials:"same-origin",headers:{"Content-Type":"application/json"},body:r}).catch(()=>{})}catch{}};addEventListener("online",()=>{!t.kullanici||i.hesapYok||t.ben().then(r=>{if(r&&!t.cevrimdisi)return t.yukleSimdi()}).catch(()=>{})}),addEventListener("pagehide",l),addEventListener("visibilitychange",()=>{typeof document<"u"&&document.visibilityState==="hidden"&&l()})}(window.KD),function(i){const d=i.store,f=[.4872,1.4003,3.7145,13.8206,5.1618,1.2298,.8975,.031,1.6474,.1367,1.0461,2.1072,.0793,.3246,1.587,.2272,2.8755],g=-.5,e=19/81,y=.9,m=864e5,h=6e4,t={0:1,3:2,4:3,5:4},l=n=>Math.min(10,Math.max(1,n)),r=(n,s)=>Math.pow(1+e*n/s,g),a=n=>l(f[4]-(n-3)*f[5]),c=n=>Math.min(36500,Math.max(1,Math.round(n/e*(Math.pow(y,1/g)-1))));function k(n){if(!n||n.s!==void 0)return n;const s={s:null,d:null,last:null,due:n.due||Date.now(),reps:n.reps||0,lapses:0};return n.reps>0&&n.interval>0&&(s.s=n.interval,s.d=l(11-(n.ease-1.3)*5),s.last=s.due-n.interval*m),s}function o(n,s,u=Date.now()){const w=t[s]||3,b=Object.assign({},n);if(!b.s)b.s=f[w-1],b.d=a(w);else{const A=Math.max(0,(u-(b.last||u))/m),x=r(A,b.s);b.d=l(f[7]*a(3)+(1-f[7])*(b.d-f[6]*(w-3))),w===1?(b.s=Math.max(.1,f[11]*Math.pow(b.d,-f[12])*(Math.pow(b.s+1,f[13])-1)*Math.exp(f[14]*(1-x))),b.lapses=(b.lapses||0)+1):b.s=b.s*(Math.exp(f[8])*(11-b.d)*Math.pow(b.s,-f[9])*(Math.exp(f[10]*(1-x))-1)*(w===2?f[15]:1)*(w===4?f[16]:1)+1)}return b.reps=(b.reps||0)+1,b.last=u,b.due=w===1?u+10*h:u+c(b.s)*m,b}const p=n=>{const s=n/h;if(s<60)return Math.round(s)+" dk";const u=n/m;return u<30?Math.round(u)+" gün":u<365?Math.round(u/30)+" ay":(u/365).toFixed(1)+" yıl"};for(const n in d.state.cards)d.state.cards[n]=k(d.state.cards[n]);i.srs={enroll(n){let s=!1;n.forEach(u=>{d.state.cards[u]||(d.state.cards[u]={s:null,d:null,last:null,due:Date.now(),reps:0,lapses:0},s=!0)}),s&&d.save()},review(n,s){const u=o(k(d.state.cards[n])||{s:null,reps:0},s);return d.state.cards[n]=u,d.save(),u},preview(n){const s=k(d.state.cards[n])||{s:null},u=Date.now();return Object.fromEntries([0,3,4,5].map(w=>[w,p(o(s,w,u).due-u)]))},retrievability(n){const s=d.state.cards[n];return!s||!s.s||!s.last?null:r((Date.now()-s.last)/m,s.s)},due(n){const s=Date.now();return n.filter(u=>d.state.cards[u.id]&&d.state.cards[u.id].due<=s)},upcoming(n=7){const s=Array(n).fill(0),u=new Date;u.setHours(0,0,0,0);for(const w in d.state.cards){const b=Math.floor((d.state.cards[w].due-u)/m);b>=0&&b<n?s[b]++:b<0&&s[0]++}return s}}}(window.KD),function(i){const d=i.store,f={L0:.15,T:.12,S:.1,G:.2},g=e=>Math.min(.999,Math.max(.001,e));i.bkt={MASTERY:.95,get(e){const y=d.state.skills[e];return y??null},observe(e,y,m=1){let h=d.state.skills[e]==null?f.L0:g(d.state.skills[e]);const t=f.S,l=Math.min(.45,f.G+(1-m)*.25),r=y?h*(1-t)/(h*(1-t)+(1-h)*l):h*t/(h*t+(1-h)*(1-l));return h=r+(1-r)*f.T,d.state.skills[e]=g(Math.round(h*1e3)/1e3),d.save(),h},prior(e,y){d.state.skills[e]=Math.max(d.state.skills[e]||0,y),d.save()}},i.calib={record(e,y){d.state.calib.push({c:e,ok:!!y,t:Date.now()}),d.state.calib.length>400&&d.state.calib.shift(),d.save()},summary(){const e=d.state.calib;if(!e.length)return null;const y=e.reduce((l,r)=>l+Math.pow(r.c-(r.ok?1:0),2),0)/e.length,m=[.3,.6,.9].map(l=>{const r=e.filter(a=>a.c===l);return{c:l,n:r.length,rate:r.length?r.filter(a=>a.ok).length/r.length:null}}),h=e.reduce((l,r)=>l+r.c,0)/e.length,t=e.filter(l=>l.ok).length/e.length;return{n:e.length,brier:y,buckets:m,bias:h-t}}}}(window.KD),function(i){const d=`
+window.KD=window.KD||{},function(s){s.statik=!!window.QUAGEN_STATIK,s.bulut=!!window.QUAGEN_BULUT_HAZIR,s.hesapYok=s.statik&&!s.bulut,s.portfoyUrl=p=>s.statik?new URL("portfolyo.html?u="+encodeURIComponent(p),location.href).href:location.origin+"/p/"+encodeURIComponent(p),s.LANGS=[{id:"js",ad:"JavaScript",kisa:"JS",aciklama:"Web'in dili. Tarayıcıdan sunucuya, React'ten algoritmalara beş parkur.",key:"kd-nextgen-v1"},{id:"c",ad:"C",kisa:"C",aciklama:"Bilgisayarın nasıl çalıştığını öğreten dil: bellek, işaretçiler, derleyici.",key:"kd-nextgen-c"},{id:"py",ad:"Python",kisa:"Py",aciklama:"Okunaklı ve çok yönlü: otomasyon, veri işleme ve yapay zekânın dili. Tarayıcında gerçek Python 3.12.",key:"kd-nextgen-py"}],s.paths=[...s.LANGS,{id:"linux",ad:"Linux",kisa:">_",key:"kd-nextgen-linux",aciklama:"Terminal, dosyalar, Bash ve sistem yönetimi. Tüm dillerden bağımsız tek eğitim yolu."}];const d=s.LANGS.map(p=>p.id);let u=null;const w=d.includes(window.KD_FORCE_LANG)?window.KD_FORCE_LANG:null;try{u=w||new URLSearchParams(location.search).get("dil")}catch{}const i=!w&&u==="linux"&&/nextgen\.html$/.test(location.pathname);if(!d.includes(u))try{u=localStorage.getItem("kd-lang")}catch{}if(d.includes(u)||(u="js"),i&&(u="linux"),!w&&!i)try{localStorage.setItem("kd-lang",u)}catch{}s.lang=u,s.langInfo=(p=u)=>s.paths.find(f=>f.id===p),s.readLangState=p=>{try{return JSON.parse(localStorage.getItem(s.langInfo(p).key)||"null")}catch{return null}},s.readProfile=()=>{try{return JSON.parse(localStorage.getItem("kd-profile")||"{}")}catch{return{}}}}(window.KD),function(s){const d=s.langInfo().key,u=["name","theme","font"],w=()=>({xp:0,streak:{count:0,last:null,best:0},phases:{},cards:{},code:{},mix:0,daily:{},stats:{reviews:0,hintless:0},badges:{},skills:{},calib:[],placed:{},placement:null,prefs:{name:"",goal:50,theme:"system",font:14,level:"",onboarded:!1}});let i;try{i=Object.assign(w(),JSON.parse(localStorage.getItem(d)||"{}"))}catch{i=w()}const p=(a=new Date)=>a.toLocaleDateString("sv");function f(a){try{i.updatedAt=Date.now(),localStorage.setItem(d,JSON.stringify(i));const c=s.readProfile();for(const t of u)c[t]=i.prefs[t];s.lang!=="linux"&&(c.lastLang=s.lang),localStorage.setItem("kd-profile",JSON.stringify(c))}catch{}!(a&&a.sessiz)&&s.onSave&&s.onSave()}function b(a){return i.phases[a]||(i.phases[a]={predict:null,viewed:!1,passed:{},attempts:{},hintsUsed:{},explain:{}})}function g(){const a=p(),c=i.streak;if(c.last===a)return;const t=p(new Date(Date.now()-864e5)),m=new Date;m.setDate(m.getDate()-2);const e=i.prefs.protect&&c.last===p(m)&&c.count>=3&&(!c.used||Date.parse(a)-Date.parse(c.used)>=7*864e5);e&&(c.used=a),c.count=c.last===t||e?c.count+1:1,c.last=a,c.best=Math.max(c.best||0,c.count)}function l(a){i.xp+=a,g();const c=p();i.daily[c]=(i.daily[c]||0)+a,f(),s.emit&&s.emit("xp",a)}const r=w();for(const a of["daily","stats","badges","prefs","skills","placed"])i[a]=Object.assign({},r[a],i[a]||{});Array.isArray(i.calib)||(i.calib=[]);const y=s.readProfile();for(const a of u)y[a]!==void 0&&y[a]!==""&&(i.prefs[a]=y[a]);i.streak=Object.assign({best:0},i.streak),i.streak.best=Math.max(i.streak.best||0,i.streak.count||0),s.store={get state(){return i},save:f,phase:b,addXP:l,day:p,replace(a,c){i=Object.assign(w(),a);const t=s.readProfile();for(const m of u)t[m]!==void 0&&t[m]!==""&&(i.prefs[m]=t[m]);f(c)},reset(){const a=i.prefs;i=w(),i.prefs=a,f()}}}(window.KD),function(s){const d="kd-hesap-sahibi",u="kd-son-kullanici",w=function(a){try{if(!arguments.length){const c=JSON.parse(localStorage.getItem(u)||"null");return c&&c.id?c:null}a?localStorage.setItem(u,JSON.stringify(a)):localStorage.removeItem(u)}catch{}return null},i=a=>a.json().catch(()=>({})),p=(a,c="GET",t)=>fetch(a,{method:c,credentials:"same-origin",headers:t?{"Content-Type":"application/json"}:{},body:t?JSON.stringify(t):void 0});s.mergeLinux=function(c,t){if(!c?.linuxLab?.version)return t;if(!t?.linuxLab?.version)return c;const[m,e]=c.updatedAt>t.updatedAt?[t,c]:[c,t],n=m.linuxLab,o=e.linuxLab,h={...n,...o,done:{...n.done,...o.done},earned:{...n.earned,...o.earned},mistakes:{...n.mistakes,...o.mistakes},review:{},reviewAt:{},resume:{},resetAt:{}};for(const v of new Set([...Object.keys(n.resume||{}),...Object.keys(o.resume||{})])){const S=n.resetAt?.[v]||0,L=o.resetAt?.[v]||0;(S||L)&&(h.resetAt[v]=Math.max(S,L)),h.resume[v]=h.done[v]?0:Math.max(S>=L&&n.resume?.[v]||0,L>=S&&o.resume?.[v]||0)}for(const v of new Set([...Object.keys(n.review||{}),...Object.keys(o.review||{}),...Object.keys(n.reviewAt||{}),...Object.keys(o.reviewAt||{})])){const S=n.reviewAt?.[v]||0,L=o.reviewAt?.[v]||0;(S||L)&&(h.reviewAt[v]=Math.max(S,L)),(S||L?(S>L?n:o).review?.[v]:n.review?.[v]||o.review?.[v])&&(h.review[v]=!0)}for(const v of["exam","previousExam"])(n[v]?.score??-1)>(o[v]?.score??-1)&&(h[v]=n[v]);(n.bestPrediction!=null||o.bestPrediction!=null)&&(h.bestPrediction=Math.max(n.bestPrediction||0,o.bestPrediction||0));const k={...m.daily,...e.daily};for(const v of Object.keys(k))k[v]=Math.max(m.daily?.[v]||0,e.daily?.[v]||0);return{...e,daily:k,linuxLab:h,xp:5*Object.keys(h.earned).length}};const f=new Map;async function b(a,c){const t=r.kullanici.id+"/"+a,m=await p("/api/ilerleme/"+a,"PUT",{durum:c,base:f.get(t)});if(m.ok){const e=await i(m);e.guncelleme&&f.set(t,e.guncelleme)}return m}const g=a=>{if(!a||!a.phases)return 0;let c=0;for(const t in a.phases)c+=Object.keys((a.phases[t]||{}).passed||{}).length;return c*1e3+(a.xp||0)},l=new Set,r={kullanici:null,portfoy:null,durum:"yerel",dinle(a){return l.add(a),()=>l.delete(a)},yay(){l.forEach(a=>{try{a(r)}catch{}})},cevrimdisi:!1,async ben(){if(s.hesapYok)return r.kullanici=null,r.yay(),null;let a=!1;try{const c=await p("/api/auth/ben");if(c.ok){const t=await i(c);r.kullanici=t.kullanici,r.portfoy=t.portfoy||null}else r.kullanici=null,a=c.status===0||c.status>=500}catch{r.kullanici=null,a=!0}return r.kullanici?w(r.kullanici):a?r.kullanici=w():w(null),r.cevrimdisi=a&&!!r.kullanici,r.cevrimdisi&&(r.durum="cevrimdisi"),r.yay(),r.kullanici},async kayit(a){if(s.hesapYok)throw Object.assign(new Error("Bu demo sürümünde hesaplar kapalı. İlerlemen bu tarayıcıda saklanıyor."),{alanlar:{}});const c=await p("/api/auth/kayit","POST",a),t=await i(c);if(!c.ok)throw Object.assign(new Error(t.error||"Kayıt başarısız."),{alanlar:t.alanlar||{},status:c.status});return r.kullanici=t.kullanici,r.yay(),t.kullanici},async giris(a){if(s.hesapYok)throw Object.assign(new Error("Bu demo sürümünde hesaplar kapalı. İlerlemen bu tarayıcıda saklanıyor."),{alanlar:{}});const c=await p("/api/auth/giris","POST",a),t=await i(c);if(!c.ok)throw Object.assign(new Error(t.error||"Giriş başarısız."),{status:c.status});return r.kullanici=t.kullanici,r.yay(),t.kullanici},async cikis(){w(null);try{await r.yukleSimdi()}catch{}await p("/api/auth/cikis","POST",{});try{s.paths.forEach(a=>localStorage.removeItem(a.key)),localStorage.removeItem(d)}catch{}r.kullanici=null,r.yay()},async esitle(){if(!r.kullanici||r.cevrimdisi)return!1;r.durum="esitleniyor",r.yay();let a=null;try{a=localStorage.getItem(d)}catch{}if(a&&a!==r.kullanici.id){s.store.replace({},{sessiz:!0});try{s.paths.forEach(c=>localStorage.removeItem(c.key))}catch{}}try{localStorage.setItem(d,r.kullanici.id)}catch{}try{const c=await p("/api/ilerleme");if(!c.ok)throw new Error;const t=(await i(c)).ilerleme||{};let m=!1;for(const e of s.paths){f.set(r.kullanici.id+"/"+e.id,t[e.id]?.guncelleme||0);const n=s.readLangState(e.id),o=t[e.id]&&t[e.id].durum;if(e.id==="linux"&&n?.linuxLab&&o?.linuxLab){const S=s.mergeLinux(n,o),L=O=>JSON.stringify(O,(_,x)=>x&&typeof x=="object"&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([R],[N])=>R.localeCompare(N))):x),T=O=>L(S.linuxLab)!==L(O.linuxLab)||S.xp!==O.xp;if(T(n)&&(e.id===s.lang?(s.store.replace(S,{sessiz:!0}),m=!0):localStorage.setItem(e.key,JSON.stringify(S))),T(o)&&!(await b(e.id,S)).ok)throw new Error("Linux eşitlemesi başarısız");continue}const h=g(n),k=g(o);if(o&&(k>h||k===h&&(t[e.id].guncelleme||0)>(n&&n.updatedAt||0)))e.id===s.lang?(s.store.replace(o,{sessiz:!0}),m=!0):localStorage.setItem(e.key,JSON.stringify(o));else if(n&&(h>0||n.study||n.linuxLab)&&(!o||h>k||n.updatedAt>(t[e.id].guncelleme||0))&&!(await b(e.id,n)).ok)throw new Error("Eşitleme başarısız")}return r.durum="esitlendi",r.yay(),m}catch{return r.durum="hata",r.yay(),!1}},zamanlayici:null,planla(){r.kullanici&&(clearTimeout(r.zamanlayici),r.durum="esitleniyor",r.yay(),r.zamanlayici=setTimeout(()=>r.yukleSimdi().catch(()=>{r.durum="hata",r.yay()}),s.lang==="linux"?350:1500))},async yukleSimdi(){if(!r.kullanici||!s.store)return;clearTimeout(r.zamanlayici);let a;try{a=await b(s.lang,s.store.state)}catch{a={ok:!1,status:0}}!a.ok&&(a.status===0||a.status>=500)&&typeof navigator<"u"&&navigator.onLine===!1?(r.cevrimdisi=!0,r.durum="cevrimdisi"):(r.cevrimdisi=!1,r.durum=a.ok?"esitlendi":"hata",a.status===409&&window.KD_APP?.toast("Başka cihazda değişiklik var. Hesap merkezinden eşitle.")),r.yay()},async portfoyKaydet(a){const c=await p("/api/portfoy","PUT",a),t=await i(c);if(!c.ok)throw new Error(t.error||"Portföy kaydedilemedi.");return r.portfoy=t.portfoy,r.yay(),t.portfoy},async hesapSil(a){const c=await p("/api/hesap","DELETE",{parola:a}),t=await i(c);if(!c.ok)throw new Error(t.error||"Hesap silinemedi.");try{s.paths.forEach(m=>localStorage.removeItem(m.key)),localStorage.removeItem(d)}catch{}w(null),r.kullanici=null,r.yay()}};s.hesap=r,s.onSave=()=>r.planla();const y=()=>{if(r.kullanici&&r.durum==="esitleniyor"&&s.store)try{clearTimeout(r.zamanlayici);const a=JSON.stringify({durum:s.store.state,base:f.get(r.kullanici.id+"/"+s.lang)});fetch("/api/ilerleme/"+s.lang,{method:"PUT",keepalive:a.length<=6e4,credentials:"same-origin",headers:{"Content-Type":"application/json"},body:a}).catch(()=>{})}catch{}};addEventListener("online",()=>{!r.kullanici||s.hesapYok||r.ben().then(a=>{if(a&&!r.cevrimdisi)return r.yukleSimdi()}).catch(()=>{})}),addEventListener("pagehide",y),addEventListener("visibilitychange",()=>{typeof document<"u"&&document.visibilityState==="hidden"&&y()})}(window.KD),function(s){const d=s.store,u=[.4872,1.4003,3.7145,13.8206,5.1618,1.2298,.8975,.031,1.6474,.1367,1.0461,2.1072,.0793,.3246,1.587,.2272,2.8755],w=-.5,i=19/81,p=.9,f=864e5,b=6e4,g={0:1,3:2,4:3,5:4},l=e=>Math.min(10,Math.max(1,e)),r=(e,n)=>Math.pow(1+i*e/n,w),y=e=>l(u[4]-(e-3)*u[5]),a=e=>Math.min(36500,Math.max(1,Math.round(e/i*(Math.pow(p,1/w)-1))));function c(e){if(!e||e.s!==void 0)return e;const n={s:null,d:null,last:null,due:e.due||Date.now(),reps:e.reps||0,lapses:0};return e.reps>0&&e.interval>0&&(n.s=e.interval,n.d=l(11-(e.ease-1.3)*5),n.last=n.due-e.interval*f),n}function t(e,n,o=Date.now()){const h=g[n]||3,k=Object.assign({},e);if(!k.s)k.s=u[h-1],k.d=y(h);else{const v=Math.max(0,(o-(k.last||o))/f),S=r(v,k.s);k.d=l(u[7]*y(3)+(1-u[7])*(k.d-u[6]*(h-3))),h===1?(k.s=Math.max(.1,u[11]*Math.pow(k.d,-u[12])*(Math.pow(k.s+1,u[13])-1)*Math.exp(u[14]*(1-S))),k.lapses=(k.lapses||0)+1):k.s=k.s*(Math.exp(u[8])*(11-k.d)*Math.pow(k.s,-u[9])*(Math.exp(u[10]*(1-S))-1)*(h===2?u[15]:1)*(h===4?u[16]:1)+1)}return k.reps=(k.reps||0)+1,k.last=o,k.due=h===1?o+10*b:o+a(k.s)*f,k}const m=e=>{const n=e/b;if(n<60)return Math.round(n)+" dk";const o=e/f;return o<30?Math.round(o)+" gün":o<365?Math.round(o/30)+" ay":(o/365).toFixed(1)+" yıl"};for(const e in d.state.cards)d.state.cards[e]=c(d.state.cards[e]);s.srs={enroll(e){let n=!1;e.forEach(o=>{d.state.cards[o]||(d.state.cards[o]={s:null,d:null,last:null,due:Date.now(),reps:0,lapses:0},n=!0)}),n&&d.save()},review(e,n){const o=t(c(d.state.cards[e])||{s:null,reps:0},n);return d.state.cards[e]=o,d.save(),o},preview(e){const n=c(d.state.cards[e])||{s:null},o=Date.now();return Object.fromEntries([0,3,4,5].map(h=>[h,m(t(n,h,o).due-o)]))},retrievability(e){const n=d.state.cards[e];return!n||!n.s||!n.last?null:r((Date.now()-n.last)/f,n.s)},due(e){const n=Date.now();return e.filter(o=>d.state.cards[o.id]&&d.state.cards[o.id].due<=n)},upcoming(e=7){const n=Array(e).fill(0),o=new Date;o.setHours(0,0,0,0);for(const h in d.state.cards){const k=Math.floor((d.state.cards[h].due-o)/f);k>=0&&k<e?n[k]++:k<0&&n[0]++}return n}}}(window.KD),function(s){const d=s.store,u={L0:.15,T:.12,S:.1,G:.2},w=i=>Math.min(.999,Math.max(.001,i));s.bkt={MASTERY:.95,get(i){const p=d.state.skills[i];return p??null},observe(i,p,f=1){let b=d.state.skills[i]==null?u.L0:w(d.state.skills[i]);const g=u.S,l=Math.min(.45,u.G+(1-f)*.25),r=p?b*(1-g)/(b*(1-g)+(1-b)*l):b*g/(b*g+(1-b)*(1-l));return b=r+(1-r)*u.T,d.state.skills[i]=w(Math.round(b*1e3)/1e3),d.save(),b},prior(i,p){d.state.skills[i]=Math.max(d.state.skills[i]||0,p),d.save()}},s.calib={record(i,p){d.state.calib.push({c:i,ok:!!p,t:Date.now()}),d.state.calib.length>400&&d.state.calib.shift(),d.save()},summary(){const i=d.state.calib;if(!i.length)return null;const p=i.reduce((l,r)=>l+Math.pow(r.c-(r.ok?1:0),2),0)/i.length,f=[.3,.6,.9].map(l=>{const r=i.filter(y=>y.c===l);return{c:l,n:r.length,rate:r.length?r.filter(y=>y.ok).length/r.length:null}}),b=i.reduce((l,r)=>l+r.c,0)/i.length,g=i.filter(l=>l.ok).length/i.length;return{n:i.length,brier:p,buckets:f,bias:b-g}}}}(window.KD),function(s){const d=`
 const fmt = (v) => {
   try {
     if (typeof v === "string") return JSON.stringify(v);
@@ -6273,7 +9163,7 @@ onmessage = async (e) => {
     }
   }
   postMessage({ type: "done", results });
-};`;let f=null;i.run=function(g,e={}){return new Promise(y=>{f||(f=URL.createObjectURL(new Blob([d],{type:"text/javascript"})));const m=new Worker(f),h=[],t=e.timeout||3e3,l=setTimeout(()=>{m.terminate(),y({logs:h,timeout:!0,error:"Zaman aşımı: kod "+t/1e3+" saniyede bitmedi. Sonsuz döngü olabilir mi?"})},t);m.onmessage=r=>{const a=r.data;if(a.type==="log"){h.push(a),e.onLog&&e.onLog(a);return}clearTimeout(l),m.terminate(),y(Object.assign({logs:h},a))},m.onerror=r=>{r.preventDefault(),clearTimeout(l),m.terminate(),y({logs:h,error:r.message})},m.postMessage({code:g,fn:e.fn,tests:e.tests,wait:e.wait,mode:e.mode,setup:e.setup,db:e.db})})}}(window.KD),function(i){const d="body{margin:16px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#121110;background:#fff}",f=`{
+};`;let u=null;s.run=function(w,i={}){return new Promise(p=>{u||(u=URL.createObjectURL(new Blob([d],{type:"text/javascript"})));const f=new Worker(u),b=[],g=i.timeout||3e3,l=setTimeout(()=>{f.terminate(),p({logs:b,timeout:!0,error:"Zaman aşımı: kod "+g/1e3+" saniyede bitmedi. Sonsuz döngü olabilir mi?"})},g);f.onmessage=r=>{const y=r.data;if(y.type==="log"){b.push(y),i.onLog&&i.onLog(y);return}clearTimeout(l),f.terminate(),p(Object.assign({logs:b},y))},f.onerror=r=>{r.preventDefault(),clearTimeout(l),f.terminate(),p({logs:b,error:r.message})},f.postMessage({code:w,fn:i.fn,tests:i.tests,wait:i.wait,mode:i.mode,setup:i.setup,db:i.db})})}}(window.KD),function(s){const d="body{margin:16px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#121110;background:#fff}",u=`{
     "/api/kurslar": [{ "id": 1, "ad": "JavaScript", "sure": 10 }, { "id": 2, "ad": "CSS", "sure": 6 }, { "id": 3, "ad": "React", "sure": 12 }],
     "/api/kullanici/1": { "id": 1, "ad": "Deniz", "rol": "öğrenci" },
     "/api/kullanici/2": { "id": 2, "ad": "Ece", "rol": "mentor" },
@@ -6284,8 +9174,8 @@ onmessage = async (e) => {
       { "id": 4, "ad": "HTML", "sure": 4, "seviye": "başlangıç" },
       { "id": 5, "ad": "TypeScript", "sure": 8, "seviye": "ileri" }
     ]
-  }`,g="https://unpkg.com/react@18.3.1/umd/react.development.js",e="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js",y="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js";let m=null;i.loadBabel=()=>m||(m=new Promise((n,s)=>{if(window.Babel)return n(window.Babel);const u=document.createElement("script");u.src=y,u.onload=()=>n(window.Babel),u.onerror=()=>{m=null,s(new Error("JSX derleyicisi yüklenemedi. İnternet bağlantını kontrol et."))},document.head.appendChild(u)})),i.compileJsx=async n=>{const s=await i.loadBabel(),u=n.replace(/^[ \t]*import\b[^\n]*$/gm,"").replace(/^([ \t]*)export\s+default\s+(?=(function|class)\b)/gm,"$1").replace(/^([ \t]*)export\s+default\s+[A-Za-z_$][\w$]*\s*;?[ \t]*$/gm,"").replace(/^([ \t]*)export\s+(?=(function|const|let|class)\b)/gm,"$1");try{return{code:s.transform(u,{presets:[["react",{runtime:"classic"}]],retainLines:!0,sourceType:"script",filename:"App.jsx"}).code}}catch(w){return{error:"SyntaxError: "+String(w.message||w).split(`
-`)[0].replace(/^.*?App\.jsx:\s*/,"").replace(/\s*\(\d+:\d+\)\s*$/,""),line:w.loc?w.loc.line:null}}};const h=`<script>
+  }`,w="https://unpkg.com/react@18.3.1/umd/react.development.js",i="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js",p="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js";let f=null;s.loadBabel=()=>f||(f=new Promise((e,n)=>{if(window.Babel)return e(window.Babel);const o=document.createElement("script");o.src=p,o.onload=()=>e(window.Babel),o.onerror=()=>{f=null,n(new Error("JSX derleyicisi yüklenemedi. İnternet bağlantını kontrol et."))},document.head.appendChild(o)})),s.compileJsx=async e=>{const n=await s.loadBabel(),o=e.replace(/^[ \t]*import\b[^\n]*$/gm,"").replace(/^([ \t]*)export\s+default\s+(?=(function|class)\b)/gm,"$1").replace(/^([ \t]*)export\s+default\s+[A-Za-z_$][\w$]*\s*;?[ \t]*$/gm,"").replace(/^([ \t]*)export\s+(?=(function|const|let|class)\b)/gm,"$1");try{return{code:n.transform(o,{presets:[["react",{runtime:"classic"}]],retainLines:!0,sourceType:"script",filename:"App.jsx"}).code}}catch(h){return{error:"SyntaxError: "+String(h.message||h).split(`
+`)[0].replace(/^.*?App\.jsx:\s*/,"").replace(/\s*\(\d+:\d+\)\s*$/,""),line:h.loc?h.loc.line:null}}};const b=`<script>
 Object.assign(window, { useState: React.useState, useEffect: React.useEffect, useRef: React.useRef, useMemo: React.useMemo, useCallback: React.useCallback, useReducer: React.useReducer, useContext: React.useContext, createContext: React.createContext, Fragment: React.Fragment });
 window.kd = {
   $: function (s) { return document.querySelector(s); },
@@ -6311,7 +9201,7 @@ window.kd = {
   hook: function (fn) { var out = {}; function H() { out.current = fn(); return null; } kd.mount(H); return out; },
   get errs() { return window.__kdLogs.filter(function (l) { return l.level === "error" || l.level === "warn"; }).map(function (l) { return l.text; }); }
 };
-</script>`,t=`<script>
+</script>`,g=`<script>
 try {
   var __r = document.getElementById("root");
   if (__r && !__r.hasChildNodes() && typeof App === "function") {
@@ -6319,8 +9209,8 @@ try {
     ReactDOM.flushSync(function () { __root.render(React.createElement(App)); });
   }
 } catch (e) { window.__kdSend({ type: "error", error: (e && e.name ? e.name + ": " : "") + (e && e.message || e) }); }
-</script>`,l="Zaman aşımı: döngü bitmiyor. Sonsuz döngü olabilir mi?",r='if(++window.__kdL>3e6)throw new Error("'+l+'");',a='(++window.__kdL>3e6&&(function(){throw new Error("'+l+'");})())',c=n=>String(n).replace(/\b(?:(?:for|while)\s*\(((?:[^()]|\([^()]*\))*)\)|do)\s*\{/g,s=>s+r).replace(/\bwhile\s*\(((?:[^()]|\([^()]*\))*)\)\s*(?!\{)/g,(s,u)=>`while((${a},(${u.trim()||"false"})))`).replace(/\bfor\s*\(([^;()]*);([^;()]*);((?:[^()]|\([^()]*\))*)\)\s*(?!\{)/g,(s,u,w,b)=>`for(${u};(${a},${w.trim()?"("+w+")":"true"});${b})`);i.guardLoop=c;const k=n=>String(n).replace(/<\/script/gi,"<\\/script");function o(n){return`<script>(function(){
-var ID=${JSON.stringify(n)};
+</script>`,l="Zaman aşımı: döngü bitmiyor. Sonsuz döngü olabilir mi?",r='if(++window.__kdL>3e6)throw new Error("'+l+'");',y='(++window.__kdL>3e6&&(function(){throw new Error("'+l+'");})())',a=e=>String(e).replace(/\b(?:(?:for|while)\s*\(((?:[^()]|\([^()]*\))*)\)|do)\s*\{/g,n=>n+r).replace(/\bwhile\s*\(((?:[^()]|\([^()]*\))*)\)\s*(?!\{)/g,(n,o)=>`while((${y},(${o.trim()||"false"})))`).replace(/\bfor\s*\(([^;()]*);([^;()]*);((?:[^()]|\([^()]*\))*)\)\s*(?!\{)/g,(n,o,h,k)=>`for(${o};(${y},${h.trim()?"("+h+")":"true"});${k})`);s.guardLoop=a;const c=e=>String(e).replace(/<\/script/gi,"<\\/script");function t(e){return`<script>(function(){
+var ID=${JSON.stringify(e)};
 function send(m){m.kdRun=ID;parent.postMessage(m,"*");}
 function fmt(v){try{if(typeof v==="string")return JSON.stringify(v);if(v===undefined)return"undefined";if(typeof v==="number"&&isNaN(v))return"NaN";if(typeof v==="function")return"[Function "+(v.name||"anonim")+"]";if(v instanceof Element)return"<"+v.tagName.toLowerCase()+">";if(v instanceof Promise)return"Promise {…}";if(v instanceof Error)return v.name+": "+v.message;return JSON.stringify(v);}catch(e){return String(v);}}
 window.__kdLogs=[];
@@ -6333,18 +9223,18 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 var __mc=new MessageChannel(),__q=[];__mc.port1.onmessage=function(){var f=__q.shift();if(f)f();};
 function __yield(){return new Promise(function(r){__q.push(r);__mc.port2.postMessage(0);});}
 window.__kdWait=function(ms){var end=performance.now()+ms;function loop(){return performance.now()>=end?Promise.resolve():__yield().then(loop);}return loop();};
-var DB=${f};
+var DB=${u};
 function FakeResponse(body,status,url){this.status=status;this.ok=status>=200&&status<300;this.statusText=status===200?"OK":"Not Found";this.url=url;this.headers={get:function(h){return /content-type/i.test(h)?"application/json":null;}};this._b=body;this.bodyUsed=false;}
 FakeResponse.prototype.text=function(){this.bodyUsed=true;return Promise.resolve(this._b);};
 FakeResponse.prototype.json=function(){this.bodyUsed=true;var b=this._b;return new Promise(function(ok,no){try{ok(JSON.parse(b));}catch(e){no(e);}});};
 FakeResponse.prototype.clone=function(){return new FakeResponse(this._b,this.status,this.url);};
 window.fetch=function(url){return new Promise(function(r){window.__kdWait(40).then(function(){var u=String(url).replace(/^https?:\\/\\/[^/]+/,"").split("?")[0];var hit=DB[u];r(new FakeResponse(JSON.stringify(hit!==undefined?hit:{hata:"Bulunamadı"}),hit!==undefined?200:404,String(url)));});});};
 window.__kdL=0;window.__kdSend=send;window.__kdFmt=fmt;
-})();</script>`}function p(n){return`<script>(async function(){
+})();</script>`}function m(e){return`<script>(async function(){
 await window.__kdWait(80);
 var send=window.__kdSend,fmt=window.__kdFmt;
 function eq(a,b){if(Object.is(a,b))return true;if(typeof a!=="object"||typeof b!=="object"||!a||!b)return false;if(Array.isArray(a)!==Array.isArray(b))return false;var ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(function(k){return eq(a[k],b[k]);});}
-var tests=${k(JSON.stringify(n||null))};
+var tests=${c(JSON.stringify(e||null))};
 if(!tests){await window.__kdWait(400);send({type:"done"});return;}
 var results=[];
 for(var i=0;i<tests.length;i++){var t=tests[i];
@@ -6352,42 +9242,42 @@ for(var i=0;i<tests.length;i++){var t=tests[i];
   catch(err){results.push({label:t.label,pass:false,got:(err&&err.name)+": "+(err&&err.message),expected:fmt(t.expected),error:true});}
 }
 send({type:"done",results:results});
-})();</script>`}i.runWeb=async function(n){let s=null;if(n.lang==="jsx"){try{s=await i.compileJsx(n.code)}catch(u){s={error:u.message}}if(s.error){if(n.host){const u=document.createElement("pre");u.className="preview-error",u.textContent=s.error+(s.line?`
-(`+s.line+". satır)":""),n.host.replaceChildren(u)}return{logs:[{level:"error",text:s.error}],error:s.error,line:s.line}}}return new Promise(u=>{const w=Math.random().toString(36).slice(2);let b=`<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>${d}</style>`,A="",x=0;n.lang==="css"?(b+=`<style>${n.code}</style>`,A=n.scaffold||""):n.lang==="html"?A=n.code:n.lang==="jsx"?A=n.scaffold||'<div id="root"></div>':A=n.scaffold||"",n.lang==="jsx"&&(b+=`<script src="${g}"></script><script src="${e}"></script>`);let M=b+o(w)+(n.lang==="jsx"?h:"")+`</head><body>
-`+A+`
-`;(n.lang==="js"||n.lang==="jsx")&&(M+=`<script>
-`,x=M.split(`
-`).length,M+=k(c(s?s.code:n.code))+`
+})();</script>`}s.runWeb=async function(e){let n=null;if(e.lang==="jsx"){try{n=await s.compileJsx(e.code)}catch(o){n={error:o.message}}if(n.error){if(e.host){const o=document.createElement("pre");o.className="preview-error",o.textContent=n.error+(n.line?`
+(`+n.line+". satır)":""),e.host.replaceChildren(o)}return{logs:[{level:"error",text:n.error}],error:n.error,line:n.line}}}return new Promise(o=>{const h=Math.random().toString(36).slice(2);let k=`<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>${d}</style>`,v="",S=0;e.lang==="css"?(k+=`<style>${e.code}</style>`,v=e.scaffold||""):e.lang==="html"?v=e.code:e.lang==="jsx"?v=e.scaffold||'<div id="root"></div>':v=e.scaffold||"",e.lang==="jsx"&&(k+=`<script src="${w}"></script><script src="${i}"></script>`);let L=k+t(h)+(e.lang==="jsx"?b:"")+`</head><body>
+`+v+`
+`;(e.lang==="js"||e.lang==="jsx")&&(L+=`<script>
+`,S=L.split(`
+`).length,L+=c(a(n?n.code:e.code))+`
 </script>
-`,n.lang==="jsx"&&(M+=t)),M+=p(n.tests)+"</body></html>";let T=n.host;T||(T=document.getElementById("kd-offscreen")||Object.assign(document.body.appendChild(document.createElement("div")),{id:"kd-offscreen"}),T.style.cssText="position:fixed;left:-10000px;top:0;width:800px;height:600px;");const L=document.createElement("iframe");L.setAttribute("sandbox","allow-scripts allow-forms"),L.title="Önizleme",L.className="preview-frame",T.replaceChildren(L);const S=[];let _=null,R=null,E=!1;const z=O=>{E||(E=!0,clearTimeout(C),removeEventListener("message",v),u(Object.assign({logs:S,error:_,line:R},O)))},v=O=>{const N=O.data;if(!(O.source!==L.contentWindow||!N||N.kdRun!==w)){if(N.type==="log"){S.push(N);return}if(N.type==="error"){S.push({level:"error",text:N.error}),_||(_=N.error,(n.lang==="js"||n.lang==="jsx")&&N.line>=x&&(R=N.line-x+1));return}N.type==="done"&&z({results:N.results})}},C=setTimeout(()=>z({timeout:!0,error:_||"Zaman aşımı: sayfa yanıt vermedi. Sonsuz döngü olabilir mi?"}),n.lang==="jsx"?9e3:5e3);addEventListener("message",v),L.srcdoc=M})}}(window.KD),function(i){const d=['#line 1 "quagen_on.h"',"#include <stdio.h>","#include <stdlib.h>","#include <string.h>","#include <stdbool.h>","#include <stdint.h>","#include <math.h>","#include <ctype.h>","static long kd_ayrilan = 0;","#ifdef KD_TARAYICI","#define KD_BAS 16","#define KD_CANLI 0x51A6E7u","#define KD_OLU 0xDEADF0u",'static void kd_dur(const char *tur, void *p) { fprintf(stderr, "QUAGEN bellek denetimi: %s (%p)\\n", tur, p); abort(); }',"static void kd_kontrol(void *p) { unsigned char *b = (unsigned char *)p - KD_BAS; unsigned m = *(unsigned *)(b + 8);",'  if (m == KD_OLU) kd_dur("double-free: ayni bellek iki kez free edildi", p);','  if (m != KD_CANLI) kd_dur("bad-free: malloc ile alinmamis bir adres", p);','  size_t n = *(size_t *)b; for (int i = 0; i < 8; i++) if (b[KD_BAS + n + i] != 0xFD) kd_dur("heap-buffer-overflow: ayrilan blogun sonundan tasildi", p); }',"static void *kd_malloc(size_t n) { unsigned char *b = malloc(KD_BAS + n + 8); if (!b) return NULL;","  *(size_t *)b = n; *(unsigned *)(b + 8) = KD_CANLI; memset(b + KD_BAS, 0xBE, n); memset(b + KD_BAS + n, 0xFD, 8); kd_ayrilan++; return b + KD_BAS; }","static void *kd_calloc(size_t a, size_t c) { if (c && a > (size_t)-1 / c) return NULL; void *p = kd_malloc(a * c); if (p) memset(p, 0, a * c); return p; }","static void kd_free(void *p) { if (!p) return; kd_kontrol(p); unsigned char *b = (unsigned char *)p - KD_BAS;","  *(unsigned *)(b + 8) = KD_OLU; memset(p, 0xDD, *(size_t *)b); kd_ayrilan--; }","static void *kd_realloc(void *p, size_t n) { if (!p) return kd_malloc(n); kd_kontrol(p); size_t eski = *(size_t *)((unsigned char *)p - KD_BAS);","  void *q = kd_malloc(n); if (!q) return NULL; memcpy(q, p, eski < n ? eski : n); kd_free(p); return q; }","#else","static inline void *kd_malloc(size_t n) { void *p = malloc(n); if (p) kd_ayrilan++; return p; }","static inline void *kd_calloc(size_t a, size_t b) { void *p = calloc(a, b); if (p) kd_ayrilan++; return p; }","static inline void *kd_realloc(void *p, size_t n) { void *q = realloc(p, n); if (!p && q) kd_ayrilan++; return q; }","static inline void kd_free(void *p) { if (p) kd_ayrilan--; free(p); }","#endif","#define malloc kd_malloc","#define calloc kd_calloc","#define realloc kd_realloc","#define free kd_free",'#line 1 "main.c"'].join(`
+`,e.lang==="jsx"&&(L+=g)),L+=m(e.tests)+"</body></html>";let T=e.host;T||(T=document.getElementById("kd-offscreen")||Object.assign(document.body.appendChild(document.createElement("div")),{id:"kd-offscreen"}),T.style.cssText="position:fixed;left:-10000px;top:0;width:800px;height:600px;");const O=document.createElement("iframe");O.setAttribute("sandbox","allow-scripts allow-forms"),O.title="Önizleme",O.className="preview-frame",T.replaceChildren(O);const _=[];let x=null,R=null,N=!1;const z=M=>{N||(N=!0,clearTimeout(j),removeEventListener("message",E),o(Object.assign({logs:_,error:x,line:R},M)))},E=M=>{const A=M.data;if(!(M.source!==O.contentWindow||!A||A.kdRun!==h)){if(A.type==="log"){_.push(A);return}if(A.type==="error"){_.push({level:"error",text:A.error}),x||(x=A.error,(e.lang==="js"||e.lang==="jsx")&&A.line>=S&&(R=A.line-S+1));return}A.type==="done"&&z({results:A.results})}},j=setTimeout(()=>z({timeout:!0,error:x||"Zaman aşımı: sayfa yanıt vermedi. Sonsuz döngü olabilir mi?"}),e.lang==="jsx"?9e3:5e3);addEventListener("message",E),O.srcdoc=L})}}(window.KD),function(s){const d=['#line 1 "quagen_on.h"',"#include <stdio.h>","#include <stdlib.h>","#include <string.h>","#include <stdbool.h>","#include <stdint.h>","#include <math.h>","#include <ctype.h>","static long kd_ayrilan = 0;","#ifdef KD_TARAYICI","#define KD_BAS 16","#define KD_CANLI 0x51A6E7u","#define KD_OLU 0xDEADF0u",'static void kd_dur(const char *tur, void *p) { fprintf(stderr, "QUAGEN bellek denetimi: %s (%p)\\n", tur, p); abort(); }',"static void kd_kontrol(void *p) { unsigned char *b = (unsigned char *)p - KD_BAS; unsigned m = *(unsigned *)(b + 8);",'  if (m == KD_OLU) kd_dur("double-free: ayni bellek iki kez free edildi", p);','  if (m != KD_CANLI) kd_dur("bad-free: malloc ile alinmamis bir adres", p);','  size_t n = *(size_t *)b; for (int i = 0; i < 8; i++) if (b[KD_BAS + n + i] != 0xFD) kd_dur("heap-buffer-overflow: ayrilan blogun sonundan tasildi", p); }',"static void *kd_malloc(size_t n) { unsigned char *b = malloc(KD_BAS + n + 8); if (!b) return NULL;","  *(size_t *)b = n; *(unsigned *)(b + 8) = KD_CANLI; memset(b + KD_BAS, 0xBE, n); memset(b + KD_BAS + n, 0xFD, 8); kd_ayrilan++; return b + KD_BAS; }","static void *kd_calloc(size_t a, size_t c) { if (c && a > (size_t)-1 / c) return NULL; void *p = kd_malloc(a * c); if (p) memset(p, 0, a * c); return p; }","static void kd_free(void *p) { if (!p) return; kd_kontrol(p); unsigned char *b = (unsigned char *)p - KD_BAS;","  *(unsigned *)(b + 8) = KD_OLU; memset(p, 0xDD, *(size_t *)b); kd_ayrilan--; }","static void *kd_realloc(void *p, size_t n) { if (!p) return kd_malloc(n); kd_kontrol(p); size_t eski = *(size_t *)((unsigned char *)p - KD_BAS);","  void *q = kd_malloc(n); if (!q) return NULL; memcpy(q, p, eski < n ? eski : n); kd_free(p); return q; }","#else","static inline void *kd_malloc(size_t n) { void *p = malloc(n); if (p) kd_ayrilan++; return p; }","static inline void *kd_calloc(size_t a, size_t b) { void *p = calloc(a, b); if (p) kd_ayrilan++; return p; }","static inline void *kd_realloc(void *p, size_t n) { void *q = realloc(p, n); if (!p && q) kd_ayrilan++; return q; }","static inline void kd_free(void *p) { if (p) kd_ayrilan--; free(p); }","#endif","#define malloc kd_malloc","#define calloc kd_calloc","#define realloc kd_realloc","#define free kd_free",'#line 1 "main.c"'].join(`
 `)+`
-`,f={int:o=>`printf("\\n@@KD%d@@%d\\n", __i, (int)(${o}));`,long:o=>`printf("\\n@@KD%d@@%ld\\n", __i, (long)(${o}));`,size:o=>`printf("\\n@@KD%d@@%zu\\n", __i, (size_t)(${o}));`,double:o=>`printf("\\n@@KD%d@@%.9g\\n", __i, (double)(${o}));`,char:o=>`printf("\\n@@KD%d@@%c\\n", __i, (char)(${o}));`,bool:o=>`printf("\\n@@KD%d@@%d\\n", __i, (${o}) ? 1 : 0);`,str:o=>`{ const char *kd_s = (${o}); printf("\\n@@KD%d@@%s\\n", __i, kd_s ? kd_s : "(null)"); }`};function g(o){return`
+`,u={int:t=>`printf("\\n@@KD%d@@%d\\n", __i, (int)(${t}));`,long:t=>`printf("\\n@@KD%d@@%ld\\n", __i, (long)(${t}));`,size:t=>`printf("\\n@@KD%d@@%zu\\n", __i, (size_t)(${t}));`,double:t=>`printf("\\n@@KD%d@@%.9g\\n", __i, (double)(${t}));`,char:t=>`printf("\\n@@KD%d@@%c\\n", __i, (char)(${t}));`,bool:t=>`printf("\\n@@KD%d@@%d\\n", __i, (${t}) ? 1 : 0);`,str:t=>`{ const char *kd_s = (${t}); printf("\\n@@KD%d@@%s\\n", __i, kd_s ? kd_s : "(null)"); }`};function w(t){return`
 #line 1 "quagen_test.c"
 int main(void) {
   setvbuf(stdout, NULL, _IONBF, 0);
-${o.map((n,s)=>n.expr?`  { int __i = ${s}; ${n.setup||""}
-    ${f[n.type||"int"](n.expr)} }`:"").join(`
+${t.map((e,n)=>e.expr?`  { int __i = ${n}; ${e.setup||""}
+    ${u[e.type||"int"](e.expr)} }`:"").join(`
 `)}
   return 0;
 }
-`}const e=(o,p)=>p==="str"?JSON.stringify(o):p==="char"?"'"+o+"'":String(o),y=o=>String(o).replace(/\r/g,"").split(`
-`).map(p=>p.replace(/\s+$/,"")).join(`
-`).replace(/\n+$/,""),m=[[/heap-buffer-overflow/,"Ayrılan bellek bloğunun dışına erişildi: dizi sınırını aştın ya da metnin sonundaki '\\0' için yer ayırmadın."],[/stack-buffer-overflow/,"Yığındaki bir dizinin sınırı aşıldı: indeks 0 ile n − 1 arasında olmalı."],[/global-buffer-overflow/,"Global bir dizinin sınırı aşıldı."],[/heap-use-after-free/,"free edilmiş belleği kullandın. free'den sonra o işaretçiyle işin bitmiş olmalı."],[/double-free/,"Aynı bellek iki kez free edildi."],[/attempting free on address which was not malloc|bad-free/,"malloc ile alınmamış bir adres free edildi."],[/stack-overflow/,"Yığın taştı: özyinelemenin temel durumu eksik ya da hiç ulaşılmıyor."],[/SEGV|segmentation|null pointer|address 0x0+\b/i,"Geçersiz bir adrese erişildi: NULL ya da başlatılmamış bir işaretçi kullanılıyor olabilir."],[/signed integer overflow/,"İşaretli tam sayı taştı: sonuç türün sınırını aştı. Daha geniş bir tür (long) gerekebilir."],[/division by zero/,"Sıfıra bölme yapıldı."],[/index .* out of bounds/,"Dizi indeksi sınırların dışında."],[/shift exponent/,"Geçersiz bit kaydırma miktarı."],[/load of null pointer|member access within null pointer/,"NULL işaretçi üzerinden okuma yapıldı."],[/memory access out of bounds/,"Belleğin geçersiz bir yerine erişildi: dizi sınırı dışı, NULL ya da başlatılmamış bir işaretçi olabilir."],[/call stack|Maximum call stack|stack exhausted/i,"Yığın taştı: özyinelemenin temel durumu eksik ya da hiç ulaşılmıyor."],[/integer divide by zero|divide by zero/,"Sıfıra bölme yapıldı."],[/integer overflow/,"Tam sayı taşması (ya da INT_MIN / -1) oluştu."],[/\[wasm\] unreachable/,"Program tanımsız bir duruma ulaştı ve durduruldu: işaretli tam sayı taşması, dizi sınırı dışına erişim ya da abort() olabilir. Hata satırını bulmak için değişkenlerin değerlerini printf ile yazdır."]];function h(o){if(!o)return null;if(o.timedOut)return{text:"Program 4 saniyede bitmedi. Döngünün bitiş koşulunu ya da özyinelemenin temel durumunu kontrol et.",line:null};const p=o.stderr||"";if(!p&&o.exitCode===0)return null;const n=p.match(/main\.c:(\d+)/),s=n?Number(n[1]):null,u=m.find(([b])=>b.test(p)),w=(p.match(/SUMMARY: [^\n]+/)||p.match(/runtime error: [^\n]+/)||[""])[0];return u?{text:u[1]+(s?` (main.c, ${s}. satır)`:""),line:s,raw:w}:o.signal?{text:`Program ${o.signal} sinyaliyle sonlandı.`,line:s,raw:w}:o.exitCode!==0&&p?{text:"Program hata ile bitti.",line:s,raw:w||p.split(`
-`)[0]}:null}i.explainCrash=h;function t(o){const p=String(o||"").split(`
-`),n=p.find(w=>/main\.c:\d+:\d+: error/.test(w))||p.find(w=>/error/.test(w))||p[0]||"",s=n.match(/main\.c:(\d+):\d+: (?:fatal )?error: (.*)/),u=p.filter(w=>/main\.c:\d+:\d+: warning/.test(w));return{line:s?Number(s[1]):null,msg:s?s[2]:n,warnings:u}}i.cCompileInfo=t;let l=null;const r=()=>l||(l=fetch("/api/c/token",{cache:"no-store"}).then(o=>{if(!o.ok)throw new Error;return o.json()}).then(o=>o.token).catch(o=>{throw l=null,o})),a=(o,p)=>i.cTarayici?i.cTarayici.calistirHepsi(o,p):Promise.resolve({netError:"C derleyicisi yüklenemedi."});async function c(o,p){if(i.statik)return a(o,p);let n;try{n=await r()}catch{return a(o,p)}try{let s=await fetch("/api/c/run",{method:"POST",headers:{"Content-Type":"application/json","X-Kodera-Token":n},body:JSON.stringify({code:o,runs:p})});s.status===403&&(l=null,n=await r(),s=await fetch("/api/c/run",{method:"POST",headers:{"Content-Type":"application/json","X-Kodera-Token":n},body:JSON.stringify({code:o,runs:p})}));const u=await s.json();return s.ok?u:{netError:u.error||"C çalıştırıcı hata verdi ("+s.status+")."}}catch{return{netError:"C çalıştırıcıya ulaşılamadı. Sunucuyu node server.js ile başlattığından emin ol."}}}i.runC=async function(o,p={}){const n=p.mode||"fn",s=p.tests||null,u=[],w=/\bmain\s*\(/.test(o);let b,A;if(n==="stdout"||!s&&w)b=d+o,A=s?s.filter(S=>!S.codeMatch&&!S.codeNot).map(S=>({stdin:S.stdin||""})):[{stdin:p.stdin||""}];else{const S=s?s.filter(_=>_.expr):[];b=d+o+(s?g(S):`
+`}const i=(t,m)=>m==="str"?JSON.stringify(t):m==="char"?"'"+t+"'":String(t),p=t=>String(t).replace(/\r/g,"").split(`
+`).map(m=>m.replace(/\s+$/,"")).join(`
+`).replace(/\n+$/,""),f=[[/heap-buffer-overflow/,"Ayrılan bellek bloğunun dışına erişildi: dizi sınırını aştın ya da metnin sonundaki '\\0' için yer ayırmadın."],[/stack-buffer-overflow/,"Yığındaki bir dizinin sınırı aşıldı: indeks 0 ile n − 1 arasında olmalı."],[/global-buffer-overflow/,"Global bir dizinin sınırı aşıldı."],[/heap-use-after-free/,"free edilmiş belleği kullandın. free'den sonra o işaretçiyle işin bitmiş olmalı."],[/double-free/,"Aynı bellek iki kez free edildi."],[/attempting free on address which was not malloc|bad-free/,"malloc ile alınmamış bir adres free edildi."],[/stack-overflow/,"Yığın taştı: özyinelemenin temel durumu eksik ya da hiç ulaşılmıyor."],[/SEGV|segmentation|null pointer|address 0x0+\b/i,"Geçersiz bir adrese erişildi: NULL ya da başlatılmamış bir işaretçi kullanılıyor olabilir."],[/signed integer overflow/,"İşaretli tam sayı taştı: sonuç türün sınırını aştı. Daha geniş bir tür (long) gerekebilir."],[/division by zero/,"Sıfıra bölme yapıldı."],[/index .* out of bounds/,"Dizi indeksi sınırların dışında."],[/shift exponent/,"Geçersiz bit kaydırma miktarı."],[/load of null pointer|member access within null pointer/,"NULL işaretçi üzerinden okuma yapıldı."],[/memory access out of bounds/,"Belleğin geçersiz bir yerine erişildi: dizi sınırı dışı, NULL ya da başlatılmamış bir işaretçi olabilir."],[/call stack|Maximum call stack|stack exhausted/i,"Yığın taştı: özyinelemenin temel durumu eksik ya da hiç ulaşılmıyor."],[/integer divide by zero|divide by zero/,"Sıfıra bölme yapıldı."],[/integer overflow/,"Tam sayı taşması (ya da INT_MIN / -1) oluştu."],[/\[wasm\] unreachable/,"Program tanımsız bir duruma ulaştı ve durduruldu: işaretli tam sayı taşması, dizi sınırı dışına erişim ya da abort() olabilir. Hata satırını bulmak için değişkenlerin değerlerini printf ile yazdır."]];function b(t){if(!t)return null;if(t.timedOut)return{text:"Program 4 saniyede bitmedi. Döngünün bitiş koşulunu ya da özyinelemenin temel durumunu kontrol et.",line:null};const m=t.stderr||"";if(!m&&t.exitCode===0)return null;const e=m.match(/main\.c:(\d+)/),n=e?Number(e[1]):null,o=f.find(([k])=>k.test(m)),h=(m.match(/SUMMARY: [^\n]+/)||m.match(/runtime error: [^\n]+/)||[""])[0];return o?{text:o[1]+(n?` (main.c, ${n}. satır)`:""),line:n,raw:h}:t.signal?{text:`Program ${t.signal} sinyaliyle sonlandı.`,line:n,raw:h}:t.exitCode!==0&&m?{text:"Program hata ile bitti.",line:n,raw:h||m.split(`
+`)[0]}:null}s.explainCrash=b;function g(t){const m=String(t||"").split(`
+`),e=m.find(h=>/main\.c:\d+:\d+: error/.test(h))||m.find(h=>/error/.test(h))||m[0]||"",n=e.match(/main\.c:(\d+):\d+: (?:fatal )?error: (.*)/),o=m.filter(h=>/main\.c:\d+:\d+: warning/.test(h));return{line:n?Number(n[1]):null,msg:n?n[2]:e,warnings:o}}s.cCompileInfo=g;let l=null;const r=()=>l||(l=fetch("/api/c/token",{cache:"no-store"}).then(t=>{if(!t.ok)throw new Error;return t.json()}).then(t=>t.token).catch(t=>{throw l=null,t})),y=(t,m)=>s.cTarayici?s.cTarayici.calistirHepsi(t,m):Promise.resolve({netError:"C derleyicisi yüklenemedi."});async function a(t,m){if(s.statik)return y(t,m);let e;try{e=await r()}catch{return y(t,m)}try{let n=await fetch("/api/c/run",{method:"POST",headers:{"Content-Type":"application/json","X-Kodera-Token":e},body:JSON.stringify({code:t,runs:m})});n.status===403&&(l=null,e=await r(),n=await fetch("/api/c/run",{method:"POST",headers:{"Content-Type":"application/json","X-Kodera-Token":e},body:JSON.stringify({code:t,runs:m})}));const o=await n.json();return n.ok?o:{netError:o.error||"C çalıştırıcı hata verdi ("+n.status+")."}}catch{return{netError:"C çalıştırıcıya ulaşılamadı. Sunucuyu node server.js ile başlattığından emin ol."}}}s.runC=async function(t,m={}){const e=m.mode||"fn",n=m.tests||null,o=[],h=/\bmain\s*\(/.test(t);let k,v;if(e==="stdout"||!n&&h)k=d+t,v=n?n.filter(_=>!_.codeMatch&&!_.codeNot).map(_=>({stdin:_.stdin||""})):[{stdin:m.stdin||""}];else{const _=n?n.filter(x=>x.expr):[];k=d+t+(n?w(_):`
 int main(void) { return 0; }
-`),A=[{stdin:""}]}const x=await c(b,A);if(x.netError)return{logs:u,error:x.netError};const M=t(x.compile&&x.compile.output);if(M.warnings.forEach(S=>u.push({level:"warn",text:S.replace(/^.*?main\.c:/,"main.c:")})),!x.compile.ok)return{logs:u,error:"Derleme hatası: "+M.msg,line:M.line,compileOutput:x.compile.output,compileError:!0};const T=S=>h(S);if(!s){const S=x.runs[0];S.stdout&&S.stdout.replace(/\n$/,"").split(`
-`).forEach(R=>u.push({level:"log",text:R}));const _=T(S);return _?{logs:u,error:_.text+(_.raw?`
-`+_.raw:""),line:_.line}:(!S.stdout&&!w&&u.push({level:"log",text:"Derleme başarılı"+(M.warnings.length?", uyarıları oku.":", uyarı yok.")+" Bu görevde main yok; kodunu testler çağırır."}),{logs:u})}const L=[];if(n==="stdout"){let S=0;for(const _ of s){if(_.codeMatch||_.codeNot){L.push(k(_,o));continue}const R=x.runs[S++],E=T(R),z=y(R.stdout),v=y(_.stdout),C=!E&&(_.contains?z.includes(y(_.contains)):z===v);L.push({label:_.label,pass:C,got:E?E.text:JSON.stringify(z),expected:JSON.stringify(_.contains?"…"+y(_.contains)+"…":v),crash:E,line:E&&E.line})}}else{const S=x.runs[0],_={};String(S.stdout).replace(/@@KD(\d+)@@([^\n]*)/g,(v,C,O)=>(_[C]=O,v));const R=String(S.stdout).replace(/\n?@@KD\d+@@[^\n]*\n?/g,`
+`),v=[{stdin:""}]}const S=await a(k,v);if(S.netError)return{logs:o,error:S.netError};const L=g(S.compile&&S.compile.output);if(L.warnings.forEach(_=>o.push({level:"warn",text:_.replace(/^.*?main\.c:/,"main.c:")})),!S.compile.ok)return{logs:o,error:"Derleme hatası: "+L.msg,line:L.line,compileOutput:S.compile.output,compileError:!0};const T=_=>b(_);if(!n){const _=S.runs[0];_.stdout&&_.stdout.replace(/\n$/,"").split(`
+`).forEach(R=>o.push({level:"log",text:R}));const x=T(_);return x?{logs:o,error:x.text+(x.raw?`
+`+x.raw:""),line:x.line}:(!_.stdout&&!h&&o.push({level:"log",text:"Derleme başarılı"+(L.warnings.length?", uyarıları oku.":", uyarı yok.")+" Bu görevde main yok; kodunu testler çağırır."}),{logs:o})}const O=[];if(e==="stdout"){let _=0;for(const x of n){if(x.codeMatch||x.codeNot){O.push(c(x,t));continue}const R=S.runs[_++],N=T(R),z=p(R.stdout),E=p(x.stdout),j=!N&&(x.contains?z.includes(p(x.contains)):z===E);O.push({label:x.label,pass:j,got:N?N.text:JSON.stringify(z),expected:JSON.stringify(x.contains?"…"+p(x.contains)+"…":E),crash:N,line:N&&N.line})}}else{const _=S.runs[0],x={};String(_.stdout).replace(/@@KD(\d+)@@([^\n]*)/g,(E,j,M)=>(x[j]=M,E));const R=String(_.stdout).replace(/\n?@@KD\d+@@[^\n]*\n?/g,`
 `).trim();R&&R.split(`
-`).forEach(v=>u.push({level:"log",text:v}));const E=T(S);let z=0;for(const v of s){if(v.codeMatch||v.codeNot){L.push(k(v,o));continue}const C=String(z++);if(!(C in _)){L.push({label:v.label,pass:!1,got:E?E.text:"Bu teste gelinemedi.",expected:e(v.expected,v.type),crash:E,line:E&&E.line,error:!0});continue}const O=_[C];let N;v.type==="double"?N=Math.abs(parseFloat(O)-v.expected)<=1e-6*Math.max(1,Math.abs(v.expected)):v.type==="bool"?N=O===(v.expected?"1":"0"):N=O===String(v.expected);const j=v.type==="bool"?String(O==="1"):v.type==="str"?JSON.stringify(O):v.type==="char"?"'"+O+"'":O;L.push({label:v.label,pass:N,got:j,expected:e(v.expected,v.type)})}E&&u.push({level:"error",text:E.text+(E.raw?`
-`+E.raw:"")})}return{logs:u,results:L,line:(L.find(S=>S.line)||{}).line}};function k(o,p){const n=p.replace(/\/\/.*$/gm,"").replace(/\/\*[\s\S]*?\*\//g,""),s=o.codeMatch?new RegExp(o.codeMatch).test(n):!new RegExp(o.codeNot).test(n);return{label:o.label,pass:s,got:s?"uygun":o.codeMatch?"bulunamadı":"kullanılmış",expected:o.codeHint||(o.codeMatch?"kodda olmalı":"kullanılmamalı")}}}(window.KD),function(i){let d=null;i.tutor={async available(){if(d!==null)return d;if(i.hesapYok)return d=!1;try{const f=await fetch("/api/health",{cache:"no-store"});d=f.ok?!!(await f.json()).ai:!1}catch{d=!1}return d},diagnose(f,g){const e=[],y=f.error||"";if(f.timeout?e.push("Kodun bitmedi. Döngünün koşulu bir gün yanlış oluyor mu? Sayaç değişkenini artırıyor musun?"):/SyntaxError/.test(y)?e.push("Söz dizimi hatası"+(f.line?" ("+f.line+". satır civarı)":"")+": parantez, süslü parantez ve tırnakların eşleştiğini kontrol et. Mesaj: "+y):y&&e.push("Kod çalışırken hata oluştu: "+y),g&&g.lang==="c"&&f.compileError){const a=String(f.error),c=/undeclared identifier|use of undeclared/.test(a)?"Tanımlanmamış bir isim kullanıyorsun: yazımı ve değişkenin hangi blokta tanımlandığını kontrol et.":/implicit declaration of function/.test(a)?"Derleyici bu fonksiyonu tanımıyor: ilgili #include eksik olabilir ya da fonksiyonu kullanmadan önce tanımlamadın.":/expected ';'/.test(a)?"Bir ifadenin sonunda noktalı virgül eksik.":/redefinition of 'main'|redefinition/.test(a)?"Aynı isim iki kez tanımlanmış. Bu görevde main yazmana gerek yok; testler kendi main'ini ekler.":/incompatible (pointer|integer)/.test(a)?"Tür uyuşmazlığı: işaretçi ile değeri karıştırıyor olabilirsin (& ve * kullanımını kontrol et).":/expression is not assignable/.test(a)?"Atanamayan bir şeye değer atıyorsun. Karşılaştırma için == kullanılır.":/expected expression|expected '\)'|expected '}'/.test(a)?"Söz dizimi hatası: parantez ve süslü parantezlerin eşleştiğini kontrol et.":null;c&&e.splice(0,e.length,c+" Derleyici: "+a)}const m=(f.results||[]).find(a=>a.crash);if(m)return e.push(m.crash.text+(m.crash.raw?" Sanitizer raporu: "+m.crash.raw.replace(/^SUMMARY: /,""):"")),e;const h=f.results||[];if(!h.length)return e;const t=h.filter(a=>!a.pass);if(!t.length)return e;const l=t[0];/no such (table|column)/.test(l.got)?e.push("Veritabanında böyle bir tablo ya da sütun yok: "+l.got.replace(/^SQL hatası: /,"")+". Şemaya bak ve yazımı kontrol et."):/syntax error/.test(l.got)?e.push("SQL söz dizimi hatası: "+l.got.replace(/^SQL hatası: /,"")+". Anahtar kelimelerin sırası SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT olmalı."):l.slow?e.push("Sonucun doğru ama yavaş: "+l.ms+" ms. İç içe döngü, döngü içinde includes/indexOf ya da gereksiz sıralama var mı? Set, Map veya iki işaretçiyle tek geçişe indirmeyi dene."):/bulunamadı/.test(l.got)?e.push("Fonksiyon adı tam olarak `"+g.fn+"` olmalı. Büyük/küçük harf ve Türkçe karakterlere dikkat."):/is not defined/.test(l.got)?e.push("Tanımlanmamış bir isim kullanıyorsun: "+l.got.replace(/^ReferenceError: /,"")+". Yazım hatası olabilir mi?"):/is not a function/.test(l.got)?e.push("Fonksiyon olmayan bir şeyi çağırıyorsun: "+l.got+". Metot adını doğru yazdın mı?"):/Cannot read prop/.test(l.got)?e.push("undefined/null bir değerin özelliğine erişiliyor. Bu değişken o anda ne içeriyor? console.log ile bak."):g&&g.lang==="py"&&l.got==="None"&&l.expected!=="None"?e.push("Fonksiyonun None döndürüyor. `return` yazmayı unuttun mu? print() ekrana yazar, return değeri geri verir; ikisi aynı şey değildir."):g&&g.lang==="py"&&l.error?e.push(l.got):l.got==="undefined"&&l.expected!=="undefined"?e.push("Fonksiyonun hiçbir şey döndürmüyor (undefined). `return` yazmayı unuttun mu? console.log ile return aynı şey değildir."):l.got==="NaN"?e.push("Sonuç NaN: bir sayıya undefined ya da metin karışıyor olabilir. Döngü sınırlarını ve boş girdiyi kontrol et."):l.got==="Promise {…}"&&e.push("Sonuç bir Promise. Değerine ulaşmak için await kullanmalısın.");let r=null;if(g&&g.lang==="sql")try{const a=JSON.parse(l.expected),c=JSON.parse(l.got);if(Array.isArray(a)&&Array.isArray(c)){const k=a[0]?a[0].length:0,o=c[0]?c[0].length:0;c.length!==a.length?r="Satır sayısı tutmuyor: "+a.length+" satır bekleniyor, sorgun "+c.length+" satır döndürdü. "+(c.length>a.length?"Süzme koşulun (WHERE/HAVING) eksik ya da fazla geniş olabilir.":"Koşulun fazla dar ya da JOIN türü yanlış olabilir."):o!==k?r="Sütun sayısı tutmuyor: "+k+" sütun bekleniyor, sorgun "+o+" sütun döndürdü. SELECT listesini kontrol et.":JSON.stringify(a.slice().sort())===JSON.stringify(c.slice().sort())?r="Satırlar doğru ama sıraları farklı. ORDER BY'ı kontrol et.":r="Satır ve sütun sayısı doğru ama değerler farklı. Sonuç tablosunu Konsol sekmesinde beklenenle karşılaştır."}}catch{}return e.push(h.length-t.length+"/"+h.length+" test geçti. "+(r?"İlk başarısız test ("+l.label+"): "+r:"İlk başarısız test: "+l.label+" → beklenen "+l.expected+", senin sonucun "+l.got+".")),e},async ask(f){const g=await fetch("/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(f)});if(!g.ok)throw new Error("Mentor şu an yanıt veremiyor ("+g.status+")");return(await g.json()).reply}}}(window.KD),function(i){const d=m=>String(m).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");i.esc=d;const f=/(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b(const|let|var|function|return|if|else|for|while|of|in|new|async|await|try|catch|finally|throw|typeof|instanceof)\b|\b(true|false|null|undefined|NaN)\b|\b(\d+(?:\.\d+)?)\b/g;i.hl=m=>d(m).replace(f,(h,t,l,r,a,c)=>t?'<i class="t-c">'+t+"</i>":l?'<i class="t-s">'+l+"</i>":r?'<i class="t-k">'+r+"</i>":a?'<i class="t-l">'+a+"</i>":'<i class="t-n">'+c+"</i>");const g=/(&lt;!--.*?--&gt;)|(&lt;\/?[a-zA-Z][\w-]*)|("[^"]*")|(\s[a-zA-Z_:@-]+)(?==)|(\/?&gt;)/g;i.hlHtml=m=>d(m).replace(g,(h,t,l,r,a,c)=>t?'<i class="t-c">'+t+"</i>":l?'<i class="t-k">'+l+"</i>":r?'<i class="t-s">'+r+"</i>":a?'<i class="t-l">'+a+"</i>":'<i class="t-k">'+c+"</i>"),i.hlCss=m=>d(m).replace(/(\/\*.*?\*\/)|([\w-]+)(?=\s*:)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|fr|rem|em|%|s)?\b)/g,(h,t,l,r)=>t?'<i class="t-c">'+t+"</i>":l?'<i class="t-l">'+l+"</i>":'<i class="t-n">'+r+"</i>"),i.hlDoc=(m,h)=>{if(h==="css")return m.split(`
-`).map(i.hlCss);if(h==="sql")return m.split(`
-`).map(i.hlSql);if(h==="c")return m.split(`
-`).map(i.hlC);if(h==="jsx")return m.split(`
-`).map(l=>i.hl(l).replace(/(&lt;\/?)([A-Za-z][\w.]*)/g,'$1<i class="t-tag">$2</i>').replace(/\/?&gt;/g,'<i class="t-tag">$&</i>'));if(h!=="html")return m.split(`
-`).map(i.hl);let t="html";return m.split(`
-`).map(l=>t==="html"&&/<script\b/i.test(l)&&!/<\/script>/i.test(l)?(t="js",i.hlHtml(l)):t==="html"&&/<style\b/i.test(l)&&!/<\/style>/i.test(l)?(t="css",i.hlHtml(l)):t!=="html"&&/<\/(script|style)>/i.test(l)?(t="html",i.hlHtml(l)):t==="js"?i.hl(l):t==="css"?i.hlCss(l):i.hlHtml(l))};const e=/(--.*$)|('(?:[^']|'')*')|\b(SELECT|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|AS|ON|JOIN|LEFT|INNER|OUTER|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|ASC|DESC|DISTINCT|COUNT|SUM|AVG|MIN|MAX|ROUND|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|INDEX|PRIMARY|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|BEGIN|COMMIT|ROLLBACK|TRANSACTION|BETWEEN|LIKE|CASE|WHEN|THEN|ELSE|END|EXPLAIN|QUERY|PLAN|INTEGER|TEXT|REAL|DROP|ALTER|ADD|COLUMN|IF|EXISTS)\b|\b(\d+(?:\.\d+)?)\b/gi;i.hlSql=m=>d(m).replace(e,(h,t,l,r,a)=>t?'<i class="t-c">'+t+"</i>":l?'<i class="t-s">'+l+"</i>":r?'<i class="t-k">'+r+"</i>":'<i class="t-n">'+a+"</i>");const y=/(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(^\s*#\s*\w+.*$)|\b(int|long|short|char|double|float|void|unsigned|signed|const|static|struct|typedef|enum|union|return|if|else|for|while|do|switch|case|default|break|continue|sizeof|size_t|bool|true|false|NULL)\b|\b(\d+(?:\.\d+)?[uUlLfF]*)\b/g;i.hlC=m=>d(m).replace(y,(h,t,l,r,a,c)=>t?'<i class="t-c">'+t+"</i>":l?'<i class="t-s">'+l+"</i>":r?'<i class="t-l">'+r+"</i>":a?'<i class="t-k">'+a+"</i>":'<i class="t-n">'+c+"</i>"),i.md=m=>d(m).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>")}(window.KD);
+`).forEach(E=>o.push({level:"log",text:E}));const N=T(_);let z=0;for(const E of n){if(E.codeMatch||E.codeNot){O.push(c(E,t));continue}const j=String(z++);if(!(j in x)){O.push({label:E.label,pass:!1,got:N?N.text:"Bu teste gelinemedi.",expected:i(E.expected,E.type),crash:N,line:N&&N.line,error:!0});continue}const M=x[j];let A;E.type==="double"?A=Math.abs(parseFloat(M)-E.expected)<=1e-6*Math.max(1,Math.abs(E.expected)):E.type==="bool"?A=M===(E.expected?"1":"0"):A=M===String(E.expected);const C=E.type==="bool"?String(M==="1"):E.type==="str"?JSON.stringify(M):E.type==="char"?"'"+M+"'":M;O.push({label:E.label,pass:A,got:C,expected:i(E.expected,E.type)})}N&&o.push({level:"error",text:N.text+(N.raw?`
+`+N.raw:"")})}return{logs:o,results:O,line:(O.find(_=>_.line)||{}).line}};function c(t,m){const e=m.replace(/\/\/.*$/gm,"").replace(/\/\*[\s\S]*?\*\//g,""),n=t.codeMatch?new RegExp(t.codeMatch).test(e):!new RegExp(t.codeNot).test(e);return{label:t.label,pass:n,got:n?"uygun":t.codeMatch?"bulunamadı":"kullanılmış",expected:t.codeHint||(t.codeMatch?"kodda olmalı":"kullanılmamalı")}}}(window.KD),function(s){let d=null;s.tutor={async available(){if(d!==null)return d;if(s.hesapYok)return d=!1;try{const u=await fetch("/api/health",{cache:"no-store"});d=u.ok?!!(await u.json()).ai:!1}catch{d=!1}return d},diagnose(u,w){const i=[],p=u.error||"";if(u.timeout?i.push("Kodun bitmedi. Döngünün koşulu bir gün yanlış oluyor mu? Sayaç değişkenini artırıyor musun?"):/SyntaxError/.test(p)?i.push("Söz dizimi hatası"+(u.line?" ("+u.line+". satır civarı)":"")+": parantez, süslü parantez ve tırnakların eşleştiğini kontrol et. Mesaj: "+p):p&&i.push("Kod çalışırken hata oluştu: "+p),w&&w.lang==="c"&&u.compileError){const y=String(u.error),a=/undeclared identifier|use of undeclared/.test(y)?"Tanımlanmamış bir isim kullanıyorsun: yazımı ve değişkenin hangi blokta tanımlandığını kontrol et.":/implicit declaration of function/.test(y)?"Derleyici bu fonksiyonu tanımıyor: ilgili #include eksik olabilir ya da fonksiyonu kullanmadan önce tanımlamadın.":/expected ';'/.test(y)?"Bir ifadenin sonunda noktalı virgül eksik.":/redefinition of 'main'|redefinition/.test(y)?"Aynı isim iki kez tanımlanmış. Bu görevde main yazmana gerek yok; testler kendi main'ini ekler.":/incompatible (pointer|integer)/.test(y)?"Tür uyuşmazlığı: işaretçi ile değeri karıştırıyor olabilirsin (& ve * kullanımını kontrol et).":/expression is not assignable/.test(y)?"Atanamayan bir şeye değer atıyorsun. Karşılaştırma için == kullanılır.":/expected expression|expected '\)'|expected '}'/.test(y)?"Söz dizimi hatası: parantez ve süslü parantezlerin eşleştiğini kontrol et.":null;a&&i.splice(0,i.length,a+" Derleyici: "+y)}const f=(u.results||[]).find(y=>y.crash);if(f)return i.push(f.crash.text+(f.crash.raw?" Sanitizer raporu: "+f.crash.raw.replace(/^SUMMARY: /,""):"")),i;const b=u.results||[];if(!b.length)return i;const g=b.filter(y=>!y.pass);if(!g.length)return i;const l=g[0];/no such (table|column)/.test(l.got)?i.push("Veritabanında böyle bir tablo ya da sütun yok: "+l.got.replace(/^SQL hatası: /,"")+". Şemaya bak ve yazımı kontrol et."):/syntax error/.test(l.got)?i.push("SQL söz dizimi hatası: "+l.got.replace(/^SQL hatası: /,"")+". Anahtar kelimelerin sırası SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT olmalı."):l.slow?i.push("Sonucun doğru ama yavaş: "+l.ms+" ms. İç içe döngü, döngü içinde includes/indexOf ya da gereksiz sıralama var mı? Set, Map veya iki işaretçiyle tek geçişe indirmeyi dene."):/bulunamadı/.test(l.got)?i.push("Fonksiyon adı tam olarak `"+w.fn+"` olmalı. Büyük/küçük harf ve Türkçe karakterlere dikkat."):/is not defined/.test(l.got)?i.push("Tanımlanmamış bir isim kullanıyorsun: "+l.got.replace(/^ReferenceError: /,"")+". Yazım hatası olabilir mi?"):/is not a function/.test(l.got)?i.push("Fonksiyon olmayan bir şeyi çağırıyorsun: "+l.got+". Metot adını doğru yazdın mı?"):/Cannot read prop/.test(l.got)?i.push("undefined/null bir değerin özelliğine erişiliyor. Bu değişken o anda ne içeriyor? console.log ile bak."):w&&w.lang==="py"&&l.got==="None"&&l.expected!=="None"?i.push("Fonksiyonun None döndürüyor. `return` yazmayı unuttun mu? print() ekrana yazar, return değeri geri verir; ikisi aynı şey değildir."):w&&w.lang==="py"&&l.error?i.push(l.got):l.got==="undefined"&&l.expected!=="undefined"?i.push("Fonksiyonun hiçbir şey döndürmüyor (undefined). `return` yazmayı unuttun mu? console.log ile return aynı şey değildir."):l.got==="NaN"?i.push("Sonuç NaN: bir sayıya undefined ya da metin karışıyor olabilir. Döngü sınırlarını ve boş girdiyi kontrol et."):l.got==="Promise {…}"&&i.push("Sonuç bir Promise. Değerine ulaşmak için await kullanmalısın.");let r=null;if(w&&w.lang==="sql")try{const y=JSON.parse(l.expected),a=JSON.parse(l.got);if(Array.isArray(y)&&Array.isArray(a)){const c=y[0]?y[0].length:0,t=a[0]?a[0].length:0;a.length!==y.length?r="Satır sayısı tutmuyor: "+y.length+" satır bekleniyor, sorgun "+a.length+" satır döndürdü. "+(a.length>y.length?"Süzme koşulun (WHERE/HAVING) eksik ya da fazla geniş olabilir.":"Koşulun fazla dar ya da JOIN türü yanlış olabilir."):t!==c?r="Sütun sayısı tutmuyor: "+c+" sütun bekleniyor, sorgun "+t+" sütun döndürdü. SELECT listesini kontrol et.":JSON.stringify(y.slice().sort())===JSON.stringify(a.slice().sort())?r="Satırlar doğru ama sıraları farklı. ORDER BY'ı kontrol et.":r="Satır ve sütun sayısı doğru ama değerler farklı. Sonuç tablosunu Konsol sekmesinde beklenenle karşılaştır."}}catch{}return i.push(b.length-g.length+"/"+b.length+" test geçti. "+(r?"İlk başarısız test ("+l.label+"): "+r:"İlk başarısız test: "+l.label+" → beklenen "+l.expected+", senin sonucun "+l.got+".")),i},async ask(u){const w=await fetch("/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)});if(!w.ok)throw new Error("Mentor şu an yanıt veremiyor ("+w.status+")");return(await w.json()).reply}}}(window.KD),function(s){const d=f=>String(f).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");s.esc=d;const u=/(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b(const|let|var|function|return|if|else|for|while|of|in|new|async|await|try|catch|finally|throw|typeof|instanceof)\b|\b(true|false|null|undefined|NaN)\b|\b(\d+(?:\.\d+)?)\b/g;s.hl=f=>d(f).replace(u,(b,g,l,r,y,a)=>g?'<i class="t-c">'+g+"</i>":l?'<i class="t-s">'+l+"</i>":r?'<i class="t-k">'+r+"</i>":y?'<i class="t-l">'+y+"</i>":'<i class="t-n">'+a+"</i>");const w=/(&lt;!--.*?--&gt;)|(&lt;\/?[a-zA-Z][\w-]*)|("[^"]*")|(\s[a-zA-Z_:@-]+)(?==)|(\/?&gt;)/g;s.hlHtml=f=>d(f).replace(w,(b,g,l,r,y,a)=>g?'<i class="t-c">'+g+"</i>":l?'<i class="t-k">'+l+"</i>":r?'<i class="t-s">'+r+"</i>":y?'<i class="t-l">'+y+"</i>":'<i class="t-k">'+a+"</i>"),s.hlCss=f=>d(f).replace(/(\/\*.*?\*\/)|([\w-]+)(?=\s*:)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|fr|rem|em|%|s)?\b)/g,(b,g,l,r)=>g?'<i class="t-c">'+g+"</i>":l?'<i class="t-l">'+l+"</i>":'<i class="t-n">'+r+"</i>"),s.hlDoc=(f,b)=>{if(b==="css")return f.split(`
+`).map(s.hlCss);if(b==="sql")return f.split(`
+`).map(s.hlSql);if(b==="c")return f.split(`
+`).map(s.hlC);if(b==="jsx")return f.split(`
+`).map(l=>s.hl(l).replace(/(&lt;\/?)([A-Za-z][\w.]*)/g,'$1<i class="t-tag">$2</i>').replace(/\/?&gt;/g,'<i class="t-tag">$&</i>'));if(b!=="html")return f.split(`
+`).map(s.hl);let g="html";return f.split(`
+`).map(l=>g==="html"&&/<script\b/i.test(l)&&!/<\/script>/i.test(l)?(g="js",s.hlHtml(l)):g==="html"&&/<style\b/i.test(l)&&!/<\/style>/i.test(l)?(g="css",s.hlHtml(l)):g!=="html"&&/<\/(script|style)>/i.test(l)?(g="html",s.hlHtml(l)):g==="js"?s.hl(l):g==="css"?s.hlCss(l):s.hlHtml(l))};const i=/(--.*$)|('(?:[^']|'')*')|\b(SELECT|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|AS|ON|JOIN|LEFT|INNER|OUTER|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|ASC|DESC|DISTINCT|COUNT|SUM|AVG|MIN|MAX|ROUND|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|INDEX|PRIMARY|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|BEGIN|COMMIT|ROLLBACK|TRANSACTION|BETWEEN|LIKE|CASE|WHEN|THEN|ELSE|END|EXPLAIN|QUERY|PLAN|INTEGER|TEXT|REAL|DROP|ALTER|ADD|COLUMN|IF|EXISTS)\b|\b(\d+(?:\.\d+)?)\b/gi;s.hlSql=f=>d(f).replace(i,(b,g,l,r,y)=>g?'<i class="t-c">'+g+"</i>":l?'<i class="t-s">'+l+"</i>":r?'<i class="t-k">'+r+"</i>":'<i class="t-n">'+y+"</i>");const p=/(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(^\s*#\s*\w+.*$)|\b(int|long|short|char|double|float|void|unsigned|signed|const|static|struct|typedef|enum|union|return|if|else|for|while|do|switch|case|default|break|continue|sizeof|size_t|bool|true|false|NULL)\b|\b(\d+(?:\.\d+)?[uUlLfF]*)\b/g;s.hlC=f=>d(f).replace(p,(b,g,l,r,y,a)=>g?'<i class="t-c">'+g+"</i>":l?'<i class="t-s">'+l+"</i>":r?'<i class="t-l">'+r+"</i>":y?'<i class="t-k">'+y+"</i>":'<i class="t-n">'+a+"</i>"),s.md=f=>d(f).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>")}(window.KD);
 ;
 /* assets/js/kapi.js */
 (function(){"use strict";const a=document.documentElement,n=()=>a.classList.remove("kapi-bekle"),o=()=>{const e=(location.pathname.split("/").pop()||"nextgen.html")+location.search+location.hash;location.replace("hesap.html?sonra="+encodeURIComponent(e)+"#giris")};window.KD_KAPI={durum:"bekliyor"};const t=()=>{const e=window.KD;if(!e||!e.hesap||e.hesapYok)return window.KD_KAPI.durum="acik",n();e.hesap.ben().then(i=>{if(e.hesapYok)return window.KD_KAPI.durum="acik",n();i?(window.KD_KAPI.durum="uye",n()):(window.KD_KAPI.durum="kapali",o())}).catch(()=>{window.KD_KAPI.durum="kapali",o()})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t):t()})();
@@ -6529,6 +9419,89 @@ onmessage = async (e) => {
 `).replace(/\n+$/,"");function x(e,a){const l=a.replace(/#.*$/gm,""),n=e.codeMatch?new RegExp(e.codeMatch).test(l):!new RegExp(e.codeNot).test(l);return{label:e.label,pass:n,got:n?"uygun":e.codeMatch?"bulunamadı":"kullanılmış",expected:e.codeHint||(e.codeMatch?"kodda olmalı":"kullanılmamalı")}}function v(e,a){return new Promise(l=>{const n=u||_();let y=setTimeout(()=>r({yuklemeZamanAsimi:!0}),9e4);function r(t){clearTimeout(y),n.onmessage=null,(t.zamanAsimi||t.yuklemeZamanAsimi)&&(n.terminate(),u===n&&(u=null)),l(t)}n.onmessage=t=>{if(t.data.tip==="basladi"){clearTimeout(y),y=setTimeout(()=>r({zamanAsimi:!0}),a);return}r(t.data)},n.onerror=t=>{t.preventDefault&&t.preventDefault(),n.terminate(),u===n&&(u=null),r({ic:t.message||"Python çalıştırıcı hatası"})},n.postMessage(e)})}d.pyHazirla=()=>{u||(_(),v({code:"pass",mode:"stdout",tests:null},5e3))},d.runPy=function(e,a={}){const l=h.then(()=>P(e,a));return h=l.catch(()=>{}),l};async function P(e,a){const l=a.mode||"fn",n=a.tests||null,y=n?n.filter(s=>!s.codeMatch&&!s.codeNot):null,r=[],t=await v({code:e,mode:l,tests:y,stdin:a.stdin||""},a.timeout||5e3);if(t.yukleme||t.yuklemeZamanAsimi)return{logs:r,error:"Python yüklenemedi. İnternet bağlantını kontrol et ve tekrar dene."};if(t.zamanAsimi)return{logs:r,timeout:!0,error:"Zaman aşımı: kod "+(a.timeout||5e3)/1e3+" saniyede bitmedi. Sonsuz döngü olabilir mi?"};if(t.ic)return{logs:r,error:"Python çalıştırıcı hatası: "+t.ic};if(t.derleme)return{logs:r,error:d.pyAcikla(t.derleme),line:t.derleme.satir,compileError:!0};const p=s=>m(s).split(`
 `).filter((o,i,c)=>o||i<c.length-1);if(!n||l==="stdout"){if(!n){const i=t.kosular[0];return i.stdout&&p(i.stdout).forEach(c=>r.push({level:"log",text:c})),i.hata?{logs:r,error:d.pyAcikla(i.hata),line:i.hata.satir}:{logs:r}}const s=[];let o=0;for(const i of n){if(i.codeMatch||i.codeNot){s.push(x(i,e));continue}const c=t.kosular[o++],b=m(c.stdout),S=m(i.stdout),O=!c.hata&&(i.contains?b.includes(m(i.contains)):b===S);s.push({label:i.label,pass:O,got:c.hata?d.pyAcikla(c.hata):JSON.stringify(b),expected:JSON.stringify(i.contains?"…"+m(i.contains)+"…":S),error:!!c.hata,line:c.hata&&c.hata.satir})}return{logs:r,results:s,line:(s.find(i=>i.line)||{}).line}}t.cikti&&p(t.cikti).forEach(s=>r.push({level:"log",text:s}));const k=[];let M=0;for(const s of n){if(s.codeMatch||s.codeNot){k.push(x(s,e));continue}const o=t.sonuclar[M++];o.hata?k.push({label:o.label,pass:!1,got:d.pyAcikla(o.hata),expected:o.expected||"",error:!0,line:o.hata.satir}):k.push({label:o.label,pass:o.pass,got:o.got,expected:o.expected})}return{logs:r,results:k,line:(k.find(s=>s.line)||{}).line}}const j=/(#.*$)|("""[^]*?"""|'''[^]*?'''|[rbfRBF]?"(?:[^"\\]|\\.)*"|[rbfRBF]?'(?:[^'\\]|\\.)*')|(@[\w.]+)|\b(def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|import|from|as|try|except|finally|raise|with|lambda|yield|pass|break|continue|global|nonlocal|assert|del|async|await|match|case)\b|\b(print|len|range|int|str|float|list|dict|set|tuple|sum|min|max|sorted|enumerate|zip|map|filter|input|abs|round|isinstance|open|any|all|reversed|type|bool|self)\b|\b(\d+(?:\.\d+)?)\b/g,A=e=>String(e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");d.hlPy=e=>A(e).replace(j,(a,l,n,y,r,t,p)=>l?'<i class="t-c">'+l+"</i>":n?'<i class="t-s">'+n+"</i>":y?'<i class="t-l">'+y+"</i>":r?'<i class="t-k">'+r+"</i>":t?'<i class="t-l">'+t+"</i>":'<i class="t-n">'+p+"</i>");const E=d.hlDoc;E&&(d.hlDoc=(e,a)=>a==="py"?e.split(`
 `).map(d.hlPy):E(e,a))})(window.KD);
+;
+/* assets/js/c-tarayici.js */
+(function(x){const h="https://cdn.jsdelivr.net/npm/@yowasp/clang@22.0.0-git20542-10/gen/bundle.js",v=["-std=c11","-O0","-Wall","-Wextra","-Wno-unused-parameter","-fno-color-diagnostics","-fsanitize=undefined","-fsanitize-trap=undefined","-DKD_TARAYICI=1","-Wl,-z,stack-size=1048576","-lm"],_=`
+import { runClang } from ${JSON.stringify(h)};
+onmessage = async (e) => {
+  const { id, kod, bayraklar } = e.data;
+  const dec = new TextDecoder();
+  let cikti = "";
+  const yaz = (b) => { if (b) cikti += dec.decode(b, { stream: true }); };
+  const ilerleme = (x) => postMessage({ id, tip: "ilerleme", done: x.doneLength, total: x.totalLength });
+  try {
+    const out = await runClang(["clang", ...bayraklar, "main.c", "-o", "program"], { "main.c": kod }, { stdout: yaz, stderr: yaz, fetchProgress: ilerleme });
+    const wasm = out.program.slice();
+    postMessage({ id, tip: "bitti", ok: true, cikti, wasm }, [wasm.buffer]);
+  } catch (err) {
+    if (err && typeof err.code === "number") postMessage({ id, tip: "bitti", ok: false, cikti });
+    else postMessage({ id, tip: "bitti", hata: String((err && err.message) || err) });
+  }
+};`,U=`
+onmessage = async (e) => {
+  const { wasm, stdin, maxCikti } = e.data;
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const girdi = enc.encode(stdin || "");
+  let gp = 0, out = "", err = "", kesildi = false, mem = null;
+  const v = () => new DataView(mem.buffer), u8 = () => new Uint8Array(mem.buffer);
+  class Cikis { constructor(c) { this.c = c; } }
+  const W = {
+    args_sizes_get(c, s) { v().setUint32(c, 1, true); v().setUint32(s, 8, true); return 0; },
+    args_get(a, b) { v().setUint32(a, b, true); u8().set(enc.encode("program\\0"), b); return 0; },
+    environ_sizes_get(c, s) { v().setUint32(c, 0, true); v().setUint32(s, 0, true); return 0; },
+    environ_get() { return 0; },
+    fd_write(fd, iovs, n, yazilan) {
+      let t = 0; const d = v();
+      for (let i = 0; i < n; i++) {
+        const p = d.getUint32(iovs + i * 8, true), l = d.getUint32(iovs + i * 8 + 4, true);
+        const s = dec.decode(u8().slice(p, p + l));
+        if (fd === 1) out += s; else if (fd === 2) err += s; else return 8;
+        t += l;
+      }
+      if (out.length + err.length > maxCikti) { kesildi = true; throw new Cikis(0); }
+      d.setUint32(yazilan, t, true); return 0;
+    },
+    fd_read(fd, iovs, n, okunan) {
+      if (fd !== 0) return 8;
+      let t = 0; const d = v();
+      for (let i = 0; i < n; i++) {
+        const p = d.getUint32(iovs + i * 8, true), l = d.getUint32(iovs + i * 8 + 4, true);
+        const k = Math.min(l, girdi.length - gp);
+        u8().set(girdi.subarray(gp, gp + k), p); gp += k; t += k;
+        if (k < l) break;
+      }
+      d.setUint32(okunan, t, true); return 0;
+    },
+    fd_fdstat_get(fd, st) {
+      if (fd > 2) return 8;
+      const d = v(); d.setUint8(st, 2); d.setUint16(st + 2, 0, true);
+      d.setBigUint64(st + 8, 0xffffffffffffffffn, true); d.setBigUint64(st + 16, 0xffffffffffffffffn, true); return 0;
+    },
+    fd_fdstat_set_flags() { return 0; }, fd_close() { return 0; }, fd_seek() { return 70; }, fd_sync() { return 0; },
+    fd_prestat_get() { return 8; }, fd_prestat_dir_name() { return 8; }, fd_filestat_get() { return 8; },
+    path_open() { return 44; }, sched_yield() { return 0; }, poll_oneoff() { return 52; },
+    proc_exit(c) { throw new Cikis(c); },
+    clock_time_get(id, _p, t) { v().setBigUint64(t, BigInt(Math.round((id === 0 ? Date.now() : performance.now()) * 1e6)), true); return 0; },
+    clock_res_get(_id, r) { v().setBigUint64(r, 1000n, true); return 0; },
+    random_get(b, l) { const a = new Uint8Array(l); crypto.getRandomValues(a); u8().set(a, b); return 0; }
+  };
+  let kod = 0;
+  try {
+    const mod = await WebAssembly.compile(wasm);
+    const imports = {};
+    for (const imp of WebAssembly.Module.imports(mod)) {
+      if (imp.kind !== "function") continue;
+      imports[imp.module] = imports[imp.module] || {};
+      imports[imp.module][imp.name] = (imp.module === "wasi_snapshot_preview1" && W[imp.name]) || (() => 52);
+    }
+    const inst = await WebAssembly.instantiate(mod, imports);
+    mem = inst.exports.memory;
+    try { inst.exports._start(); } catch (x) { if (x instanceof Cikis) kod = x.c; else throw x; }
+    postMessage({ stdout: out, stderr: err, exitCode: kod, truncated: kesildi });
+  } catch (x) {
+    postMessage({ stdout: out, stderr: err + (err && !err.endsWith("\\n") ? "\\n" : "") + "[wasm] " + ((x && x.message) || x), exitCode: 134, trap: String((x && x.message) || x) });
+  }
+};`;let s=null,f=null,m=null,C=0;const d=new Map,u=new Set,l={yuklendi:!1,done:0,total:0},p=()=>u.forEach(e=>{try{e(l)}catch{}});function g(){return s||(f=f||URL.createObjectURL(new Blob([_],{type:"text/javascript"})),s=new Worker(f,{type:"module"}),s.onmessage=e=>{const r=e.data,t=d.get(r.id);if(r.tip==="ilerleme"){l.done=r.done,l.total=r.total,p();return}l.yuklendi||(l.yuklendi=!0,p()),t&&(d.delete(r.id),t(r))},s.onerror=e=>{e.preventDefault&&e.preventDefault();for(const[r,t]of d)d.delete(r),t({hata:"C derleyicisi yüklenemedi ("+(e.message||"ağ hatası")+"). İnternet bağlantını kontrol edip tekrar dene."});s.terminate(),s=null},s)}function y(e){return new Promise(r=>{const t=++C,a=setTimeout(()=>{d.has(t)&&(d.delete(t),r({hata:"C derleyicisi zamanında yanıt vermedi. Bağlantı yavaşsa birkaç saniye sonra tekrar dene."}))},l.yuklendi?3e4:24e4);d.set(t,i=>{clearTimeout(a),r(i)}),g().postMessage({id:t,kod:e,bayraklar:v})})}function k(e,r,t=4e3){return new Promise(a=>{m=m||URL.createObjectURL(new Blob([U],{type:"text/javascript"}));const i=new Worker(m),c=o=>{clearTimeout(M),i.terminate(),a(o)},M=setTimeout(()=>c({stdout:"",stderr:"",exitCode:null,timedOut:!0}),t);i.onmessage=o=>c(o.data),i.onerror=o=>{o.preventDefault&&o.preventDefault(),c({stdout:"",stderr:"[wasm] "+(o.message||"çalıştırma hatası"),exitCode:134,trap:o.message})};const w=e.slice();i.postMessage({wasm:w,stdin:r,maxCikti:64e3},[w.buffer])})}function b(e){return String(e).split(/("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\*[\s\S]*?\*\/|\/\/[^\n]*)/).map((t,a)=>a%2===1?t[0]==='"'?t.replace(/%([-+ #0]*\d*(?:\.\d+)?)l(?!l)([diouxX])/g,"%$1ll$2"):t:t.replace(/\b(long\s+long|long\s+double)\b|\blong\b/g,(i,c)=>c?i:"long long")).join("")}async function z(e,r){const t=await y(b(e));if(t.hata)return{netError:t.hata};if(!t.ok)return{ok:!1,compile:{ok:!1,output:t.cikti.trim()}};const a=[];for(const i of r)a.push(await k(t.wasm,i.stdin||""));return{ok:!0,compile:{ok:!0,output:t.cikti.trim()},runs:a,tarayici:!0}}let n=null;u.add(e=>{if(!(typeof document>"u")){if(e.yuklendi){n&&(n.style.opacity="0",setTimeout(()=>n&&n.remove(),400),n=null);return}e.total&&(n||(n=document.createElement("div"),n.setAttribute("role","status"),n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:12px 16px;border-radius:14px;background:var(--surface,#fff);color:var(--ink,#13213a);border:1px solid var(--rule,#dfe3ea);box-shadow:0 12px 32px rgba(0,0,0,.18);font:600 14px/1.4 var(--sans,system-ui);min-width:280px;transition:opacity .3s",n.innerHTML='<div>C derleyicisi hazırlanıyor <span style="font-weight:500;opacity:.7">· yalnızca ilk sefer</span></div><div style="margin-top:8px;height:6px;border-radius:9px;background:var(--sunken,#eceff3);overflow:hidden"><i style="display:block;height:100%;width:0;background:var(--pass,#11805b);transition:width .2s"></i></div>',document.body.append(n)),n.querySelector("i").style.width=Math.round(e.done/e.total*100)+"%")}}),x.cTarayici={derle:y,calistir:k,calistirHepsi:z,lp64:b,durum:l,dinle(e){return u.add(e),()=>u.delete(e)},hazirla(){g()}}})(window.KD);
 ;
 /* assets/js/rehber-veri.js */
 (function(){const a=(i,...e)=>String.raw(i,...e).replace(/^\n/,"").replace(/\s+$/,"").replace(/#\{/g,"${"),r={js:{ad:"JavaScript",kisa:"JS",renk:"#f7df1e"},py:{ad:"Python",kisa:"Py",renk:"#4b8bbe"},c:{ad:"C",kisa:"C",renk:"#a8b9cc"},sql:{ad:"SQL",kisa:"SQL",renk:"#e38c00"},html:{ad:"HTML",kisa:"HTML",renk:"#e34c26"},css:{ad:"CSS",kisa:"CSS",renk:"#2965f1"}},n=a`
@@ -7785,101 +10758,1596 @@ import heapq
 d = [40, 10, 50, 20, 30]
 print(sorted(d)[:3], heapq.nlargest(2, d))`}}}],o=[["algoritma","algorithm","Bir problemi çözmek için izlenen, sonlu ve kesin adımlar dizisi."],["API","application programming interface","Bir yazılımın başka bir yazılıma sunduğu kullanım arayüzü: hangi fonksiyonlar ya da adresler, hangi girdiyle, ne döndürür."],["argüman","argument","Bir fonksiyon çağrılırken ona verilen gerçek değer. kare(4) çağrısında 4 argümandır.","fonksiyon"],["asenkron","asynchronous","Bir işin bitmesini beklerken programın durmadan başka işlere devam etmesi. JavaScript'te Promise ve async/await.","bekleme"],["birim testi","unit test","Kodun küçük bir parçasının (çoğunlukla tek fonksiyonun) beklenen sonucu verdiğini otomatik denetleyen test. QUAGEN'deki görev testleri birim testleridir."],["Big-O","big O notation","Bir algoritmanın, girdi büyüdükçe süresinin ya da belleğinin nasıl arttığını gösteren gösterim: O(1) sabit, O(n) doğrusal, O(n²) karesel."],["boolean","boolean","Yalnızca iki değeri olan tür: doğru (true/True) ya da yanlış (false/False).","kosul"],["çöp toplayıcı","garbage collector","Artık erişilemeyen nesnelerin belleğini otomatik olarak geri alan mekanizma (JavaScript, Python).","bellek-ayirma"],["derleyici","compiler","Kaynak kodu çalıştırılmadan önce bütünüyle makine koduna çeviren program (C için clang, gcc)."],["değişken","variable","Bir değere verilen ad. Değer değişebilir; ad aynı kalır.","degisken"],["dizi / liste","array / list","Sıralı eleman koleksiyonu; elemanlara 0'dan başlayan indeksle erişilir.","dizi-uzunlugu"],["döngü","loop","Bir kod bloğunun tekrar tekrar çalıştırılması (for, while).","for-dongusu"],["fonksiyon","function","Bir adı olan, girdi (parametre) alıp bir iş yapan ve sonuç döndürebilen kod bloğu.","fonksiyon"],["hata ayıklama","debugging","Programın beklenenden farklı davranmasının nedenini bulup düzeltme süreci."],["indeks","index","Bir dizideki elemanın konum numarası; çoğu dilde ilk eleman 0'dır."],["istisna","exception","Çalışma sırasında oluşan ve normal akışı kesen hata durumu; yakalanabilir (try).","hata-yakalama"],["işaretçi","pointer","Başka bir değişkenin bellek adresini tutan değişken (C).","isaretci"],["JSON","JavaScript Object Notation","Veriyi metin olarak taşımak için yaygın biçim: nesneler, diziler, metin, sayı, true/false, null.","json"],["kalıtım","inheritance","Bir sınıfın başka bir sınıfın özelliklerini ve davranışlarını devralması.","kalitim"],["kapanış","closure","Tanımlandığı ortamdaki değişkenleri hatırlayan fonksiyon; o ortam sona erse bile."],["karmaşıklık","complexity","Bir algoritmanın zaman ya da bellek gereksinimi; genellikle Big-O ile ifade edilir."],["kütüphane","library","Başkalarının yazdığı, kendi programında kullanabileceğin hazır kod topluluğu."],["metot","method","Bir nesneye ya da sınıfa ait fonksiyon: metin.upper() gibi."],["nesne","object","Veriyi (özellikler) ve o veriyle çalışan davranışı (metotlar) bir arada tutan yapı.","sinif"],["null / None","null","'Değer yok' anlamına gelen özel değer.","bos-deger"],["özyineleme","recursion","Bir fonksiyonun problemi küçültüp kendini yeniden çağırması.","ozyineleme"],["parametre","parameter","Fonksiyon tanımında, çağrıldığında alacağı değer için ayrılan ad. def kare(x) tanımında x parametredir.","fonksiyon"],["refaktör","refactoring","Kodun davranışını değiştirmeden yapısını iyileştirmek (okunurluk, tekrar azaltma)."],["sınıf","class","Aynı türden nesneler için kalıp: hangi özelliklere ve metotlara sahip olacaklarını tanımlar.","sinif"],["söz dizimi","syntax","Bir dilin yazım kuralları; uyulmazsa kod hiç çalışmaz (SyntaxError)."],["sözlük","dictionary / map","Anahtarla değere erişilen koleksiyon.","anahtar-deger"],["tanımsız davranış","undefined behavior","C'de standardın sonucunu tanımlamadığı durum (dizi dışına yazmak gibi); program çalışıyor görünse bile yanlıştır."],["tür","type","Bir değerin çeşidi: tam sayı, ondalıklı sayı, metin, liste...","tur-ogrenme"],["yorumlayıcı","interpreter","Kodu satır satır okuyup doğrudan çalıştıran program (Python, tarayıcıdaki JavaScript motoru)."],["yığın (stack)","stack","Son giren ilk çıkar (LIFO) veri yapısı; ayrıca fonksiyon çağrılarının tutulduğu bellek bölgesi."],["kuyruk","queue","İlk giren ilk çıkar (FIFO) veri yapısı."],["hash tablosu","hash table","Anahtarı bir hash fonksiyonuyla konuma çevirerek ortalama O(1) erişim sağlayan yapı; sözlüklerin temeli.","anahtar-deger"],["SQL enjeksiyonu","SQL injection","Kullanıcı girdisinin sorgu metnine doğrudan eklenmesiyle saldırganın kendi SQL'ini çalıştırması. Parametreli sorgularla önlenir.","veri-ekleme"],["DOM","Document Object Model","Tarayıcının HTML sayfasını JavaScript'ten erişilebilen bir nesne ağacı olarak temsil etmesi.","oge-secme"],["git","git","Kodun sürüm geçmişini tutan ve birlikte çalışmayı sağlayan sürüm kontrol sistemi."]].map(([i,e,s,d])=>({id:i.toLocaleLowerCase("tr").replace(/[çğıöşü]/g,k=>({ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"})[k]).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),terim:i,ing:e,tanim:s,kavram:d||null}));window.KD_REHBER={DILLER:r,KATEGORILER:l,KAVRAMLAR:t,TERIMLER:o,SQL_DB:n}})();
 ;
-/* assets/js/pratik-uret.js */
-(function(R){function b(t){let e=t>>>0;return()=>{e|=0,e=e+1831565813|0;let n=Math.imul(e^e>>>15,1|e);return n=n+Math.imul(n^n>>>7,61|n)^n,((n^n>>>14)>>>0)/4294967296}}const m=(t,e)=>{const n=t.slice();for(let i=n.length-1;i>0;i--){const r=Math.floor(e()*(i+1));[n[i],n[r]]=[n[r],n[i]]}return n},j=(t,e)=>t[Math.floor(e()*t.length)],T=t=>{let e=2166136261;for(const n of String(t))e=Math.imul(e^n.charCodeAt(0),16777619);return e>>>0},w={js:["return","const","let","for","of","in","if","else","while","function","map","filter","reduce","push","length","includes","slice","split","join","await","async","new","Set","Map","Math","floor","max","min","sort","this","class","throw","try","catch","querySelector","addEventListener","textContent","useState","useEffect","fetch","JSON","Object","keys","entries","has","get","set","find","every","some","SELECT","FROM","WHERE","GROUP","ORDER","JOIN","COUNT","display","grid","flex"],c:["return","int","char","long","double","void","for","while","if","else","sizeof","malloc","free","calloc","realloc","struct","NULL","printf","strlen","strcmp","const","unsigned","size_t","break","switch","case","static","typedef","qsort","bool","true","false"],py:["return","def","for","in","if","elif","else","while","len","range","append","print","input","int","str","split","join","sorted","sum","max","min","enumerate","zip","dict","list","set","self","class","yield","lambda","try","except","raise","None","True","False","not","and","or","import","from","with","items","get","strip","lower","upper","is","pass","break","continue"]},M=(t,e)=>t.lang==="c"?"c":t.lang==="py"?"py":t.lang==="sql"?"sql":t.lang==="html"?"html":t.lang==="css"?"css":t.lang==="jsx"?"jsx":e==="py"?"py":e==="c"?"c":"js",A=t=>/^\s*(\/\/|#(?!include|define)|\/\*|\*|--)/.test(t);function x(t,e,n){let i=t.solution.replace(/\s+$/,"").split(`
-`).filter(s=>s.trim()&&!A(s));if(i.length<3)return null;if(i.length>9){const s=Math.max(0,i.findIndex(c=>t.fn&&c.includes(t.fn)));if(i=i.slice(s,s+8),i.length<3)return null}const r=i.map((s,c)=>({id:"s"+c,metin:s}));let l=m(r,n);for(let s=0;s<5&&l.every((c,o)=>c.metin===r[o].metin);s++)l=m(r,n);return{tur:"parsons",anahtar:"parsons:"+t.id,kodDili:M(t,e),soru:"Satırları doğru sıraya diz: "+t.title,ipucu:t.prompt.replace(/`|\*\*/g,"").split(`
-`)[0].slice(0,180),parcalar:l,dogru:i,aciklama:"Doğru sıra, çalışan çözümün kendisidir. Girintiler, hangi satırın hangi bloğa ait olduğunu gösterir."}}function D(t,e,n){const i=w[e]||w.js,r=t.solution.replace(/\s+$/,"").split(`
-`),l=[];if(r.forEach((d,h)=>{if(A(d))return;const g=d.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g,$=>" ".repeat($.length)),y=/[A-Za-z_][A-Za-z0-9_]*/g;let k;for(;k=y.exec(g);)i.includes(k[0])&&l.push({satir:h,bas:k.index,kelime:k[0]})}),!l.length)return null;const s=j(l,n),c=m(i.filter(d=>d!==s.kelime&&!new RegExp("\\b"+d+"\\b").test(r[s.satir])),n).slice(0,3);if(c.length<3)return null;const o=r.map((d,h)=>h===s.satir?d.slice(0,s.bas)+"␣␣␣"+d.slice(s.bas+s.kelime.length):d),u=Math.max(0,s.satir-4),f=m([s.kelime,...c],n);return{tur:"bosluk",anahtar:`bosluk:${t.id}:${s.satir}:${s.kelime}`,kodDili:M(t,e),soru:"Boşluğa hangi kelime gelmeli?",baglam:t.title,kod:o.slice(u,Math.min(o.length,s.satir+5)).join(`
-`),secenekler:f,dogru:f.indexOf(s.kelime),aciklama:`Doğru satır: ${r[s.satir].trim()}`}}function E(t,e,n){if(t.kind!=="Hata Ayıkla")return null;const i=t.starter.replace(/\s+$/,"").split(`
-`),r=new Set(t.solution.split(`
-`).map(u=>u.trim())),l=i.map((u,f)=>({l:u,i:f})).filter(u=>u.l.trim()&&!r.has(u.l.trim()));if(!l.length||l.length>3)return null;const s=l[0],c=m(i.map((u,f)=>({l:u,i:f})).filter(u=>u.l.trim().length>3&&u.i!==s.i&&r.has(u.l.trim())&&!A(u.l)),n).slice(0,3);if(c.length<2)return null;const o=m([s,...c],n);return{tur:"hata",anahtar:"hata:"+t.id,kodDili:M(t,e),soru:"Bu kodda hata hangi satırda?",baglam:t.title,kod:t.starter.replace(/\s+$/,""),secenekler:o.map(u=>`${u.i+1}. satır: ${u.l.trim()}`),dogru:o.indexOf(s),aciklama:(t.hints&&t.hints[1]?t.hints[1]+" ":"")+"Doğrusu: "+(t.hints&&t.hints[2]?t.hints[2]:"")}}function S(t,e){const n=t.predict;return n?{tur:"secim",alt:"tahmin",anahtar:"tahmin:"+t.id,kodDili:n.lang||(e==="js"?"js":e),soru:"Bu kod ne yazdırır?",kod:n.code.replace(/\s+$/,""),secenekler:n.options.slice(),dogru:n.answer,aciklama:n.why}:null}function O(t,e,n){const i=m(e.filter(l=>l.id!==t.id&&l.a!==t.a),n).slice(0,3).map(l=>l.a);if(i.length<3)return null;const r=m([t.a,...i],n);return{tur:"secim",alt:"kart",anahtar:"kart:"+t.id,soru:t.q,secenekler:r,dogru:r.indexOf(t.a),aciklama:t.a}}function N(t,e,n,i){if(!e)return null;const r=t==="js"?"js":t,l=e.KAVRAMLAR.filter(o=>o.diller[r]&&o.diller[r].ad.length<=34&&o.kategori!=="Bellek");if(l.length<4)return null;const s=new Set,c=[];for(const o of m(l,n)){const u=o.diller[r].ad;if(s.has(u)||(s.add(u),c.push(o)),c.length===4)break}return c.length<4?null:{tur:"eslestir",anahtar:"eslestir:"+t+":"+i,soru:"Her niyeti doğru yapıyla eşleştir",ciftler:c.map(o=>[o.baslik,o.diller[r].ad]),sag:m(c.map(o=>o.diller[r].ad),n),aciklama:c.map(o=>`${o.baslik} → ${o.diller[r].ad}`).join(" · ")}}function U(t,{mufredat:e=[],rehber:n=null,tohum:i=1}={}){const r=t.language||"js",l=b(T(t.id)^i),s=e.filter(a=>(a.language||"js")===r),c=s.filter(a=>Math.abs(a.no-t.no)<=3),o=(c.length>=3?c:s).flatMap(a=>a.cards||[]),u=[],f=a=>a&&u.push(a);f(S(t,r)),m(t.cards||[],l).slice(0,2).forEach(a=>f(O(a,o,l)));const d=m(t.challenges,l);d.forEach(a=>f(E(a,r,l)));let h=0;for(const a of d){if(h>=2)break;const p=x(a,r,l);p&&(u.push(p),h++)}let g=0;for(const a of m(t.challenges,l)){if(g>=3)break;const p=D(a,r,l);p&&!u.some(H=>H.anahtar===p.anahtar)&&(u.push(p),g++)}f(N(r,n,l,t.id));const y=s.filter(a=>a.no<t.no&&(a.track||"")===(t.track||""));if(y.length){const a=j(y,l),p=j(a.cards||[],l);p&&f(Object.assign(O(p,o,l)||{},{alt:"hatirlatma",hatirlatma:a.title}))}const k=u.filter(a=>a&&a.tur),$={secim:0,eslestir:1,parsons:1,bosluk:2,hata:2};return k.map(a=>({o:a,k:$[a.tur]+l()*1.6})).sort((a,p)=>a.k-p.k).map(a=>a.o).slice(0,12)}function L(t,{mufredat:e=[],rehber:n=null,tohum:i=1}={}){const r=b(i),l=[];for(const s of t){const[c,o,...u]=s.split(":");let f=null;if(c==="tahmin"){const d=e.find(h=>h.id===o);f=d&&S(d,d.language||"js")}else if(c==="kart"){const d=e.find(h=>(h.cards||[]).some(g=>g.id===o));if(d){const h=e.filter(g=>(g.language||"js")===(d.language||"js")).flatMap(g=>g.cards||[]);f=O(d.cards.find(g=>g.id===o),h,r)}}else{const d=e.find(g=>g.challenges.some(y=>y.id===o)),h=d&&d.challenges.find(g=>g.id===o);if(h){const g=d.language||"js";if(c==="parsons")f=x(h,g,r);else if(c==="hata")f=E(h,g,r);else if(c==="bosluk"){for(let y=0;y<8&&!f;y++){const k=D(h,g,r);k&&k.anahtar===s&&(f=k)}f=f||D(h,g,r)}}}f&&l.push(f)}return l}const _=[0,0,1,3,7,16];function q(t,e,n=Date.now()){const i=t?Object.assign({},t):{kutu:0,dogru:0,yanlis:0};return e?(i.kutu=Math.min(5,(i.kutu||0)+1),i.dogru=(i.dogru||0)+1):(i.kutu=1,i.yanlis=(i.yanlis||0)+1),i.zaman=n+_[i.kutu]*864e5,i.ogrenildi=i.kutu>=5,i}function B(t,e){return t.tur==="parsons"?Array.isArray(e)&&e.length===t.dogru.length&&e.every((n,i)=>n===t.dogru[i]):t.tur==="eslestir"?Array.isArray(e)&&e.length===t.ciftler.length&&t.ciftler.every(([n,i])=>e.some(([r,l])=>r===n&&l===i)):e===t.dogru}R.KD_PRATIK={dersUret:U,tekrarDersi:L,leitner:q,kontrol:B,rastgele:b,karistir:m,ANAHTAR:w}})(typeof window<"u"?window:globalThis);
+/* assets/js/rehber-ara.js */
+(function(R){const _={ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u",â:"a",î:"i",û:"u"},g=l=>String(l||"").toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g,r=>_[r]).replace(/[^a-z0-9+#]+/g," ").trim(),b=new Set("istiyorum istiyom isterim istedim istiyoruz nasil nasıl yapmak yapma yaparim yapabilirim yapilir yapiyorum yap yapalim bir ve ile icin ben bunu sunu bunun lazim gerek gerekiyor acaba mi mu misin musun ne nedir neydi demek anlami olarak kodla kodda kodu yazmak yazarim yazilir yaz yazdirmak? de da ki the how to a an of in is what do does i want ornek orneği ornegi soyle bir sey sey seyi olan olarak var midir hangi diye uzerinde icinde bana bize sen biri lutfen kullanilir kullanmak kullanimi kullanma sekli seklinde dilinde dili".split(" "));b.delete("yazdirmak?");const w={javascript:"js",js:"js",node:"js",react:"js",python:"py",py:"py",sql:"sql",sqlite:"sql",html:"html",css:"css"},D=/\b(ne demek|nedir|anlami|anlamı|ne ise yarar|ne işe yarar|tanimi|tanımı)\b/;let p=null;function I(l){const r=l.KAVRAMLAR.map(t=>{const c=[t.baslik,...t.niyet].map(k=>g(k).split(" ").filter(h=>h&&!b.has(h))),z=new Set;for(const k in t.diller){const h=t.diller[k].ad;for(const d of h.split(/[\s/,.()<>=:;*]+/)){const f=g(d).replace(/\s+/g,"");f.length>=2&&z.add(f)}}return{k:t,ifadeler:c,adlar:z}}),o=new Map;for(const t of r)for(const c of new Set(t.ifadeler.flat()))o.set(c,(o.get(c)||0)+1);const u=r.length,n=t=>Math.log(1+u/(o.get(t)||.5)),s=l.TERIMLER.map(t=>({t,kelimeler:g(t.terim+" "+t.ing).split(" ").filter(c=>c&&!b.has(c))}));return p={R:l,belgeler:r,idf:n,terimler:s},p}function K(l,r){if(l===r)return 1;const o=l.length<r.length?l:r,u=o===l?r:l;if(o.length<4)return 0;let n=0;for(;n<o.length&&o[n]===u[n];)n++;const s=Math.min(5,o.length);return n>=s&&(n===o.length||n>=5)?n===o.length?.9:.75:0}const L=(l,r)=>r.reduce((o,u)=>Math.max(o,K(l,u)),0);function q(l,r={}){const o=r.veri||R.KD_REHBER;(!p||p.R!==o)&&I(o);const u=g(l);let n=r.dil||null;const s=[],t=u.split(" ").filter(Boolean);for(let i=0;i<t.length;i++){const e=t[i],a=e.replace(/(de|da|te|ta|deki|daki|dan|den|ta|ile)$/,"");if(w[e]||w[a]){n=n||w[e]||w[a];continue}if(e==="c"&&(i===t.length-1||/^(de|da|dilinde|dili|ile|icin|ile)$/.test(t[i+1]||"")||i===0)){n=n||"c";continue}b.has(e)||s.push(e)}const c=D.test(String(l).toLocaleLowerCase("tr")),{belgeler:z,idf:k,terimler:h}=p,d=[];if(s.length){for(const i of z){let e=0;for(const a of i.ifadeler){if(!a.length)continue;let m=0,y=0,j=0;for(const v of a){const S=k(v);j+=S;const A=L(v,s);A&&(m++,y+=S*A)}if(!m)continue;const U=y/j;let M=y*(.5+U);m===a.length&&(M+=4+2*a.length),a.length>1&&(" "+s.join(" ")+" ").includes(" "+a.join(" ")+" ")&&(M+=4),e=Math.max(e,M)+M*.15}for(const a of s)i.adlar.has(a.replace(/\s+/g,""))&&(e+=14);e<=0||(n&&(e+=i.k.diller[n]?3:-6),c&&(e-=1),d.push({tur:"kavram",id:i.k.id,puan:e,kavram:i.k}))}for(const{t:i,kelimeler:e}of h){let a=0;for(const y of e)L(y,s)>=.9&&a++;if(!a)continue;let m=a/e.length*10+(a===e.length?4:0);c&&(m+=8),a===e.length&&s.length<=e.length+1&&(m+=3),d.push({tur:"terim",id:i.id,puan:m,terim:i})}}d.sort((i,e)=>e.puan-i.puan);const f=d[0]?d[0].puan:0,E=d.filter(i=>i.puan>=Math.max(4,f*.35)).slice(0,r.limit||8),B=f?Math.min(1,f/26)*(E[1]?Math.min(1,.55+(f-E[1].puan)/f):1):0;return{dil:n,kelimeler:s,tanimSorusu:c,guven:Math.round(B*100)/100,sonuclar:E}}R.KD_REHBER_ARA=q,R.KD_REHBER_NORM=g})(typeof window<"u"?window:globalThis);
 ;
-/* assets/js/pratik.js */
-(function(){const g=window.KD,b=window.KD_PRATIK,B=window.KD_REHBER,C=window.KD_CURRICULUM||[],l=(e,n=document)=>n.querySelector(e),$=(e,n=document)=>[...n.querySelectorAll(e)],m=e=>String(e??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),w=matchMedia("(prefers-reduced-motion: reduce)").matches,p=g.store,E=g.lang,O={js:[["js","JavaScript temelleri"],["web","Web temelleri"],["react","React"],["algo","Algoritmalar"],["backend","Backend ve veritabanı"]],c:[["c","C temelleri"],["c2","İleri C ve veri yapıları"]],py:[["py","Python temelleri"],["py2","Python ile veri ve otomasyon"]]},j=C.filter(e=>(e.language||"js")===E),h=()=>{const e=p.state.pratik||(p.state.pratik={});return e.dersler=e.dersler||{},e.defter=e.defter||{},e.gunluk=e.gunluk||{},e.ses===void 0&&(e.ses=!0),e},A=(e=p.day())=>h().gunluk[e]=h().gunluk[e]||{dogru:0,ders:0,kombo:0,tekrar:0,kusursuz:0},T=()=>p.save(),f={alev:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 10.5 11C10.5 7 12 2 12 2Z" fill="currentColor"/></svg>',kalp:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3.1 4.5 6.9 4.5c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 3.8 0 6 3.9 4.5 7.3C19.5 16.4 12 21 12 21Z" fill="currentColor"/></svg>',yildiz:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6Z" fill="currentColor"/></svg>',kilit:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',tik:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',oynat:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg>',x:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',sesAcik:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',sesKapali:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',defter:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9h6M9 13h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};let v=null;function z(e){if(h().ses)try{v=v||new(window.AudioContext||window.webkitAudioContext);const n=e==="dogru"?[[660,0],[990,.09]]:e==="yanlis"?[[220,0],[180,.12]]:[[523,0],[659,.1],[784,.2],[1046,.3]];for(const[t,s]of n){const i=v.createOscillator(),c=v.createGain();i.type=e==="yanlis"?"triangle":"sine",i.frequency.value=t,c.gain.setValueAtTime(1e-4,v.currentTime+s),c.gain.exponentialRampToValueAtTime(.08,v.currentTime+s+.02),c.gain.exponentialRampToValueAtTime(1e-4,v.currentTime+s+.18),i.connect(c).connect(v.destination),i.start(v.currentTime+s),i.stop(v.currentTime+s+.2)}}catch{}}const L=e=>h().dersler[e.id]||null,Z=e=>{const n=p.state.phases[e.id];return!!(n&&n.passed&&Object.keys(n.passed).length)};function X(e,n){const t=n.indexOf(e);return t<=0?!0:!!L(n[t-1])||Z(e)||!!L(e)}function I(){const e=Date.now();return Object.entries(h().defter).filter(([,n])=>!n.ogrenildi&&n.zaman<=e).map(([n])=>n)}const Y=[{id:"dogru",ad:"15 doğru cevap ver",hedef:15,deger:e=>e.dogru},{id:"ders",ad:"2 ders bitir",hedef:2,deger:e=>e.ders},{id:"kombo",ad:"Arka arkaya 8 doğru (kombo)",hedef:8,deger:e=>e.kombo},{id:"tekrar",ad:"Hata defterinden 5 soru tekrar et",hedef:5,deger:e=>e.tekrar},{id:"kusursuz",ad:"Hatasız bir ders bitir",hedef:1,deger:e=>e.kusursuz},{id:"dogru30",ad:"30 doğru cevap ver",hedef:30,deger:e=>e.dogru}];function _(){let e=0;for(const i of p.day())e=e*31+i.charCodeAt(0)>>>0;const n=b.rastgele(e),t=b.karistir(Y,n),s=[t.find(i=>i.id==="ders")||t[0]];for(const i of t){if(s.length>=3)break;!s.includes(i)&&!(i.id==="dogru30"&&s.some(c=>c.id==="dogru"))&&s.push(i)}return s}function D(){l("#dil").innerHTML=g.LANGS.map(t=>`<a role="tab" aria-selected="${t.id===E}" href="pratik.html?dil=${t.id}">${m(t.ad)}</a>`).join("");const e=p.state.daily[p.day()]||0,n=p.state.prefs.goal||50;l("#ust-stat").innerHTML=`<span class="seri ${p.state.streak.last===p.day()?"yandi":""}" title="Seri">${f.alev}<b>${p.state.streak.count||0}</b></span><span class="gxp" title="Bugünkü XP"><b>${e}</b>/${n} XP</span>`,l("#ses").innerHTML=h().ses?f.sesAcik:f.sesKapali,l("#ses").setAttribute("aria-pressed",String(h().ses))}function x(){const e=(O[E]||[]).map(([s,i])=>({id:s,ad:i,fazlar:j.filter(c=>(c.track||"js")===s).sort((c,r)=>c.no-r.no)})).filter(s=>s.fazlar.length);let n=!1;l("#yol").innerHTML=`
-      <section class="yol-bas">
-        <p class="kicker">Günde 5 dakika · ${m(g.langInfo().ad)}</p>
-        <h1>Az ama <span class="mark">her gün</span>.</h1>
-        <p class="lead">Her ders 8–12 kısa alıştırma: kodun çıktısını tahmin et, karışık satırları sırala, boşluğu doldur, hatayı bul. Yanlışların hata defterine düşer ve unutmaya başladığın gün geri gelir.</p>
-      </section>
-      ${e.map((s,i)=>{const c=s.fazlar.filter(r=>L(r)).length;return`<section class="birim" style="--bi:${i}">
-          <header class="birim-h"><div><p class="muted small">Bölüm ${i+1}</p><h2>${m(s.ad)}</h2></div><div class="birim-say"><b>${c}</b>/${s.fazlar.length}<span class="mini-bar"><i style="width:${c/s.fazlar.length*100}%"></i></span></div></header>
-          <ol class="dugumler">${s.fazlar.map((r,u)=>{const d=L(r),o=X(r,s.fazlar),k=o&&!d&&!n;k&&(n=!0);const y=Math.round(Math.sin(u*.95)*92);return`<li class="dugum ${d?"tamam":k?"aktif":o?"acik":"kilitli"}" style="--x:${y}px;--i:${u}">
-              <button data-faz="${r.id}" aria-label="${m(r.title)}${d?", tamamlandı":o?"":", kilitli"}">
-                <span class="halka" style="--y:${d?d.yildiz/3:0}"></span>
-                <span class="ic">${d?f.tik:o?`<b>${r.no}</b>`:f.kilit}</span>
-              </button>
-              ${k?'<span class="basla-balon">BAŞLA</span>':""}
-              <span class="etiket"><b>${m(r.short||r.title)}</b>${d?`<span class="yildizlar">${[1,2,3].map(J=>`<i class="${J<=d.yildiz?"on":""}">${f.yildiz}</i>`).join("")}</span>`:""}</span>
-            </li>`}).join("")}</ol>
-        </section>`}).join("")}`,$(".dugum button").forEach(s=>s.onclick=i=>F(s.dataset.faz,s,i));const t=l(".dugum.aktif");t&&!x.kaydirildi&&(x.kaydirildi=!0,setTimeout(()=>t.scrollIntoView({block:"center",behavior:w?"auto":"smooth"}),250))}function F(e,n){$(".pop").forEach(d=>d.remove());const t=j.find(d=>d.id===e),s=j.filter(d=>(d.track||"js")===(t.track||"js")).sort((d,o)=>d.no-o.no),i=n.closest(".dugum");if(!X(t,s)){i.classList.remove("salla"),i.offsetWidth,i.classList.add("salla");return}const c=L(t),r=document.createElement("div");r.className="pop",r.innerHTML=`<p class="muted small">Ders ${t.no}</p><h3>${m(t.title)}</h3><p>${m(t.goal)}</p>
-      ${c?`<p class="muted small">${c.tamam} kez tamamlandı · en iyi %${c.enIyi}</p>`:""}
-      <button class="btn primary blok-btn" id="pop-basla">${c?"Tekrar et":"Başla"} <span class="muted">≈ ${c?20:30} XP</span></button>`,i.append(r),requestAnimationFrame(()=>r.classList.add("in")),l("#pop-basla").onclick=()=>{r.remove(),K(b.dersUret(t,{mufredat:C,rehber:B,tohum:(c?c.tamam+1:1)*7919+Date.now()%997}),{faz:t})};const u=d=>{!r.contains(d.target)&&d.target!==n&&!n.contains(d.target)&&(r.remove(),removeEventListener("pointerdown",u,!0))};setTimeout(()=>addEventListener("pointerdown",u,!0),0)}function S(){const e=A(),n=p.state.daily[p.day()]||0,t=p.state.prefs.goal||50,s=Math.min(1,n/t),i=I(),c=Object.values(h().defter).filter(o=>!o.ogrenildi).length,r=Object.values(h().defter).filter(o=>o.ogrenildi).length,u=[...Array(7)].map((o,k)=>{const y=new Date(Date.now()-(6-k)*864e5);return{ad:y.toLocaleDateString("tr-TR",{weekday:"short"}),xp:p.state.daily[p.day(y)]||0}}),d=Math.max(t,...u.map(o=>o.xp));l("#yan").innerHTML=`
-      <section class="kart hedef">
-        <div class="hedef-halka" style="--p:${s}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="hb"/><circle cx="60" cy="60" r="52" class="hf"/></svg><div><b>${n}</b><span>/ ${t} XP</span></div></div>
-        <div><h3>Günlük hedef</h3><p class="muted small">${s>=1?"Bugünün hedefi tamam. Seri devam ediyor.":`${t-n} XP kaldı. Bir ders yaklaşık 25 XP.`}</p>
-        <p class="seri-b ${p.state.streak.last===p.day()?"yandi":""}">${f.alev}<b>${p.state.streak.count||0} gün</b> seri · en uzun ${p.state.streak.best||0}</p></div>
-      </section>
-      <section class="kart">
-        <h3>Bugünün görevleri</h3>
-        <ul class="gorevler">${_().map(o=>{const k=Math.min(o.hedef,o.deger(e));return`<li class="${k>=o.hedef?"bitti":""}"><span class="g-ad">${m(o.ad)}</span><span class="g-bar"><i style="width:${k/o.hedef*100}%"></i></span><span class="g-say">${k}/${o.hedef}</span></li>`}).join("")}</ul>
-      </section>
-      <section class="kart defter">
-        <div class="defter-h">${f.defter}<h3>Hata defteri</h3></div>
-        <p class="muted small">${c?`${c} soru defterde, <b>${i.length}</b> tanesi bugün tekrar zamanında. Yanlışlar hemen tekrar edilebilir; doğru bildikçe 1 → 3 → 7 gün arayla döner. Art arda 4 kez bilinen soru öğrenilmiş sayılır.`:"Henüz hata yok. Yanlış cevapladığın sorular burada toplanır ve unutmaya başladığın gün geri gelir."}${r?` ${r} soruyu öğrendin.`:""}</p>
-        <button class="btn ${i.length?"primary":""} blok-btn" id="tekrar-et" ${i.length?"":"disabled"}>Hatalarını tekrar et${i.length?` (${Math.min(10,i.length)})`:""}</button>
-      </section>
-      <section class="kart">
-        <h3>Bu hafta</h3>
-        <div class="hafta">${u.map((o,k)=>`<div class="gun ${k===6?"bugun":""}"><span class="sutun"><i style="--h:${d?o.xp/d:0};--i:${k}"></i></span><small>${m(o.ad)}</small></div>`).join("")}</div>
-      </section>
-      <section class="kart bilim">
-        <h3>Neden işe yarar?</h3>
-        <dl>
-          <dt>Hatırlamaya çalışmak</dt><dd>Cevabı kendin üretmeye çalışmak, tekrar okumaktan çok daha kalıcıdır (geri getirme pratiği).</dd>
-          <dt>Satırları sıralamak</dt><dd>Parsons problemleri, kod yazmak kadar öğretir ama yarı sürede biter.</dd>
-          <dt>Unutmadan önce tekrar</dt><dd>Hata defteri Leitner kutularıyla çalışır: bildiğin soru seyrekleşir, bilmediğin sık gelir.</dd>
-          <dt>Karışık pratik</dt><dd>Her derste önceki derslerden bir soru da gelir; benzer konuları ayırt etmeyi öğretir.</dd>
-        </dl>
-      </section>`,l("#tekrar-et").onclick=()=>{const o=b.karistir(I(),b.rastgele(Date.now()%1e5)).slice(0,10),k=b.tekrarDersi(o,{mufredat:C,rehber:B,tohum:Date.now()%1e5});k.length&&K(k,{tekrar:!0})}}let a=null;function K(e,n={}){if(!e.length)return;a={ogeler:e.slice(),i:0,toplam:e.length,can:5,kombo:0,maxKombo:0,dogru:0,yanlis:0,tekrarEdilen:new Set,bas:Date.now(),faz:n.faz||null,tekrar:!!n.tekrar,cevap:null,kontrol:!1};const t=l("#ders");t.hidden=!1,document.body.classList.add("ders-acik"),requestAnimationFrame(()=>t.classList.add("in")),R()}function H(){const e=l("#ders");e.classList.remove("in"),document.body.classList.remove("ders-acik"),setTimeout(()=>{e.hidden=!0,e.innerHTML=""},w?0:260),a=null,D(),x(),S()}const P=()=>Math.min(1,a.dogru/a.toplam);function W(e,n,t={}){const s=g.hlDoc?g.hlDoc(e,n==="py"?"py":n==="jsx"?"jsx":n):e.split(`
-`).map(m);return`<pre class="kod ${t.numarali?"num":""}"><code>${s.map((i,c)=>`<span class="sl">${t.numarali?`<i>${c+1}</i>`:""}${(i||" ").replace(/␣␣␣/,'<span class="slot" id="slot">&nbsp;?&nbsp;</span>')}</span>`).join("")}</code></pre>`}function R(){const e=a.ogeler[a.i];a.cevap=null,a.kontrol=!1,a.esHata=0;const n=e.tur==="parsons"?"Satırları sırala":e.tur==="bosluk"?"Boşluğu doldur":e.tur==="hata"?"Hatayı bul":e.tur==="eslestir"?"Eşleştir":e.alt==="tahmin"?"Çıktıyı tahmin et":e.alt==="hatirlatma"?"Hatırlatma":"Hatırla";l("#ders").innerHTML=`
-      <div class="d-ust">
-        <button class="icon-btn" id="d-cik" aria-label="Dersten çık">${f.x}</button>
-        <div class="d-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(P()*100)}"><i style="width:${P()*100}%"></i></div>
-        <div class="d-can ${a.can<=1?"az":""}" aria-label="${a.can} can">${f.kalp}<b>${a.can}</b></div>
-      </div>
-      <div class="d-govde" id="d-govde">
-        <p class="d-etiket">${m(n)}${e.alt==="hatirlatma"&&e.hatirlatma?` · ${m(e.hatirlatma)}`:""}${a.kombo>=3?`<span class="kombo">${f.alev}${a.kombo} kombo</span>`:""}</p>
-        <h2 class="d-soru">${m(e.soru)}</h2>
-        ${e.baglam?`<p class="muted small">${m(e.baglam)}</p>`:""}
-        ${e.ipucu?`<p class="muted small d-ipucu">${m(e.ipucu)}</p>`:""}
-        <div class="d-alan" id="d-alan"></div>
-      </div>
-      <footer class="d-alt" id="d-alt"><div class="d-alt-in"><button class="btn ghost" id="d-atla">Bilmiyorum</button><button class="btn kontrol" id="d-kontrol" disabled>Kontrol et</button></div></footer>`;const t=l("#d-alan");if(e.tur==="secim"||e.tur==="hata"||e.tur==="bosluk"){const s=e.secenekler.some(i=>i.length>34);t.innerHTML=`${e.kod?W(e.kod,e.kodDili||"js",{numarali:e.tur==="hata"}):""}
-        <div class="secenekler ${s?"tek":""} ${e.tur==="bosluk"?"token":""}">${e.secenekler.map((i,c)=>`<button class="sec" data-i="${c}" style="--i:${c}"><kbd>${c+1}</kbd><span>${m(i)}</span></button>`).join("")}</div>`,$(".sec",t).forEach(i=>i.onclick=()=>q(Number(i.dataset.i)))}else if(e.tur==="parsons"){t.innerHTML=`<ol class="p-cevap" id="p-cevap" aria-label="Cevabın"><li class="bosyer">Satırlara dokunarak buraya diz</li></ol>
-        <div class="p-banka" id="p-banka">${e.parcalar.map((r,u)=>`<button class="p-satir" data-id="${r.id}" style="--i:${u}"><code>${m(r.metin)}</code></button>`).join("")}</div>`;const s=l("#p-cevap"),i=l("#p-banka"),c=()=>{const r=$(".p-satir",s);l(".bosyer",s).hidden=r.length>0,a.cevap=r.map(u=>e.parcalar.find(d=>d.id===u.dataset.id).metin),l("#d-kontrol").disabled=$(".p-satir",i).length>0};t.onclick=r=>{const u=r.target.closest(".p-satir");if(!u||a.kontrol)return;const d=u.getBoundingClientRect();if(u.parentElement===i?s.append(u):i.append(u),!w){const o=u.getBoundingClientRect();u.animate([{transform:`translate(${d.left-o.left}px, ${d.top-o.top}px)`},{transform:"none"}],{duration:260,easing:"cubic-bezier(.22,1,.36,1)"})}c()},c()}else if(e.tur==="eslestir"){t.innerHTML=`<div class="es"><div class="es-sol">${e.ciftler.map(([c],r)=>`<button class="es-b" data-sol="${m(c)}" style="--i:${r}">${m(c)}</button>`).join("")}</div>
-        <div class="es-sag">${e.sag.map((c,r)=>`<button class="es-b mono" data-sag="${m(c)}" style="--i:${r+4}">${m(c)}</button>`).join("")}</div></div>`;let s=null;const i=[];t.onclick=c=>{const r=c.target.closest(".es-b");if(!r||r.classList.contains("tamam")||a.kontrol)return;if(r.dataset.sol!==void 0){$(".es-sol .es-b").forEach(d=>d.classList.remove("secili")),r.classList.add("secili"),s=r;return}if(!s){r.classList.add("ipucu"),setTimeout(()=>r.classList.remove("ipucu"),400);return}const u=e.ciftler.find(([d])=>d===s.dataset.sol)[1];r.dataset.sag===u?(s.classList.remove("secili"),s.classList.add("tamam"),r.classList.add("tamam"),i.push([s.dataset.sol,r.dataset.sag]),s=null,z("dogru"),i.length===e.ciftler.length&&(a.cevap=i,N(a.esHata<=1))):(a.esHata++,z("yanlis"),[s,r].forEach(d=>{d.classList.remove("yanlis"),d.offsetWidth,d.classList.add("yanlis")}))},l("#d-kontrol").hidden=!0}l("#d-cik").onclick=V,l("#d-atla").onclick=()=>N(!1,!0),l("#d-kontrol").onclick=()=>a.kontrol?G():N()}function q(e){if(a.kontrol)return;const n=a.ogeler[a.i];a.cevap=e,$(".sec").forEach(t=>t.classList.toggle("secili",Number(t.dataset.i)===e)),n.tur==="bosluk"&&l("#slot")&&(l("#slot").textContent=n.secenekler[e],l("#slot").classList.add("dolu")),l("#d-kontrol").disabled=!1}function N(e,n){if(!a||a.kontrol)return;const t=a.ogeler[a.i],s=e!==void 0?e:b.kontrol(t,a.cevap);a.kontrol=!0;const i=h().defter,c=A();if(s)a.dogru++,a.kombo++,a.maxKombo=Math.max(a.maxKombo,a.kombo),c.dogru++,c.kombo=Math.max(c.kombo,a.kombo),(i[t.anahtar]||a.tekrar)&&(i[t.anahtar]=b.leitner(i[t.anahtar],!0),a.tekrar&&c.tekrar++),z("dogru");else{a.yanlis++,a.kombo=0,a.can--,i[t.anahtar]=b.leitner(i[t.anahtar],!1),a.tekrarEdilen.has(t.anahtar)||(a.tekrarEdilen.add(t.anahtar),a.ogeler.push(t)),z("yanlis");const o=l(".d-can");o&&(o.classList.remove("kirildi"),o.offsetWidth,o.classList.add("kirildi"),l("b",o).textContent=a.can)}T(),(t.tur==="secim"||t.tur==="hata"||t.tur==="bosluk")&&($(".sec").forEach(o=>{const k=Number(o.dataset.i);o.disabled=!0,k===t.dogru?o.classList.add("dogru"):k===a.cevap&&o.classList.add("yanlis")}),t.tur==="bosluk"&&l("#slot")&&(l("#slot").textContent=t.secenekler[t.dogru],l("#slot").classList.add(s?"ok":"duzeltildi"))),t.tur==="parsons"&&$("#p-cevap .p-satir").forEach((k,y)=>k.classList.add(t.parcalar.find(M=>M.id===k.dataset.id).metin===t.dogru[y]?"dogru":"yanlis")),l(".d-bar i").style.width=P()*100+"%";const r=t.tur==="secim"||t.tur==="hata"||t.tur==="bosluk"?t.secenekler[t.dogru]:(t.tur==="parsons",null),u=["Harika!","Çok iyi!","Tam isabet!","Doğru!","Süper!"][a.dogru%5],d=l("#d-alt");d.className="d-alt "+(s?"iyi":"kotu"),d.innerHTML=`<div class="d-alt-in">
-      <div class="sonuc-m"><span class="rozet">${s?f.tik:f.x}</span><div>
-        <b>${s?a.kombo>=5&&a.kombo%5===0?`${a.kombo} kombo! +5 XP`:u:n?"Sorun değil, doğrusu:":"Doğru cevap:"}</b>
-        ${!s&&r?`<p class="mono">${m(r)}</p>`:""}
-        ${!s&&t.tur==="parsons"?`<pre class="kod mini"><code>${m(t.dogru.join(`
-`))}</code></pre>`:""}
-        ${t.aciklama&&(!s||t.alt==="tahmin")?`<p class="aciklama">${m(t.aciklama)}</p>`:""}
-      </div></div>
-      <button class="btn kontrol" id="d-devam">${a.can<=0?"Bitir":"Devam"}</button></div>`,l("#d-devam").onclick=G,l("#d-devam").focus({preventScroll:!0})}function G(){if(!a)return;if(a.can<=0)return U(!1);if(a.i++,a.i>=a.ogeler.length)return U(!0);const e=l("#d-govde");e&&!w?(e.classList.add("cikis"),setTimeout(R,160)):R()}function U(e){const n=Math.round((Date.now()-a.bas)/1e3),t=a.dogru+a.yanlis,s=t?Math.round(a.dogru/t*100):0;let i=0;if(e){i=a.dogru*2+Math.floor(a.maxKombo/5)*5+(a.tekrar||a.faz&&L(a.faz)?5:10)+(a.yanlis===0?5:0),p.addXP(i);const d=A();if(d.ders++,a.yanlis===0&&d.kusursuz++,a.faz){const o=h().dersler[a.faz.id]||{tamam:0,yildiz:0,enIyi:0},k=s>=90?3:s>=75?2:1;h().dersler[a.faz.id]={tamam:o.tamam+1,yildiz:Math.max(o.yildiz,k),enIyi:Math.max(o.enIyi,s),son:Date.now()},g.bkt&&g.bkt.observe(a.faz.id,s>=75,.4)}T(),z("bitti")}const c=s>=90?3:s>=75?2:1;l("#ders").innerHTML=`
-      <div class="son ${e?"":"kayip"}">
-        ${e&&!w?`<div class="konfeti" aria-hidden="true">${Array.from({length:28},(d,o)=>`<i style="--x:${o*37%100}%;--d:${o%7*70}ms;--r:${o*53%360}deg;--c:${["var(--marker)","var(--pass)","var(--link)","#ff8fb7"][o%4]}"></i>`).join("")}</div>`:""}
-        <p class="kicker">${e?a.tekrar?"Tekrar tamam":"Ders tamam":"Canların bitti"}</p>
-        <h2>${e?a.yanlis===0?"Kusursuz!":s>=75?"Çok iyi iş çıkardın.":"Bitirdin. Yanlışların defterde.":"Bu sefer olmadı."}</h2>
-        ${e&&!a.tekrar?`<div class="son-yildiz">${[1,2,3].map(d=>`<span class="${d<=c?"on":""}" style="--i:${d}">${f.yildiz}</span>`).join("")}</div>`:""}
-        <div class="son-kutular">
-          <div class="sk xp"><small>Kazanılan XP</small><b data-say="${i}">0</b></div>
-          <div class="sk"><small>İsabet</small><b>%${s}</b></div>
-          <div class="sk"><small>En uzun kombo</small><b>${a.maxKombo}</b></div>
-          <div class="sk"><small>Süre</small><b>${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}</b></div>
+/* assets/js/kam-dersler-c.js */
+(function(){const a=(i,...e)=>String.raw(i,...e).replace(/^\n/,"").replace(/\s+$/,"");window.KAM_DERSLER=Object.assign(window.KAM_DERSLER||{},{c1:[["k","Hoş geldin. Bugün ilk C programını birlikte yazacağız. Hiçbir şey bilmediğini varsayıyorum, o yüzden acele yok."],["k","Bir C programı, bilgisayara sırayla verdiğin komutlardan oluşur. En küçük çalışan program şuna benzer, sağa bak:"],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    printf("Merhaba!\n");
+    return 0;
+}`],["sen","Çok satır var, hepsi ne?","Tamam, devam"],["v",[3,6],"Sakin, tek tek gidelim. `main` programın başladığı yerdir. Süslü parantezlerin arası, programın yapacağı işlerdir."],["v",[4],"`printf` ekrana yazı yazar. Tırnak içindeki metin aynen çıkar. Sondaki `\\n` “alt satıra geç” demek."],["v",[1],"En üstteki satır, `printf`'i kullanabilmek için gereken kütüphaneyi ekler. Şimdilik “her programın başına yazılır” diye bil, yeter."],["k","Çalıştıralım, ne çıkacak görelim."],["calis"],["sor","Peki `\\n`'i silseydim ne olurdu?",["Program çalışmazdı","Yazı çıkar ama alt satıra geçmezdi","Hiçbir şey yazmazdı"],1,"Aynen. `\\n` yalnızca satır atlatır; unutursan yazılar yan yana yapışır.","Program yine çalışır. `\\n` yalnızca alt satıra geçirir; unutursan sonraki yazı aynı satırdan devam eder."],["k","Şimdi programa hafıza verelim. Bir değeri saklamak için **değişken** kullanırız. C'de her değişkenin bir türü vardır."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int yas = 19;
+    double boy = 1.74;
+    printf("Yas: %d\n", yas);
+    printf("Boy: %.2f\n", boy);
+    return 0;
+}`],["v",[4,5],"`int` tam sayı, `double` ondalıklı sayı tutar. Türü bir kez yazarsın, sonra değişmez."],["v",[6,7],"`%d` “buraya bir tam sayı gelecek” diyen yer tutucudur; değeri virgülden sonra verirsin. `%.2f` ondalıklı sayıyı iki basamakla yazar."],["calis"],["sen","Kullanıcıdan nasıl değer alırım?","Devam"],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int a, b;
+    scanf("%d %d", &a, &b);
+    printf("Toplam: %d\n", a + b);
+    return 0;
+}`],["v",[5],"`scanf` klavyeden okur. Dikkat: değişkenlerin başında `&` var. Bu “değeri şu değişkenin içine koy” demek. Yeni başlayan herkes bunu en az bir kez unutur."],["k","Girdi olarak `3 4` veriyorum:"],["calis",`3 4
+`],["k","Bu dersin özü bu kadar: `printf` yazar, değişken saklar, `scanf` okur. Görevlerde bunların üçünü de kullanacaksın. Takılırsan sağ alttan bana yaz."]],c2:[["k","Şimdiye kadar programın her satırı sırayla çalıştı. Gerçek programlar ise **karar verir**. Bugün `if` ile tanışıyoruz."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int puan = 72;
+    if (puan >= 50) {
+        printf("Gecti\n");
+    } else {
+        printf("Kaldi\n");
+    }
+    return 0;
+}`],["v",[5],"Parantezin içi bir sorudur: “puan 50 ya da daha büyük mü?” Cevap evetse süslü parantezin içi çalışır."],["v",[7],"`else`, cevap hayırsa çalışacak kısımdır. İkisinden yalnızca biri çalışır."],["calis"],["sor","`puan` 50 olsaydı ne yazardı?",["Gecti","Kaldi","Hiçbir şey"],0,"Evet. `>=` “büyük ya da eşit” demek; 50 de dahil.","`>=` eşitliği de kapsar: 50 >= 50 doğrudur, “Gecti” yazar."],["k","İkiden fazla seçenek varsa `else if` ile zincir kurarız. Burada sıra çok önemli."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int puan = 85;
+    if (puan >= 90) {
+        printf("A\n");
+    } else if (puan >= 80) {
+        printf("B\n");
+    } else if (puan >= 70) {
+        printf("C\n");
+    } else {
+        printf("F\n");
+    }
+    return 0;
+}`],["v",[5,7,9],"C koşulları yukarıdan aşağı dener ve **ilk doğru olanda durur**. 85 için ilk koşul yanlış, ikincisi doğru: B yazar, gerisine bakmaz."],["calis"],["sen","Sırayı ters yazsam ne olur?","Anladım"],["k","Önce `puan >= 70` yazsaydın 95 alan da C alırdı; çünkü 95 >= 70 de doğru. Kural: en dar koşul en üstte."],["k","Bir de C'nin en ünlü tuzağını göstereyim. Aşağıdaki iki satıra iyi bak:"],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int a = 0;
+    if (a == 5) printf("esit\n");
+    if (a = 5) printf("bu her zaman calisir\n");
+    return 0;
+}`],["v",[5],"`==` karşılaştırır: “a, 5'e eşit mi?” a sıfır olduğu için hayır."],["v",[6],"Tek `=` ise **atama yapar**: a'ya 5 koyar. C'de sıfır olmayan her şey “doğru” sayıldığı için bu satır hep çalışır. Derleyici burada seni uyarır; uyarıları okumaya alış."],["calis"],["k","Koşulları birleştirmek için `&&` (ve), `||` (veya), `!` (değil) var. Görevlerde artık yıl kuralını bunlarla yazacaksın. Acele etme; kuralı önce Türkçe söyle, sonra koda çevir."]],c3:[["k","Aynı işi 100 kez yapman gerekse 100 satır yazmazsın. Bugünün konusu **döngü**: bir işi tekrar ettirmek."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 5; i++) {
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}`],["v",[4],"`for` satırında üç parça var. Sırayla: sayacı başlat (`i = 1`), “devam edeyim mi?” sorusu (`i <= 5`), her turun sonunda yapılacak iş (`i++`, yani i'yi bir artır)."],["calis"],["sor","Koşulu `i < 5` yapsaydım kaç sayı yazardı?",["5","4","6"],1,"Doğru: 1, 2, 3, 4. Döngü hatalarının çoğu bu tek karakterden çıkar.","`i < 5` olunca i 5 olduğunda durur: 1, 2, 3, 4 → dört sayı."],["k","Döngünün asıl gücü bir şeyi **biriktirmek**. 1'den 100'e kadar toplayalım:"],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int toplam = 0;
+    for (int i = 1; i <= 100; i++) {
+        toplam += i;
+    }
+    printf("%d\n", toplam);
+    return 0;
+}`],["v",[4],"Biriktireceğin değişkeni döngüden **önce** başlat. Toplama için 0, çarpma için 1."],["v",[6],"`toplam += i`, “toplam'a i'yi ekle” demek. Her turda toplam biraz daha büyür."],["calis"],["sen","Kaç tur döneceğini bilmiyorsam?","Devam"],["k","O zaman `while` kullanırsın: koşul doğru olduğu sürece döner. Bir sayının kaç basamaklı olduğunu bulalım."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int n = 4096, basamak = 0;
+    while (n > 0) {
+        n = n / 10;
+        basamak++;
+    }
+    printf("%d basamak\n", basamak);
+    return 0;
+}`],["v",[6],"Tam sayıyı 10'a bölmek son basamağı atar: 4096 → 409 → 40 → 4 → 0. Her atışta sayacı artırıyoruz."],["v",[5],"Önemli: döngünün içinde koşulu bir gün yanlış yapacak bir şey olmalı. Burada n küçülüyor. Olmasaydı program sonsuza kadar dönerdi."],["calis"],["k","Son bir uyarı: `int` yaklaşık 2 milyara kadar tutar. Faktöriyel gibi hızlı büyüyen şeylerde taşar. Görevlerden biri tam bunu gösteriyor; çözüm `long` kullanmak."]],c4:[["k","Programın büyüdükçe `main` uzar ve okunmaz olur. Çözüm: işi parçalara bölmek. Her parçaya **fonksiyon** diyoruz."],["kod",a`
+#include <stdio.h>
+
+int kare(int x) {
+    return x * x;
+}
+
+int main(void) {
+    printf("%d\n", kare(7));
+    printf("%d\n", kare(3) + kare(4));
+    return 0;
+}`],["v",[3],"Soldan sağa oku: `int` döndürecek, adı `kare`, bir `int` alacak. Buna fonksiyonun imzası denir."],["v",[4],"`return` sonucu çağırana geri verir. `printf` değil! Fonksiyon ekrana yazmaz, değeri **geri verir**."],["v",[8,9],"Çağırdığın yerde `kare(7)` ifadesinin yerine 49 gelir. Bu yüzden iki çağrıyı toplayabiliyorsun."],["calis"],["sor","`return` ile `printf` arasındaki fark ne?",["İkisi aynı şey","return değeri geri verir, printf ekrana yazar","return programı kapatır"],1,"Tam olarak. Testler fonksiyonunun döndürdüğü değere bakar; ekrana yazman işe yaramaz.","`printf` yalnızca ekrana yazar. `return` ise değeri çağıran koda geri verir; o değerle hesap yapılabilir."],["k","Bir önemli nokta daha: fonksiyona verdiğin değer **kopyalanır**."],["kod",a`
+#include <stdio.h>
+
+void arttir(int x) {
+    x = x + 1;
+}
+
+int main(void) {
+    int sayi = 5;
+    arttir(sayi);
+    printf("%d\n", sayi);
+    return 0;
+}`],["v",[3,4],"`arttir` kendi kopyasını (x) değiştiriyor. `void` “hiçbir şey döndürmüyorum” demek."],["calis"],["k","Gördün mü, hâlâ 5. Çağıranın değişkenine dokunamadık. Bunu Ders 7'de işaretçilerle çözeceğiz; şimdilik aklının bir köşesinde dursun."],["sen","Özyineleme ne demek?","Devam"],["k","Bir fonksiyonun **kendini çağırması**. Büyük problemi aynı türden daha küçük bir probleme indirirsin."],["kod",a`
+#include <stdio.h>
+
+int toplam(int n) {
+    if (n == 0) return 0;
+    return n + toplam(n - 1);
+}
+
+int main(void) {
+    printf("%d\n", toplam(4));
+    return 0;
+}`],["v",[5],"“4'e kadar toplam = 4 + (3'e kadar toplam)”. Fonksiyon aynı soruyu daha küçük bir sayı için kendine soruyor."],["v",[4],"Bu satır **temel durum**: artık küçültemeyeceğin yer. Bunu unutursan fonksiyon durmadan kendini çağırır ve program çöker."],["calis"],["k","Özyineleme ilk seferde kimseye oturmaz, bu normal. Görevlerde kâğıda küçük bir örnek yazıp çağrıları elle takip et; en hızlı öyle anlaşılıyor."]],c5:[["k","30 öğrencinin notunu saklaman gerekse 30 ayrı değişken açmazsın. Aynı türden birçok değeri yan yana tutan yapıya **dizi** denir."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int notlar[4] = {70, 85, 92, 60};
+    printf("%d\n", notlar[0]);
+    printf("%d\n", notlar[3]);
+    return 0;
+}`],["v",[4],"Köşeli parantezdeki 4, dizinin kaç eleman tutacağı. Değerleri süslü parantezle veriyoruz."],["v",[5,6],"Elemanlara sıra numarasıyla (indeks) ulaşırsın. Dikkat: saymaya **0'dan** başlıyoruz. İlk eleman `notlar[0]`, son eleman `notlar[3]`."],["calis"],["sor","4 elemanlı dizide `notlar[4]` ne olur?",["Son elemanı verir","Dizinin dışıdır, hata","0 verir"],1,"Evet. Geçerli indeksler 0, 1, 2, 3. C bunu senin için kontrol etmez; o yüzden bu hata çok yaygın.","Geçerli indeksler 0'dan 3'e. `notlar[4]` dizinin dışı; C bunu engellemez, program rastgele bir bellek okur."],["k","Diziler döngüyle birlikte anlam kazanır. Hepsini gezip ortalama alalım:"],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int notlar[4] = {70, 85, 92, 60};
+    int toplam = 0;
+    for (int i = 0; i < 4; i++) {
+        toplam += notlar[i];
+    }
+    printf("Ortalama: %.1f\n", toplam / 4.0);
+    return 0;
+}`],["v",[6],"Kalıbı ezberle: `i = 0`'dan başla, `i < eleman_sayısı` olduğu sürece dön. `<=` yazarsan bir fazla okur ve dizinin dışına çıkarsın."],["v",[9],"`4.0` yazdım çünkü iki tam sayıyı bölersen C küsuratı atar. Biri ondalıklı olursa sonuç da ondalıklı olur."],["calis"],["sen","Diziyi fonksiyona nasıl veririm?","Devam"],["kod",a`
+#include <stdio.h>
+
+int en_buyuk(const int *d, int n) {
+    int en = d[0];
+    for (int i = 1; i < n; i++) {
+        if (d[i] > en) en = d[i];
+    }
+    return en;
+}
+
+int main(void) {
+    int notlar[] = {70, 85, 92, 60};
+    printf("%d\n", en_buyuk(notlar, 4));
+    return 0;
+}`],["v",[3],"Fonksiyon dizinin kaç elemanlı olduğunu **bilemez**; o yüzden boyutu (`n`) ayrıca veririz. `const int *d` şimdilik “değiştirmeyeceğim bir dizi” diye oku."],["v",[4],"En büyüğü ararken başlangıç değerini 0 değil, **ilk eleman** yap. Bütün sayılar negatifse 0 yanlış cevap olurdu."],["calis"],["k","Görevlerden biri tam bu iki hatayı içeriyor: sınırın dışına çıkmak ve yanlış başlangıç değeri. Program çökerse derleyicinin hangi satırı gösterdiğine bak."]],c6:[["k","C'de “metin” diye ayrı bir tür yok. Metin, karakterlerden oluşan bir **dizidir** ve sonunda özel bir işaret vardır."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    char ad[] = "Ada";
+    printf("%s\n", ad);
+    printf("%c %c %c\n", ad[0], ad[1], ad[2]);
+    printf("%d\n", ad[3]);
+    return 0;
+}`],["v",[4],"`\"Ada\"` üç harf ama dizi **dört** eleman tutuyor: A, d, a ve sonda görünmez bir `'\\0'`. Bu sıfır, “metin burada bitti” demek."],["v",[5,6],"`%s` metnin tamamını, `%c` tek bir karakteri yazar."],["v",[7],"Dördüncü elemanı sayı olarak yazdırıyorum; 0 göreceksin. İşte o son işareti."],["calis"],["k","Bu yüzden C'de metnin uzunluğunu kimse bilmez; sıfırı görene kadar sayarsın."],["sen","Peki uzunluğu nasıl bulurum?","Devam"],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    char ad[] = "Kodlama";
+    int uzunluk = 0;
+    while (ad[uzunluk] != '\0') {
+        uzunluk++;
+    }
+    printf("%d\n", uzunluk);
+    return 0;
+}`],["v",[6],"“Sonu görene kadar ilerle.” C'deki bütün metin fonksiyonları bu döngünün bir çeşididir."],["calis"],["sor","5 harfli bir metni saklamak için dizi en az kaç eleman olmalı?",["5","6","4"],1,"Doğru: 5 harf + sondaki `'\\0'`. Bu “+1”i unutmak C'nin en klasik hatasıdır.","5 harfin yanına sondaki `'\\0'` için bir yer daha gerekir: 6."],["k","Bir şey daha: karakterler aslında **sayıdır**. Bu, harflerle hesap yapabilmeni sağlar."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    char s[] = "merhaba";
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] >= 'a' && s[i] <= 'z') {
+            s[i] = s[i] - 'a' + 'A';
+        }
+    }
+    printf("%s\n", s);
+    return 0;
+}`],["v",[6],"Harfler sıralı sayılar olduğu için “küçük harf mi?” sorusu bir aralık kontrolüdür."],["v",[7],"`s[i] - 'a'` harfin alfabedeki sırasını verir; `'A'` eklersen büyük harfine ulaşırsın."],["calis"],["k","Görevlerde kendi `strlen`'ini yazacak ve bir metni yerinde değiştireceksin. Tek tırnak (`'a'`) bir karakter, çift tırnak (`\"a\"`) bir metindir; karıştırma."]],c7:[["k","Bugün C'nin en çok korkulan konusu: **işaretçiler**. Baştan söyleyeyim, fikir basit; kafa karıştıran kısım yazımı. Yavaş gideceğiz."],["k","Her değişken bellekte bir yerde durur ve o yerin bir **adresi** vardır. Ev ile evin adresi gibi düşün."],["kod",a`
+#include <stdio.h>
+
+int main(void) {
+    int x = 42;
+    int *p = &x;
+    printf("%d\n", x);
+    printf("%d\n", *p);
+    return 0;
+}`],["v",[5],"`&x`, x'in adresidir. `int *p`, “bir int'in adresini tutan değişken” demek. Yani p, x'in nerede durduğunu biliyor."],["v",[7],"`*p`, “p'nin gösterdiği yerdeki değer”. Adrese gidip içeri bakmak gibi. İkisi de 42 yazacak."],["calis"],["sen","Neden buna ihtiyacım olsun?","Devam"],["k","Ders 4'ü hatırla: fonksiyona verdiğimiz değer kopyalanıyordu ve asıl değişkeni değiştiremiyorduk. Adresini verirsek değiştirebiliriz."],["kod",a`
+#include <stdio.h>
+
+void arttir(int *p) {
+    *p = *p + 1;
+}
+
+int main(void) {
+    int sayi = 5;
+    arttir(&sayi);
+    printf("%d\n", sayi);
+    return 0;
+}`],["v",[9],"Değeri değil **adresi** gönderiyoruz. `scanf`'teki `&` de tam olarak buydu."],["v",[4],"Fonksiyon o adrese gidip oradaki değeri değiştiriyor. Artık kopyayla değil, asıl değişkenle çalışıyor."],["calis"],["sor","`arttir` içinde `p = p + 1;` yazsaydım ne olurdu?",["sayi 6 olurdu","sayi değişmezdi","Derlenmezdi"],1,"Evet. Yıldız olmadan yalnızca p'nin kendisini (adresi) değiştirirsin; gösterdiği değere dokunmazsın.","Yıldız yoksa p'nin tuttuğu adres değişir, o adresteki değer değil. `sayi` 5 kalır."],["k","Son olarak: hiçbir yeri göstermeyen işaretçiye `NULL` denir. Onu kullanmaya çalışırsan program çöker."],["kod",a`
+#include <stdio.h>
+
+int *bul(int *d, int n, int hedef) {
+    for (int i = 0; i < n; i++) {
+        if (d[i] == hedef) return &d[i];
+    }
+    return NULL;
+}
+
+int main(void) {
+    int d[] = {4, 8, 15};
+    int *p = bul(d, 3, 8);
+    if (p != NULL) printf("bulundu: %d\n", *p);
+    if (bul(d, 3, 99) == NULL) printf("99 yok\n");
+    return 0;
+}`],["v",[7],"Aranan şey yoksa `NULL` döndürmek C'de yaygın bir anlaşmadır: “gösterecek bir şey bulamadım”."],["v",[13],"Bu yüzden işaretçiyi kullanmadan önce her zaman `NULL` mı diye bak."],["calis"],["k","Özet: `&` adres verir, `*` adresteki değere ulaşır. İlk görevde ikisini karıştırırsan üzülme; herkes karıştırır. Önemli olan hatayı okuyup düzeltebilmen."]],c8:[["k","Bir öğrencinin adı, yaşı ve ortalaması var. Bunları üç ayrı değişkende tutmak dağınık olur. **struct**, ilgili bilgileri tek bir pakette toplar."],["kod",a`
+#include <stdio.h>
+
+typedef struct {
+    char ad[32];
+    int yas;
+    double ortalama;
+} Ogrenci;
+
+int main(void) {
+    Ogrenci o = {"Ece", 20, 3.45};
+    printf("%s, %d yasinda, ort %.2f\n", o.ad, o.yas, o.ortalama);
+    return 0;
+}`],["v",[3,7],"Kendi türümüzü tanımlıyoruz: adı `Ogrenci`, içinde üç alan var. Artık `int` gibi kullanabileceğimiz yeni bir türümüz oldu."],["v",[10,11],"Bir öğrenci oluşturup alanlarına **nokta** ile ulaşıyoruz: `o.ad`, `o.yas`."],["calis"],["k","Struct'lar da fonksiyona verilirken kopyalanır. Değiştirmek istiyorsan yine adres vereceksin; yalnız yazımı biraz farklı."],["kod",a`
+#include <stdio.h>
+
+typedef struct {
+    char ad[32];
+    int yas;
+} Ogrenci;
+
+void dogum_gunu(Ogrenci *o) {
+    o->yas = o->yas + 1;
+}
+
+int main(void) {
+    Ogrenci e = {"Ece", 20};
+    dogum_gunu(&e);
+    printf("%s artik %d yasinda\n", e.ad, e.yas);
+    return 0;
+}`],["v",[9],"Elinde struct'ın kendisi varsa nokta (`e.yas`), **adresi** varsa ok (`o->yas`) kullanırsın. Ok, “adrese git, alanı al” demenin kısa yolu."],["calis"],["sor","Elimde `Ogrenci *p` varsa yaşına nasıl ulaşırım?",["p.yas","p->yas","*p.yas"],1,"Doğru. İşaretçi varsa ok.","İşaretçiyle ok kullanılır: `p->yas`. Nokta, struct'ın kendisi elindeyken kullanılır."],["k","Struct'ların dizisini de yapabilirsin; gerçek programların çoğu aslında budur: bir kayıt listesi."],["kod",a`
+#include <stdio.h>
+
+typedef struct {
+    const char *ad;
+    int puan;
+} Oyuncu;
+
+int main(void) {
+    Oyuncu takim[] = {{"Ali", 12}, {"Ece", 30}, {"Can", 21}};
+    int en = 0;
+    for (int i = 1; i < 3; i++) {
+        if (takim[i].puan > takim[en].puan) en = i;
+    }
+    printf("En iyi: %s (%d)\n", takim[en].ad, takim[en].puan);
+    return 0;
+}`],["v",[12],"`takim[i]` bir oyuncu, `.puan` onun alanı. Burada en yüksek puanlının **indeksini** tutuyoruz; böylece sonra adına da ulaşabiliyoruz."],["calis"],["k",'Görevlerde bir metni struct\'ın içine güvenli kopyalaman gerekecek. İpucu: `snprintf(hedef, sizeof hedef, "%s", kaynak)` taşmayı kendisi engeller.']],c9:[["k","Şimdiye kadar dizilerin boyutunu programı yazarken biliyorduk. Peki boyutu ancak program çalışırken öğreniyorsak? O zaman belleği **kendimiz isteriz**."],["kod",a`
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n = 5;
+    int *d = malloc(n * sizeof(int));
+    if (d == NULL) return 1;
+    for (int i = 0; i < n; i++) d[i] = i * i;
+    printf("%d %d %d\n", d[0], d[2], d[4]);
+    free(d);
+    return 0;
+}`],["v",[6],"`malloc` “bana şu kadar bayt ver” der ve o belleğin adresini döndürür. `n * sizeof(int)`, n tane int'e yetecek kadar yer demek."],["v",[7],"Bellek kalmadıysa `malloc` `NULL` döndürür. Her zaman kontrol et."],["v",[8,9],"Sonrası normal dizi gibi: `d[i]`."],["v",[10],"Ve en önemlisi: işin bitince `free` ile geri ver. C bunu senin yerine yapmaz."],["calis"],["sen","free etmezsem ne olur?","Devam"],["k","Program o belleği tutmaya devam eder. Buna **bellek sızıntısı** denir. Küçük programda fark etmezsin; günlerce çalışan bir sunucuda bellek dolar ve program çöker. QUAGEN'deki testler sızıntıyı da ölçüyor."],["k","İki klasik hata daha var; ikisini de bilerek yapacağım ki nasıl göründüğünü gör."],["kod",a`
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+    const char *ad = "QUAGEN";
+    char *kopya = malloc(strlen(ad) + 1);
+    if (kopya == NULL) return 1;
+    strcpy(kopya, ad);
+    printf("%s\n", kopya);
+    free(kopya);
+    kopya = NULL;
+    return 0;
+}`],["v",[7],"Birinci tuzak: metin kopyalarken `+ 1`. Sondaki `'\\0'` için de yer lazım. Unutursan ayrılan belleğin dışına yazarsın."],["v",[11,12],"İkinci tuzak: `free`'den sonra o adres artık senin değil. Kullanmaya devam edersen sonuç belirsizdir. İşaretçiyi `NULL` yapmak bu hatayı görünür kılar."],["calis"],["sor","Aynı belleği iki kez `free` edersem?",["Sorun olmaz","Program çöker ya da belleği bozar","İkincisi yok sayılır"],1,"Evet, buna çift free denir ve ciddi bir hatadır.","İkinci `free` belleğin iç düzenini bozar; program çökebilir. Her `malloc` için tam bir `free`."],["k","Aklında tutman gereken tek cümle: **her `malloc`'un tam bir `free`'si olur.** Görevlerde derleyici bellek hatalarını satır numarasıyla gösterecek; mesajı okumadan kodu değiştirme."]],c10:[["k","Son ders bir mini proje: öğrendiğin her şeyi (struct, işaretçi, malloc) birleştirip **bağlı liste** kuracağız."],["k","Dizinin bir sorunu var: boyutu sabit ve araya eleman eklemek zor. Bağlı listede her eleman, bir sonrakinin **adresini** tutar. Vagonları birbirine bağlı bir tren gibi."],["kod",a`
+#include <stdio.h>
+
+typedef struct Dugum {
+    int deger;
+    struct Dugum *sonraki;
+} Dugum;
+
+int main(void) {
+    Dugum c = {30, NULL};
+    Dugum b = {20, &c};
+    Dugum a = {10, &b};
+    printf("%d %d %d\n", a.deger, a.sonraki->deger, a.sonraki->sonraki->deger);
+    return 0;
+}`],["v",[3,6],"Her düğümde iki şey var: bir değer ve **sonraki düğümün adresi**."],["v",[9,11],"a → b → c diye bağladık. Son düğümün `sonraki`'si `NULL`: “benden sonra kimse yok”."],["calis"],["k","Listeyi gezmek için tek bir kalıp var; bunu bir kez anlarsan gerisi kolay."],["sen","Göster","Peki listeyi nasıl gezerim?"],["kod",a`
+#include <stdio.h>
+
+typedef struct Dugum {
+    int deger;
+    struct Dugum *sonraki;
+} Dugum;
+
+int main(void) {
+    Dugum c = {30, NULL}, b = {20, &c}, a = {10, &b};
+    int toplam = 0;
+    for (Dugum *d = &a; d != NULL; d = d->sonraki) {
+        toplam += d->deger;
+    }
+    printf("%d\n", toplam);
+    return 0;
+}`],["v",[11],"Baştan başla (`d = &a`), `NULL` olana kadar devam et, her adımda bir sonrakine geç (`d = d->sonraki`). Dizideki `i++`'nın karşılığı bu."],["calis"],["sen","Düğümleri çalışırken nasıl eklerim?","Devam"],["kod",a`
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Dugum {
+    int deger;
+    struct Dugum *sonraki;
+} Dugum;
+
+int main(void) {
+    Dugum *bas = NULL;
+    for (int i = 1; i <= 3; i++) {
+        Dugum *yeni = malloc(sizeof *yeni);
+        if (yeni == NULL) return 1;
+        yeni->deger = i * 10;
+        yeni->sonraki = bas;
+        bas = yeni;
+    }
+    for (Dugum *d = bas; d != NULL; d = d->sonraki) printf("%d ", d->deger);
+    printf("\n");
+    while (bas != NULL) {
+        Dugum *sonraki = bas->sonraki;
+        free(bas);
+        bas = sonraki;
+    }
+    return 0;
+}`],["v",[12,16],"Yeni düğüm için `malloc`, değerini yaz, eski başı arkasına bağla, artık baş o. Başa eklemek dört satır."],["v",[20,24],"Silerken sıraya dikkat: düğümü `free` etmeden **önce** bir sonrakini sakla. Yoksa serbest bıraktığın bellekten adres okumuş olursun."],["calis"],["sor","Çıktı neden 30 20 10 sırasında?",["Liste sıralandı","Her yeni düğüm başa eklendi","Bir hata var"],1,"Evet. Başa ekleyince son eklenen en önde olur.","Sıralama yok; her yeni düğüm listenin başına geçtiği için son eklenen ilk sırada."],["k","Buraya kadar geldiysen C'nin temelini gerçekten biliyorsun. Görevlerde başa ekleme, silme ve listeyi ters çevirme var. Ters çevirme zor gelirse kâğıda üç kutu çizip okları elle çevir; çoğu kişi öyle çözüyor."]]})})();
+;
+/* assets/js/tur.js */
+(function(){const M=matchMedia("(prefers-reduced-motion: reduce)").matches,H=i=>String(i).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),T=i=>H(i).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"),q=i=>{if(!i)return!1;const u=i.getBoundingClientRect();return u.width>0&&u.height>0&&getComputedStyle(i).visibility!=="hidden"},C=i=>{try{return!!localStorage.getItem(i)}catch{return!0}},A=i=>{try{localStorage.setItem(i,"1")}catch{}};let p=!1;function R(i,{anahtar:u,bitince:b}={}){if(p)return!1;const d=i.filter(t=>q(document.querySelector(t.sec)));if(!d.length)return b&&b("yok"),!1;p=!0,u&&A(u);const o=document.createElement("div");o.className="tur",o.innerHTML=`<div class="tur-perde"></div><div class="tur-isik"></div>
+      <section class="tur-kart" role="dialog" aria-modal="true" aria-label="KAM siteyi tanıtıyor">
+        <span class="kam-av" aria-hidden="true"><b></b><b></b></span>
+        <div class="tur-govde">
+          <p class="tur-baslik" id="tur-baslik"></p>
+          <p class="tur-metin" id="tur-metin" aria-live="polite"></p>
+          <div class="tur-alt"><span class="tur-noktalar" id="tur-noktalar" aria-hidden="true"></span><button class="tur-gec" id="tur-gec">Turu geç</button><button class="tur-ikinci" id="tur-ikinci" hidden></button><button class="btn btn-ink primary tur-sonraki" id="tur-sonraki">Sonraki</button></div>
         </div>
-        ${a.yanlis?`<p class="muted">${a.yanlis} yanlış hata defterine eklendi. Yan paneldeki “Hatalarını tekrar et” ile hemen pekiştirebilirsin.</p>`:""}
-        <div class="son-btn">${e?"":'<button class="btn" id="tekrar-dene">Tekrar dene</button>'}<button class="btn kontrol" id="son-devam">Devam</button></div>
-      </div>`;const r=l("[data-say]");if(r){const d=Number(r.dataset.say),o=performance.now(),k=y=>{const M=Math.min(1,(y-o)/900);r.textContent="+"+Math.round(d*(1-Math.pow(1-M,3))),M<1&&!w?requestAnimationFrame(k):r.textContent="+"+d};requestAnimationFrame(k)}const u=a.faz;l("#son-devam").onclick=H,l("#son-devam").focus(),l("#tekrar-dene")&&(l("#tekrar-dene").onclick=()=>{H(),u&&setTimeout(()=>K(b.dersUret(u,{mufredat:C,rehber:B,tohum:Date.now()%9973}),{faz:u}),300)})}function V(){if(!a||a.dogru+a.yanlis===0)return H();const e=document.createElement("div");e.className="cikis-sor",e.innerHTML='<div class="cs-kart"><h3>Dersten çıkılsın mı?</h3><p class="muted">Bu dersteki ilerlemen kaydedilmez; yanlışların hata defterinde kalır.</p><div class="row"><button class="btn kontrol" id="cs-kal">Devam et</button><button class="btn ghost" id="cs-cik">Çık</button></div></div>',l("#ders").append(e),l("#cs-kal").onclick=()=>e.remove(),l("#cs-cik").onclick=H,l("#cs-kal").focus()}addEventListener("keydown",e=>{if(!a||e.target.tagName==="INPUT")return;const n=a.ogeler[a.i];if(/^[1-9]$/.test(e.key)&&n&&n.secenekler&&!a.kontrol&&Number(e.key)<=n.secenekler.length)q(Number(e.key)-1),e.preventDefault();else if(e.key==="Enter"){if(l(".cikis-sor"))return;const t=l("#d-devam"),s=l("#d-kontrol"),i=l("#son-devam");i?i.click():t?t.click():s&&!s.disabled&&!s.hidden&&s.click(),e.preventDefault()}else e.key==="Escape"&&(l(".cikis-sor")?l(".cikis-sor").remove():V())}),l("#ses").onclick=()=>{h().ses=!h().ses,T(),D(),h().ses&&z("dogru")},l("#tema").onclick=()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e,p.state.prefs.theme=e,T()},g.hesap&&g.hesap.ben().then(e=>e&&g.hesap.esitle()).then(e=>{e&&(D(),x(),S())}).catch(()=>{}),D(),x(),S()})();
+      </section>`,document.body.append(o);const x=o.querySelector(".tur-isik"),v=o.querySelector(".tur-kart"),s=t=>o.querySelector(t);let n=-1,g=null;function f(){if(!g)return;const t=g.getBoundingClientRect(),e=8,a=Math.max(6,t.left-e),r=Math.max(6,t.top-e),h=Math.min(innerWidth-12,t.width+e*2),c=Math.min(innerHeight-12,t.height+e*2);Object.assign(x.style,{left:a+"px",top:r+"px",width:h+"px",height:c+"px",borderRadius:Math.min(28,parseFloat(getComputedStyle(g).borderRadius)+e||16)+"px"});const l=Math.min(420,innerWidth-24),k=v.offsetHeight||190;let E=Math.min(Math.max(12,a+h/2-l/2),innerWidth-l-12),y;innerWidth<640?y=r+c+k+20<innerHeight?r+c+14:Math.max(12,r-k-14):r+c+k+24<innerHeight?y=r+c+16:r-k-16>8?y=r-k-16:(y=Math.max(12,innerHeight-k-16),E=a+h+l+20<innerWidth?a+h+16:Math.max(12,a-l-16)),Object.assign(v.style,{left:E+"px",top:Math.max(12,y)+"px",width:l+"px"})}async function L(t){n=t;const e=d[n];g=document.querySelector(e.sec),v.classList.add("degisiyor");const a=g.getBoundingClientRect();(a.top<90||a.bottom>innerHeight-220)&&(g.scrollIntoView({block:"center",behavior:M?"auto":"smooth"}),await new Promise(c=>setTimeout(c,M?0:420))),s("#tur-baslik").textContent=e.baslik||"",s("#tur-metin").innerHTML=T(e.metin),s("#tur-noktalar").innerHTML=d.map((c,l)=>`<i class="${l===n?"on":l<n?"gecti":""}"></i>`).join("");const r=n===d.length-1;s("#tur-sonraki").textContent=e.dugme||(r?"Tamam":"Sonraki"),s("#tur-gec").hidden=r;const h=s("#tur-ikinci");h.hidden=!e.ikinci,e.ikinci&&(h.textContent=e.ikinci.ad),f(),x.classList.remove("vur"),x.offsetWidth,x.classList.add("vur"),requestAnimationFrame(()=>{f(),v.classList.remove("degisiyor")}),s("#tur-sonraki").focus({preventScroll:!0})}function m(t){p&&(p=!1,removeEventListener("resize",f),removeEventListener("scroll",f,!0),removeEventListener("keydown",S,!0),o.classList.add("kapaniyor"),setTimeout(()=>o.remove(),M?0:260),b&&b(t))}function w(){const t=d[n];if(t.git){m("git"),location.href=t.git;return}n<d.length-1?L(n+1):m("bitti")}function S(t){if(t.key==="Escape")t.preventDefault(),m("gecildi");else if(t.key==="ArrowRight")t.preventDefault(),w();else if(t.key==="ArrowLeft"&&n>0)t.preventDefault(),L(n-1);else if(t.key==="Tab"){const e=[...v.querySelectorAll("button:not([hidden])")];if(!e.length)return;const a=e.indexOf(document.activeElement);t.preventDefault(),e[(a+(t.shiftKey?e.length-1:1))%e.length].focus()}}return s("#tur-sonraki").onclick=w,s("#tur-gec").onclick=()=>m("gecildi"),s("#tur-ikinci").onclick=()=>{const t=d[n];t.ikinci.git?(m("git"),location.href=t.ikinci.git):m("bitti")},addEventListener("resize",f),addEventListener("scroll",f,!0),addEventListener("keydown",S,!0),requestAnimationFrame(()=>{o.classList.add("acik"),L(0)}),!0}window.KAM_TUR={baslat:R,goruldu:C,get acik(){return p}}})();
+;
+/* assets/js/kam-dersler-diger.js */
+(function(){const a=window.KAM_DERSLER=window.KAM_DERSLER||{};a.py1=[["k","Hoş geldin. Python'da ilk işimiz ekrana bir şey yazdırmak. Tek satır yeter."],["kod",'print("Merhaba!")'],["v",[1],"`print` ekrana yazar. Yazdırmak istediğin metni parantezin içine, **tırnak** arasına koyarsın. Tırnak, “bu bir metin, komut değil” demektir."],["k","Çalıştırıyorum."],["calis"],["sor","Tırnakları silip `print(Merhaba!)` yazsaydım ne olurdu?",["Yine Merhaba! yazardı","Hata verirdi","Boş satır yazardı"],1,"Evet. Tırnak olmayınca Python `Merhaba` adında bir şey arar, bulamaz ve hata verir.","Hata verirdi. Tırnak olmayınca Python onu metin değil, bir ad sanar; öyle bir ad tanımlı olmadığı için durur."],["k","Şimdi yeni bir fikir: **değişken**. Bir değere ad vermek demek. Adı bir kez verirsin, sonra o adı istediğin yerde kullanırsın."],["kod",`ad = "Deniz"
+print(ad)`],["v",[1],'Okunuşu: “`ad` diye bir kutu aç, içine `"Deniz"` koy.” Eşittir işareti burada “eşit mi?” diye sormaz; **koy** demektir.'],["v",[2],"Dikkat: `ad` tırnaksız. Tırnaksız yazınca Python kutunun **içindekini** yazdırır."],["calis"],["sen","Tırnaklı yazsam ne olur?","Devam"],["k",'`print("ad")` yazsaydın ekranda harfi harfine `ad` görürdün. Tırnak içi her zaman olduğu gibi çıkar. Bu farkı aklında tut; ilk haftaların en sık hatası bu.'],["k","Değişkenler sayı da tutar. Sayıları tırnaksız yazarsın."],["kod",`ad = "Deniz"
+yas = 19
+print(ad)
+print(yas)
+print(yas + 5)`],["v",[2],"`yas` bir tam sayı. Tırnak yok, çünkü onunla hesap yapacağız."],["v",[5],"Python önce `yas + 5` işlemini yapar, sonra sonucu yazdırır. `yas` değişmez; yalnızca hesaplanıp gösterilir."],["calis"],["sor",'`yas = "19"` diye tırnakla yazsaydım `yas + 5` çalışır mıydı?',["Evet, 24 verirdi","Hayır, hata verirdi"],1,'Doğru. `"19"` bir metindir; metinle sayı toplanmaz. Sayı ile metin arasındaki fark Python\'da önemlidir.','Çalışmazdı. Tırnak içindeki `"19"` bir metindir, sayı değil; Python metinle sayıyı toplamayı reddeder.'],["k","Son parça: metinle değişkeni aynı cümlede birleştirmek. Bunun en rahat yolu **f-string**."],["kod",`ad = "Deniz"
+yas = 19
+print(f"{ad} {yas} yaşında.")
+print(f"5 yıl sonra {yas + 5} olacak.")`],["v",[3],"Tırnaktan önce bir `f` var. Bu, “süslü parantezlerin içini hesapla ve yerine koy” demek. `{ad}` yerine Deniz, `{yas}` yerine 19 gelir."],["v",[4],"Süslü parantezin içine işlem de yazabilirsin. `{yas + 5}` önce hesaplanır."],["calis"],["sor","Baştaki `f` harfini unutursam ekranda ne görürüm?",["Deniz 19 yaşında.","{ad} {yas} yaşında.","Hata"],1,"Evet. `f` olmayınca süslü parantezler sıradan karakter olur ve olduğu gibi yazılır. Hata vermez, o yüzden fark etmesi zordur.","`{ad} {yas} yaşında.` görürsün. `f` olmadan Python süslü parantezlere dokunmaz; hata da vermez, bu yüzden gözden kaçar."],["k",'Bugünlük dört şey: `print` yazar, tırnak metin demektir, `=` kutuya koyar, `f"...{ad}..."` kutudakini cümleye yerleştirir. Şimdi bu satırları birkaç kez yazıp aklına yerleştireceğiz.']],a.py2=[["k","Geçen derste program her satırı sırayla çalıştırdı. Bugün programa **karar verdireceğiz**: bir şey doğruysa şunu yap, değilse bunu."],["kod",`yas = 15
+if yas < 18:
+    print("Öğrenci bileti")`],["v",[2],"`if` “eğer” demek. Ardından bir **koşul** gelir: `yas < 18`. Satır iki noktayla biter."],["v",[3],"Bu satır dört boşluk **içeride**. Python'da girinti süs değildir; “bu satır `if`'e bağlı” demektir. Koşul doğruysa çalışır."],["calis"],["sor","`yas` 30 olsaydı ekranda ne görürdün?",["Öğrenci bileti","Hiçbir şey","Hata"],1,"Evet. Koşul yanlış olunca içerideki satır atlanır; program sessizce biter.","Hiçbir şey. 30 < 18 yanlıştır, bu yüzden içerideki satır atlanır. Hata da olmaz."],["k","Koşul yanlışken de bir şey yapmak istersen `else` eklersin: “değilse”."],["kod",`yas = 15
+if yas < 18:
+    print("Öğrenci bileti")
+else:
+    print("Tam bilet")`],["v",[4],"`else` koşul almaz; `if` tutmadıysa çalışır. O da iki noktayla biter ve `if` ile **aynı hizadadır**."],["calis"],["sen","İkiden fazla seçenek olursa?","Devam"],["k","Araya `elif` girer: “değilse, eğer”. Python koşulları yukarıdan aşağı dener ve **ilk tutanı** çalıştırır; gerisine bakmaz."],["kod",`yas = 15
+if yas < 7:
+    fiyat = 0
+elif yas < 18:
+    fiyat = 20
+else:
+    fiyat = 40
+print(f"Bilet: {fiyat} TL")`],["v",[2,3],"Yedi yaşından küçükse ücretsiz."],["v",[4,5],"Buraya ancak ilk koşul tutmadıysa gelinir. Yaş zaten 7 ya da daha büyüktür; yalnızca 18'den küçük mü diye bakmak yeter."],["v",[8],"Bu satır girintisiz. Hangi dal çalışırsa çalışsın, en sonda bu satır çalışır."],["calis"],["sor","`yas` 5 olsaydı hem `yas < 7` hem `yas < 18` doğru olurdu. Fiyat kaç çıkardı?",["0","20","Önce 0, sonra 20"],0,"Doğru. İlk tutan dal çalışır ve zincir orada biter; `elif`'e hiç bakılmaz.","0 çıkardı. Python ilk tutan dalı çalıştırır ve zinciri bırakır; ikinci koşul doğru olsa da ona bakmaz."],["k","İki koşulu birleştirmek için üç sözcük var. `and`: ikisi de doğru olmalı. `or`: biri yeter. `not`: tersine çevirir."],["kod",`yas = 25
+ogrenci = True
+if yas < 18 or ogrenci:
+    print("İndirimli")
+if yas >= 18 and not ogrenci:
+    print("Tam")`],["v",[2],"`True` ve `False` doğruluk değerleridir. Baş harfleri büyük yazılır ve tırnak almazlar."],["v",[3],"Yaş 18'den küçük değil, ama öğrenci. `or` için biri yeter: koşul doğru."],["v",[5],"`not ogrenci` “öğrenci değilse” demek. `and` ikisini de ister; öğrenci olduğu için bu koşul yanlış."],["calis"],["sor","`ogrenci = False` olsaydı ekranda ne yazardı?",["İndirimli","Tam","İkisi de"],1,"Evet. İlk koşulun iki yanı da yanlış olur; ikinci koşulun iki yanı da doğru.","Tam yazardı. 25 yaşında ve öğrenci değil: `or`'un iki yanı da yanlış, `and`'in iki yanı da doğru olur."],["k","Bir değer tek başına da koşul olabilir. Boş metin, `0` ve boş liste **yanlış** sayılır; geri kalan her şey doğru."],["kod",`ad = ""
+if ad:
+    print("Merhaba", ad)
+else:
+    print("Ad boş")`],["v",[2],"`if ad:` “`ad` dolu mu?” diye sormanın kısa yolu. Boş olduğu için `else` çalışacak."],["calis"],["k","Son iki ayrıntı. Eşitlik `==` ile sorulur; tek `=` kutuya koymaktı. Bir sayının ötekine tam bölünüp bölünmediğine de `%` (kalan) ile bakılır."],["kod",`sayi = 12
+if sayi % 2 == 0:
+    print("çift")
+else:
+    print("tek")
+if 10 <= sayi < 20:
+    print("10 ile 20 arasında")`],["v",[2],"`sayi % 2` ikiye bölümden **kalanı** verir. Kalan 0 ise sayı çifttir."],["v",[6],"Python'a özgü bir kolaylık: matematikteki gibi zincir yazabilirsin. Okunuşu: “`sayi` 10 ile 20 arasında mı?”"],["calis"],["sor","İkinci satırı `if sayi % 2 = 0:` diye tek eşittirle yazsaydım?",["Yine çalışırdı","Hata verirdi"],1,"Evet. Tek `=` bir şeyi kutuya koyar, soru sormaz; `if` içinde Python bunu kabul etmez.","Hata verirdi. Tek `=` atamadır; “eşit mi?” diye sormak için `==` gerekir."],["k","Bugünlük: `if`, `elif`, `else` karar verir; girinti neyin neye bağlı olduğunu söyler; `and`, `or`, `not` koşulları birleştirir. Görevlerde sıra önemli olacak: en özel koşulu en üste yaz."]],a.py3=[["k","Aynı işi on kez yapmak için on satır yazmayız. **Döngü** bir bloğu tekrar tekrar çalıştırır. İlki `for`."],["kod",`for i in range(3):
+    print("Merhaba", i)`],["v",[1],"`range(3)` sırayla 0, 1, 2 sayılarını verir. Üç sayı var ama **0'dan başlar**, 3 dahil değildir. `i` her turda sıradaki sayıyı tutar."],["v",[2],"Girintili satır döngünün gövdesidir; her turda bir kez çalışır."],["calis"],["sor","`range(5)` hangi sayıları verir?",["1, 2, 3, 4, 5","0, 1, 2, 3, 4","0, 1, 2, 3, 4, 5"],1,"Evet. Beş sayı, 0'dan başlar, 5 dahil değil.","0, 1, 2, 3, 4. `range(n)` her zaman 0'dan başlar ve n'yi içermez; yine de tam n tane sayı verir."],["k","`range`'e başlangıç ve adım da verilebilir: `range(baş, son, adım)`. Son yine dahil değildir."],["kod",`toplam = 0
+for i in range(1, 6):
+    toplam += i
+print("toplam:", toplam)
+for i in range(10, 0, -3):
+    print(i)`],["v",[1],"Sonucu biriktireceğimiz kutu. Döngüden **önce** hazırlanır."],["v",[2,3],"`range(1, 6)` 1'den 5'e kadar sayar. `toplam += i`, `toplam = toplam + i` yazmanın kısasıdır."],["v",[5],"Adım eksi olursa geriye sayar: 10, 7, 4, 1."],["calis"],["sen","Kaç tur döneceğini bilmiyorsam?","Devam"],["k","O zaman `while`: koşul doğru **oldukça** döner. Bir sayının basamaklarını tek tek almak buna iyi bir örnek."],["kod",`n = 4096
+basamak = 0
+while n > 0:
+    son = n % 10
+    print("son basamak:", son)
+    n = n // 10
+    basamak += 1
+print(basamak, "tur döndü")`],["v",[4],"`% 10` son basamağı verir: 4096 % 10 = 6."],["v",[6],"`//` tam bölmedir, kesri atar: 4096 // 10 = 409. Yani son basamağı siler. Bu satır olmasaydı `n` hiç değişmez, döngü **sonsuza** giderdi."],["calis"],["sor","Bu döngü ne zaman durur?",["n 10'dan küçük olunca","n 0 olunca","Her zaman 4 tur sonra"],1,"Evet. Her turda bir basamak silinir; sonunda `n` 0 olur ve `n > 0` yanlışa döner.","`n` 0 olunca. Koşul `n > 0`; her turda bir basamak silinir ve son basamak da gidince `n` 0 kalır."],["k","Son iki araç döngünün akışını değiştirir. `break` döngüden hemen çıkar. `continue` bu turun kalanını atlar ve sıradaki tura geçer."],["kod",`for i in range(1, 10):
+    if i % 2 == 0:
+        continue
+    if i > 6:
+        break
+    print(i)`],["v",[2,3],"Sayı çiftse bu turu atla; aşağıdaki satırlara inilmez."],["v",[4,5],"Altıyı geçince döngüyü tamamen bitir."],["calis"],["sor","Ekrana hangi sayılar yazıldı?",["1 3 5","1 3 5 7 9","2 4 6"],0,"Doğru. Çiftler `continue` ile atlandı, 7'ye gelince `break` döngüyü bitirdi.","1, 3 ve 5. Çift sayılar `continue` ile atlanır; 7'ye gelince `i > 6` doğru olur ve `break` döngüyü bitirir."],["k","Bugünlük: tur sayısını biliyorsan `for` ve `range`, bilmiyorsan `while`. `while` içinde koşulu değiştiren bir satır mutlaka olmalı. `%` kalanı, `//` tam bölümü verir."]],a.py4=[["k","Aynı birkaç satırı programın üç yerinde yazıyorsan onlara bir ad verip tek yerde toplamanın zamanı gelmiştir. Buna **fonksiyon** denir."],["kod",`def kare(x):
+    return x * x
+
+print(kare(4))
+print(kare(7))`],["v",[1],"`def` “tanımla” demek. `kare` fonksiyonun adı, `x` ise dışarıdan alacağı değer: **parametre**."],["v",[2],"`return` sonucu çağırana **geri verir**. Fonksiyon bu satırda biter."],["v",[4],"Çağırmak için adını yazar, parantez içinde değeri verirsin. `kare(4)` yazan yere 16 gelir."],["calis"],["sor","İkinci satır `print(x * x)` olsaydı `sonuc = kare(4)` ne tutardı?",["16","None","Hata"],1,"Evet. `print` ekrana yazar ama geri vermez. `return` olmayan fonksiyon `None`, yani “değer yok” döndürür.","`None` tutardı. `print` yalnızca ekrana yazar; sonucu başka yerde kullanacaksan `return` ile geri vermen gerekir."],["k","Parametrelere **varsayılan değer** verilebilir. Çağıran o değeri yazmazsa varsayılan kullanılır."],["kod",`def selamla(ad, selam="Merhaba"):
+    return f"{selam}, {ad}!"
+
+print(selamla("Ada"))
+print(selamla("Linus", "Selam"))
+print(selamla("Deniz", selam="Günaydın"))`],["v",[1],'`selam="Merhaba"`: ikinci değer verilmezse “Merhaba” olur.'],["v",[5],"İki değer verince ikincisi sırayla ikinci parametreye gider."],["v",[6],"Parametreyi **adıyla** da verebilirsin. Çok parametreli fonksiyonlarda neyin ne olduğu böyle daha açık okunur."],["calis"],["sen","Bir fonksiyon iki sonuç döndürebilir mi?","Devam"],["k","Evet: aralarına virgül koyarsın. Python onları tek pakette (**demet**) geri verir; sen de karşılığında iki ad yazarsın."],["kod",`def istatistik(sayilar):
+    toplam = sum(sayilar)
+    return toplam, toplam / len(sayilar)
+
+t, ort = istatistik([4, 8, 6])
+print("toplam:", t)
+print("ortalama:", ort)`],["v",[2],"`sum` listedeki sayıları toplar, `len` kaç tane olduğunu verir. İkisi de Python'un hazır fonksiyonlarıdır."],["v",[3],"Virgülle ayrılmış iki değer birlikte geri dönüyor."],["v",[5],"Soldaki iki ad, dönen iki değeri sırayla alır: `t` toplamı, `ort` ortalamayı."],["calis"],["sor","`sonuc = istatistik([4, 8, 6])` yazsaydım `sonuc` ne olurdu?",["18","(18, 6.0)","Hata"],1,"Evet. Tek ad yazarsan paketin tamamını alırsın: iki değerli bir demet.","`(18, 6.0)` olurdu. Tek ada atayınca Python iki değeri paket hâlinde verir; ayırmak için solda iki ad yazarsın."],["k","Son olarak bir tuzak. Varsayılan değer fonksiyon **tanımlanırken bir kez** oluşturulur. Liste gibi değişebilen bir şeyi varsayılan yaparsan çağrılar onu paylaşır."],["kod",`def ekle(x, liste=None):
+    if liste is None:
+        liste = []
+    liste.append(x)
+    return liste
+
+print(ekle(1))
+print(ekle(2))`],["v",[1],"`liste=[]` yazmak yerine `None` yazdık. `None` “değer yok” demektir."],["v",[2,3],"Liste verilmediyse **her çağrıda yeni** bir boş liste açılır."],["calis"],["sor","İlk satır `def ekle(x, liste=[]):` olsaydı ikinci `print` ne yazardı?",["[2]","[1, 2]","Hata"],1,"Evet. Aynı liste iki çağrıda da kullanılır; birincinin eklediği 1 hâlâ içindedir.","`[1, 2]` yazardı. Varsayılan liste bir kez oluşturulur ve her çağrıda aynısı kullanılır; ilk çağrının eklediği 1 içinde kalır."],["k","Bugünlük: `def` tanımlar, `return` geri verir, varsayılan değer çağrıyı kısaltır, virgülle iki sonuç dönebilir. Değişebilen varsayılan için `None` kullan."]],a.p1=[["k","Hoş geldin. JavaScript'te ilk işimiz ekrana bir şey yazdırmak."],["kod",'console.log("Merhaba!");'],["v",[1],"`console.log` parantezin içindekini yazar. Metinler **tırnak** arasına girer. Sondaki noktalı virgül “bu komut bitti” demek."],["calis"],["k","Şimdi **değişken**: bir değere ad vermek. JavaScript'te bunun için iki sözcük var. Önce `const`."],["kod",`const isim = "Deniz";
+console.log(isim);`],["v",[1],'Okunuşu: “`isim` diye bir ad oluştur, değeri `"Deniz"` olsun.” `const`, bu adın değerinin **bir daha değişmeyeceğini** söyler.'],["v",[2],"`isim` tırnaksız yazıldı. Tırnaksız yazınca JavaScript adın **tuttuğu değeri** yazdırır."],["calis"],["sor",'`console.log("isim")` yazsaydım ekranda ne görürdüm?',["Deniz","isim","Hata"],1,"Evet. Tırnak içi olduğu gibi yazılır; JavaScript onu bir ad olarak görmez.","`isim` görürdün. Tırnak içindeki her şey metindir ve olduğu gibi çıkar."],["k","Değeri sonradan değişecek şeyler için `let` kullanılır. Yaş böyle bir şey."],["kod",`const isim = "Deniz";
+let yas = 21;
+console.log(yas);
+yas = yas + 1;
+console.log(yas);`],["v",[2],"`let` ile tanımladık, çünkü birazdan değiştireceğiz. Sayılar tırnaksız yazılır."],["v",[4],"Bu satır matematikteki gibi okunmaz. Önce **sağ taraf** hesaplanır: 21 + 1 = 22. Sonra sonuç `yas` adına konur. Başında `let` yok, çünkü ad zaten var; yalnızca değeri değişiyor."],["calis"],["sor",'`yas` yerine `isim = "Ali";` yazıp `isim`\'i değiştirmeye çalışsaydım?',["Ali olurdu","Hata verirdi"],1,"Doğru. `const` ile tanımlanan ad yeniden atanamaz; JavaScript durur ve hata verir.","Hata verirdi. `isim` `const` ile tanımlı; değeri değiştirilemez. Değişecek şeyler için `let` kullanırız."],["sen","Hangisini ne zaman kullanayım?","Devam"],["k","Basit bir kural: önce `const` yaz. Değeri değiştirmen gerekirse o zaman `let`'e çevir. Böylece yanlışlıkla değiştirdiğin şeyleri JavaScript sana söyler."],["k","Son parça: metinle değişkeni aynı cümlede birleştirmek."],["kod",'const isim = "Deniz";\nlet yas = 21;\nconst mesaj = `${isim} ${yas} yaşında`;\nconsole.log(mesaj);\nconsole.log(typeof yas);'],["v",[3],"Bu kez tırnak değil, **ters tırnak** (`` ` ``) kullandık. Ters tırnak içinde `${...}` yazarsan JavaScript içini hesaplayıp yerine koyar."],["v",[5],"`typeof` bir değerin türünü söyler. `yas` bir sayı olduğu için `number` yazacak. Metinler `string` olur."],["calis"],["sor","Üçüncü satırda ters tırnak yerine normal tırnak kullansaydım?",["Aynı çıktı","${isim} ${yas} yaşında yazardı","Hata verirdi"],1,"Evet. Normal tırnakta `${...}` sıradan karakterdir; olduğu gibi yazılır ve hata da vermez.","`${isim} ${yas} yaşında` yazardı. Yerine koyma yalnızca ters tırnakta çalışır; normal tırnakta hata vermeden olduğu gibi çıkar."],["k","Bugünlük dört şey: `console.log` yazar, `const` değişmeyen ada, `let` değişecek ada, ters tırnak ve `${}` kutudakini cümleye yerleştirmeye. Şimdi bu satırları birkaç kez yazacağız."]],a.p2=[["k","Geçen derste değerleri adlara koyduk. Bugün program **karar verecek**: bir şey doğruysa şunu yap, değilse bunu."],["kod",`const yas = 15;
+if (yas < 18) {
+  console.log("Öğrenci bileti");
+}`],["v",[2],"`if` “eğer” demek. Koşul **parantez** içinde yazılır: `yas < 18`."],["v",[3],"Koşul doğruysa çalışacak satırlar **süslü parantezlerin** arasına girer."],["calis"],["sor","`yas` 30 olsaydı ekranda ne görürdün?",["Öğrenci bileti","Hiçbir şey","Hata"],1,"Evet. Koşul yanlış olunca süslü parantezin içi atlanır; program sessizce biter.","Hiçbir şey. 30 < 18 yanlıştır, bu yüzden içerideki satır atlanır. Hata da olmaz."],["k","Koşul yanlışken de bir şey yapmak istersen `else` eklersin: “değilse”."],["kod",`const yas = 15;
+if (yas < 18) {
+  console.log("Öğrenci bileti");
+} else {
+  console.log("Tam bilet");
+}`],["v",[4],"`else` koşul almaz; `if` tutmadıysa onun süslü parantezi çalışır."],["calis"],["sen","İkiden fazla seçenek olursa?","Devam"],["k","Araya `else if` girer: “değilse, eğer”. JavaScript koşulları yukarıdan aşağı dener ve **ilk tutanı** çalıştırır; gerisine bakmaz."],["kod",`const yas = 15;
+let fiyat;
+if (yas < 12) {
+  fiyat = 50;
+} else if (yas >= 65) {
+  fiyat = 60;
+} else {
+  fiyat = 100;
+}
+console.log(\`Bilet: \${fiyat} TL\`);`],["v",[2],"`let fiyat;` adı oluşturur ama henüz değer koymaz. Değeri aşağıdaki dallardan biri verecek; değişeceği için `let`."],["v",[3,4],"On iki yaşından küçükse 50."],["v",[5,6],"Buraya ancak ilk koşul tutmadıysa gelinir. `>=` “büyük ya da eşit” demek."],["v",[10],"Bu satır dalların dışında. Hangi dal çalışırsa çalışsın, en sonda bu çalışır."],["calis"],["sor","`yas` 70 olsaydı fiyat kaç çıkardı?",["50","60","100"],1,"Doğru. İlk koşul tutmaz, ikincisi tutar; zincir orada biter.","60 çıkardı. 70 < 12 yanlış, 70 >= 65 doğru: ikinci dal çalışır ve `else`'e hiç gelinmez."],["k","Eşitlik sorarken dikkat: JavaScript'te iki işaret var. `===` hem değere hem **türe** bakar. `==` türleri kendince çevirir ve şaşırtır. Her zaman `===` kullan."],["kod",`console.log(5 === 5);
+console.log(5 === "5");
+console.log(5 == "5");
+console.log(7 % 2);
+console.log(8 % 2 === 0);`],["v",[2],'Sayı olan 5 ile metin olan `"5"` aynı türde değil: `false`.'],["v",[3],"`==` metni sayıya çevirip karşılaştırır: `true`. Bu tür sürprizler yüzünden kullanmıyoruz."],["v",[4],"`%` bölümden **kalanı** verir. 7'yi 2'ye bölünce 1 kalır."],["v",[5],"Kalan 0 ise sayı tam bölünüyor demektir. Bir sayının çift olup olmadığı böyle sorulur."],["calis"],["sor","`10 % 5 === 0` ne verir?",["true","false","2"],0,"Evet. 10, 5'e tam bölünür; kalan 0'dır ve `0 === 0` doğrudur.","`true` verir. Önce `10 % 5` hesaplanır: kalan 0. Sonra `0 === 0` sorulur ve bu doğrudur."],["k","İki koşulu birleştirmek için üç işaret var. `&&` “ve”: ikisi de doğru olmalı. `||` “veya”: biri yeter. `!` tersine çevirir."],["kod",`const yas = 25;
+const ogrenci = true;
+if (yas < 18 || ogrenci) {
+  console.log("İndirimli");
+}
+if (yas >= 18 && !ogrenci) {
+  console.log("Tam");
+}`],["v",[2],"`true` ve `false` doğruluk değerleridir. Küçük harfle ve tırnaksız yazılırlar."],["v",[3],"Yaş 18'den küçük değil, ama öğrenci. `||` için biri yeter: koşul doğru."],["v",[6],"`!ogrenci` “öğrenci değilse” demek. `&&` ikisini de ister; öğrenci olduğu için bu koşul yanlış."],["calis"],["sor","`ogrenci` `false` olsaydı ekranda ne yazardı?",["İndirimli","Tam","İkisi de"],1,"Evet. İlk koşulun iki yanı da yanlış olur; ikinci koşulun iki yanı da doğru.","Tam yazardı. 25 yaşında ve öğrenci değil: `||`'nin iki yanı da yanlış, `&&`'nin iki yanı da doğru olur."],["k","Görevlerde bu kararları bir **fonksiyonun** içine koyacaksın. Fonksiyon, ad verilmiş bir kod parçasıdır: bir değer alır, bir sonuç **döndürür**."],["kod",`function biletFiyati(yas) {
+  if (yas < 12) {
+    return 50;
+  } else if (yas >= 65) {
+    return 60;
+  }
+  return 100;
+}
+console.log(biletFiyati(8));
+console.log(biletFiyati(30));`],["v",[1],"`function` bir fonksiyon tanımlar. `biletFiyati` onun adı, `yas` ise çağıranın vereceği değer: **parametre**."],["v",[3],"`return` sonucu geri verir ve fonksiyon **orada biter**."],["v",[7],"Buraya ancak yukarıdaki iki `return` çalışmadıysa gelinir. Bu yüzden son `else`'i yazmaya gerek kalmadı."],["v",[9],"Çağırmak için adını yazar, parantez içinde değeri verirsin. `biletFiyati(8)` yazan yere 50 gelir."],["calis"],["sor","`biletFiyati(70)` ne döndürür?",["50","60","100"],1,"Evet. İkinci koşul tutar, `return 60` çalışır ve fonksiyon orada biter.","60 döndürür. 70 < 12 yanlış, 70 >= 65 doğru; `return 60` çalışınca fonksiyon biter, son satıra gelinmez."],["k","Bugünlük: `if`, `else if`, `else` karar verir; `===` eşitliği, `%` kalanı sorar; `&&`, `||`, `!` koşulları birleştirir. Görevlerde sıra önemli olacak: en özel koşulu en üste yaz."]],a.p3=[["k","Aynı satırı on kez yazmak yerine bilgisayara “on kez yap” deriz. Buna **döngü** denir. İlki `for`."],["kod",`for (let i = 1; i <= 3; i++) {
+  console.log("Tur", i);
+}`],["v",[1],"Parantezin içinde noktalı virgülle ayrılmış üç parça var. İlki `let i = 1`: sayaç 1'den başlar."],["v",[1],"İkincisi `i <= 3`: bu doğru oldukça döngü döner. Üçüncüsü `i++`: her turun sonunda sayacı bir artırır."],["v",[2],"Süslü parantezin içi döngünün gövdesidir; her turda bir kez çalışır."],["calis"],["sor","`i <= 3` yerine `i < 3` yazsaydım kaç tur dönerdi?",["2","3","4"],0,"Evet. 3 artık dahil değil. Bu “bir eksik, bir fazla” hatası döngülerde en sık yapılan hatadır.","2 tur dönerdi: 1 ve 2. `<` sınırı dışarıda bırakır. Döngü yazarken sınırın dahil olup olmadığına hep iki kez bak."],["k","Döngüler çoğu zaman bir sonucu **biriktirir**: önce bir kutu hazırlarsın, her turda içine eklersin."],["kod",`let toplam = 0;
+for (let i = 1; i <= 5; i++) {
+  toplam = toplam + i;
+}
+console.log(toplam);`],["v",[1],"Kutu döngüden **önce** hazırlanır. Değişeceği için `let`."],["v",[3],"Önce sağ taraf hesaplanır: eski toplam artı `i`. Sonuç yeniden `toplam` adına konur."],["v",[5],"Bu satır döngünün dışında; bütün turlar bitince bir kez çalışır."],["calis"],["sor","İlk satır `let toplam = 10;` olsaydı ekranda ne yazardı?",["15","25","10"],1,"Doğru. Döngü yine 15 ekler; kutu 10'dan başladığı için sonuç 25 olur.","25 yazardı. Döngü 1'den 5'e kadar toplam 15 ekler; kutu 0 yerine 10'dan başlarsa sonuç 10 + 15 olur."],["k","Çarparak biriktirirken kutu 1'den başlar. 0'dan başlasaydı ne ile çarparsan çarp sonuç hep 0 kalırdı."],["kod",`let sonuc = 1;
+for (let i = 1; i <= 5; i++) {
+  sonuc = sonuc * i;
+}
+console.log(sonuc);`],["v",[3],"Her turda eski sonuç sıradaki sayıyla çarpılır: 1, 2, 6, 24, 120."],["calis"],["sen","Kaç tur döneceğini bilmiyorsam?","Devam"],["k","O zaman `while`: koşul doğru **oldukça** döner. Bir sayının kaç basamaklı olduğunu saymak buna iyi bir örnek."],["kod",`let n = 4096;
+let basamak = 0;
+while (n > 0) {
+  n = Math.floor(n / 10);
+  basamak = basamak + 1;
+}
+console.log(basamak);`],["v",[3],"`while` yalnızca koşul alır. Sayaç ve artırma yok; onları sen yönetirsin."],["v",[4],"`n / 10` 409.6 verir; `Math.floor` kesri atar: 409. Yani son basamak silinir. Bu satır olmasaydı `n` hiç değişmez, döngü **sonsuza** giderdi."],["calis"],["sor","Bu döngü ne zaman durur?",["n 10'dan küçük olunca","n 0 olunca","Her zaman 4 tur sonra"],1,"Evet. Her turda bir basamak silinir; sonunda `n` 0 olur ve `n > 0` yanlışa döner.","`n` 0 olunca. Koşul `n > 0`; her turda bir basamak silinir ve son basamak da gidince `n` 0 kalır."],["k","Bugünlük: tur sayısını biliyorsan `for`, bilmiyorsan `while`. Biriktirici döngüden önce hazırlanır. Sınırı yazarken `<` mi `<=` mi diye iki kez bak."]],a.p4=[["k","Fonksiyon yazmayı gördün. Bugün iki yeni şey var: daha kısa bir yazım ve bir adın **nerede geçerli** olduğu."],["kod",`function topla(a, b) {
+  return a + b;
+}
+const toplaOk = (a, b) => a + b;
+console.log(topla(2, 3));
+console.log(toplaOk(2, 3));`],["v",[1],"Bildiğin yazım: `function`, ad, parametreler, süslü parantez, `return`."],["v",[4],"Aynı fonksiyonun **ok** yazımı. `=>` işaretinin solunda parametreler, sağında sonuç var. Tek ifade olunca `return` ve süslü parantez yazılmaz."],["calis"],["sor","`const iki = (x) => x * 2;` tanımından sonra `iki(5)` ne verir?",["5","10","Hata"],1,"Evet. Okun sağındaki ifade hesaplanır ve kendiliğinden geri döner.","10 verir. Ok yazımında sağdaki ifadenin sonucu, `return` yazmasan da geri döner."],["k","Gövde birden fazla satırsa süslü parantez geri gelir ve `return`'ü kendin yazarsın."],["kod",`const mutlak = (x) => {
+  if (x < 0) {
+    return -x;
+  }
+  return x;
+};
+console.log(mutlak(-7));
+console.log(mutlak(4));`],["v",[1],"Okun sağında süslü parantez açıldı: artık bu bir gövde, tek ifade değil."],["v",[3],"Gövdede sonucu geri vermek için `return` şart."],["calis"],["sor","`const f = (x) => { x * 2; };` yazıp `return`'ü unutursam `f(5)` ne verir?",["10","undefined","Hata"],1,"Evet. Süslü parantez varken `return` yoksa fonksiyon hiçbir şey döndürmez; bunun adı `undefined`.","`undefined` verir. Süslü parantez açtığın an kendiliğinden geri dönme biter; `return` yazmazsan sonuç kaybolur."],["k","Şimdi **kapsam**. Bir fonksiyonun içinde tanımlanan ad yalnızca o fonksiyonun içinde yaşar; dışarıdan görünmez."],["kod",`const selam = "İyi günler";
+function karsila(ad) {
+  const mesaj = \`\${selam}, \${ad}\`;
+  return mesaj;
+}
+console.log(karsila("Deniz"));
+console.log(typeof mesaj);`],["v",[1],"`selam` en dışarıda tanımlı; her yerden görünür."],["v",[3],"İçeriden dışarıdaki `selam` kullanılabiliyor. `mesaj` ise burada, fonksiyonun içinde doğdu."],["v",[7],"Dışarıda `mesaj` diye bir ad yok. `typeof`, olmayan bir ad için `undefined` der; doğrudan `console.log(mesaj)` yazsaydım program hata verip dururdu."],["calis"],["sen","İçerideki ad dışarı hiç çıkamaz mı?","Devam"],["k","Çıkamaz, ama içeride tanımlanan bir **fonksiyon** onu hatırlar. Fonksiyon, doğduğu yerdeki adları yanında taşır. Buna **closure** denir."],["kod",`const carpanYap = (k) => {
+  return (x) => x * k;
+};
+const ikiKat = carpanYap(2);
+const ucKat = carpanYap(3);
+console.log(ikiKat(5));
+console.log(ucKat(5));`],["v",[2],"Dönen şey bir sayı değil, bir **fonksiyon**. O fonksiyon da içinde `k`'yi kullanıyor."],["v",[4],"`carpanYap(2)` çalışıp bitti. Yine de döndürdüğü fonksiyon `k`'nin 2 olduğunu hatırlıyor."],["v",[5],"Her çağrı kendi `k`'sini taşır. `ucKat`'ın `k`'si 3; `ikiKat`'ınkine karışmaz."],["calis"],["sor","`const onKat = carpanYap(10);` yazsam `onKat(4)` ne verir?",["14","40","Hata"],1,"Evet. `onKat`, `k`'nin 10 olduğu bir fonksiyon; 4'ü 10 ile çarpar.","40 verir. `carpanYap(10)`, `k`'si 10 olan yeni bir fonksiyon döndürür; o da aldığı 4'ü 10 ile çarpar."],["k","Bugünlük: ok yazımı kısadır, süslü parantez açarsan `return` yazarsın; içerideki ad dışarıdan görünmez; içeride doğan fonksiyon o adı hatırlar."]],a.p5=[["k","Şimdiye kadar her ad tek bir değer tuttu. **Dizi**, birçok değeri sırayla tutan tek bir addır."],["kod",`const meyveler = ["elma", "armut", "kiraz"];
+console.log(meyveler[0]);
+console.log(meyveler[2]);
+console.log(meyveler.length);`],["v",[1],"Dizi köşeli parantezle yazılır; elemanlar virgülle ayrılır."],["v",[2],"Elemanlara sıra numarasıyla ulaşılır ve numaralar **0'dan başlar**. İlk eleman `[0]`."],["v",[4],"`length` kaç eleman olduğunu söyler: 3. Son elemanın numarası her zaman `length - 1`'dir."],["calis"],["sor","`meyveler[3]` ne verir?",["kiraz","undefined","Hata"],1,"Evet. Numaralar 0, 1, 2; 3 numaralı eleman yok. JavaScript hata vermez, `undefined` der.","`undefined` verir. Üç elemanın numaraları 0, 1 ve 2'dir; 3 dizinin dışında kalır. Hata vermediği için fark etmesi zordur."],["k","Dizinin sonuna `push` ile eklenir, sondan `pop` ile alınır."],["kod",`const liste = [10, 20];
+liste.push(30);
+console.log(liste);
+const son = liste.pop();
+console.log(son);
+console.log(liste.length);`],["v",[1],"`const` olduğu hâlde içeriği değişecek. `const`'un sabitlediği şey adın **hangi diziyi** gösterdiğidir, dizinin içi değil."],["v",[2],"`push` sona ekler: dizi `[10, 20, 30]` olur."],["v",[4],"`pop` son elemanı diziden çıkarır ve **geri verir**. Onu `son` adına koyduk."],["calis"],["sor","Bir kez daha `liste.pop()` çağırsam dizide ne kalır?",["[10]","[10, 20]","[]"],0,"Evet. `pop` her çağrıda sondaki elemanı götürür; bu kez 20 gider.","`[10]` kalır. İlk `pop` 30'u almıştı; ikincisi sondaki 20'yi alır."],["k","Dizinin her elemanını sırayla gezmek için `for...of` kullanılır."],["kod",`const sayilar = [3, -1, 7, -4, 0];
+let adet = 0;
+for (const s of sayilar) {
+  if (s > 0) {
+    adet = adet + 1;
+  }
+}
+console.log(adet);`],["v",[3],"`s` her turda sıradaki elemanı tutar: önce 3, sonra -1, sonra 7... Numarayla uğraşmazsın."],["v",[4,5],"Eleman sıfırdan büyükse sayacı bir artır."],["calis"],["sen","Saymak yerine yeni bir dizi üretmek istersem?","Devam"],["k","Boş bir diziyle başlar, uygun elemanları `push` ile eklersin. Biriktirici bu kez bir sayı değil, bir dizi."],["kod",`const sayilar = [3, -1, 7, -4, 0];
+const pozitifler = [];
+for (const s of sayilar) {
+  if (s > 0) {
+    pozitifler.push(s);
+  }
+}
+console.log(pozitifler);`],["v",[2],"`[]` boş dizidir. Döngüden **önce** hazırlanır."],["v",[5],"Koşulu geçen eleman yeni dizinin sonuna eklenir. Asıl dizi `sayilar` hiç değişmez."],["calis"],["sor","Sonuçta 0 neden yok?",["0 pozitif değil; `s > 0` yanlış","`push` sıfırı eklemez","Döngü son elemana gelmeden biter"],0,"Evet. 0, 0'dan büyük değildir. Sıfırı da isteseydin koşulu `s >= 0` yazardın.","Çünkü `0 > 0` yanlıştır. `push` her değeri ekler ve döngü son elemana kadar gider; elenmesinin tek sebebi koşul."],["k","Bugünlük: dizi sıralı bir değer listesidir, numaralar 0'dan başlar, `length` uzunluğu verir, `push` ve `pop` sondan ekler ve alır, `for...of` hepsini gezer."]]})();
+;
+/* assets/js/kam.js */
+(function(){const m=window.KD;if(!m)return;const b=m.store,o=(a,e=document)=>e.querySelector(a),ra=(a,e=document)=>[...e.querySelectorAll(a)],p=a=>String(a??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),P=a=>m.md?m.md(a):p(a),O=()=>matchMedia("(prefers-reduced-motion: reduce)").matches,I=a=>new Promise(e=>setTimeout(e,a)),A=()=>window.KD_APP||{},w=m.lang,R=()=>!0,fa=()=>!0,D={c:{ad:"C",de:"C'de",yi:"C'yi",nin:"C'nin"},py:{ad:"Python",de:"Python'da",yi:"Python'ı",nin:"Python'ın"},js:{ad:"JavaScript",de:"JavaScript'te",yi:"JavaScript'i",nin:"JavaScript'in"}}[w]||{ad:"Bu dil",de:"Bu dilde",yi:"Bu dili",nin:"Bu dilin"},K=()=>b.state.kam=b.state.kam||{},pa=864e5,N='<span class="kam-av" aria-hidden="true"><b></b><b></b><i></i></span>';function ta(a,e=120){if(a=String(a),a.length<=e||/\n/.test(a))return[a];const i=[],r=a.replace(/`[^`]*`|“[^”]*”/g,k=>(i.push(k),""+(i.length-1)+"")).split(/(?<=[.!?…])\s+(?=[A-ZÇĞİÖŞÜ\u0001“"(*])/).map(k=>k.trim()).filter(Boolean),t=[];for(const k of r){const l=t[t.length-1];l!==void 0&&(l.length<38||k.length<28)&&l.length+k.length+1<=e?t[t.length-1]=l+" "+k:t.push(k)}return t.map(k=>k.replace(/\u0001(\d+)\u0002/g,(l,d)=>i[+d]))}function F(a,e){let i=!1;const n=()=>{a.scrollTop=a.scrollHeight},r=(t,k)=>{const l=document.createElement("div");return l.className="kam-msg "+k,l.innerHTML=t,a.append(l),n(),l};return{set hizli(t){i=t},get hizli(){return i},async kam(t,k=""){const l=ta(t);let d=null;for(let y=0;y<l.length;y++){if(!i&&!O()){const h=r('<span class="kam-yaziyor"><i></i><i></i><i></i></span>',"k");await I(Math.min(1300,(y?260:420)+l[y].length*11)),h.remove()}d=r(P(l[y]).replace(/\n/g,"<br>")+(y===l.length-1?k:""),"k"+(y?" devam":""))}return d},sen(t){return r(p(t),"s")},secenek(t,{beklet:k=!1}={}){return i&&!k?(this.sen(t[0]),Promise.resolve(0)):new Promise(l=>{e.innerHTML=t.map((y,h)=>`<button class="kam-chip" style="--i:${h}" data-i="${h}">${p(y)}</button>`).join("");const d=o(".kam-chip",e);d&&e.dataset.odak!=="yok"&&d.focus({preventScroll:!0}),ra(".kam-chip",e).forEach(y=>y.onclick=()=>{e.innerHTML="",this.sen(t[+y.dataset.i]),l(+y.dataset.i)}),n()})},yaz(t,k){return new Promise(l=>{e.innerHTML=`<form class="kam-yaz"><input maxlength="40" placeholder="${p(t)}" autocomplete="off" /><button class="kam-chip dolu">Gönder</button>${k?`<button type="button" class="kam-chip" data-atla>${p(k)}</button>`:""}</form>`;const d=o("form",e),y=o("input",d);y.focus({preventScroll:!0});const h=z=>{e.innerHTML="",this.sen(z||k||"…"),l(z)};d.onsubmit=z=>{z.preventDefault(),h(y.value.trim())},k&&(o("[data-atla]",d).onclick=()=>h(""))})}}}const L=()=>(window.KD_CURRICULUM||[]).filter(a=>(a.language||"js")===w);function H(){const a=L(),e=A(),i=e.mastery?a.filter(t=>e.mastery(t)>=.66).length:0,n=b.state.streak||{},r=n.last?Math.round((new Date(b.day())-new Date(n.last))/pa):null;return{toplam:a.length,biten:i,kalan:a.length-i,seri:n.count||0,sonGun:r,bugunXp:b.state.daily[b.day()]||0,hedef:b.state.prefs.goal||50,bekleyen:e.due?e.due():0,sirada:e.nextTarget?e.nextTarget():null}}const ga=55;function j(a,e){const i=Math.max(0,L().length-10),n=Math.max(0,Math.min(10,e-i)),r=t=>Math.max(1,Math.ceil(t*ga/a));return{dk:a,temelFaz:n,temelGun:r(n),tumGun:r(e),kalanFaz:e}}const la=a=>a<=10?a+" gün":a<=45?"yaklaşık "+Math.round(a/7)+" hafta":"yaklaşık "+Math.round(a/30)+" ay";function x(a){const e=a.temelFaz>0?`${D.ad} temellerini (kalan ${a.temelFaz} ders) **${la(a.temelGun)}** içinde, `:"";return`Günde **${a.dk} dakika** ile ${e}${D.nin} tamamını (kalan ${a.kalanFaz} ders) **${la(a.tumGun)}** içinde bitirirsin. Bu, her gün çalıştığın varsayımıyla; hafta sonları boş geçerse süre uzar, sorun değil.`}const _=()=>{const a=new Date().getHours();return a<5?"Geç oldu":a<12?"Günaydın":a<18?"Selam":"İyi akşamlar"},va=a=>({tahmin:"tahmin sorusu",incele:"konuyu ben anlatacağım",sorular:"on seçmeli soru",alistir:"satırları yazarak alıştırma",kodla:"görevler",hatirla:"tekrar kartları"})[a]||a;function X(a){const e=b.state.prefs.name?", "+b.state.prefs.name:"";return a.biten===a.toplam&&a.toplam?`${_()}${e}. ${D.ad} parkurunun tamamını bitirdin; bunu çok az kişi yapıyor. Artık iş tekrar kartlarını canlı tutmakta.`:a.sonGun===null?`${_()}${e}. Henüz ilk dersi yapmadık. İlk adım en zoru; 10 dakika ayır, gerisi gelir.`:a.sonGun===0?a.bugunXp>=a.hedef?`Bugünkü hedefini tamamladın${e}. Devam etmek istersen buradayım, ama bırakmak da gayet makul; yarın daha taze olursun.`:`Bugün başlamışsın${e}; hedefe ${Math.max(0,a.hedef-a.bugunXp)} XP kaldı. Bir görev daha yeter.`:a.sonGun===1?`${_()}${e}. Dün çalıştın, ${a.seri} günlük serin var. Bugün de kısa bir oturum onu korur.`:a.sonGun<=3?`${_()}${e}. ${a.sonGun} gündür yoktun. Olur böyle; önemli olan geri dönmek. Önce kısa bir tekrarla ısınalım.`:`Tekrar hoş geldin${e}. ${a.sonGun} gün ara vermişsin; bazı şeyleri unutmuş olman normal, kendini suçlama. Kartlarla hafızayı tazeleyip kaldığımız yerden devam edelim.`}function Y(a){const e=[];if(a.bekleyen>0&&e.push({metin:`${a.bekleyen} kartı tekrar et`,sure:Math.max(2,Math.round(a.bekleyen*.5))+" dk",href:"#tekrar"}),a.sirada){const{p:n,step:r,ch:t}=a.sirada,k=L().filter(l=>{const d=b.phase(l.id);return d.drill&&d.drillGun&&d.drillGun<b.day()&&!d.drill2}).pop();k&&e.push({metin:`Ders ${k.no} satırlarını bir kez daha yaz`,sure:"3 dk",href:`#${k.id}/alistir`}),e.push({metin:`Ders ${n.no} · ${n.short||n.title}: ${r==="kodla"&&t?"“"+t.title+"” görevi":va(r)}`,sure:r==="kodla"||r==="incele"?"10 dk":"3 dk",href:`#${n.id}/${r}${r==="kodla"&&t?"/"+t.id:""}`})}const i=window.KD_ATOLYE&&window.KD_ATOLYE.projeOner();return i&&e.push({metin:`Proje: ${i.ad}`,sure:i.dk+" dk",href:"#terminal/"+i.id}),e}function sa(a){if(!R()||!a||o(".kam-kart",a))return;const e=H(),i=m.study?m.study.plan(Y(e)):Y(e),n=document.createElement("section");n.className="kam-kart",n.innerHTML=`${N}
+      <div class="kam-kart-govde">
+        <p class="kam-kart-ad">KAM · BUGÜNÜN PLANI</p>
+        <p class="kam-kart-metin" id="kam-kart-metin"></p>
+        ${i.length?`<ol class="kam-plan">${i.map((r,t)=>`<li style="--i:${t}"><a href="${r.href}"><span class="kp-no">${t+1}</span><span class="kp-t">${p(r.metin)}</span><span class="kp-s">${r.sure}</span></a></li>`).join("")}</ol>`:""}
+        <div class="kam-kart-alt">${i.length?`<a class="btn primary" href="${i[0].href}">Çalışmaya başla →</a>`:""}<a class="btn" href="#studio">Planı düzenle</a><button class="btn sm" id="kam-kart-ac">KAM ile konuş</button>${K().dk?`<span class="muted small">Planın: günde ${K().dk} dk · ${e.biten}/${e.toplam} ders</span>`:""}</div>
+      </div>`,n.querySelector(".kam-kart-alt").insertAdjacentHTML("beforeend",'<a class="btn" href="#rota">Bugünkü rotam →</a>'),a.prepend(n),za(o("#kam-kart-metin",n),m.study?.advice()||X(e)),o("#kam-kart-ac",n).onclick=()=>S()}function za(a,e){if(O()){a.innerHTML=P(e);return}let i=0;const n=()=>{a.isConnected&&(i=Math.min(e.length,i+2),a.textContent=e.slice(0,i),i<e.length?setTimeout(n,14):a.innerHTML=P(e))};n()}let c=null,s=null,q=null,W=[];function U(){if(c)return c;const a=document.createElement("button");return a.className="kam-fab",a.id="kam-fab",a.setAttribute("aria-label","KAM ile konuş"),a.innerHTML=`${N}<span>KAM</span>`,c=document.createElement("aside"),c.className="kam-cekmece",c.hidden=!0,c.setAttribute("aria-label","KAM ile sohbet"),c.innerHTML=`
+      <header class="kam-bas">${N}<div><b>KAM</b><small id="kam-mod">Bir şey sor, anlatayım</small></div><button class="icon-btn" id="kam-kapat" aria-label="Kapat">×</button></header>
+      <div class="kam-akis" id="kam-akis" aria-live="polite"></div>
+      <div class="kam-cevap" id="kam-cevap" data-odak="yok"></div>
+      <form class="kam-form" id="kam-form"><input id="kam-girdi" placeholder="KAM'e yaz… (ör. işaretçi ne demek?)" autocomplete="off" maxlength="300" /><button class="btn primary sm" aria-label="Gönder">Gönder</button></form>`,document.body.append(a,c),s=F(o("#kam-akis",c),o("#kam-cevap",c)),a.onclick=()=>c.hidden?S():J(),o("#kam-kapat",c).onclick=J,o("#kam-form",c).onsubmit=e=>{e.preventDefault();const i=o("#kam-girdi",c),n=i.value.trim();n&&(i.value="",ma(n))},addEventListener("keydown",e=>{e.key==="Escape"&&!c.hidden&&J()}),m.tutor&&m.tutor.available().then(e=>{q=e,o("#kam-mod",c).textContent=e?"Yapay zekâ çevrimiçi":"Bir şey sor, anlatayım"}),c}let Z=!1;function S(a){if(U(),c.hidden=!1,requestAnimationFrame(()=>c.classList.add("acik")),o("#kam-fab").classList.add("acik"),a)return ma(a);!Z&&!V&&(Z=!0,da(X(H()))),setTimeout(()=>o("#kam-girdi",c).focus({preventScroll:!0}),250)}function J(){c&&(c.classList.remove("acik"),o("#kam-fab").classList.remove("acik"),setTimeout(()=>c.hidden=!0,220))}const oa=["Bugün ne yapmalıyım?","Planımı göster","Takıldım","Motivasyonum düştü"];async function da(a){a&&await s.kam(a);const e=await s.secenek(oa,{beklet:!0});await ka(e)}async function ka(a){const e=H();if(a===0){const i=m.study?m.study.plan(Y(e)):Y(e);i.length?await s.kam(`Bugün için önerim, sırayla:
+${i.map((n,r)=>`**${r+1}.** ${n.metin} (${n.sure})`).join(`
+`)}
+
+Toplam süre yaklaşık ${i.reduce((n,r)=>n+parseInt(r.sure,10),0)} dakika.`,`<div class="kam-linkler">${i.map(n=>`<a class="kam-chip dolu" href="${n.href}">${p(n.metin.split(":")[0])} →</a>`).join("")}</div>`):await s.kam("Bugün için bekleyen bir şey yok. İstersen karma antrenmanla eski görevleri hafızandan yeniden yaz; en kalıcı çalışma şekli o.")}else if(a===1){const i=K().dk||30;await s.kam(`Şu ana kadar **${e.biten}/${e.toplam}** dersi tamamladın${e.seri?`, serin ${e.seri} gün`:""}.
+
+${x(j(i,e.kalan))}`);const n=await s.secenek(["Tempo iyi","Daha hafif olsun","Daha yoğun olsun"],{beklet:!0});if(n>0){const r=n===1?Math.max(10,Math.round(i/2/5)*5):Math.min(120,i*2);m.study&&(m.study.state().minutes=r),K().dk=r,b.state.prefs.goal=r<=15?20:r<=30?50:100,b.save(),await s.kam(`Tamam, günde **${r} dakika**ya çektim. ${x(j(r,e.kalan))}${n===1?`
+
+Az ama düzenli, çok ama seyrekten iyidir.`:`
+
+Yoğun tempo güzel ama tutamazsan söyle, düşürürüz.`}`)}else await s.kam("Güzel. Bir şey değişirse söylemen yeterli.")}else if(a===2){const i=/\/kodla/.test(location.hash);await s.kam(i?`Takılmak işin parçası; çözemediğin her dakika boşa gitmiyor. Sırayla dene:
+**1.** Testleri çalıştır ve hata mesajını **kelime kelime** oku.
+**2.** “Örnek” sekmesindeki çözümlü örneğe dön; aynı teknik orada var.
+**3.** Görev panelindeki KAM sekmesinden bir ipucu al.
+**4.** Hâlâ olmuyorsa hata mesajını buraya yapıştır, birlikte bakalım.`:"Neye takıldığını bir cümleyle yaz, oradan gidelim. Örneğin: “işaretçi ne demek?”, “for döngüsünü anlamadım” ya da hata mesajının kendisi.")}else{const i=e.seri>=3?`Motivasyon gelip gider; ona güvenme. Sen ${e.seri} gündür buradasın, yani zaten alışkanlık kurmuşsun. Bugün canın istemiyorsa yalnızca tekrar kartlarını yap ve kapat. O da sayılır.`:e.biten>0?`Dürüst olayım: programlama zor ve herkes bir noktada “ben bunu yapamayacağım” diyor. Sen ${e.biten} ders bitirdin; başladığın günkü hâlinle bugünkü arasında gerçek bir fark var. Bugün yalnızca 10 dakika ayır. Çoğu zaman başlamak yetiyor.`:"İlk günlerde her şey yabancı gelir ve yavaş ilerlersin; bu yeteneksizlik değil, başlangıç. Kimse işaretçileri ilk seferde anlamadı. Bugün tek bir şey yap: ilk dersi aç ve 10 dakika dinle. Devam edip etmemeye ondan sonra karar verirsin.";await s.kam(i)}da()}async function ma(a){U(),o("#kam-cevap",c).innerHTML="",s.sen(a),W.push({kim:"ogrenci",metin:a});const e=wa();if(m.study&&/yanlışlarım|hatalarım|zayıf|ne çalış|sınav plan/i.test(a.toLocaleLowerCase("tr")))return s.kam(m.study.summary());if(q){const i=s.kam("…");try{const n=await fetch("/api/kam",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({soru:a,baglam:e,gecmis:W.slice(-8)})}),r=await n.json();if((await i).remove(),!n.ok)throw new Error(r.error||"yanıt alınamadı");return W.push({kim:"kam",metin:r.cevap}),await s.kam("",$a(r.cevap)),Q()}catch{try{(await i).remove()}catch{}}}await Ma(a),Q()}const Q=()=>s.secenek(oa,{beklet:!0}).then(ka);function $a(a){return String(a).split(/```(\w*)\n?([\s\S]*?)```/).map((e,i)=>i%3===1?"":i%3===2?`<pre class="code kam-kod"><code>${m.hlDoc?m.hlDoc(e.replace(/\n$/,""),"c").join(`
+`):p(e)}</code></pre>`:e.split(/\n{2,}/).filter(n=>n.trim()).map(n=>`<p>${P(n.trim()).replace(/\n/g,"<br>")}</p>`).join("")).join("")}function wa(){const a=location.hash.match(/^#([a-z]+\d+)(?:\/(\w+))?(?:\/(\w+))?/);if(!a)return{sayfa:"panel"};const e=L().find(n=>n.id===a[1]),i=e&&a[3]?e.challenges.find(n=>n.id===a[3]):null;return{sayfa:"faz",faz:e?`Ders ${e.no}: ${e.title}`:"",adim:a[2]||"",gorev:i?i.title+" — "+i.prompt:""}}async function Ma(a){const e=window.KD_REHBER_ARA,i=window.KD_REHBER,n=a.toLocaleLowerCase("tr");if(/te[sş]ekk[uü]r|sa[gğ] ?ol|eyvallah/.test(n))return s.kam("Ne demek. Buradayım.");if(/^(selam|merhaba|hey|sa\b|naber|nasılsın)/.test(n))return s.kam("Selam. İyiyim, senin için buradayım. Bugün neye bakalım?");if(e&&i){const r=e(a,{dil:w}),t=r.sonuclar.find(l=>l.tur==="kavram"&&l.kavram.diller[w]),k=r.sonuclar.find(l=>l.tur==="terim");if(k&&(r.tanimSorusu||!t))return s.kam(`**${k.terim.terim}** (${k.terim.ing}): ${k.terim.tanim}`);if(t&&r.guven>=.3){const l=t.kavram.diller[w];return s.kam(`${t.kavram.baslik} için ${D.de} \`${l.ad}\` kullanılır.
+
+${l.aciklama}${l.not?`
+
+**Dikkat:** `+l.not:""}`,`<pre class="code kam-kod"><code>${m.hlDoc?m.hlDoc(l.ornek,w).join(`
+`):p(l.ornek)}</code></pre><a class="kam-chip" href="rehber.html#/k/${t.kavram.id}/${w}" target="_blank" rel="noopener">Kütüphane'de aç ve çalıştır →</a>`)}}return/hata|error|warning|çök|segmentation|sanitizer|overflow/.test(n)?s.kam("Hata mesajlarında üç şeye bak: **satır numarası**, hatanın **türü** (ör. `undeclared`, `expected ';'`, `buffer-overflow`) ve o satırda hangi değişkenlerin geçtiği. Mesajın tamamını buraya yapıştırırsan daha net konuşabiliriz."):s.kam(q===!1?"Bunu tam çıkaramadım. Daha kısa sorar mısın? Örneğin: “döngü nedir”, “liste nasıl sıralanır”, “fonksiyon nasıl yazılır”. Hata aldıysan mesajı yapıştır.":"Bunu tam çıkaramadım; biraz daha açık yazar mısın?")}let V=!1;async function Aa(){if(!R())return!1;V=!0,U(),c.classList.add("genis"),S(),o("#kam-form",c).hidden=!0;const a=b.state.prefs;if(a.name)await s.kam(`Selam ${a.name}, ben **KAM**. ${D.yi} birlikte öğreneceğiz: konuları ben anlatacağım, takıldığında bana yazacaksın.`);else{await s.kam("Selam, ben **KAM**. Bu yolculukta yanında ben olacağım: konuları ben anlatacağım, takıldığında bana yazacaksın."),await s.kam("Önce seni tanıyayım. Sana nasıl hitap edeyim?");const M=await s.yaz("Adın","Sonra söylerim");M&&(a.name=M),await s.kam(a.name?"Memnun oldum, "+a.name+".":"Tamam, isimsiz devam ediyoruz.")}await s.kam("Daha önce hiç kod yazdın mı?");const e=await s.secenek(["Hiç yazmadım","Başka bir dil biliyorum",`Biraz ${D.ad} biliyorum`],{beklet:!0});a.level=["yeni","biraz",w][e],await s.kam(["Güzel, sıfırdan başlıyoruz. Bildiğini varsaydığım hiçbir şey olmayacak; her yeni kelimeyi ilk geçtiği yerde açıklayacağım.",{c:"İyi; değişken ve döngü fikri sende var. C'de asıl yeni olan şey bellek: türler, işaretçiler, `malloc`. Orada yavaşlayacağız.",py:"İyi; değişken ve döngü fikri sende var. Python'da yeni olan şey girintiler ve hazır veri yapıları: liste, sözlük, küme. Onlara zaman ayıracağız.",js:"İyi; değişken ve döngü fikri sende var. JavaScript'te asıl yeni olan şey fonksiyonların değer gibi dolaşması ve asenkron kod. Orada yavaşlayacağız."}[w]||"İyi; temel fikirler sende var, bu dilin kendine özgü yanlarına odaklanacağız.","O zaman ilk dersler hızlı geçer. Yine de atlama; eksik kalan yerler ileri derslerde ortaya çıkıyor."][e]),await s.kam("Günde ne kadar zaman ayırabilirsin? Dürüst ol; tutamayacağın bir söz verme.");const i=await s.secenek(["15 dakika","30 dakika","1 saat"],{beklet:!0}),n=[15,30,60][i];await s.kam(`Son soru: ${D.yi} neden öğrenmek istiyorsun?`);const r={c:[["Okul / ders için","okul","Anladım. Sınavda çıkan şeylerin çoğu ilk 10 derste: döngüler, diziler, işaretçiler. Oraya odaklanacağız."],["Merak ediyorum","merak","En sağlam motivasyon bu. C sana bilgisayarın içeride nasıl çalıştığını gösterecek."],["İş ve kariyer","kariyer","C bilmek başka dillerde de fark yaratır; belleği anlayan programcı az. Ama gerçekçi olalım: iş için C tek başına yetmez, bu bir temel."],["Gömülü sistem, oyun, donanım","donanim","Doğru dili seçmişsin; o alanların dili C. İşaretçiler ve bit işlemleri dersleri senin için en değerli kısım."]],py:[["Okul / ders için","okul","Anladım. Derslerde en çok çıkanlar ilk 10 derste: döngüler, listeler, fonksiyonlar. Oraya odaklanacağız."],["Merak ediyorum","merak","En sağlam motivasyon bu. Python ile fikri koda dökmek hızlıdır; küçük araçlar yazmaya erken başlayacağız."],["İş ve kariyer","kariyer","Python veri, otomasyon ve yapay zekâ işlerinde standart. Ama gerçekçi olalım: dil tek başına iş getirmez; bitirdiğin projeler getirir."],["Veri ve otomasyon","veri","Doğru dil. İleri derslerde dosya okuyup rapor üreten bir araç yazacağız; asıl hedef o."]],js:[["Okul / ders için","okul","Anladım. Temeller ilk 10 derste: değişkenler, döngüler, diziler, fonksiyonlar. Oraya odaklanacağız."],["Merak ediyorum","merak","En sağlam motivasyon bu. JavaScript'in güzel yanı, yazdığın şeyi tarayıcıda hemen görmen."],["İş ve kariyer","kariyer","Web işlerinin çoğu JavaScript ister. Ama gerçekçi olalım: temeller bitince web ve React parkurlarını da tamamlaman gerekir; bu aylar sürer."],["Web sitesi yapmak","web","O zaman hedef belli: önce dilin temeli, ardından Web temelleri parkuru. Kendi sayfanı orada yapacaksın."]]}[w],t=await s.secenek(r.map(M=>M[0]),{beklet:!0}),k=r[t][1];await s.kam(r[t][2]);const l=H(),d=j(n,l.kalan||20);await s.kam(`Planın şöyle:
+
+${x(d)}
+
+Her ders altı adım: kısa bir tahmin sorusu, konunun anlatımı, on seçmeli soru, satırları aklına yerleştiren alıştırma, yedi küçük kodlama görevi ve tekrar kartları. Acele yok; amaç bakıp yazmak değil, aklında kalması. Unutma: iki günden uzun ara verirsen unutma başlar; kartlar bunun için var.`);let y=await s.secenek(["Başlayalım","Daha hafif bir plan"],{beklet:!0}),h=n;y===1&&(h=Math.max(10,Math.round(n/2/5)*5),await s.kam(`Olur. Günde **${h} dakika**: ${x(j(h,l.kalan||20))}
+
+Az ama her gün, çok ama arada bir çalışmaktan daha iyi sonuç verir.`),await s.secenek(["Tamam, başlayalım"],{beklet:!0})),Object.assign(K(),{dk:h,neden:k,baslangic:b.day(),tanisti:!0}),a.goal=h<=15?20:h<=30?50:100,a.onboarded=!0,b.save(),A().renderBar&&A().renderBar(),await s.kam("İlk derste görüşürüz. Sağ alttaki **KAM** düğmesinden bana her zaman ulaşabilirsin."),V=!1,Z=!0,o("#kam-form",c).hidden=!1,c.classList.remove("genis");const z=L()[0];return setTimeout(()=>{J(),setTimeout(()=>aa(()=>{z&&(!location.hash||location.hash==="#panel")&&(location.hash=`#${z.id}/tahmin`)}),350)},1400),Q(),!0}function ca(a){const e=[["k",`Bu derste **${a.title}** var. ${a.goal}`],["k","Önce çalışan bir örneğe bakalım, sonra parça parça üzerinden geçeriz."],["kod",a.example.code],["sen","Tamam, anlat","Önce bir çalıştır"]];return a.example.steps.forEach((i,n)=>{e.push(["v",i.lines||[],i.text]),n%2===1&&n<a.example.steps.length-1&&e.push(["sen","Devam","Anladım"])}),e.push(["k","Şimdi çalıştıralım:"],["calis"]),a.cards&&a.cards[0]&&e.push(["k",`Aklında kalması gereken şey: ${a.cards[0].a}`]),e.push(["k",`Bu dersin kavramları: ${a.concepts.join(", ")}. Görevlerde hepsini kullanacaksın; takılırsan bana yaz.`]),e}let ua=0;function ya(a,e){const i=++ua,n=a.example&&a.example.lang||w,r={c:"main.c",py:"main.py",js:"main.js",html:"index.html",jsx:"App.jsx",sql:"sorgu.sql"},t=A().hlLang?A().hlLang(n):n,k=(window.KAM_DERSLER||{})[a.id]||ca(a),l=b.phase(a.id);e.innerHTML=`
+      <div class="kam-ders">
+        <section class="kam-sohbet" aria-label="KAM anlatıyor">
+          <header class="kam-bas">${N}<div><b>KAM anlatıyor</b><small>Ders ${a.no} · ${p(a.title)}</small></div>
+            <button class="btn sm ghost" id="kd-hizli" title="Animasyonları atla">Hızlı geç</button><button class="btn sm ghost" id="kd-bastan">Baştan</button></header>
+          <div class="kam-ilerleme"><i id="kd-ilerleme"></i></div>
+          <div class="kam-akis" id="kd-akis" aria-live="polite"></div>
+          <div class="kam-cevap" id="kd-cevap"></div>
+          <form class="kam-form" id="kd-sor"><input placeholder="Anlamadığın yeri KAM'e sor…" autocomplete="off" maxlength="300" /><button class="btn sm">Sor</button></form>
+        </section>
+        <section class="kam-sahne" aria-label="Örnek kod">
+          <header class="sahne-bas"><span class="file">${p(r[n]||"kod")}</span><span class="sahne-durum" id="kd-durum">KAM yazıyor…</span><button class="btn sm" id="kd-calistir">▷ Çalıştır</button></header>
+          <pre class="sahne-kod" id="kd-kod"><code><span class="sahne-bos">Kod burada belirecek. KAM anlattıkça değişecek.</span></code></pre>
+          <div class="sahne-cikti" id="kd-cikti" hidden></div>
+        </section>
+      </div>`;const d=F(o("#kd-akis",e),o("#kd-cevap",e)),y=o("#kd-kod code",e),h=o("#kd-cikti",e),z=o("#kd-durum",e);let M="",B="";const E=()=>i===ua&&e.isConnected&&o(".kam-ders",e);function Ta(u){const $=M.split(`
+`);M=u;const g=m.hlDoc?m.hlDoc(u,t):u.split(`
+`).map(p),f=u.split(`
+`);let v=0;return y.innerHTML=g.map((G,T)=>{const C=f[T]!==$[T];return`<span class="sk ${C?"yeni":""}" data-l="${T+1}" style="--n:${C?v++:0}"><b class="sn">${T+1}</b>${G||" "}</span>`}).join(""),h.hidden=!0,h.innerHTML="",z.textContent="kod güncellendi",d.hizli||O()?Promise.resolve():I(Math.min(1100,260+v*70))}function ea(u){const $=ra(".sk",y);$.forEach(f=>{const v=u.includes(+f.dataset.l);f.classList.toggle("hi",v),f.classList.toggle("dim",u.length>0&&!v),f.classList.remove("yeni")});const g=$.find(f=>f.classList.contains("hi"));g&&!d.hizli&&g.scrollIntoView({block:"nearest",behavior:O()?"auto":"smooth"}),z.textContent=u.length?u.length===1?u[0]+". satır":u[0]+"–"+u[u.length-1]+". satırlar":""}async function na(u){if(!M)return;u!==void 0&&(B=u||""),ea([]),h.hidden=!1,h.innerHTML=`<p class="sahne-etiket">Çıktı${B?` <span>girdi: ${p(B.trim())}</span>`:""}</p><div class="preview kd-onizle" hidden></div><div class="console kd-konsol"></div>`,z.textContent="çalışıyor";const $=o(".kd-konsol",h),g=o(".kd-onizle",h);if(A().runSnippet)await A().runSnippet(Object.assign({},a.example,{lang:n,code:M,stdin:B,setup:a.example.setup,db:a.example.db}),$,g);else{const f=await m.runC(M,{stdin:B});$.innerHTML=(f.logs||[]).map(v=>`<div class="log ${v.level}">${p(v.text)}</div>`).join("")+(f.error?`<div class="log error">${p(f.error)}</div>`:"")}E()&&(z.textContent=o(".log.error",$)?"hata":"çalıştı",d.hizli||await I(500))}async function Sa(){l.viewed&&(d.hizli=!0);for(let g=0;g<k.length;g++){if(!E())return;const[f,v,G,T,C,Ba]=k[g];if(o("#kd-ilerleme",e).style.width=Math.round((g+1)/k.length*100)+"%",f==="k")await d.kam(v);else if(f==="kod")await Ta(v);else if(f==="v")ea(v),await d.kam(G);else if(f==="calis")d.hizli?B=v||"":await na(v||"");else if(f==="sen")await d.secenek(k[g].slice(1));else if(f==="sor")if(await d.kam(v),d.hizli)d.sen(G[T]),await d.kam(C);else{const Ka=await d.secenek(G,{beklet:!0});if(!E())return;const ia=Ka===T;m.bkt&&m.bkt.observe(a.id,ia,.3),await d.kam((ia?"✓ ":"")+(ia?C:Ba))}}if(!E())return;ea([]),z.textContent="ders bitti";const u=!l.viewed;u&&(l.viewed=!0,b.addXP(10),A().renderBar&&A().renderBar()),d.hizli&&M&&na(),d.hizli=!1,await d.kam(u?"Anlatacaklarım bu kadar. Şimdi on kısa soruyla ne kadarının yerleştiğine bakalım; ardından bu satırları birkaç kez yazacağız. Yavaş gidiyoruz; aklında yer etmesi için.":"Bu dersi daha önce dinlemiştin; sohbetin tamamı yukarıda. İstediğin yeri tekrar okuyabilir ya da kodu çalıştırabilirsin.");const $=await d.secenek(["Sorulara geç","Bir şey soracağım"],{beklet:!0});E()&&($===0?location.hash=`#${a.id}/sorular`:S())}o("#kd-calistir",e).onclick=()=>na(),o("#kd-hizli",e).onclick=()=>{d.hizli=!0;const u=o(".kam-chip",o("#kd-cevap",e));u&&u.click()},o("#kd-bastan",e).onclick=()=>{l.viewed=!1,b.save(),ya(a,e)},o("#kd-sor",e).onsubmit=u=>{u.preventDefault();const $=o("input",u.target),g=$.value.trim();g&&($.value="",S(g))},Sa()}const ha="kam-tur-nextgen",Da=()=>!m.hesapYok&&m.hesap&&!m.hesap.kullanici;function aa(a,e){if(!window.KAM_TUR||!e&&window.KAM_TUR.goruldu(ha))return a&&a(),!1;const i=[{sec:".kam-kart",baslik:"Bugünün planı",metin:"Her girişte önce buraya bak. Sıradaki dersini ve bekleyen kartlarını senin yerine ben sıralarım; satıra tıklayıp başlarsın."},{sec:"#tracks",baslik:"Dersler nasıl açılır?",metin:"Her ders altı adım: kısa bir tahmin, benim anlatımım, on seçmeli soru, satırları yazdıran alıştırma, yedi küçük görev ve kartlar. Yedi küçük görevi bitirince sonraki ders açılır; kilitli görünenler bu yüzden kilitli."},{sec:'#side-main a[data-id="tekrar"]',baslik:"Tekrar nasıl çalışır?",metin:"Geçtiğin her dersin kartları buraya düşer. Bir kartı kolay hatırlarsan günler sonra, zorlanırsan ertesi gün yeniden sorulur. Yanındaki sayı **bugün** bekleyen kartlardır; günde üç beş dakika yeter."},{sec:'#side-main a[data-id="karma"]',baslik:"Karma antrenman ne işe yarar?",metin:"Eski derslerden karışık görevler getirir ve hangi konudan geldiğini söylemez. Hangi yöntemi kullanacağına sen karar verirsin; sınavda da gerçek işte de olan budur. Zayıf olduğun konular daha sık gelir."},{sec:'#side-main a[data-id="pratik"]',baslik:"Pratik",metin:"Vaktin azken: çıktıyı tahmin et, karışık satırları sırala, hatayı bul. Yanlışların bir deftere yazılır ve unutmadan önce yeniden karşına çıkar."},{sec:'#side-main a[data-id="kutuphane"]',baslik:"Kütüphane",metin:"Bir şeyin nasıl yazıldığını unuttuğunda kendi cümlenle sorarsın: “listeyi nasıl sıralarım?”. Doğru yapıyı ve çalışan örneğini gösterir."},{sec:'#side-main a[data-id="icgoruler"]',baslik:"İçgörüler ne gösterir?",metin:"Her konuda ne kadar sağlam olduğunun haritası. Ayrıca “bu testi geçerim” dediğinde ne sıklıkla haklı çıktığını ölçer; kendini olduğundan iyi ya da kötü sanıyorsan burada görürsün."},{sec:"#btn-settings",baslik:"Yönetim",metin:"Hesabın, günlük süren ve hedefin, tema, yedekleme ve benimle ilgili ayarlar burada."},{sec:"#kam-fab",baslik:"Takıldığında bana yaz.",metin:"Hangi sayfada olursan ol bu düğme burada durur. “Döngü nedir?” diye de sorabilirsin, “bugün ne yapayım?” diye de."}];return Da()&&i.push({sec:"#acct",baslik:"Şimdi aramıza katıl.",metin:"Sonra derslere geçelim. Kayıt ücretsiz; ilerlemen hesabında saklanır ve başka cihazda kaldığın yerden devam edersin.",dugme:"Aramıza katıl",git:"hesap.html?sonra="+encodeURIComponent("nextgen.html?dil="+w)+"#kayit",ikinci:{ad:"Kayıtsız devam et"}}),window.KAM_TUR.baslat(i,{anahtar:ha,bitince:n=>{n!=="git"&&a&&a()}})}function ba(){if(!R()||!o("#view"))return;U();const a=o("#view"),e=()=>{(!location.hash||location.hash==="#panel")&&sa(a)};new MutationObserver(e).observe(a,{childList:!0}),e(),b.state.prefs.onboarded&&setTimeout(()=>{!V&&(!location.hash||location.hash==="#panel")&&aa()},1600)}document.readyState==="loading"?addEventListener("DOMContentLoaded",ba):setTimeout(ba,0),window.KAM={aktif:R,dersVar:fa,tur:aa,sohbet:F,bol:ta,ders:ya,tanis:Aa,karsila:sa,ac:S,planHesapla:j,planMetni:x,karsilamaMetni:X,otomatikSenaryo:ca,ilerleme:H}})();
+;
+/* assets/js/alistir.js */
+(function(C){function B(t){return(String(t).trim().match(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`|[^"'`]+|["'`]/g)||[]).map(e=>/^["'`]/.test(e)&&e.length>1?e:e.replace(/\s+/g," ").replace(/ ?([^\w\s]) ?/g,"$1")).join("").trim()}const K=(t,r)=>B(t)===B(r);function H(t,r){const e=B(t),a=B(r);let l=0;for(;l<e.length&&l<a.length&&e[l]===a[l];)l++;return{konum:l,beklenen:a.slice(l,l+12),eksik:e.length<a.length&&l===e.length,fazla:e.length>a.length&&l===a.length}}const na=t=>t.replace(/[A-Za-z0-9ÇĞİÖŞÜçğıöşü_]/g,"·"),Z={int:"tam sayı",double:"ondalıklı sayı",float:"ondalıklı sayı",char:"tek karakter",long:"büyük tam sayı",bool:"doğru/yanlış",void:"değer döndürmeyen",const:"değişmeyen ad",let:"değişebilen ad",var:"değişken"},ra={tur:["int","double","float","char","long","bool","void","unsigned","size_t","const","let","var","struct","typedef"],akis:["if","else","elif","for","while","do","switch","case","break","continue","return","in","def","function","class","import","from","try","except","catch","finally","throw","new","async","await","lambda","with","as","not","and","or","typeof","sizeof","include","SELECT","FROM","WHERE","JOIN","ON","ORDER","BY","GROUP","INSERT","INTO","VALUES","UPDATE","SET","DELETE","CREATE","TABLE","AS","AND","OR","DESC","ASC","LIMIT","HAVING","COUNT","SUM","AVG"],komut:["printf","scanf","print","input","console","log","len","range","malloc","free","strlen","strcpy","strcmp","fopen","fclose","fgets","fprintf","push","pop","map","filter","reduce","forEach","append","join","split","int","float","str","main","document","querySelector","addEventListener","useState","fetch","then","require","module","exports","JSON","parse","stringify","Math","floor","round","sorted","sum","min","max","open","read","write","type","format"],deger:["true","false","True","False","None","null","undefined","NULL","stdio","stdlib","string","stdbool","h"]},S=new Map;for(const[t,r]of Object.entries(ra))for(const e of r)S.has(e)||S.set(e,t);const ia={tur:"tür ya da tanımlama sözcüğü",akis:"anahtar sözcük",komut:"komutun adı",deger:"hazır bir değer",bicim:"biçim belirteci",islec:"işleç"},P=/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;function q(t,r){const e=t.replace(P,n=>" ".repeat(n.length)),a=[];for(const n of e.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g))S.has(n[0])&&S.get(n[0])!=="deger"&&a.push({i:n.index,bos:n[0],kat:S.get(n[0]),oncelik:S.get(n[0])==="komut"?3:S.get(n[0])==="akis"?2:1});for(const n of t.matchAll(/%\.?\d*l?[dfcsu]/g))a.push({i:n.index,bos:n[0],kat:"bicim",oncelik:2});for(const n of e.matchAll(/==|!=|<=|>=|&&|\|\||=>|\+=|-=|\*=|\+\+|--|->/g))a.push({i:n.index,bos:n[0],kat:"islec",oncelik:1});if(!a.length){const n=t.match(/^<([a-z][a-z0-9]*)/);return n?{on:"<",bos:n[1],son:t.slice(1+n[1].length),kategori:"etiket adı"}:null}a.sort((n,p)=>p.oncelik-n.oncelik||n.i-p.i);const l=a[r%Math.min(a.length,2)];return{on:t.slice(0,l.i),bos:l.bos,son:t.slice(l.i+l.bos.length),kategori:ia[l.kat]}}function la(t){const r=[],e=new Set,a=new Set([...t.matchAll(/<\/?([A-Za-z][A-Za-z0-9]*)/g)].map(n=>n[1])),l=n=>{n&&!e.has(n)&&!a.has(n)&&(e.add(n),r.push(n))};for(const n of t.matchAll(new RegExp("[fFrb]?(?:"+P.source+")|[A-Za-z_ÇĞİÖŞÜçğıöşü][A-Za-z0-9_ÇĞİÖŞÜçğıöşü]*|\\d+(?:\\.\\d+)?","g"))){const p=n[0];/^[fFrb]?["'`]/.test(p)||/^\d/.test(p)?l(p):S.has(p)||l(p)}return r}const o=t=>"`"+t+"`";function F(t,r){let e=0;for(let a=r;a<t.length;a++)if(t[a]==="(")e++;else if(t[a]===")"&&--e===0)return[t.slice(r+1,a).trim(),t.slice(a+1).replace(/^\s*\{?\s*/,"").trim()];return null}function sa(t,r){const e=t.trim();let a,l;return(a=e.match(/^#include\s*<(.+)>$/))?`${o(a[1])} başlık dosyasını programa ekleyen satırı yaz.`:(a=e.match(/^(unsigned\s+\w+|long long|int|double|float|char|long|bool|size_t)\s+(\w+)\s*=\s*(.+);$/))?`${o(a[2])} adında bir ${Z[a[1]]||a[1]} (${o(a[1])}) değişkeni tanımla; değeri ${o(a[3])} olsun.`:(a=e.match(/^(unsigned\s+\w+|long long|int|double|float|char|long|bool)\s+([\w\s,]+);$/))?`${o(a[2])} için ${Z[a[1]]||a[1]} (${o(a[1])}) türünde değişken tanımla; değer verme.`:(a=e.match(/^(const|let|var)\s+(\w+)\s*=\s*(.+?);?$/))?`${o(a[2])} adını tanımla (${a[1]==="const"?"sonradan değişmeyecek":"sonradan değişebilecek"}); değeri ${o(a[3])} olsun.`:(a=e.match(/^printf\(\s*("(?:[^"\\]|\\.)*")\s*(?:,\s*(.+))?\);$/))?`Ekrana ${o(a[1])} biçimini yazdır${a[2]?"; yerine konacak değer: "+o(a[2]):""}.`:(a=e.match(/^scanf\(\s*("(?:[^"\\]|\\.)*")\s*,\s*(.+)\);$/))?`Klavyeden ${o(a[1])} biçiminde oku ve ${o(a[2].replace(/&/g,""))} içine koy.`:(a=e.match(/^(print|console\.log)\((.+)\);?$/))?`Ekrana şunu yazdır: ${o(a[2])}`:(a=e.match(/^for\s*\((.*?);(.*?);(.*?)\)\s*\{?$/))?`${o("for")} döngüsünün ilk satırını yaz. Başlangıç: ${o(a[1].trim())}, koşul: ${o(a[2].trim())}, her turda: ${o(a[3].trim())}.`:(a=e.match(/^for\s+(\w+)\s+in\s+(.+):$/))?`${o(a[2])} içindeki her değeri sırayla ${o(a[1])} adına koyan döngünün ilk satırını yaz.`:(a=e.match(/^while\s+(.+):$/))?`${o(a[1])} doğru olduğu sürece dönen ${o("while")} satırını yaz.`:/^while\s*\(/.test(e)&&(l=F(e,e.indexOf("(")))?`${o(l[0])} doğru olduğu sürece dönen ${o("while")} satırını yaz${l[1]?"; her turda şunu yapsın: "+o(l[1]):""}.`:(a=e.match(/^(elif|if)\s+(.+):$/))?`${a[1]==="if"?"Koşul satırını yaz":"Önceki koşul tutmadıysa denenecek ikinci koşulu yaz"}: ${o(a[2])} doğruysa çalışacak.`:(a=e.match(/^(else if|if)\s*\(/))&&(l=F(e,e.indexOf("(")))?`${a[1]==="if"?"Koşul satırını yaz":"Önceki koşul tutmadıysa denenecek ikinci koşulu yaz"}: ${o(l[0])} doğruysa ${l[1]?"şunu yapsın: "+o(l[1]):"çalışacak"}.`:(a=e.match(/^<([a-z][a-z0-9]*)((?:\s+[^>]*)?)>(.*)<\/\1>$/))?`${o("<"+a[1]+">")} öğesi yaz${a[2].trim()?"; özellikleri: "+o(a[2].trim()):""}; içeriği ${o(a[3])} olsun.`:(a=e.match(/^return\s+(.+?);?$/))?`${o(a[1])} değerini geri döndüren satırı yaz.`:(a=e.match(/^def\s+(\w+)\((.*)\):$/))?`${o(a[1])} adlı fonksiyonu tanımlamaya başla${a[2]?"; parametreleri: "+o(a[2]):"; parametresi yok"}.`:(a=e.match(/^function\s+(\w+)\((.*)\)\s*\{$/))?`${o(a[1])} adlı fonksiyonu tanımlamaya başla${a[2]?"; parametreleri: "+o(a[2]):"; parametresi yok"}.`:(a=e.match(/^([\w\s\*]+?)\s+\**(\w+)\((.*)\)\s*\{$/))&&!/^(if|for|while|else|switch|return)\b/.test(e)?`${o(a[2])} adlı fonksiyonun ilk satırını yaz. Döndürdüğü tür: ${o(a[1].trim())}; parametreleri: ${o(a[3]||"yok")}.`:(a=e.match(/^(\w+)\s*(\+=|-=|\*=|\/=)\s*(.+?);?$/))?`${o(a[1])} değişkenini ${o(a[3])} ile ${{"+=":"topla","-=":"azalt","*=":"çarp","/=":"böl"}[a[2]]} ve sonucu yine ${o(a[1])} içine koy (kısa yazımla).`:(a=e.match(/^(\w+)(\+\+|--);?$/))?`${o(a[1])} değişkenini bir ${a[2]==="++"?"artır":"azalt"} (kısa yazımla).`:(a=e.match(/^(\w+)\s*=\s*(.+?);?$/))?`${o(a[1])} değişkenine ${o(a[2])} değerini koy.`:r?"Şunu yapan satırı yeniden yaz: "+r:""}const N=t=>new Set(String(t).replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g,r=>(r.match(/%\.?\d*[a-z]|\$\{|\\n/g)||[]).join(" ")).match(/[A-Za-z_][A-Za-z0-9_]*|%\.?\d*[a-z]|\$\{|\\n|==|!=|<=|>=|&&|\|\||=>|\+=|-=|\+\+|--|->|[=+\-*\/%<>&\[\]{}.:#]/g)||[]),Y=t=>t.language||"js";function I(t){const r=t.example&&t.example.lang||t.language||"js",e=(C.KAM_DERSLER||{})[t.id];if(!e)return{dil:r,parcalar:t.example&&t.example.code?[{code:t.example.code,steps:t.example.steps||[],stdin:t.example.stdin||"",setup:t.example.setup,db:t.example.db}]:[]};const a=[];let l=null;for(const n of e)n[0]==="kod"?(l={code:n[1],steps:[],stdin:""},a.push(l)):n[0]==="v"&&l?l.steps.push({lines:n[1],text:n[2]}):n[0]==="calis"&&l&&(l.stdin=n[1]||"");return{dil:r,parcalar:a}}function J(t,r=5,e){const a=I(t);if(!a.parcalar.length)return[];const l=e||C.KD_CURRICULUM||[],n=new Set;for(const s of l)Y(s)===Y(t)&&(s.track||"")===(t.track||"")&&s.no<t.no&&s.example&&N(s.example.code).forEach(k=>n.add(k));const p=new Set;(t.challenges||[]).forEach(s=>N((s.solution||"")+`
+`+(s.starter||"")).forEach(k=>p.add(k)));const w=(t.concepts||[]).join(" ")+" "+(t.title||""),T=/^(return 0;?|int main\s*\(.*\)\s*\{|#include\b.*|\}|\{|main\(\)|if __name__.*|<\/?(html|body|head|div)>|<\/[A-Za-z][A-Za-z0-9]*>|\);?)$/,A=[];a.parcalar.forEach((s,k)=>{const m=new Map;(s.steps||[]).forEach(f=>(f.lines||[]).forEach(b=>{m.has(b)||m.set(b,f.text)})),s.code.split(`
+`).forEach((f,b)=>{const g=f.trim(),O=b+1;if(g.length<5||g.length>96||!/[A-Za-zÇĞİÖŞÜçğıöşü]{2}/.test(g)||/^(\/\/|#(?!include)|\/\*|\*|<!--|--)/.test(g))return;const R=N(g);let c=m.has(O)?2:0;for(const v of R){const D=p.has(v),U=!n.has(v),i=/^[A-Za-z_]/.test(v);D&&(c+=i?2:1),U&&(D||!i||w.includes(v))&&(c+=3)}const M=g.length>64||T.test(g)&&(t.no>1||!/#include|main/.test(g));M&&(c-=8),g.length>48&&(c-=1),A.push({satir:g,no:O,parca:k,puan:c,iskeletMi:M,aciklama:m.get(O)||"",ilk:(g.match(/[A-Za-z_#<][A-Za-z0-9_]*/)||[""])[0],P:R})})});const h=[],x=new Set,z=new Set;let u=!1;for(;h.length<r;){let s=null,k=-1/0;for(const m of A){if(x.has(B(m.satir))||m.iskeletMi&&!u)continue;let f=0;for(const g of m.P)z.has(g)||f++;const b=m.puan-3*h.filter(g=>g.ilk===m.ilk).length+Math.min(3,f)-(f===0?4:0);b>k&&(s=m,k=b)}if(!s||h.length>=3&&k<1){if(h.length<3&&!u){u=!0;continue}break}x.add(B(s.satir)),s.P.forEach(m=>z.add(m)),h.push({satir:s.satir,aciklama:s.aciklama,no:s.no,parca:s.parca,puan:s.puan})}return h.sort((s,k)=>s.parca-k.parca||s.no-k.no)}function V(t){const r=t.trim();let e;return/^#include/.test(r)?"Bir başlık dosyasını programa ekle.":(e=r.match(/^(unsigned\s+\w+|long long|int|double|float|char|long|bool|size_t)\s+\w+\s*=/))?`Bir ${Z[e[1]]||e[1]} değişkeni tanımla ve ona değer ver.`:(e=r.match(/^(unsigned\s+\w+|long long|int|double|float|char|long|bool)\s+[\w\s,]+;$/))?`Değer vermeden ${Z[e[1]]||e[1]} değişkeni tanımla.`:(e=r.match(/^(const|let|var)\s+\w+\s*=/))?e[1]==="const"?"Değeri sonradan değişmeyecek bir ad tanımla.":"Değeri sonradan değişebilecek bir ad tanımla.":/^scanf\(/.test(r)||/=\s*(int\()?input\(/.test(r)?"Klavyeden bir değer oku.":/^(printf|print|console\.log)\(/.test(r)?/["'`]/.test(r)?/%[\d.]*[a-z]|\{|\$\{|,/.test(r)?"Ekrana, içinde bir değişkenin değeri geçen bir cümle yazdır.":"Ekrana bir metin yazdır.":"Bir değişkenin (ya da hesabın) değerini ekrana yazdır.":/^for\b/.test(r)?"Bir for döngüsü başlat.":/^while\b/.test(r)?"Koşul doğru oldukça dönen bir döngü yaz.":/^(else if|elif)\b/.test(r)?"İlk koşul tutmazsa denenecek ikinci koşulu yaz.":/^if\b/.test(r)?"Bir koşul yaz.":/^return\b/.test(r)?"Bir değeri geri döndür.":/^(def|function)\b/.test(r)||/^[\w\s\*]+\s+\**\w+\(.*\)\s*\{$/.test(r)&&!/^(if|for|while|else|switch)\b/.test(r)?"Bir fonksiyon tanımlamaya başla.":/^\w+\s*(\+=|-=|\*=|\/=)|^\w+(\+\+|--)/.test(r)||/^(\w+)\s*=\s*\1\b/.test(r)?"Bir değişkenin değerini güncelle.":/^\w+\s*=/.test(r)?"Bir değişkene değer koy.":/^</.test(r)?"Bir HTML öğesi yaz.":/^(SELECT|INSERT|UPDATE|DELETE|CREATE|FROM|WHERE|JOIN|ORDER|GROUP)\b/i.test(r)?"Sorgunun bu satırını yaz.":"Aşağıdaki parçalardan satırı kur."}function W(t){const r=t.match(new RegExp("[fFrb]?(?:"+P.source+")|[A-Za-z_ÇĞİÖŞÜçğıöşü][A-Za-z0-9_ÇĞİÖŞÜçğıöşü]*|\\d+(?:\\.\\d+)?|%\\.?\\d*[a-z]|==|!=|<=|>=|&&|\\|\\||=>|\\+=|-=|\\*=|\\+\\+|--|->|<\\/|[^\\s]","g"))||[];let e=2166136261;for(const n of t)e=Math.imul(e^n.charCodeAt(0),16777619);const a=()=>(e=Math.imul(e^e>>>15,2246822507)>>>0,e=Math.imul(e^e>>>13,3266489909)>>>0,(e>>>0)/4294967296),l=r.slice();for(let n=l.length-1;n>0;n--){const p=Math.floor(a()*(n+1));[l[n],l[p]]=[l[p],l[n]]}return l.length>2&&l.join(" ")===r.join(" ")&&l.push(l.shift()),l}function X(t,r){const e=J(t,4,r).slice(0,4),a=[],l=u=>{u=String(u||"").trim();const s=u.match(/^.*?[.!?](?=\s|$)/),k=s&&s[0].length>=18?s[0]:u;return k.length>110?k.slice(0,109).replace(/\s+\S*$/,"")+"…":k},n=u=>({tur:"kopya",i:u,satir:e[u].satir,aciklama:l(e[u].aciklama)}),p=u=>{const s=q(e[u].satir,u);return s?Object.assign({tur:"bosluk",i:u,satir:e[u].satir},s):null},w=u=>({tur:"hafiza",i:u,satir:e[u].satir,gorev:V(e[u].satir),parcalar:W(e[u].satir)});if(!e.length)return{satirlar:e,sira:a};const T=0,A=Math.min(1,e.length-1),h=Math.min(2,e.length-1),x=[["kopya",T],["kopya",A],["bosluk",T],["kopya",h],["hafiza",A],["bosluk",h],["hafiza",T]],z=new Set;for(const[u,s]of x){let k=u==="kopya"?n(s):u==="bosluk"?p(s):w(s);!k&&u==="bosluk"&&(k=e[3]&&!z.has("kopya3")?n(3):w(s));const m=k.tur+k.i;if(z.has(m)){const f=[0,1,2,3].filter(b=>b<e.length).map(b=>["hafiza"+b,()=>w(b)]).find(([b])=>!z.has(b));if(!f)continue;k=f[1]()}z.add(k.tur+k.i),a.push(k)}return{satirlar:e,sira:a}}function Q(t,r,{bitince:e}={}){const a=C.KD,l=a.store,n=a.esc,p=a.md||n,w=C.KD_APP||{},T=I(t).dil||a.lang,A=i=>a.hlDoc?a.hlDoc(i,w.hlLang?w.hlLang(T):T).join(`
+`):n(i),h=l.phase(t.id),x=!!h.drill&&!!h.drillGun&&h.drillGun<l.day(),z=X(t),u=z.satirlar,s=x?z.sira.filter(i=>i.tur==="hafiza"):z.sira,k='<span class="kam-av" aria-hidden="true"><b></b><b></b></span>';if(!s.length){h.drill=!0,l.save(),r.innerHTML=`<div class="panel"><p>Bu derste alıştırma yok. <a href="#${t.id}/kodla">Görevlere geç</a></p></div>`;return}const m=s.map(()=>({dogru:!1,bakildi:!1,yanlis:0,yazilan:""}));let f=0,b=0;const g={kopya:"Gör ve yaz",bosluk:"Eksiği tamamla",hafiza:"Bakmadan yaz"},O={kopya:"Satır ekranda. Aynısını yaz; amaç elinin alışması.",bosluk:"Satırın bir parçası boş. Yalnızca o parçayı yaz.",hafiza:"Satır gizli. Parçaları doğru sıraya koyup yaz; az önce gördüğün bir satır."};r.innerHTML=`<div class="al">
+      <header class="al-ust">${k}<div class="al-kam"><p class="al-tur"><span id="al-rozet"></span><span id="al-satirno"></span></p><b id="al-baslik"></b><p id="al-soz"></p></div><span class="al-sayac" id="al-sayac"></span></header>
+      <ol class="al-adimlar" id="al-adimlar" aria-label="Alıştırmalar"></ol>
+      <div class="al-govde" id="al-govde"></div>
+    </div>`;const R=r.querySelector("#al-govde"),c=i=>r.querySelector(i),M=()=>{c("#al-adimlar").innerHTML=s.map((i,d)=>`<li class="${i.tur} ${m[d]&&m[d].dogru?"ok":""} ${d===f?"on":""}"><button type="button" data-k="${d}" aria-label="${d+1}. alıştırma: ${g[i.tur]}"${d===f?' aria-current="step"':""}></button></li>`).join(""),r.querySelectorAll("#al-adimlar button").forEach(i=>i.onclick=()=>v(+i.dataset.k))},v=i=>{if(!(i<0)){if(i>=s.length)return U();f=i,D()}};function D(){const i=s[f],d=m[f]=m[f]||{dogru:!1,bakildi:!1,yanlis:0,yazilan:""};c("#al-rozet").textContent=g[i.tur],c("#al-rozet").className="r-"+i.tur,c("#al-satirno").textContent=`Satır ${i.i+1} / ${u.length}${i.tekrar?" · tekrar":""}`,c("#al-baslik").textContent=i.tur==="kopya"?"Bu satırı yaz":i.tur==="bosluk"?"Boşluğa ne gelir?":"Bu satırı hafızandan yaz",c("#al-soz").textContent=O[i.tur],c("#al-sayac").textContent=`${f+1} / ${s.length}`,M();const L=i.tur==="kopya"?i.aciklama?`<div class="al-bilgi"><span>Bu satır ne yapıyor?</span><p>${n(i.aciklama)}</p></div>`:"":i.tur==="bosluk"?`<div class="al-bilgi"><span>Eksik olan</span><p>Bir ${n(i.kategori)}. Değişken adı ya da sayı değil; dilin kendi sözcüğü.</p></div>`:`<div class="al-bilgi gorev"><span>Senden istenen</span><p>${n(i.gorev)}</p><div class="al-malzeme"><i>Parçalar karışık; sırayı sen kur</i>${i.parcalar.map(E=>`<code>${n(E)}</code>`).join("")}</div></div>`,j=i.tur==="kopya"?`<pre class="al-kod"><code>${A(i.satir)}</code></pre>`:i.tur==="bosluk"?`<pre class="al-kod"><code>${n(i.on)}<span class="al-bos">${"_".repeat(Math.max(3,i.bos.length))}</span>${n(i.son)}</code></pre>`:d.bakildi||d.dogru?`<pre class="al-kod" id="al-iskelet"><code>${A(i.satir)}</code></pre>`:"";R.innerHTML=`${L}${j}
+        <form class="al-form" id="al-form" autocomplete="off">
+          <input id="al-girdi" class="al-girdi" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${i.tur==="bosluk"?"Eksik parça":"Satırı yaz"}" placeholder="${i.tur==="bosluk"?"eksik parça":"buraya yaz"}" value="${n(d.dogru?i.tur==="bosluk"?i.bos:i.satir:d.yazilan)}" ${d.dogru?"disabled":""} />
+          <button class="btn primary" ${d.dogru?"disabled":""}>Denetle</button>
+        </form>
+        <p class="al-geri ${d.dogru?"dogru":""}" id="al-geri" aria-live="polite">${d.dogru?"Doğru.":""}</p>
+        <div class="al-alt">
+          <button type="button" class="btn sm" id="al-onceki" ${f===0?"disabled":""}>‹ Önceki</button>
+          ${i.tur==="hafiza"&&!d.dogru&&!d.bakildi?'<button type="button" class="btn sm ghost" id="al-bak">Hatırlamıyorum, göster</button>':""}
+          <span class="spacer"></span>
+          <button type="button" class="btn sm ${d.dogru?"primary":""}" id="al-sonraki">${f===s.length-1?"Bitir":"Sonraki ›"}</button>
+        </div>`;const $=c("#al-girdi"),y=c("#al-geri");d.dogru?c("#al-sonraki").focus({preventScroll:!0}):$.focus({preventScroll:!0}),$.oninput=()=>d.yazilan=$.value,$.addEventListener("paste",E=>{E.preventDefault(),y.className="al-geri uyari",y.textContent="Yapıştırmak yerine yaz; el alışkanlığı böyle oluşur."}),c("#al-onceki").onclick=()=>v(f-1),c("#al-sonraki").onclick=()=>v(f+1),c("#al-bak")&&(c("#al-bak").onclick=()=>{d.bakildi=!0,D(),c("#al-geri").className="al-geri uyari",c("#al-geri").textContent="Bak, sonra yaz. Bu satırı en sonda bir kez daha soracağım."}),c("#al-form").onsubmit=E=>{if(E.preventDefault(),d.dogru)return v(f+1);const ea=i.tur==="bosluk"?i.bos:i.satir,G=$.value;if(!G.trim())return;if(K(G,ea)){d.dogru=!0,i.tur==="hafiza"&&(d.bakildi||d.yanlis>=2)&&!i.tekrar&&b<u.length&&(s.push(Object.assign({},i,{tekrar:!0})),b++),a.bkt&&i.tur==="hafiza"&&a.bkt.observe(t.id,!d.bakildi&&!d.yanlis,.25),r.querySelector(".al").classList.add("tamam"),y.className="al-geri dogru",y.textContent=i.tur==="hafiza"&&!d.bakildi&&!d.yanlis?"Doğru, hem de bakmadan.":"Doğru.",$.disabled=!0,M();const oa=f;setTimeout(()=>{const ta=r.querySelector(".al");ta&&(ta.classList.remove("tamam"),f===oa&&v(f+1))},750);return}d.yanlis++;const _=H(G,ea);y.className="al-geri yanlis",y.innerHTML=_.eksik?`Buraya kadar doğru, devamı eksik. Sıradaki: <code>${n(_.beklenen.slice(0,4))}</code>`:_.fazla?"Sonunda fazladan bir şey var.":`${_.konum+1}. karakterde ayrılıyor. Orada <code>${n(_.beklenen.slice(0,4)||"(son)")}</code> olmalı.`,$.classList.remove("salla"),$.offsetWidth,$.classList.add("salla"),i.tur==="hafiza"&&d.yanlis>=2&&c("#al-bak")&&c("#al-bak").classList.add("vurgulu")}}function U(){const i=m.filter(y=>y&&y.dogru).length,d=m.filter((y,E)=>y&&y.bakildi&&s[E].tur==="hafiza"&&!s[E].tekrar).length,L=i>=Math.ceil(s.length*.7),j=!h.drill&&L;L&&(x&&(h.drill2=!0),h.drill=!0,h.drillGun=h.drillGun||l.day(),l.save()),j&&(l.addXP(20),w.renderBar&&w.renderBar()),f=s.length,M(),c("#al-rozet").textContent=x?"Tekrar":"Özet",c("#al-rozet").className="r-ozet",c("#al-satirno").textContent="",c("#al-baslik").textContent=L?x?"Tekrar bitti":"Alıştırma bitti":"Henüz bitmedi",c("#al-soz").textContent=L?d?`${u.length} satırın ${Math.max(0,u.length-d)} tanesini bakmadan yazdın. Bakmak ayıp değil; yarın bir kez daha dene, o zaman hepsi gelir.`:`${u.length} satırın hepsini bakmadan yazdın. Bunlar artık senin.`:`${s.length} alıştırmanın ${i} tanesini yaptın. Görevlere geçebilirsin, ama atladıklarına dönersen satırlar daha iyi yerleşir.`,c("#al-sayac").textContent=j?"+20 XP":`${i} / ${s.length}`;const $=m.findIndex((y,E)=>E<s.length&&!(y&&y.dogru));R.innerHTML=`<div class="al-bilgi"><span>Bu derste aklında kalması gereken satırlar</span></div>
+        <pre class="al-kod ozet"><code>${A(u.map(y=>y.satir).join(`
+`))}</code></pre>
+        <div class="al-alt">${$>=0?'<button class="btn" id="al-eksik">Atladıklarıma dön</button>':'<button class="btn ghost" id="al-yeniden">Bir tur daha</button>'}<span class="spacer"></span><a class="btn primary" href="#${t.id}/kodla">Görevlere geç</a></div>`,c("#al-eksik")&&(c("#al-eksik").onclick=()=>v($)),c("#al-yeniden")&&(c("#al-yeniden").onclick=()=>Q(t,r,{bitince:e})),L&&e&&e()}D()}const aa={sade:B,ayni:K,fark:H,iskelet:na,boslukSec:q,malzeme:la,gorevCumlesi:sa,niyet:V,karisikParcalar:W,ornek:I,satirlar:J,uret:X,baslat:Q,SOZLUK:S,parcalar:N};typeof module<"u"&&module.exports&&(module.exports=aa),C.KD_ALISTIR=aa})(typeof window<"u"?window:globalThis);
+;
+/* assets/js/sorular.js */
+(function(E){const R=()=>E.KD_ALISTIR||(typeof require=="function"?require("./alistir.js"):null),Y=s=>s.language||"js";function Z(s){let l=s>>>0;return()=>{l=l+1831565813>>>0;let a=Math.imul(l^l>>>15,1|l);return a=a+Math.imul(a^a>>>7,61|a)^a,((a^a>>>14)>>>0)/4294967296}}const P=s=>{let l=2166136261;for(const a of String(s))l=Math.imul(l^a.charCodeAt(0),16777619);return l>>>0},v=(s,l)=>{const a=s.slice();for(let i=a.length-1;i>0;i--){const b=Math.floor(l()*(i+1));[a[i],a[b]]=[a[b],a[i]]}return a},A=(s,l=78)=>{s=String(s).trim();const a=(s.match(/^.*?[.!?](?=\s|$)/)||[s])[0].trim(),i=a.length>=18?a:s;return i.length>l?i.slice(0,l-1).replace(/\s+\S*$/,"").replace(/[,;:]$/,"")+"…":i},N=(s,l=200)=>(s=String(s).trim(),s.length>l?s.slice(0,l-1).replace(/\s+\S*$/,"")+"…":s);function T(s,l){const a=[];if(/;$/.test(s)&&a.push(()=>s.slice(0,-1)),/:$/.test(s)&&a.push(()=>s.slice(0,-1)),/\)/.test(s)&&a.push(()=>{const b=s.lastIndexOf(")");return s.slice(0,b)+s.slice(b+1)}),/"/.test(s)&&a.push(()=>{const b=s.lastIndexOf('"');return s.slice(0,b)+s.slice(b+1)}),/\bprintf\b/.test(s)&&a.push(()=>s.replace("printf","print")),/\bconsole\.log\b/.test(s)&&a.push(()=>s.replace("console.log","console.Log")),/^print\(/.test(s)&&a.push(()=>s.replace(/^print/,"Print")),/^(int|double|char|long|const|let) /.test(s)&&a.push(()=>s.replace(/^(\w+) /,(b,k)=>k[0].toUpperCase()+k.slice(1)+" ")),/<\/\w+>$/.test(s)&&a.push(()=>s.replace(/<\/(\w+)>$/,"<$1>")),/ = /.test(s)&&!/==/.test(s)&&!/^(for|if|while)/.test(s)&&a.push(()=>s.replace(" = "," == ")),!a.length)return null;const i=a[Math.floor(l()*a.length)]();return i!==s?i:null}const G=(s,l)=>l.length<s.length?"bir karakter eksik":/==/.test(l)&&!/==/.test(s)?"atama yerine karşılaştırma (==) yazılmış":"bir sözcük yanlış yazılmış";function X(s,l,a=10){const i=R(),b=l||E.KD_CURRICULUM||[],k=Z(P(s.id)),x=i.ornek(s),B=b.filter(t=>Y(t)===Y(s)&&t.id!==s.id&&t.example).sort((t,e)=>Math.abs(t.no-s.no)-Math.abs(e.no-s.no)||((t.track||"")===(s.track||"")?-1:1)),z=[];x.parcalar.forEach(t=>{const e=t.code.split(`
+`);(t.steps||[]).forEach(u=>{const h=(u.lines||[]).map(c=>(e[c-1]||"").trim()).filter(c=>c.length>=4&&c.length<=70&&/[A-Za-z]{2}/.test(c)&&!/^[{}]$/.test(c));h.length&&u.text&&z.push({satir:h[0],satirlar:h,aciklama:u.text,n:(u.lines||[]).length,dar:(u.lines||[]).length<=2})})}),z.sort((t,e)=>t.n-e.n);for(let t=z.length-1;t>=0;t--)z.findIndex(e=>e.satir===z[t].satir)!==t&&z.splice(t,1);const I=B.slice(0,4),d=i.satirlar(s,8,b).map(t=>t.satir),L=I.flatMap(t=>(t.example.steps||[]).map(e=>e.text)).filter(Boolean),j=I.flatMap(t=>i.satirlar(t,5,b).map(e=>e.satir)),S=t=>[...new Map(t.map(e=>[e.replace(/\s+/g," ").trim(),e])).values()],p=[],_=(t,e,u)=>{const h=S(t),c=S(e).filter(y=>!h.some(q=>q.replace(/\s+/g," ").trim()===y.replace(/\s+/g," ").trim()));return h.length+c.length<5?null:v([...h.map(y=>({t:y,d:!0})),...(u?c:v(c,k)).slice(0,5-h.length).map(y=>({t:y,d:!1}))],k)},o=(t,e,u,h,c,$)=>{h&&h.length===5&&p.push({tur:t,soru:e,kod:u||"",secenekler:h.map(y=>y.t),dogru:h.map((y,q)=>y.d?q:-1).filter(y=>y>=0),neden:c,kodSik:!!$})},U=t=>z.filter(e=>e!==t).map(e=>A(e.aciklama)),w=v(z,k).sort((t,e)=>e.dar-t.dar).slice(0,3);w.forEach(t=>o("anlam","Bu satır ne yapar?",t.satirlar.slice(0,2).join(`
+`),_([A(t.aciklama)],[...U(t),...L.map(e=>A(e))]),N(t.aciklama))),[...v(z.filter(t=>!w.includes(t)),k),...v(w.filter(t=>t.dar),k)].slice(0,2).forEach(t=>o("satir",`Hangi satır?
+`+A(t.aciklama,96),"",_([t.satir],[...d.filter(e=>!t.satirlar.includes(e)),...j]),"Doğru satır: `"+t.satir+"`",!0));const C=t=>/^%/.test(t)?"bicim":i.SOZLUK.get(t)||"",O=[...new Set([...d,...j].flatMap(t=>[...i.parcalar(t)]).filter(t=>i.SOZLUK.has(t)||/^%/.test(t)))];let n=0;for(const t of d){if(n>=2)break;const e=i.boslukSec(t,n);if(!e||!/^[A-Za-z%]/.test(e.bos)||!C(e.bos))continue;const u=/^%/.test(e.bos)?["%"+e.bos.slice(1).toUpperCase(),"&"+e.bos.slice(1),e.bos.slice(1)]:[e.bos[0].toUpperCase()+e.bos.slice(1),e.bos.length>3?e.bos.slice(0,-1):e.bos+e.bos.slice(-1),e.bos.toUpperCase()],h=v(O.filter($=>$!==e.bos&&C($)!==C(e.bos)&&/^[A-Za-z%]/.test($)),k),c=_([e.bos],[...u.slice(0,2),...h.slice(0,2),u[2],...h.slice(2)].filter($=>$&&$!==e.bos),!0);c&&(o("bosluk","Boşluğa ne gelir?",e.on+"_____"+e.son,c,"Satırın tamamı: `"+t+"`",!0),n++)}const r=I.flatMap(t=>(t.cards||[]).map(e=>A(e.a)));(s.cards||[]).forEach(t=>o("kart",A(t.q,110),"",_([A(t.a)],[...(s.cards||[]).filter(e=>e!==t).map(e=>A(e.a)),...r]),N(t.a,240)));const g=t=>{const e=Z(P(s.id+t)),u=v(d.filter(m=>m.length<=60),e),h=2+Math.floor(e()*2),c=[],$=[];for(const m of u)if(c.length<h)c.push(m);else{const D=T(m,e);D&&$.push({b:D,s:m})}for(const m of v(j.filter(D=>D.length<=60),e)){if($.length>=5-c.length)break;const D=T(m,e);D&&!c.includes(D)&&$.push({b:D,s:m})}if(c.length<2||$.length<5-c.length)return;const y=$.slice(0,5-c.length),q=v([...c.map(m=>({t:m,d:!0})),...y.map(m=>({t:m.b,d:!1}))],e);new Set(q.map(m=>m.t)).size<5||o("hatasiz",`Hangileri hatasız?
+Birden fazla doğru şık var: ${c.length} tanesini işaretle.`,"",q,"Hatalı olanlar: "+y.map(m=>"`"+m.b+"` ("+G(m.s,m.b)+")").join("; "),!0)};g("a"),g("b"),g("c");{const t=v(d,k).slice(0,2),e=_(t,j.filter(u=>!d.includes(u)));e&&t.length===2&&o("gecer",`Hangileri bu derste geçti?
+Birden fazla doğru şık var: 2 tanesini işaretle.`,"",e,"Bu derste geçenler: "+t.map(u=>"`"+u+"`").join(" ve "),!0)}const K=["bosluk","satir","hatasiz","kart","bosluk","anlam","gecer","satir","kart","hatasiz","anlam","hatasiz","kart","anlam"],M=p.slice(),f=[];for(const t of K){if(f.length>=a)break;const e=M.findIndex(u=>u.tur===t);e>=0&&f.push(M.splice(e,1)[0])}for(;f.length<a&&M.length;)f.push(M.shift());for(let t=0;f.length<a&&t<6;t++){const e=p.length;g("x"+t),p.length>e&&!f.some(u=>u.secenekler.join("|")===p[p.length-1].secenekler.join("|"))&&f.push(p[p.length-1])}return f}function J(s,l,{bitince:a}={}){const i=E.KD,b=i.store,k=i.esc,x=i.md||k,B=E.KD_APP||{},z=R().ornek(s).dil||i.lang,I=n=>i.hlDoc?i.hlDoc(n,B.hlLang?B.hlLang(z):z).join(`
+`):k(n),d=X(s),L=b.phase(s.id),j='<span class="kam-av" aria-hidden="true"><b></b><b></b></span>';if(!d.length){L.quiz={skor:0,n:0},b.save(),l.innerHTML=`<div class="panel"><p>Bu derste soru yok. <a href="#${s.id}/alistir">Alıştırmaya geç</a></p></div>`;return}const S=d.map(()=>({secili:new Set,bitti:!1,dogru:!1}));let p=0;const _="ABCDE";l.innerHTML=`<div class="al sr-kutu">
+      <header class="al-ust">${j}<div class="al-kam"><p class="al-tur"><span class="r-soru" id="sr-rozet"></span></p><b id="sr-baslik"></b><p id="sr-soz"></p></div><span class="al-sayac" id="sr-sayac"></span></header>
+      <ol class="al-adimlar" id="sr-adimlar" aria-label="Sorular"></ol>
+      <div class="al-govde" id="sr-govde"></div></div>`;const o=n=>l.querySelector(n),U=o("#sr-govde"),w=()=>{o("#sr-adimlar").innerHTML=d.map((n,r)=>`<li class="${S[r].bitti?S[r].dogru?"ok":"hata":""} ${r===p?"on":""}"><button type="button" data-k="${r}" aria-label="${r+1}. soru"></button></li>`).join(""),l.querySelectorAll("#sr-adimlar button").forEach(n=>n.onclick=()=>H(+n.dataset.k))},H=n=>{if(!(n<0)){if(n>=d.length)return O();p=n,C()}};function C(){const n=d[p],r=S[p],g=n.dogru.length>1,[K,M]=n.soru.split(`
+`);o("#sr-rozet").textContent=g?"Birden fazla doğru":"Tek doğru",o("#sr-rozet").className=g?"r-coklu":"r-soru",o("#sr-baslik").textContent=`Soru ${p+1}`,o("#sr-soz").textContent=g?`Bu soruda ${n.dogru.length} doğru şık var; hepsini işaretle.`:"Tek bir doğru şık var.",o("#sr-sayac").textContent=`${p+1} / ${d.length}`,w(),U.innerHTML=`
+        <p class="sr-soru">${x(K)}</p>
+        ${M?`<p class="sr-not">${x(M)}</p>`:""}
+        ${n.kod?`<pre class="al-kod sr-kod"><code>${n.tur==="bosluk"?k(n.kod).replace("_____",'<span class="al-bos">_____</span>'):I(n.kod)}</code></pre>`:""}
+        <div class="sr-siklar" role="${g?"group":"radiogroup"}" aria-label="Şıklar">${n.secenekler.map((f,t)=>{const e=r.secili.has(t),u=n.dogru.includes(t);return`<button type="button" class="sr-sik ${r.bitti?u?"dogru":e?"yanlis":"":e?"secili":""}" data-i="${t}" role="${g?"checkbox":"radio"}" aria-checked="${e}" ${r.bitti?"disabled":""}><span class="sr-harf">${_[t]}</span><span class="sr-metin ${n.kodSik?"kod":""}">${n.kodSik?k(f):x(f)}</span></button>`}).join("")}</div>
+        <p class="al-geri ${r.bitti?r.dogru?"dogru":"yanlis":""}" id="sr-geri" aria-live="polite">${r.bitti?r.dogru?"Doğru.":"Yanlış. Doğru şık"+(g?"lar":"")+": "+n.dogru.map(f=>_[f]).join(", ")+".":""}</p>
+        ${r.bitti?`<div class="al-bilgi"><span>Açıklama</span><p>${x(n.neden)}</p></div>`:""}
+        <div class="al-alt">
+          <button type="button" class="btn sm" id="sr-onceki" ${p===0?"disabled":""}>‹ Önceki</button>
+          <span class="spacer"></span>
+          ${r.bitti?"":`<button type="button" class="btn primary" id="sr-denetle" ${r.secili.size?"":"disabled"}>Denetle</button>`}
+          <button type="button" class="btn sm ${r.bitti?"primary":""}" id="sr-sonraki">${p===d.length-1?"Bitir":"Sonraki ›"}</button>
+        </div>`,l.querySelectorAll(".sr-sik").forEach(f=>f.onclick=()=>{const t=+f.dataset.i;g?r.secili.has(t)?r.secili.delete(t):r.secili.add(t):(r.secili.clear(),r.secili.add(t)),C();const e=l.querySelector(`.sr-sik[data-i="${t}"]`);e&&e.focus({preventScroll:!0})}),o("#sr-onceki").onclick=()=>H(p-1),o("#sr-sonraki").onclick=()=>H(p+1),o("#sr-denetle")&&(o("#sr-denetle").onclick=()=>{r.bitti=!0,r.dogru=r.secili.size===n.dogru.length&&n.dogru.every(f=>r.secili.has(f)),i.study?.record(s.short,r.dogru,"soru",s.id+"-"+p),i.bkt&&i.bkt.observe(s.id,r.dogru,.2),C(),o("#sr-sonraki").focus({preventScroll:!0})})}function O(){const n=S.filter(t=>t.bitti).length,r=S.filter(t=>t.dogru).length,g=n===d.length,K=!L.quiz&&g;g&&(L.quiz={skor:Math.max(r,(L.quiz||{}).skor||0),n:d.length},b.save()),K&&(b.addXP(15),B.renderBar&&B.renderBar()),p=d.length,w(),o("#sr-rozet").textContent="Sonuç",o("#sr-rozet").className="r-ozet",o("#sr-baslik").textContent=g?`${d.length} sorudan ${r} doğru`:"Henüz bitmedi",o("#sr-soz").textContent=g?r>=d.length-1?"Konu oturmuş. Şimdi satırları elinle yazma zamanı.":r>=Math.ceil(d.length*.6)?"İyi. Yanlış yaptıklarının açıklamasına bir göz at; sonra alıştırmaya geç.":"Bu ilk seferde normal. Yanlışlarının açıklamalarını oku; istersen KAM'in anlatımına bir kez daha dön.":`${d.length-n} soru cevapsız. Dönüp cevaplayabilir ya da alıştırmaya geçebilirsin.`,o("#sr-sayac").textContent=K?"+15 XP":"";const M=S.map((t,e)=>t.bitti&&!t.dogru?e:-1).filter(t=>t>=0),f=S.findIndex(t=>!t.bitti);U.innerHTML=`${M.length?`<div class="al-bilgi"><span>Yanlış yaptıkların</span><p>${M.map(t=>`<button type="button" class="sr-don" data-k="${t}">Soru ${t+1}</button>`).join("")}</p></div>`:""}
+        <div class="al-alt">${f>=0?'<button class="btn" id="sr-bos">Cevaplamadıklarıma dön</button>':`<a class="btn ghost" href="#${s.id}/incele">KAM'in anlatımına dön</a>`}<span class="spacer"></span><a class="btn primary" href="#${s.id}/alistir">Alıştırmaya geç</a></div>`,l.querySelectorAll(".sr-don").forEach(t=>t.onclick=()=>H(+t.dataset.k)),o("#sr-bos")&&(o("#sr-bos").onclick=()=>H(f)),g&&a&&a()}C()}const F={uret:X,baslat:J,boz:T};typeof module<"u"&&module.exports&&(module.exports=F),E.KD_SORULAR=F})(typeof window<"u"?window:globalThis);
+;
+/* assets/js/kucuk.js */
+(function(K){const C=()=>K.KD_ALISTIR||(typeof require=="function"?require("./alistir.js"):null),_=["Ece","Mert","Zeynep","Kaan","Elif","Bora","Selin"],I={py:a=>"# "+a,c:a=>"// "+a,js:a=>"// "+a,html:a=>"<!-- "+a+" -->",jsx:a=>"// "+a,sql:a=>"-- "+a,css:a=>"/* "+a+" */"},O=new Set(["c","py","js"]),U=a=>(a.match(/^\s*/)||[""])[0];function P(a,l){return l?a.split(`
+`).map((p,u)=>{const d=p.match(/^(\s*(?:(?:const|let|var|int|long|double|float|char|unsigned\s+\w+)\s+)?[A-Za-z_]\w*\s*=\s*)(-?\d+(?:\.\d+)?|"[A-Za-zÇĞİÖŞÜçğıöşü]{2,12}"|'[A-Za-zÇĞİÖŞÜçğıöşü]{2,12}'|'[A-Za-z]')(\s*;?\s*)$/);if(!d)return p;let t=d[2];return/^-?\d+$/.test(t)?t=String(+t+l+u%3):/^-?\d+\.\d+$/.test(t)?t=(+t+l*.1+u%3*.01).toFixed(t.split(".")[1].length):t.length===3&&t[0]==="'"?t="'"+String.fromCharCode(65+(t.charCodeAt(1)-65+l*3+26)%26)+"'":t=t[0]+_[(l+u)%_.length]+t[0],d[1]+t+d[3]}).join(`
+`):a}const Z=a=>!/[{%]|\$\{/.test(a)||!/^[fFrb]?["'`]/.test(a);function H(a,l){const p=C(),u=p.ornek(a),d=u.dil,t=p.satirlar(a,5,l);if(!u.parcalar.length||!t.length)return[];const m=O.has(d),h=I[d]||I.js,j=[],s=(i,r)=>P(u.parcalar[i].code,r),$=(i,r,k)=>{const y=s(i,k).split(`
+`),f=r.map(e=>y[e-1].trim());return r.forEach((e,g)=>{y[e-1]=U(y[e-1])+h(r.length>1?`${g+1}. eksik satırı buraya yaz`:"eksik satırı buraya yaz")}),{baslangic:y.join(`
+`),dogru:f}},M=(i,r,k)=>{const y=i[0].parca,f=i.map(g=>g.no).sort((g,z)=>g-z),e=$(y,f,r);j.push({tur:"eksik",dil:d,calisir:m,zor:!!k,baslik:f.length>1?"İki eksik satırı yaz":"Eksik satırı yaz",istek:f.length>1?"Programdan iki satır çıkarıldı. İşaretli yerlere sırasıyla şunları yapan satırları yaz:":"Programdan bir satır çıkarıldı. İşaretli yere şunu yapan satırı yaz:",niyetler:e.dogru.map(g=>p.niyet(g)),degerler:[...new Set(e.dogru.flatMap(g=>p.malzeme(g)))].filter(Z),parcalar:e.dogru.map(g=>p.karisikParcalar(g)),baslangic:e.baslangic,cozum:s(y,r),eksikSatirlar:e.dogru,stdin:u.parcalar[y].stdin||""})},o=u.parcalar.map((i,r)=>r).filter(i=>P(u.parcalar[i].code,1)!==u.parcalar[i].code);if(o.length){const i=o[o.length-1],r=s(i,0).split(`
+`),k=s(i,1).split(`
+`),y=r.map((f,e)=>f!==k[e]?{eski:f.trim(),yeni:k[e].trim()}:null).filter(Boolean);j.push({tur:"degistir",dil:d,calisir:m,baslik:"Değerleri değiştir",istek:"Bu program çalışıyor. Yalnızca şu değerleri değiştir, gerisine dokunma:",niyetler:y.map(f=>`${f.eski}  →  ${f.yeni}`),degerler:[],parcalar:[],baslangic:s(i,0),cozum:s(i,1),eksikSatirlar:y.map(f=>f.yeni),stdin:u.parcalar[i].stdin||""})}t.forEach((i,r)=>M([i],r+2));const q=t.find(i=>t.some(r=>r!==i&&r.parca===i.parca));q&&M([q,t.find(i=>i!==q&&i.parca===q.parca)],6,!0);const D=u.parcalar.map((i,r)=>({i:r,n:i.code.split(`
+`).filter(k=>k.trim()).length})).filter(i=>i.n>=1&&i.n<=8).sort((i,r)=>r.n-i.n)[0];if(D){const i=s(D.i,7),r=i.split(`
+`).filter(k=>k.trim());j.push({tur:"bastan",dil:d,calisir:m,zor:!0,baslik:"Baştan yaz",istek:"Editör boş. Aşağıdaki işleri sırayla yapan programı baştan yaz:",niyetler:r.filter(k=>!/^[{}]$/.test(k.trim())).map(k=>p.niyet(k.trim())),degerler:[...new Set(r.flatMap(k=>p.malzeme(k.trim())))].filter(Z),parcalar:[],baslangic:"",cozum:i,eksikSatirlar:r.map(k=>k.trim()),stdin:u.parcalar[D.i].stdin||""})}for(let i=8;j.length<7&&i<20;i++)M([t[i%t.length]],i);const B={degistir:0,eksik:1,bastan:3};return j.slice(0,9).sort((i,r)=>B[i.tur]+(i.zor?1:0)-(B[r.tur]+(r.zor?1:0))).slice(0,7)}const x=a=>String(a||"").replace(/\r/g,"").split(`
+`).map(l=>l.replace(/\s+$/,"")).join(`
+`).trim();function R(a,l){const p=C(),u=a.split(`
+`).map(h=>h.trim()).filter(Boolean),d=(h,j)=>h.filter(s=>p.ayni(s,j)).length,t=l.cozum.split(`
+`).map(h=>h.trim()).filter(Boolean);return l.eksikSatirlar.find(h=>d(u,h)<d(t,h))?{gecti:!1,mesaj:"Beklenen satırlardan biri bulunamadı ya da farklı yazılmış."}:{gecti:!0}}const F=(()=>{const a=new Map;return l=>(a.has(l.id)||a.set(l.id,H(l).length),a.get(l.id))})();function G(a,l,{no:p,bitince:u}={}){const d=K.KD,t=d.store,m=d.esc,h=K.KD_APP||{},j=C(),s=H(a),$=t.phase(a.id);if($.mini=$.mini||{},!s.length){l.innerHTML=`<div class="panel"><p>Bu derste küçük görev yok. <a href="#${a.id}/kodla/ileri">İleri görevlere geç</a></p></div>`;return}const M=e=>e===0||!!$.mini[e-1];let o=Number.isInteger(p)&&p>=0&&p<s.length&&M(p)?p:Math.max(0,s.findIndex((e,g)=>!$.mini[g]));o<0&&(o=0);const q={py:"python",c:"text/x-csrc",js:"javascript",html:"htmlmixed",jsx:"jsx",sql:"text/x-sql",css:"css"},D=async(e,g,z)=>{const S=e==="c"?await d.runC(g,{stdin:z}):e==="py"?await d.runPy(g,{stdin:z}):await d.run(g,{timeout:8e3,wait:300});return{cikti:(S.logs||[]).filter(A=>A.level!=="warn"&&A.level!=="error").map(A=>A.text).join(`
+`),hata:S.error||((S.logs||[]).find(A=>A.level==="error")||{}).text||""}},B=new Map,i=e=>(B.has(e)||B.set(e,D(s[e].dil,s[e].cozum,s[e].stdin)),B.get(e));let r=null,k=0,y=0;function f(){const e=s[o],g=++y;k=0;const z=t.state.code=t.state.code||{},S=`${a.id}:mini:${o}`,A=s.filter((c,n)=>$.mini[n]).length;l.innerHTML=`
+        <nav class="kg-sira" aria-label="Küçük görevler">${s.map((c,n)=>`<button type="button" class="kg-no ${n===o?"on":""} ${$.mini[n]?"ok":""}" data-k="${n}" ${M(n)?"":'disabled title="Önceki görevi bitirince açılır"'} aria-label="${n+1}. görev${$.mini[n]?", tamamlandı":M(n)?"":", kilitli"}">${$.mini[n]?"✓":n+1}</button>`).join("")}
+          <span class="kg-ozet">${A} / ${s.length} görev</span><a class="btn sm ghost kg-ileri" href="#${a.id}/kodla/ileri">İleri görevler</a></nav>
+        <div class="kg">
+          <section class="kg-sol">
+            <p class="kg-tur">Görev ${o+1} · ${m(e.baslik)}</p>
+            <p class="kg-istek">${m(e.istek)}</p>
+            <ol class="kg-niyet ${e.tur==="degistir"?"degisim":""}">${e.niyetler.map(c=>`<li>${e.tur==="degistir"?`<code>${m(c)}</code>`:m(c)}</li>`).join("")}</ol>
+            ${e.degerler.length?`<div class="al-malzeme"><i>Kullanacağın değerler</i>${e.degerler.map(c=>`<code>${m(c)}</code>`).join("")}</div>`:""}
+            ${e.calisir?`<div class="kg-beklenen"><span>Beklenen çıktı${e.stdin?` <small>klavyeden girilen: ${m(e.stdin.trim().replace(/\n/g,", "))}</small>`:""}</span><pre id="kg-beklenen">hesaplanıyor…</pre></div>`:""}
+            <div class="kg-yardim" id="kg-yardim"></div>
+            <div class="row"><button class="btn sm ghost" id="kg-ipucu">İpucu</button><button class="btn sm ghost" id="kg-coz" hidden>Çözümü göster</button></div>
+          </section>
+          <section class="kg-sag">
+            <header class="kg-cubuk"><span class="file">${m({py:"main.py",c:"main.c",js:"main.js",html:"index.html",jsx:"App.jsx",sql:"sorgu.sql"}[e.dil]||"kod")}</span><span class="spacer"></span><button class="btn sm ghost" id="kg-sifirla">Sıfırla</button><button class="btn primary" id="kg-denetle">Denetle</button></header>
+            <div class="kg-editor" id="kg-editor"></div>
+            <div class="kg-sonuc" id="kg-sonuc" aria-live="polite"><p class="muted small">Yazınca “Denetle”ye bas. Tek bir beklenen çıktı var; kodun onu üretirse görev geçer.</p></div>
+          </section>
+        </div>`;const b=c=>l.querySelector(c);let L=z[S]!=null?z[S]:e.baslangic;const N=async()=>{const c=b("#kg-denetle");if(!c||c.disabled)return;c.disabled=!0,b("#kg-sonuc").innerHTML=`<p class="muted small">${e.calisir?"Çalıştırılıyor…":"Denetleniyor…"}</p>`;let n;try{if(e.calisir){const[v,w]=await Promise.all([D(e.dil,L,e.stdin),i(o)]);n=v.hata?{gecti:!1,hata:v.hata,cikti:v.cikti}:{gecti:x(v.cikti)===x(w.cikti),cikti:v.cikti,beklenen:w.cikti}}else n=R(L,e)}catch(v){n={gecti:!1,hata:String(v&&v.message||v)}}if(!(g!==y||!l.isConnected)){if(c.disabled=!1,k++,d.study?.record(a.short,n.gecti,"küçük görev",S),d.bkt&&d.bkt.observe(a.id,n.gecti,.5),n.gecti){const v=!$.mini[o];$.mini[o]=!0,t.save(),v&&(t.addXP(15),h.renderBar&&h.renderBar());const w=o===s.length-1;b("#kg-sonuc").innerHTML=`<div class="kg-gecti"><b>Doğru${v?" · +15 XP":""}</b>${n.cikti!=null?`<pre>${m(x(n.cikti))}</pre>`:""}<div class="row"><button class="btn primary" id="kg-sonraki">${w?"Dersi bitir: kartlara geç":"Sonraki görev ›"}</button></div></div>`,l.querySelectorAll(".kg-no")[o].classList.add("ok"),l.querySelectorAll(".kg-no")[o].textContent="✓",l.querySelectorAll(".kg-no")[o+1]&&(l.querySelectorAll(".kg-no")[o+1].disabled=!1),l.querySelector(".kg-ozet").textContent=`${s.filter((X,E)=>$.mini[E]).length} / ${s.length} görev`,h.celebrate&&v&&w&&h.celebrate(b(".kg-sag")),b("#kg-sonraki").onclick=()=>{w?location.hash=`#${a.id}/hatirla`:(o++,history.replaceState(null,"",`#${a.id}/kodla/${o+1}`),f())},b("#kg-sonraki").focus({preventScroll:!0}),u&&u(s.filter((X,E)=>$.mini[E]).length,s.length);return}b("#kg-sonuc").innerHTML=n.hata?`<div class="kg-kaldi"><b>Program çalışmadı</b><pre class="t-hata">${m(n.hata.slice(0,600))}</pre></div>`:n.beklenen!=null?`<div class="kg-kaldi"><b>Çıktı beklenenle aynı değil</b><div class="kg-iki"><div><span>Seninki</span><pre>${m(x(n.cikti)||"(çıktı yok)")}</pre></div><div><span>Beklenen</span><pre>${m(x(n.beklenen))}</pre></div></div></div>`:`<div class="kg-kaldi"><b>Henüz olmadı</b><p>${m(n.mesaj||"")}</p></div>`,k>=3&&(b("#kg-coz").hidden=!1)}};r=h.makeEditor(b("#kg-editor"),L,c=>{L=c,z[S]=c,t.save()},N,q[e.dil]||"javascript"),b("#kg-denetle").onclick=N,b("#kg-sifirla").onclick=()=>{L=e.baslangic,delete z[S],t.save(),r.set(L)};let T=0;b("#kg-ipucu").onclick=()=>{const c=b("#kg-yardim");T===0&&e.parcalar.length?c.innerHTML=e.parcalar.map((n,v)=>`<div class="al-malzeme"><i>${e.parcalar.length>1?v+1+". satırın parçaları (karışık)":"Satırın parçaları (karışık)"}</i>${n.map(w=>`<code>${m(w)}</code>`).join("")}</div>`).join(""):T<=1&&(c.innerHTML+=`<p class="muted small">Bu satırı Alıştır adımında yazmıştın. <a href="#${a.id}/alistir">Alıştır'a dön</a> ya da <a href="#${a.id}/incele">KAM'in anlatımına bak</a>.</p>`),T++,T>=2&&(b("#kg-coz").hidden=!1)},b("#kg-coz").onclick=()=>{b("#kg-yardim").innerHTML=`<div class="al-bilgi"><span>Yazılması gereken${e.eksikSatirlar.length>1?"ler":""}</span><pre class="kg-cozum">${m(e.tur==="bastan"?e.cozum:e.eksikSatirlar.join(`
+`))}</pre><p class="muted small">Bakmak sorun değil. Kapatıp kendin yaz; kopyalamak yerine yazmak aklında tutar.</p></div>`},l.querySelectorAll(".kg-no").forEach(c=>c.onclick=()=>{o=+c.dataset.k,history.replaceState(null,"",`#${a.id}/kodla/${o+1}`),f()}),e.calisir&&i(o).then(c=>{const n=l.querySelector("#kg-beklenen");n&&g===y&&(n.textContent=c.hata?"(hesaplanamadı)":x(c.cikti)||"(çıktı yok)")})}f()}const Y={uret:H,baslat:G,cesitle:P,satirDenetle:R,sayi:F,duz:x};typeof module<"u"&&module.exports&&(module.exports=Y),K.KD_KUCUK=Y})(typeof window<"u"?window:globalThis);
+;
+/* assets/js/kabuk.js */
+(function(_){const N={},R=(h,f)=>{if(!f)return h;const x=(f.startsWith("/")?f:h+"/"+f).split("/"),p=[];for(const l of x)!l||l==="."||(l===".."?p.pop():p.push(l));return"/"+p.join("/")},q=h=>h.slice(0,h.lastIndexOf("/"))||"/",M=h=>h.slice(h.lastIndexOf("/")+1)||"/",Y=h=>(h.tur==="d"?"d":"-")+[...h.mod].map(f=>{const x=+f;return(x&4?"r":"-")+(x&2?"w":"-")+(x&1?"x":"-")}).join(""),Z=h=>new RegExp("^"+h.replace(/[.+^${}()|\\]/g,"\\$&").replace(/\*/g,".*").replace(/\?/g,".")+"$");function F(h){const f=[];let x="",p=null,l=!1,g=!1;const d=()=>{l&&f.push({t:"s",v:x,q:g}),x="",l=!1,g=!1};for(let $=0;$<h.length;$++){const E=h[$];if(p){E===p?p=null:x+=E;continue}if(E==='"'||E==="'"){p=E,l=!0,g=!0;continue}if(E==="\\"&&$+1<h.length){x+=h[++$],l=!0,g=!0;continue}if(E===" "||E==="	"){d();continue}if(E==="|"){d(),f.push({t:"|"});continue}if(E===">"){d(),h[$+1]===">"?($++,f.push({t:">>"})):f.push({t:">"});continue}x+=E,l=!0}return p?{hata:"tırnak kapatılmamış"}:(d(),{bel:f})}const U=function(){const h=[];for(let g=2;h.length<64;g++)h.every(d=>g%d)&&h.push(g);const f=g=>(g-Math.floor(g))*4294967296|0,x=h.map(g=>f(Math.cbrt(g))),p=h.slice(0,8).map(g=>f(Math.sqrt(g))),l=(g,d)=>g>>>d|g<<32-d;return function(g){const d=[],$=unescape(encodeURIComponent(g));for(let b=0;b<$.length;b++)d.push($.charCodeAt(b));const E=d.length*8;for(d.push(128);d.length%64!==56;)d.push(0);for(let b=7;b>=0;b--)d.push(b>3?Math.floor(E/4294967296)>>>(b-4)*8&255:E>>>b*8&255);const w=p.slice(),v=new Array(64);for(let b=0;b<d.length;b+=64){for(let m=0;m<16;m++)v[m]=d[b+m*4]<<24|d[b+m*4+1]<<16|d[b+m*4+2]<<8|d[b+m*4+3];for(let m=16;m<64;m++){const K=l(v[m-15],7)^l(v[m-15],18)^v[m-15]>>>3,t=l(v[m-2],17)^l(v[m-2],19)^v[m-2]>>>10;v[m]=v[m-16]+K+v[m-7]+t|0}let[z,S,A,B,j,I,O,D]=w;for(let m=0;m<64;m++){const K=D+(l(j,6)^l(j,11)^l(j,25))+(j&I^~j&O)+x[m]+v[m]|0,t=(l(z,2)^l(z,13)^l(z,22))+(z&S^z&A^S&A)|0;D=O,O=I,I=j,j=B+K|0,B=A,A=S,S=z,z=K+t|0}[z,S,A,B,j,I,O,D].forEach((m,K)=>w[K]=w[K]+m|0)}return w.map(b=>(b>>>0).toString(16).padStart(8,"0")).join("")}}(),L={pwd:["bulunduğun dizini yazar",["pwd"],"pwd"],ls:["dizinin içindekileri listeler",["ls [dizin]","-l  izin, sahip ve boyutla birlikte","-a  noktayla başlayan gizli dosyalar dahil"],"ls -la belgeler"],cd:["başka bir dizine geçer",["cd dizin","cd ..  bir üst dizin","cd     ev dizinin"],"cd belgeler"],cat:["dosyanın içeriğini yazar; birden çok dosyayı uç uca ekler",["cat dosya [dosya2 ...]","-n  satır numarasıyla"],"cat notlar.txt"],head:["dosyanın ilk satırlarını gösterir (varsayılan 10)",["head [-n adet] dosya"],"head -n 3 siparis.csv"],tail:["dosyanın son satırlarını gösterir (varsayılan 10)",["tail [-n adet] dosya"],"tail -n 2 siparis.csv"],wc:["satır, sözcük ve karakter sayar",["wc [-l -w -c] dosya","-l  yalnızca satır sayısı"],"wc -l siparis.csv"],grep:["içinde verilen ifade geçen satırları süzer",["grep [bayraklar] ifade [dosya]","-i  büyük küçük harf ayırmaz","-v  geçmeyen satırlar","-n  satır numarasıyla","-c  yalnızca sayar","-r  dizinin içindeki bütün dosyalarda arar"],"grep -i hata gunluk.txt"],find:["dosya ağacında ada ya da türe göre arar",['find [dizin] -name "kalıp"',"find [dizin] -type f   (f dosya, d dizin)"],'find / -name "*.bak"'],sort:["satırları sıralar",["sort [bayraklar] [dosya]","-n  sayı olarak","-r  tersten","-u  aynı satırlardan yalnızca biri"],"sort -n -r boyutlar.txt"],uniq:["art arda gelen aynı satırları teke indirir (önce sort gerekir)",["uniq [-c] [dosya]","-c  her satırın kaç kez geçtiğini yazar"],"sort isimler.txt | uniq -c"],cut:["her satırdan bir sütunu keser",["cut -d ayırıcı -f sütun [dosya]"],"cut -d, -f3 siparis.csv"],tr:["karakterleri başka karakterlere çevirir ya da siler",["tr 'küme1' 'küme2'","tr -d 'silinecekler'"],"cat isimler.txt | tr 'A-Z' 'a-z'"],rev:["her satırı tersten yazar",["rev [dosya]"],"rev sifre.txt"],echo:["verilen metni yazar; > ile dosyaya, >> ile dosyanın sonuna",["echo metin","echo metin > dosya","echo metin >> dosya"],"echo ilk not > notlar.txt"],base64:["metni Base64'e çevirir ya da geri açar",["base64 [dosya]","-d  geri açar"],"base64 -d mesaj1.txt"],xxd:["metni onaltılık gösterime çevirir ya da geri açar",["xxd [dosya]","-r -p  onaltılık metni geri açar"],"cat mesaj2.txt | xxd -r -p"],sha256sum:["dosyanın özetini (parmak izini) hesaplar",["sha256sum dosya [dosya2 ...]","komut | sha256sum"],"sha256sum indirilen/rapor.txt"],diff:["iki dosyayı satır satır karşılaştırır; aynıysa hiçbir şey yazmaz",["diff dosya1 dosya2","<  yalnızca ilk dosyada",">  yalnızca ikinci dosyada"],"diff eski.txt yeni.txt"],mkdir:["yeni dizin açar",["mkdir dizin"],"mkdir proje"],touch:["boş bir dosya oluşturur",["touch dosya"],"touch notlar.txt"],cp:["dosyayı kopyalar",["cp kaynak hedef"],"cp notlar.txt yedek.txt"],mv:["dosyayı taşır ya da adını değiştirir",["mv kaynak hedef"],"mv taslak.txt proje/eski.txt"],rm:["dosyayı siler (geri alınmaz)",["rm dosya","rm -r dizin"],"rm eski.txt"],chmod:["dosyanın izinlerini değiştirir",["chmod 600 dosya   (sahibi okur ve yazar, başkası hiçbir şey)","chmod +x dosya    (çalıştırma izni verir)"],"chmod +x selam.sh"],file:["dosyanın ne tür olduğunu tahmin eder",["file dosya"],"file mesaj1.txt"],history:["bu oturumda yazdığın komutları listeler",["history"],"history"],ip:["bu makinenin ağ adresini gösterir",["ip addr"],"ip addr"],ping:["bir makinenin yanıt verip vermediğini yoklar",["ping [-c adet] adres"],"ping -c 2 okul.lab"],nslookup:["bir ismin hangi adrese çıktığını sorar",["nslookup alanadı"],"nslookup okul.lab"],nc:["bir portun açık olup olmadığını yoklar",["nc -zv adres port"],"nc -zv okul.lab 80"],curl:["bir web adresini ister",["curl adres","-I  yalnızca yanıt başlıkları"],"curl -I http://okul.lab/"]};function G(h={}){const f=h.kullanici||"ogrenci",x=h.makine||"lab",p=h.ev||"/home/"+f,l=new Map,g=(t,e="root")=>{const r=R("/",t);let n="";for(const i of r.split("/").filter(Boolean))n+="/"+i,l.has(n)||l.set(n,{tur:"d",mod:"755",sahip:n.startsWith(p)?f:e})};l.set("/",{tur:"d",mod:"755",sahip:"root"}),g(p);for(const[t,e]of Object.entries(h.dosyalar||{})){const r=typeof e=="string"?{icerik:e}:e;g(q(t)),r.dizin?g(t,r.sahip):l.set(t,{tur:"f",icerik:r.icerik||"",mod:r.mod||"644",sahip:r.sahip||(t.startsWith(p)?f:"root"),betik:r.betik||null}),r.dizin&&r.mod&&(l.get(t).mod=r.mod)}const d={cwd:h.cwd||p,kullanici:f,makine:x,ev:p,fs:l,gecmis:[],sonKomutlar:[]},$=(t,e)=>{const r=[...t.mod].map(Number);return((t.sahip===f?r[0]:r[2])&e)!==0},E=t=>[...l.keys()].filter(e=>e!==t&&q(e)===t).sort(),w=t=>R(d.cwd,t==="~"?p:t&&t.startsWith("~/")?p+t.slice(1):t),v=(t,e)=>{const r=w(t),n=l.get(r);if(!n)throw new Error(`${e}: ${t}: Böyle bir dosya ya da dizin yok`);if(n.tur==="d")throw new Error(`${e}: ${t}: Bu bir dizin`);if(!$(n,4))throw new Error(`${e}: ${t}: Erişim engellendi`);return n.icerik},b=(t,e,r)=>{const n=w(t),i=l.get(n),a=l.get(q(n));if(!a||a.tur!=="d")throw new Error(`${t}: Böyle bir dizin yok`);if(i){if(i.tur==="d")throw new Error(`${t}: Bu bir dizin`);if(!$(i,2))throw new Error(`${t}: Erişim engellendi`);i.icerik=r?i.icerik+e:e}else{if(!$(a,2))throw new Error(`${t}: Erişim engellendi`);l.set(n,{tur:"f",icerik:e,mod:"644",sahip:f,betik:null})}},z=t=>{const e=t.split(`
+`);return e[e.length-1]===""&&e.pop(),e},S=t=>{const e=new Set,r=[];let n=!1;for(const i of t)!n&&i==="--"?n=!0:!n&&/^-[a-zA-Z]+$/.test(i)?[...i.slice(1)].forEach(a=>e.add(a)):r.push(i);return{b:e,kalan:r}},A=(t,e,r)=>t.length?t.map(n=>v(n,r)).join(""):e||"",B={pwd:()=>d.cwd+`
+`,whoami:()=>f+`
+`,id:()=>`uid=1000(${f}) gid=1000(${f}) gruplar=1000(${f})
+`,hostname:()=>x+`
+`,clear:()=>"\0temizle",history:()=>d.gecmis.map((t,e)=>String(e+1).padStart(4)+"  "+t).join(`
+`)+`
+`,echo:t=>t.join(" ")+`
+`,cd:t=>{const e=w(t[0]||p),r=l.get(e);if(!r)throw new Error(`cd: ${t[0]}: Böyle bir dosya ya da dizin yok`);if(r.tur!=="d")throw new Error(`cd: ${t[0]}: Dizin değil`);if(!$(r,1))throw new Error(`cd: ${t[0]}: Erişim engellendi`);return d.cwd=e,""},ls:t=>{const{b:e,kalan:r}=S(t);let n=r.length?r:["."];const i=n.filter(a=>{const s=l.get(w(a));return s&&s.tur==="f"});return n.length>1&&i.length===n.length?e.has("l")?i.map(a=>{const s=l.get(w(a));return`${Y(s)} ${s.sahip.padEnd(8)} ${String(s.icerik.length).padStart(6)} ${a}`}).join(`
+`)+`
+`:i.join("  ")+`
+`:n.map(a=>{const s=w(a),o=l.get(s);if(!o)throw new Error(`ls: ${a}: Böyle bir dosya ya da dizin yok`);if(o.tur==="d"&&!$(o,4))throw new Error(`ls: ${a}: Erişim engellendi`);let c=o.tur==="d"?E(s):[s];e.has("a")||(c=c.filter(u=>!M(u).startsWith(".")));const k=n.length>1?a+`:
+`:"";return e.has("l")?k+c.map(u=>{const y=l.get(u);return`${Y(y)} ${y.sahip.padEnd(8)} ${String(y.tur==="d"?4096:y.icerik.length).padStart(6)} ${M(u)}${y.tur==="d"?"/":""}`}).join(`
+`)+(c.length?`
+`:""):k+c.map(u=>M(u)+(l.get(u).tur==="d"?"/":"")).join("  ")+(c.length?`
+`:"")}).join(`
+`)},cat:(t,e)=>{const{b:r,kalan:n}=S(t),i=A(n,e,"cat");return r.has("n")?z(i).map((a,s)=>String(s+1).padStart(6)+"  "+a).join(`
+`)+`
+`:i},head:(t,e)=>{let r=10;const n=[];for(let a=0;a<t.length;a++)t[a]==="-n"?r=+t[++a]:/^-\d+$/.test(t[a])?r=+t[a].slice(1):n.push(t[a]);const i=z(A(n,e,"head")).slice(0,r);return i.join(`
+`)+(i.length?`
+`:"")},tail:(t,e)=>{let r=10;const n=[];for(let a=0;a<t.length;a++)t[a]==="-n"?r=+t[++a]:/^-\d+$/.test(t[a])?r=+t[a].slice(1):n.push(t[a]);const i=z(A(n,e,"tail")).slice(-r);return i.join(`
+`)+(i.length?`
+`:"")},wc:(t,e)=>{const{b:r,kalan:n}=S(t),i=A(n,e,"wc"),a=z(i).length,s=i.split(/\s+/).filter(Boolean).length,o=n.length?" "+n.join(" "):"";return(r.has("l")?a:r.has("w")?s:r.has("c")?i.length:`${a} ${s} ${i.length}`)+o+`
+`},grep:(t,e)=>{const{b:r,kalan:n}=S(t);if(!n.length)throw new Error("grep: aranacak ifade yok. Kullanım: grep [-i -n -c -v -r] ifade [dosya]");const[i,...a]=n;let s;try{s=new RegExp(i,r.has("i")?"i":"")}catch{s=new RegExp(i.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),r.has("i")?"i":"")}let o=[];if(r.has("r")){const y=w(a[0]||".");for(const[C,W]of l)W.tur==="f"&&(C===y||C.startsWith(y==="/"?"/":y+"/"))&&$(W,4)&&o.push([C.startsWith(d.cwd+"/")?C.slice(d.cwd.length+1):C,W.icerik])}else a.length?o=a.map(y=>[y,v(y,"grep")]):o=[[null,e||""]];const c=o.length>1;let k="",u=0;for(const[y,C]of o){let W=0;z(C).forEach((T,H)=>{s.test(T)!==r.has("v")&&(W++,r.has("c")||(k+=(c?y+":":"")+(r.has("n")?H+1+":":"")+T+`
+`))}),u+=W,r.has("c")&&(k+=(c?y+":":"")+W+`
+`)}if(!u&&!r.has("c"))throw Object.assign(new Error(""),{sessiz:!0});return k},find:t=>{let e=".",r=null,n=null;for(let o=0;o<t.length;o++)t[o]==="-name"?r=Z(t[++o]||"*"):t[o]==="-type"?n=t[++o]:t[o].startsWith("-")||(e=t[o]);const i=w(e);if(!l.has(i))throw new Error(`find: ${e}: Böyle bir dosya ya da dizin yok`);const a=o=>e.startsWith("/")?o:o===i?e:(e==="."?".":e.replace(/\/$/,""))+o.slice(i==="/"?0:i.length),s=[...l.keys()].filter(o=>o===i||o.startsWith(i==="/"?"/":i+"/")).sort().filter(o=>(!r||r.test(M(o)))&&(!n||l.get(o).tur===n));return s.map(a).join(`
+`)+(s.length?`
+`:"")},sort:(t,e)=>{const{b:r,kalan:n}=S(t);let i=z(A(n,e,"sort"));return i.sort(r.has("n")?(a,s)=>parseFloat(a)-parseFloat(s)||a.localeCompare(s):(a,s)=>a<s?-1:a>s?1:0),r.has("r")&&i.reverse(),r.has("u")&&(i=i.filter((a,s)=>a!==i[s-1])),i.join(`
+`)+(i.length?`
+`:"")},uniq:(t,e)=>{const{b:r,kalan:n}=S(t),i=z(A(n,e,"uniq")),a=[];for(const s of i)a.length&&a[a.length-1][0]===s?a[a.length-1][1]++:a.push([s,1]);return a.map(([s,o])=>(r.has("c")?String(o).padStart(7)+" ":"")+s).join(`
+`)+(a.length?`
+`:"")},cut:(t,e)=>{let r="	",n=null;const i=[];for(let o=0;o<t.length;o++)t[o]==="-d"?r=t[++o]:t[o].startsWith("-d")?r=t[o].slice(2):t[o]==="-f"?n=t[++o]:t[o].startsWith("-f")?n=t[o].slice(2):i.push(t[o]);if(!n)throw new Error("cut: alan belirtilmedi. Kullanım: cut -d ' ' -f 1 [dosya]");const a=n.split(",").flatMap(o=>{const c=o.split("-").map(Number);return c.length===2?Array.from({length:c[1]-c[0]+1},(k,u)=>c[0]+u):[c[0]]}),s=z(A(i,e,"cut"));return s.map(o=>{const c=o.split(r);return a.map(k=>c[k-1]).filter(k=>k!==void 0).join(r)}).join(`
+`)+(s.length?`
+`:"")},tr:(t,e)=>{const r=a=>a.replace(/(.)-(.)/g,(s,o,c)=>{let k="";for(let u=o.charCodeAt(0);u<=c.charCodeAt(0);u++)k+=String.fromCharCode(u);return k});if(t[0]==="-d"){const a=new Set(r(t[1]||""));return[...e||""].filter(s=>!a.has(s)).join("")}if(t.length<2)throw new Error("tr: iki küme gerekli. Örnek: tr 'a-z' 'A-Z'");const n=r(t[0]),i=r(t[1]);return[...e||""].map(a=>{const s=n.indexOf(a);return s<0?a:i[Math.min(s,i.length-1)]}).join("")},rev:(t,e)=>z(A(t,e,"rev")).map(r=>[...r].reverse().join("")).join(`
+`)+`
+`,base64:(t,e)=>{const{b:r,kalan:n}=S(t),i=A(n,e,"base64"),a=o=>typeof btoa=="function"?btoa(unescape(encodeURIComponent(o))):Buffer.from(o,"utf8").toString("base64"),s=o=>typeof atob=="function"?decodeURIComponent(escape(atob(o))):Buffer.from(o,"base64").toString("utf8");if(r.has("d")||r.has("D"))try{return s(i.replace(/\s+/g,""))}catch{throw new Error("base64: geçersiz girdi")}return a(i.replace(/\n$/,""))+`
+`},xxd:(t,e)=>{const{b:r,kalan:n}=S(t),i=A(n,e,"xxd");if(r.has("r")){const s=i.replace(/[^0-9a-fA-F]/g,"");let o="";for(let c=0;c+1<s.length;c+=2)o+=String.fromCharCode(parseInt(s.slice(c,c+2),16));return o}return[...i.replace(/\n$/,"")].map(s=>s.charCodeAt(0).toString(16).padStart(2,"0")).join("")+`
+`},diff:t=>{const e=t.filter(u=>!u.startsWith("-"));if(e.length!==2)throw new Error("diff: kullanım: diff dosya1 dosya2");const r=z(v(e[0],"diff")),n=z(v(e[1],"diff")),i=r.length,a=n.length,s=Array.from({length:i+1},()=>new Array(a+1).fill(0));for(let u=i-1;u>=0;u--)for(let y=a-1;y>=0;y--)s[u][y]=r[u]===n[y]?s[u+1][y+1]+1:Math.max(s[u+1][y],s[u][y+1]);let o=0,c=0,k="";for(;o<i||c<a;)o<i&&c<a&&r[o]===n[c]?(o++,c++):c<a&&(o===i||s[o][c+1]>s[o+1][c])?k+=`> ${n[c++]}
+`:k+=`< ${r[o++]}
+`;return k},sha256sum:(t,e)=>{const r=t.filter(n=>!n.startsWith("-"));return r.length?r.map(n=>U(v(n,"sha256sum"))+"  "+n+`
+`).join(""):U(e||"")+`  -
+`},file:t=>t.map(e=>{const r=l.get(w(e));return r?r.tur==="d"?`${e}: dizin`:r.betik?`${e}: çalıştırılabilir betik`:`${e}: ${/^[A-Za-z0-9+/=\s]+$/.test(r.icerik)&&r.icerik.trim().length%4===0&&r.icerik.trim().length>8?"ASCII metin (base64 olabilir)":"ASCII metin"}`:`${e}: bulunamadı`}).join(`
+`)+`
+`,mkdir:t=>{for(const e of t.filter(r=>!r.startsWith("-"))){const r=w(e);if(l.has(r))throw new Error(`mkdir: ${e}: Zaten var`);const n=l.get(q(r));if(!n)throw new Error(`mkdir: ${e}: Üst dizin yok`);if(!$(n,2))throw new Error(`mkdir: ${e}: Erişim engellendi`);l.set(r,{tur:"d",mod:"755",sahip:f})}return""},touch:t=>{for(const e of t)l.has(w(e))||b(e,"",!1);return""},rm:t=>{const{b:e,kalan:r}=S(t);for(const n of r){const i=w(n),a=l.get(i);if(!a)throw new Error(`rm: ${n}: Böyle bir dosya ya da dizin yok`);if(a.tur==="d"&&!e.has("r"))throw new Error(`rm: ${n}: Bu bir dizin (-r gerekir)`);if(!$(l.get(q(i)),2))throw new Error(`rm: ${n}: Erişim engellendi`);for(const s of[...l.keys()])(s===i||s.startsWith(i+"/"))&&l.delete(s)}return""},cp:t=>{if(t.length<2)throw new Error("cp: kaynak ve hedef gerekli");const e=v(t[0],"cp"),r=l.get(w(t[1]));return b(r&&r.tur==="d"?t[1].replace(/\/$/,"")+"/"+M(w(t[0])):t[1],e,!1),""},mv:t=>(B.cp(t),B.rm([t[0]]),""),chmod:t=>{if(t.length<2)throw new Error("chmod: kullanım: chmod 600 dosya  ya da  chmod +x dosya");const[e,...r]=t;for(const n of r){const i=l.get(w(n));if(!i)throw new Error(`chmod: ${n}: Böyle bir dosya ya da dizin yok`);if(i.sahip!==f)throw new Error(`chmod: ${n}: İşleme izin verilmiyor (dosyanın sahibi değilsin)`);if(/^[0-7]{3}$/.test(e))i.mod=e;else{const a=e.match(/^([ugoa]*)([+-])([rwx]+)$/);if(!a)throw new Error(`chmod: geçersiz kip: ${e}`);const s=a[1]&&a[1]!=="a"?[...a[1]]:["u","g","o"],o=[...a[3]].reduce((k,u)=>k|{r:4,w:2,x:1}[u],0),c=[...i.mod].map(Number);s.forEach(k=>{const u={u:0,g:1,o:2}[k];c[u]=a[2]==="+"?c[u]|o:c[u]&~o}),i.mod=c.join("")}}return""},sudo:()=>{throw new Error(`sudo: ${f} sudoers dosyasında değil. Bu lab yönetici yetkisi gerektirmez.`)},ip:t=>{const e=I("ip");if(t[0]&&!/^a(ddr)?$/.test(t[0]))throw new Error("ip: yalnızca 'ip addr' destekleniyor");return`1: lo: <LOOPBACK,UP>
+    inet 127.0.0.1/8
+2: eth0: <BROADCAST,UP>
+    inet ${e.ben}/24  ağ geçidi ${e.gecit||"-"}
+`},nslookup:t=>{if(I("nslookup"),!t[0])throw new Error("nslookup: kullanım: nslookup alanadı");const e=O(t[0]);if(!e)throw new Error(`nslookup: ${t[0]}: böyle bir ad yok (NXDOMAIN)`);return`Sunucu:  ${j.dnsSunucu||"192.168.1.1"}
+
+Ad:      ${t[0]}
+Adres:   ${e}
+`},ping:t=>{I("ping");let e=4;const r=[];for(let o=0;o<t.length;o++)t[o]==="-c"?e=Math.max(1,Math.min(10,+t[++o]||4)):r.push(t[o]);if(!r[0])throw new Error("ping: kullanım: ping [-c adet] adres");const n=O(r[0]);if(!n)throw new Error(`ping: ${r[0]}: ad çözülemedi`);const i=j.makineler[n],a=i&&!i.sessiz;let s=`PING ${r[0]} (${n})
+`;for(let o=1;o<=e;o++)s+=a?`${n} adresinden yanıt: sıra=${o} ttl=64 süre=${((i.ms||10)+o*7%5/10).toFixed(1)} ms
+`:`sıra=${o} için zaman aşımı
+`;return s+`
+--- ${r[0]} ping özeti ---
+${e} paket gönderildi, ${a?e:0} alındı, %${a?0:100} kayıp
+`},nc:t=>{I("nc");const e=t.filter(a=>!a.startsWith("-"));if(e.length<2||!/^\d+$/.test(e[1]))throw new Error("nc: kullanım: nc -zv adres port");const r=O(e[0]);if(!r)throw new Error(`nc: ${e[0]}: ad çözülemedi`);const n=j.makineler[r];if(!n)throw new Error(`nc: ${e[0]} (${r}) ${e[1]}: zaman aşımı, makine yanıt vermiyor`);const i=(n.portlar||{})[e[1]];if(!i)throw new Error(`nc: ${e[0]} (${r}) ${e[1]}: bağlantı reddedildi (port kapalı)`);return`${e[0]} (${r}) ${e[1]} portu açık [${i}]
+`},curl:t=>{I("curl");const e=t.includes("-I")||t.includes("--head"),r=t.find(W=>!W.startsWith("-"));if(!r)throw new Error("curl: kullanım: curl [-I] http://adres/yol");const n=r.match(/^(?:(https?):\/\/)?([^/:]+)(?::(\d+))?(\/.*)?$/);if(!n)throw new Error(`curl: (3) adres anlaşılamadı: ${r}`);const i=n[3]||(n[1]==="https"?"443":"80"),a=n[4]||"/",s=O(n[2]);if(!s)throw new Error(`curl: (6) ad çözülemedi: ${n[2]}`);const o=j.makineler[s];if(!o)throw new Error(`curl: (28) ${n[2]}: zaman aşımı`);const c=(o.web||{})[i];if(!(o.portlar||{})[i]||!c)throw new Error(`curl: (7) ${n[2]} ${i} portuna bağlanılamadı`);const k=c[a]||c[a.replace(/\/$/,"")||"/"]||{kod:404,govde:`404 Bulunamadı
+`},u=k.kod||200,y={200:"OK",301:"Kalıcı Olarak Taşındı",403:"Yasak",404:"Bulunamadı"}[u]||"",C=k.govde||"";return e?`HTTP/1.1 ${u} ${y}
+Server: ${o.sunucu||"nginx"}
+Content-Type: ${k.tur||"text/html; charset=utf-8"}
+Content-Length: ${C.length}
+${Object.entries(k.basliklar||{}).map(([W,T])=>`${W}: ${T}
+`).join("")}`:C},help:()=>(j?`Ağ      : ip addr  ping [-c]  nslookup  nc -zv  curl [-I]
+`:"")+`Kullanabileceğin komutlar:
+  Gezinme : pwd  ls [-l -a]  cd  find
+  Okuma   : cat  head  tail  wc  file
+  Arama   : grep [-i -n -c -v -r]  sort  uniq [-c]  cut -d -f
+  Dönüşüm : base64 [-d]  xxd [-r -p]  tr  rev  echo
+  Özet    : sha256sum  diff
+  Yardım  : man komut  (örnek: man grep)
+  Dosya   : mkdir  touch  cp  mv  rm  chmod
+  Diğer   : whoami  id  hostname  history  clear
+Boru (|) ve > yönlendirme çalışır. Örnek: cat kayit.log | grep Hata | wc -l
+`};B.yardim=B.help,B.man=t=>{if(!t[0])return`man: hangi komut? Örnek: man grep
+`;const e=L[t[0]];if(!e){if(!B[t[0]])throw new Error(`man: ${t[0]}: böyle bir komut yok`);return`${t[0]}: ayrıntı için 'help' yaz.
+`}return`${t[0]} — ${e[0]}
+
+Kullanım:
+${e[1].map(r=>"  "+r).join(`
+`)}
+
+Örnek:
+  ${e[2]}
+`},Object.assign(B,N);const j=h.ag||null,I=t=>{if(!j)throw new Error(`${t}: bu makine bir ağa bağlı değil`);return j},O=t=>{if(/^\d+\.\d+\.\d+\.\d+$/.test(t))return t;if(t==="localhost")return"127.0.0.1";const e=l.get("/etc/hosts");if(e)for(const r of e.icerik.split(`
+`)){const n=r.split("#")[0].trim().split(/\s+/);if(n.length>1&&n.slice(1).includes(t))return n[0]}return(j.dns||{})[t]||null},D=t=>{const e=t.lastIndexOf("/"),r=e<0?"":t.slice(0,e+1),n=t.slice(e+1);if(/[*?]/.test(r))return[t];const i=w(r||"."),a=l.get(i);if(!a||a.tur!=="d"||!$(a,4))return[t];const s=Z(n),o=E(i).map(M).filter(c=>s.test(c)&&(n.startsWith(".")||!c.startsWith(".")));return o.length?o.map(c=>r+c):[t]};let m=0;function K(t,e){const[r,...n]=t;if(r.includes("/")){const i=l.get(w(r));if(!i)throw new Error(`${r}: Böyle bir dosya ya da dizin yok`);if(i.tur==="d")throw new Error(`${r}: Bu bir dizin`);if(!$(i,1))throw new Error(`${r}: Erişim engellendi (çalıştırma izni yok)`);if(i.betik)return i.betik(d,n,e);if(/\.sh$/.test(r)||i.icerik.startsWith("#!")){if(m>4)throw new Error(`${r}: betikler iç içe çok derin çağrıldı`);m++;try{let a="";for(const s of i.icerik.split(`
+`)){const o=s.trim();if(!o||o.startsWith("#"))continue;const c=d.calistir(o.replace(/\$1/g,n[0]||""));if(d.gecmis.pop(),a+=c.cikti,c.hata)throw new Error(a.replace(/\n$/,""))}return a}finally{m--}}return i.icerik}if(!B[r])throw new Error(`${r}: komut bulunamadı. Komut listesi için 'help' yaz.`);return B[r](n,e,d)}return d.calistir=function(t){if(t=String(t).trim(),!t)return{cikti:"",hata:!1};d.gecmis.push(t);const e=F(t);if(e.hata)return{cikti:"kabuk: "+e.hata+`
+`,hata:!0};const r=[[]];let n=null,i=!1;for(let s=0;s<e.bel.length;s++){const o=e.bel[s];if(o.t==="|")r.push([]);else if(o.t===">"||o.t===">>"){const c=e.bel[++s];if(!c||c.t!=="s")return{cikti:`kabuk: yönlendirme için dosya adı gerekli
+`,hata:!0};n=c.v,i=o.t===">>"}else r[r.length-1].push(...o.q||!/[*?]/.test(o.v)||!r[r.length-1].length?[o.v]:D(o.v))}if(r.some(s=>!s.length))return{cikti:`kabuk: boş komut
+`,hata:!0};let a="";try{for(const s of r)a=K(s,a);n!==null&&(b(n,a,i),a="")}catch(s){return{cikti:s.sessiz?"":s.message+`
+`,hata:!0,sessiz:!!s.sessiz}}return a==="\0temizle"?{cikti:"",temizle:!0,hata:!1}:{cikti:a,hata:!1}},d.istem=()=>`${f}@${x}:${d.cwd===p?"~":d.cwd.startsWith(p+"/")?"~"+d.cwd.slice(p.length):d.cwd}$`,d.dosya=t=>l.get(R("/",t))||null,d.tamamla=t=>{const e=t.lastIndexOf("/"),r=w(e<0?".":t.slice(0,e)||"/"),n=t.slice(e+1);return E(r).map(M).filter(i=>i.startsWith(n)).map(i=>(e<0?"":t.slice(0,e+1))+i+(l.get(R(r,i)).tur==="d"?"/":""))},d}const P={olustur:G,komutEkle:(h,f)=>N[h]=f,sha256:U};typeof module<"u"&&module.exports&&(module.exports=P),_.KD_KABUK=P})(typeof window<"u"?window:globalThis);
+;
+/* assets/js/lablar-veri.js */
+(function(x){const k="203.0.113.77",f=(()=>{const a=[],e=["198.51.100.14",k,"192.0.2.45",k,k,"198.51.100.14",k],r=["root","admin","test","oracle","deniz","root","admin","postgres","root","ubuntu"];let i=0;const u=()=>(i+=7,`Kas 12 03:${String(14+Math.floor(i/60)).padStart(2,"0")}:${String(i%60).padStart(2,"0")}`);a.push(`${u()} sunucu sshd[811]: Accepted password for ayse from 192.0.2.10 port 50122 ssh2`);for(let o=0;o<34;o++){const n=e[o%e.length];a.push(`${u()} sunucu sshd[${900+o}]: Failed password for ${o%3===0?"invalid user ":""}${r[o%r.length]} from ${n} port ${4e4+o*13} ssh2`)}return a.push(`${u()} sunucu sshd[990]: Accepted password for deniz from ${k} port 41877 ssh2`),a.push(`${u()} sunucu sudo:    deniz : TTY=pts/0 ; PWD=/home/deniz ; USER=root ; COMMAND=/bin/cat /etc/shadow`),a.push(`${u()} sunucu sshd[1012]: Accepted password for ayse from 192.0.2.10 port 50310 ssh2`),a.join(`
+`)+`
+`})(),b="198.51.100.200",B=(()=>{const a=[];let e=0;const r=()=>(e+=3,`[12/Nov/2026:04:${String(10+Math.floor(e/60)).padStart(2,"0")}:${String(e%60).padStart(2,"0")}]`),i=(n,d,I,j)=>a.push(`${n} - - ${r()} "GET ${d} HTTP/1.1" ${I} ${j}`),u=["/index.html","/hakkinda.html","/stil.css","/logo.png","/iletisim.html"],o=["192.0.2.31","192.0.2.87","203.0.113.5"];for(let n=0;n<9;n++)i(o[n%3],u[n%5],200,900+n*37);["/admin","/wp-login.php","/.env","/phpmyadmin","/config.php","/backup.sql","/.git/config","/admin.php","/login","/test.php","/db.sql","/sifre.txt"].forEach((n,d)=>{i(b,n,404,153),d%4===1&&i(o[d%3],u[d%5],200,1200)}),i(b,"/yedek.zip",200,48211),i("192.0.2.31","/olmayan-sayfa.html",404,153);for(let n=0;n<4;n++)i(o[n%3],u[(n+2)%5],200,700+n*51);return a.join(`
+`)+`
+`})(),g=["kalem","defter","silgi","kalem","cetvel","kalem","defter","kalem","boya","defter","kalem"],p=(()=>{const a=["no,sehir,urun,durum"],e=["ankara","izmir","bursa","adana","konya"];for(let r=1;r<=60;r++)a.push(`${1e3+r},${e[r*3%5]},${g[r*7%g.length]},${r%9===4?"iptal":r%5===0?"bekliyor":"teslim"}`);return a.join(`
+`)+`
+`})(),z=p.split(`
+`).filter(a=>/,iptal$/.test(a)).length,h=`QG{kalem_${z}}`,s=(a,e)=>!!a.dosya(e),t=(a,e)=>(a.dosya(e)||{}).icerik||"",c={ben:"192.168.1.25",gecit:"192.168.1.1",dnsSunucu:"192.168.1.1",dns:{"okul.lab":"10.0.0.10","arsiv.lab":"10.0.0.42","posta.lab":"10.0.0.25","yazici.lab":"192.168.1.60"},makineler:{"192.168.1.1":{ms:1,portlar:{53:"dns",80:"http"},web:{80:{"/":{govde:`Ağ geçidi yönetim sayfası
+`}}}},"192.168.1.60":{sessiz:!0},"10.0.0.25":{ms:21,portlar:{25:"smtp"}},"10.0.0.42":{ms:18,portlar:{22:"ssh"}},"10.0.0.10":{ms:12,sunucu:"nginx/1.24",portlar:{22:"ssh",80:"http",8080:"http-alt"},web:{80:{"/":{govde:`<h1>Okul Lab</h1>
+<p>Duyurular icin /duyuru.html sayfasina bakin.</p>
+`},"/duyuru.html":{govde:`<h1>Duyurular</h1>
+<p>Sinav takvimi yakinda.</p>
+`},"/robots.txt":{tur:"text/plain",govde:`User-agent: *
+Disallow: /yonetim
+Disallow: /yedek/
+`},"/yonetim":{kod:403,govde:`403 Yasak: bu sayfa icin yetkin yok.
+`},"/yedek/notlar.txt":{tur:"text/plain",govde:`Yedek notlari
+Bu dosya herkese acik kalmis.
+QG{robots_gizlemez_isaret_eder}
+`},"/eski":{kod:301,govde:"",basliklar:{Location:"/duyuru.html"}}},8080:{"/":{tur:"text/plain",govde:`Deneme sunucusu. Kapatilmasi unutulmus.
+QG{acik_port_acik_kapi}
+`}}}}}},_={ben:"192.168.1.25",gecit:"192.168.1.1",dnsSunucu:"192.168.1.1",dns:{"haber.lab":"10.0.0.31","forum.lab":"10.0.0.32","depo.lab":"10.0.0.33"},makineler:{"192.168.1.1":{ms:1,portlar:{53:"dns"}},"10.0.0.31":{sessiz:!0},"10.0.0.32":{ms:16,portlar:{22:"ssh"}},"10.0.0.33":{ms:19,sunucu:"nginx/1.24",portlar:{80:"http"},web:{80:{"/":{govde:`<h1>Depo</h1>
+<p>Belgeler /belgeler/ altinda.</p>
+`},"/belgeler":{govde:`kilavuz.txt
+`},"/belgeler/kilavuz.txt":{tur:"text/plain",govde:`Ariza giderme sirasi: isim, makine, port, sayfa.
+QG{isim_makine_port_sayfa}
+`}}}}}},A={ben:"192.168.1.25",gecit:"192.168.1.1",dnsSunucu:"192.168.1.1",dns:{"kisa.lab":"10.0.0.50","belge.lab":"10.0.0.51"},makineler:{"192.168.1.1":{ms:1,portlar:{53:"dns"}},"10.0.0.50":{ms:14,sunucu:"nginx/1.24",portlar:{80:"http"},web:{80:{"/":{govde:`Kisa adres hizmeti
+`},"/r/kilavuz":{kod:301,govde:"",basliklar:{Location:"http://belge.lab/kilavuz"}}}}},"10.0.0.51":{ms:17,sunucu:"nginx/1.24",portlar:{80:"http",8080:"http-alt"},web:{80:{"/":{govde:`<h1>Belge sunucusu</h1>
+`},"/kilavuz":{kod:301,govde:"",basliklar:{Location:"/v2/kilavuz.txt"}},"/v2/kilavuz.txt":{kod:301,govde:"",basliklar:{Location:"http://belge.lab:8080/v2/kilavuz.txt"}}},8080:{"/v2/kilavuz.txt":{tur:"text/plain",govde:`Kilavuz, surum 2
+Yonlendirme zinciri: kisa adres, yeni yol, yeni port.
+QG{location_basligini_izle}
+`}}}}}},m={rapor:"9e167b0ef16a79e43b74157c2606320caca5ec97fd489d69569754afcb9bf86f",kur:"f2ea69b16fdde7b923bd0f0e44261ab87aff0820a375bf9fad2f5aacd263d77e",ayar:"f05b45e453f11ca7c1ea1ad2c899964325f7ce0677c6ec29c8a15a4b0537ddf1"},y={rapor:`Haftalik rapor
+Sunucu: 3 gun kesintisiz
+Yedek: tamam
+`,kur:`# kurulum betigi
+mkdir uygulama
+echo Kurulum bitti
+`,ayar:`port=8080
+yonetici=ayse
+gunluk=acik
+`},S={ben:"192.168.1.25",gecit:"192.168.1.1",dnsSunucu:"192.168.1.1",dns:{"web.lab":"10.0.0.61","dosya.lab":"10.0.0.62","eski.lab":"10.0.0.63","yazici.lab":"10.0.0.64"},makineler:{"192.168.1.1":{ms:1,portlar:{53:"dns"}},"10.0.0.61":{ms:11,sunucu:"nginx/1.24",portlar:{22:"ssh",80:"http"},web:{80:{"/":{govde:`<h1>Web sunucusu</h1>
+`}}}},"10.0.0.62":{ms:15,portlar:{21:"ftp",22:"ssh"}},"10.0.0.63":{ms:23,sunucu:"Apache/2.2",portlar:{23:"telnet",80:"http"},web:{80:{"/":{tur:"text/plain",govde:`Eski yonetim paneli (2011)
+Bu makine telnet ile yonetiliyor; telnet parolayi sifrelemeden gonderir.
+QG{sifresiz_hizmeti_kapat}
+`}}}},"10.0.0.64":{sessiz:!0}}},l={zayif:"e150a1ec81e8e93e1eae2c3a77e66ec6dbd6a3b460f89c1d08aecf422ee401a0",kedi:"d48f7a4f25c36c72beb6a623d116899dc5eb3a4d2409969ed6923f80c33d7cee",guclu:"a2b4d99aae84d198a8b33d4a17b38ce67a1f1b8c65d7fea8d3db5a9a5a0c0a36",futbol:"833dcad85276b200697427f80b1d6ac31fab7081144a800979a7c0af1b511d03",tAli:"f0f09cb2e74a794d0bbcb86638f9703832008ebb48c30fd3decb1f462ccce6ef",tEce:"fb9db759af04fb0a2f2ed1a0a33958ec5ea69a396b1b244eed64005f92fc0dbd",tCan:"008abb8c5d75f81617436054fd24769755b839d3876fa6cf1c797ece366e5034",tDeniz:"3095759d09187434a2bc838e2b1d945540d6ba38d19f58b0c49a9f089d3aa526",tMert:"f2fae2447dc6bf2a77ec9b863bb1164be4b2c76e08835938c9e9907f0158aa63",tOkan:"cc0671573566ede501e101e4e48e05662d90e39896a6d1ab277833d19a2a599d"},G=[{id:"sg1",alan:"siber",no:1,baslik:"Terminalde yön bulmak",seviye:"Başlangıç",sure:15,ozet:"Güvenlikçinin ilk aracı komut satırıdır. Dizinlerde gezmeyi, dosya okumayı ve gizli dosyaları görmeyi öğren.",kazanim:["pwd, ls, cd, cat","gizli dosyalar (ls -a)","göreli ve mutlak yol"],dosyalar:{"/home/ogrenci/hosgeldin.txt":`Bu makine bir alıştırma ortamı. Hiçbir şeyi bozamazsın; istediğini dene.
+`,"/home/ogrenci/belgeler/rapor.txt":`Haftalık rapor: sunucuda olağan dışı bir şey görülmedi.
+`,"/home/ogrenci/belgeler/notlar.txt":`Yapılacaklar:
+- yedekleri kontrol et
+- parolayı değiştir
+- gizli klasöre bakmayı unutma
+`,"/home/ogrenci/belgeler/.gizli/bayrak.txt":`QG{nokta_ile_baslayan_gizlenir}
+`,"/home/ogrenci/indirilenler/resim.png":`PNG...
+`},adimlar:[{k:["Sağdaki siyah ekran bir **terminal**: bilgisayara yazarak komut verdiğin yer. Güvenlik işlerinin çoğu burada yapılır, çünkü sunucularda fare ve pencere yoktur.","İlk soru her zaman aynıdır: neredeyim? `pwd` yaz ve Enter'a bas."],gorev:"Bulunduğun dizini öğren.",ipucu:"`pwd` yaz.",cozum:["pwd"],gec:{komut:"^pwd$"}},{k:["`/home/ogrenci`: bu senin ev dizinin. Eğik çizgiler klasörleri ayırır; en baştaki `/` her şeyin kökü.","Şimdi burada ne var, ona bakalım: `ls`."],gorev:"Dizindeki dosyaları listele.",ipucu:"`ls` yaz.",cozum:["ls"],gec:{komut:"^ls( |$)"}},{k:["Sonunda `/` olanlar klasör, diğerleri dosya. `belgeler` klasörüne girelim: `cd belgeler`. Sonra yeniden `ls`."],gorev:"belgeler klasörüne gir.",ipucu:"`cd belgeler`",cozum:["cd belgeler","ls"],gec:{durum:a=>a.cwd==="/home/ogrenci/belgeler"}},{k:["İki dosya görüyorsun. Bir dosyanın içini okumak için `cat` kullanılır: `cat notlar.txt`."],gorev:"notlar.txt dosyasını oku.",ipucu:"`cat notlar.txt`",cozum:["cat notlar.txt"],gec:{cikti:"gizli klasöre"}},{k:["Notta bir “gizli klasör”den söz ediliyor ama `ls` onu göstermedi. Linux'ta adı **nokta ile başlayan** dosyalar gizlidir; saldırganlar da iz bırakmamak için bunu kullanır.","Hepsini görmek için: `ls -a`."],gorev:"Gizli dosyaları da listele.",ipucu:"`ls -a` (a: all, hepsi)",cozum:["ls -a"],gec:{cikti:"\\.gizli"}},{k:["İşte `.gizli`. İçine gir, ne varsa oku. Bulduğun bayrağı alttaki kutuya yaz ya da `bayrak QG{...}` komutuyla gönder.","Bayrak, bir labı çözdüğünü gösteren `QG{...}` biçimindeki metindir."],gorev:"Gizli klasördeki bayrağı bul ve gönder.",ipucu:"`cd .gizli`, sonra `ls`, sonra `cat bayrak.txt`.",cozum:["cd .gizli","cat bayrak.txt","bayrak QG{nokta_ile_baslayan_gizlenir}"],gec:{bayrak:"QG{nokta_ile_baslayan_gizlenir}"}}],kapanis:"Dört komutla bir dosya sisteminde iz sürebiliyorsun: `pwd`, `ls`, `cd`, `cat`. Gerçek bir incelemede de ilk yapılan budur.",ek:[{gorev:"Ev dizinine dön ve indirilenler klasörünün içini listele.",cozum:["cd","ls indirilenler"],gec:{cikti:"resim\\.png"}},{gorev:"belgeler klasörünü gizli dosyaları ve izinleriyle birlikte listele.",cozum:["ls -la ~/belgeler"],gec:{cikti:"^d\\S+ .*\\.gizli/$"}}]},{id:"sg2",alan:"siber",no:2,baslik:"İz sürmek: kayıt dosyaları",seviye:"Başlangıç",sure:25,ozet:"Bir sunucuya gece yarısı giriş denemeleri yapılmış. Kayıt dosyasını okuyup saldırganın adresini ve ele geçirilen hesabı bul.",kazanim:["grep ile arama","boru (|) ile komut birleştirme","sort, uniq -c, cut","kaba kuvvet saldırısını tanımak"],dosyalar:{"/var/log/auth.log":f,"/home/ogrenci/gorev.txt":`Olay: 12 Kasım gecesi sunucuda şüpheli giriş denemeleri.
+Kayıt dosyası: /var/log/auth.log
+`},adimlar:[{k:["Sunucular kimin, ne zaman, nereden girmeye çalıştığını bir dosyaya yazar. Bu dosyaya **kayıt (log)** denir ve bir olayı incelerken ilk bakılan yerdir.","Dosya uzun olabilir; önce ilk satırlarına bak: `head /var/log/auth.log`."],gorev:"Kayıt dosyasının ilk satırlarını gör.",ipucu:"`head /var/log/auth.log`",cozum:["head /var/log/auth.log"],gec:{cikti:"Failed password"}},{k:["Her satır bir olay. `Accepted` başarılı giriş, `Failed` başarısız deneme demek.","Onlarca satırı gözle taramak yerine arayalım. `grep` içinde aradığın ifade geçen satırları getirir: `grep Failed /var/log/auth.log`."],gorev:"Başarısız giriş denemelerini listele.",ipucu:"`grep Failed /var/log/auth.log`",cozum:["grep Failed /var/log/auth.log"],gec:{komut:"^grep\\b.*Failed"}},{k:["Kaç tane olduğunu saymak için `-c` ekle: `grep -c Failed /var/log/auth.log`."],gorev:"Başarısız denemeleri say.",ipucu:"`grep -c Failed /var/log/auth.log`",cozum:["grep -c Failed /var/log/auth.log"],gec:{cikti:"^34\\s*$"}},{k:["Birkaç dakikada 34 başarısız deneme. Bir insan parolasını bu kadar unutmaz; bu bir programın art arda parola denemesi, yani **kaba kuvvet** saldırısı.","Şimdi asıl soru: kim? Her satırda `from` sözcüğünden sonra adres yazıyor. Komutları **boru** (`|`) ile birbirine bağlayacağız: birinin çıktısı diğerinin girdisi olur.","Önce adresleri ayıklayalım. `cut` her satırı boşluklardan bölüp istediğin parçayı alır; adres 11. parçada: `grep Failed /var/log/auth.log | grep -v invalid | cut -d ' ' -f 11`"],gorev:"Başarısız denemelerdeki adresleri ayıkla.",ipucu:"`cut -d ' ' -f 11`: satırı boşluklardan böl, 11. parçayı al. “invalid user” satırlarında sıra kaydığı için önce `grep -v invalid` ile onları çıkarıyoruz.",cozum:["grep Failed /var/log/auth.log | grep -v invalid | cut -d ' ' -f 11"],gec:{cikti:"203\\.0\\.113\\.77"}},{k:["Adresler geldi ama karışık. Üç küçük komut daha: `sort` sıralar, `uniq -c` aynı olanları sayar, `sort -rn` çoktan aza dizer.","`grep Failed /var/log/auth.log | grep -v invalid | cut -d ' ' -f 11 | sort | uniq -c | sort -rn`"],gorev:"Hangi adresten kaç deneme geldiğini say.",ipucu:"Önceki komutun sonuna `| sort | uniq -c | sort -rn` ekle.",cozum:["grep Failed /var/log/auth.log | grep -v invalid | cut -d ' ' -f 11 | sort | uniq -c | sort -rn"],gec:{cikti:"^\\s+\\d+ 203\\.0\\.113\\.77"}},{k:["En üstteki adres saldırgan. Peki başardı mı? Bu adresten **başarılı** bir giriş var mı bak: `grep Accepted /var/log/auth.log`."],gorev:"Başarılı girişleri listele.",ipucu:"`grep Accepted /var/log/auth.log`",cozum:["grep Accepted /var/log/auth.log"],gec:{cikti:"Accepted password for deniz from 203"}},{k:["Kötü haber: `deniz` hesabına saldırganın adresinden giriş yapılmış. Parolası tahmin edilmiş.","Bayrak, saldırganın adresi ve ele geçirilen hesap: `QG{adres_hesap}` biçiminde gönder. Örnek biçim: `QG{1.2.3.4_ali}`."],gorev:"Saldırganın adresini ve ele geçirilen hesabı bayrak olarak gönder.",ipucu:"Adres 203 ile başlıyor, hesap deniz.",cozum:["bayrak QG{203.0.113.77_deniz}"],gec:{bayrak:"QG{203.0.113.77_deniz}"}}],kapanis:"Az önce gerçek bir olay incelemesinin küçük bir kopyasını yaptın: kaydı oku, ara, say, sırala, sonuca var. Savunma tarafında çıkarılacak ders de belli: zayıf parola ve sınırsız deneme hakkı.",ek:[{gorev:"Var olmayan kullanıcı adlarıyla (invalid) yapılan deneme sayısını bul.",cozum:["grep -c invalid /var/log/auth.log"],gec:{cikti:"^12\\n(?![\\s\\S])"}},{gorev:"Saldırganın içeri girdikten sonra sudo ile çalıştırdığı komutu bul.",cozum:["grep sudo /var/log/auth.log"],gec:{cikti:"COMMAND=/bin/cat /etc/shadow"}}]},{id:"sg3",alan:"siber",no:3,baslik:"Kodlama şifreleme değildir",seviye:"Başlangıç",sure:20,ozet:"Base64, onaltılık ve ROT13 gizli görünür ama anahtarsız geri çevrilir. Üç katmanlı bir mesajı çöz.",kazanim:["base64 -d","xxd -r -p (onaltılık)","tr ile ROT13","kodlama ile şifrelemenin farkı"],dosyalar:{"/home/ogrenci/mesaj1.txt":`UGFyb2xhOiBrYXJwdXoxMjM=
+`,"/home/ogrenci/mesaj2.txt":`42757261646120626972207369722079616b
+`,"/home/ogrenci/mesaj3.txt":`DT{xbqynzn_fvseryrzr_qrtvy}
+`,"/home/ogrenci/oku.txt":`Üç dosya, üç farklı kodlama. Hiçbiri şifre değil.
+`},adimlar:[{k:["Bir uygulamanın ayar dosyasında `UGFyb2xhOiBrYXJwdXoxMjM=` gibi bir şey görürsen bu şifrelenmiş değildir. Bu **Base64**: veriyi yalnızca harf ve rakamlarla yazmanın bir yolu. Sonundaki `=` tipik işaretidir.","Önce dosyaya bak: `cat mesaj1.txt`."],gorev:"mesaj1.txt dosyasını oku.",ipucu:"`cat mesaj1.txt`",cozum:["cat mesaj1.txt"],gec:{cikti:"UGFyb2xh"}},{k:["Geri çevirmek için anahtar gerekmez: `base64 -d mesaj1.txt`."],gorev:"Base64'ü çöz.",ipucu:"`base64 -d mesaj1.txt` (d: decode)",cozum:["base64 -d mesaj1.txt"],gec:{cikti:"karpuz123"}},{k:["Bir parola çıktı. Geliştiriciler bazen parolayı Base64 yapıp “gizledim” sanır; gördüğün gibi bir komutla açılıyor. **Kodlama** gizlemez, yalnızca biçim değiştirir. **Şifreleme** ise anahtar olmadan geri alınamaz.","İkinci dosya yalnızca 0-9 ve a-f içeriyor: bu **onaltılık** (hex) yazım. `cat mesaj2.txt | xxd -r -p` ile çevir."],gorev:"Onaltılık yazımı metne çevir.",ipucu:"`cat mesaj2.txt | xxd -r -p`",cozum:["cat mesaj2.txt | xxd -r -p"],gec:{cikti:"Burada bir sir yak"}},{k:["Her iki karakter bir harfin sayı karşılığıydı: 42 → B, 75 → u ...","Üçüncüsü harfleri kaydırıyor. **ROT13** her harfi alfabede 13 ileri atar; iki kez uygularsan başa dönersin. `tr` bir harf kümesini başka bir kümeye çevirir:","`cat mesaj3.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'`"],gorev:"ROT13'ü çöz.",ipucu:"`cat mesaj3.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'`",cozum:["cat mesaj3.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'"],gec:{cikti:"QG\\{kodlama_sifreleme_degil\\}"}},{k:["Bayrak ortaya çıktı. Gönder."],gorev:"Bayrağı gönder.",ipucu:"Çıkan `QG{...}` metnini kutuya yaz.",cozum:["bayrak QG{kodlama_sifreleme_degil}"],gec:{bayrak:"QG{kodlama_sifreleme_degil}"}}],kapanis:"Bundan sonra garip görünen bir metinle karşılaştığında ilk soracağın şey: bu kodlama mı, şifreleme mi? Sonu `=` ile bitiyorsa Base64, yalnızca 0-9 a-f ise onaltılık olabilir.",ek:[{gorev:"Kendi yazdığın bir sözcüğü Base64'e çevir, çıkan metni base64 -d ile geri aç.",cozum:["echo selam | base64","echo c2VsYW0K | base64 -d"],gec:{komut:"\\|\\s*base64\\s+-d\\s*$"}}]},{id:"sg4",alan:"siber",no:4,baslik:"Dosya izinleri",seviye:"Başlangıç",sure:20,ozet:"Kim okuyabilir, kim değiştirebilir, kim çalıştırabilir? İzinleri oku, açık bırakılmış bir parola dosyasını kapat.",kazanim:["ls -l çıktısını okumak","rwx ve sayı gösterimi (644, 600)","chmod","en az yetki ilkesi"],dosyalar:{"/home/ogrenci/parolalar.txt":{icerik:`banka: Kedi2024!
+e-posta: yazGunesi7
+`,mod:"644"},"/home/ogrenci/denetle.sh":{icerik:`#!/bin/sh
+# parolalar.txt dosyasının izinlerini denetler
+`,mod:"644",betik:a=>{const e=a.dosya("/home/ogrenci/parolalar.txt");return e&&e.mod==="600"?`Denetim: parolalar.txt yalnızca sahibine açık. Güvenli.
+QG{en_az_yetki}
+`:"Denetim: parolalar.txt başkaları tarafından okunabiliyor! (izin: "+(e?e.mod:"?")+`)
+Önce bunu düzelt, sonra yeniden çalıştır.
+`}},"/etc/shadow":{icerik:`root:$6$...
+`,mod:"600",sahip:"root"},"/home/ogrenci/oku.txt":`Görev: parolalar.txt dosyasını yalnızca sen okuyabil. Sonra ./denetle.sh çalıştır.
+`},adimlar:[{k:["Linux'ta her dosyanın üç tür izni vardır: **okuma (r)**, **yazma (w)**, **çalıştırma (x)**. Bunlar üç ayrı kişi grubu için ayrı ayrı tutulur: dosyanın sahibi, grubu ve geri kalan herkes.","`ls -l` yaz, izinleri görelim."],gorev:"Dosyaları izinleriyle listele.",ipucu:"`ls -l`",cozum:["ls -l"],gec:{cikti:"rw-r--r--"}},{k:["`-rw-r--r--` şöyle okunur: ilk karakter türü (`-` dosya, `d` klasör). Sonra üçer üçer: sahibi `rw-` (okur, yazar), grup `r--` (okur), **herkes** `r--` (okur).","Yani `parolalar.txt` dosyasını bu makinedeki herkes okuyabiliyor. Parola dosyası için bu ciddi bir hata.","Karşılaştırmak için sistemin kendi parola dosyasını okumayı dene: `cat /etc/shadow`."],gorev:"/etc/shadow dosyasını okumayı dene.",ipucu:"`cat /etc/shadow`",cozum:["cat /etc/shadow"],gec:{komut:"^cat /etc/shadow",hataOlsa:!0}},{k:["“Erişim engellendi.” O dosyanın sahibi `root` ve izinleri yalnızca ona açık. Doğrusu bu.","Kendi dosyamızı da öyle yapalım. İzinler sayıyla da yazılır: r=4, w=2, x=1. `rw-` = 6, `---` = 0. Yalnızca sahibi okuyup yazsın: **600**.","`chmod 600 parolalar.txt`"],gorev:"parolalar.txt dosyasını yalnızca sahibine aç.",ipucu:"`chmod 600 parolalar.txt`",cozum:["chmod 600 parolalar.txt"],gec:{durum:a=>(a.dosya("/home/ogrenci/parolalar.txt")||{}).mod==="600"}},{k:["`ls -l` ile bakarsan artık `-rw-------` göreceksin.","Şimdi denetim betiğini çalıştır: `./denetle.sh`"],gorev:"Denetim betiğini çalıştırmayı dene.",ipucu:"`./denetle.sh`",cozum:["./denetle.sh"],gec:{komut:"^\\./denetle\\.sh",hataOlsa:!0}},{k:["Yine “erişim engellendi”, ama bu kez nedeni farklı: dosyada **çalıştırma (x)** izni yok. Bir dosya program gibi çalışacaksa x izni gerekir.","`chmod +x denetle.sh` ile ekle, sonra yeniden çalıştır."],gorev:"Betiğe çalıştırma izni ver ve çalıştır.",ipucu:"`chmod +x denetle.sh`, ardından `./denetle.sh`",cozum:["chmod +x denetle.sh","./denetle.sh"],gec:{cikti:"QG\\{en_az_yetki\\}"}},{k:["Denetim geçti ve bayrağı verdi. Gönder."],gorev:"Bayrağı gönder.",ipucu:"Betiğin yazdığı `QG{...}` metnini kutuya yaz.",cozum:["bayrak QG{en_az_yetki}"],gec:{bayrak:"QG{en_az_yetki}"}}],kapanis:"Buna **en az yetki ilkesi** denir: herkes yalnızca işini yapmasına yetecek kadar izne sahip olmalı. Sızıntıların önemli bir kısmı, herkese açık bırakılmış bir dosyayla başlar.",ek:[{gorev:"denetle.sh betiğini yalnızca sahibinin okuyup çalıştırabileceği hâle getir (700).",cozum:["chmod 700 denetle.sh"],gec:{durum:a=>(a.dosya("/home/ogrenci/denetle.sh")||{}).mod==="700"}}]},{id:"sg5",alan:"siber",no:5,baslik:"Kayıp dosyanın peşinde",seviye:"Başlangıç",sure:20,ozet:"Bir sistemde ne nerede durur? find ve grep -r ile koca bir dosya ağacında aradığını bul; unutulmuş bir yedekteki parolayı ortaya çıkar.",kazanim:["find -name, -type","grep -r ile içerik arama","unutulmuş yedekler neden tehlikeli"],dosyalar:{"/home/ogrenci/notlar.txt":`Sunucuda eski bir yedek kalmış olabilir. Bulup raporla.
+`,"/home/ogrenci/belgeler/liste.txt":`süt
+ekmek
+`,"/var/www/html/index.html":`<h1>Şirket sitesi</h1>
+`,"/var/www/html/stil.css":`body { margin: 0; }
+`,"/var/backups/site.bak":`# site yedeği 2024
+db_kullanici=site
+db_parola=Yaz2024!
+db_sunucu=localhost
+`,"/opt/arac/ayar.conf":`dil=tr
+tema=koyu
+`,"/etc/hosts":`127.0.0.1 localhost
+`,"/tmp/.onbellek/bayrak":`QG{yedekler_de_gizli_tutulur}
+`,"/tmp/gecici.log":`geçici dosya
+`},adimlar:[{k:["Şimdiye kadar hep bildiğin bir klasörde çalıştın. Gerçekte bir sistemde on binlerce dosya vardır ve aradığının nerede olduğunu bilmezsin.",'`find` bir klasörden başlayıp altındaki her şeyi tarar. Ev dizinindeki bütün `.txt` dosyalarını bulalım: `find /home -name "*.txt"`',"Yıldız “herhangi bir şey” demek: adı ne olursa olsun, sonu `.txt` olanlar."],gorev:"/home altındaki .txt dosyalarını bul.",ipucu:'`find /home -name "*.txt"`',cozum:['find /home -name "*.txt"'],gec:{cikti:"liste\\.txt"}},{k:['Nottaki görev: eski bir yedek aramak. Yedek dosyalarının adı çoğu zaman `.bak` ile biter. Bu kez bütün sistemi, yani `/` kökünden başlayarak tara: `find / -name "*.bak"`'],gorev:"Sistemdeki .bak dosyalarını bul.",ipucu:'`find / -name "*.bak"`',cozum:['find / -name "*.bak"'],gec:{cikti:"site\\.bak"}},{k:["`/var/backups/site.bak`. Birisi siteyi taşırken yedek almış ve silmeyi unutmuş. Böyle dosyalar saldırganların ilk aradığı şeydir, çünkü içlerinde çoğu zaman parola olur.","Dosya adını bilmeseydik de bulabilirdik: `grep -r` bir klasördeki **bütün dosyaların içinde** arar. Dene: `grep -r parola /var`"],gorev:"/var altındaki dosyaların içinde “parola” geçen satırları bul.",ipucu:"`grep -r parola /var` (r: alt klasörlerle birlikte)",cozum:["grep -r parola /var"],gec:{cikti:"db_parola"}},{k:["Veritabanı parolası düz yazıyla duruyor. Rapora yazılacak ilk bulgu bu.",'Bir şey daha: saldırganlar kendi dosyalarını gizli klasörlere koyar. Adı nokta ile başlayan **klasörleri** arayalım. `-type d` yalnızca klasörleri getirir: `find / -type d -name ".*"`'],gorev:"Sistemdeki gizli klasörleri bul.",ipucu:'`find / -type d -name ".*"`',cozum:['find / -type d -name ".*"'],gec:{cikti:"/tmp/\\.onbellek"}},{k:["`/tmp/.onbellek`: geçici dosyalar klasörünün içinde gizli bir klasör. İçine bak ve bulduğunu gönder."],gorev:"Gizli klasördeki bayrağı bul ve gönder.",ipucu:"`ls -a /tmp/.onbellek`, sonra `cat /tmp/.onbellek/bayrak`",cozum:["ls -a /tmp/.onbellek","cat /tmp/.onbellek/bayrak","bayrak QG{yedekler_de_gizli_tutulur}"],gec:{bayrak:"QG{yedekler_de_gizli_tutulur}"}}],kapanis:"İki arama biçimi öğrendin: `find` ada ve türe göre, `grep -r` içeriğe göre arar. Savunma tarafındaki ders: yedekler de asıl dosyalar kadar korunmalı, işi biten yedek silinmeli.",ek:[{gorev:"Sistemdeki bütün .conf dosyalarını bul.",cozum:['find / -name "*.conf"'],gec:{cikti:"^/opt/arac/ayar\\.conf$"}}]},{id:"sg6",alan:"siber",no:6,baslik:"Web sunucusunun günlüğü",seviye:"Başlangıç",sure:25,ozet:"Bir web sitesine gelen her istek kayda geçer. Kayıttan siteyi tarayan adresi, neleri denediğini ve neyi ele geçirdiğini çıkar.",kazanim:["HTTP durum kodları (200, 404)","tarama saldırısını tanımak","wc, cut, sort, uniq ile özet çıkarma"],dosyalar:{"/var/log/nginx/access.log":B,"/home/ogrenci/gorev.txt":`Olay: site yöneticisi gece trafiğinde bir tuhaflık fark etti.
+Kayıt: /var/log/nginx/access.log
+`},adimlar:[{k:["Bir web sitesini her açtığında tarayıcın sunucuya bir **istek** gönderir. Sunucu her isteği bir satır olarak kaydeder.","İlk birkaç satıra bak: `head -5 /var/log/nginx/access.log`"],gorev:"Kaydın ilk satırlarını gör.",ipucu:"`head -5 /var/log/nginx/access.log`",cozum:["head -5 /var/log/nginx/access.log"],gec:{cikti:"GET /"}},{k:["Bir satırı soldan sağa oku: isteği yapan **adres**, zaman, istenen **sayfa** ve sunucunun cevabı olan **durum kodu**.","İki kodu bilmen yeter: `200` “buyur, işte sayfa”, `404` “böyle bir sayfa yok” demek.","Kaç istek gelmiş? `wc -l` satırları sayar: `wc -l /var/log/nginx/access.log`"],gorev:"Toplam istek sayısını bul.",ipucu:"`wc -l /var/log/nginx/access.log`",cozum:["wc -l /var/log/nginx/access.log"],gec:{cikti:"^\\d+ "}},{k:["Normal bir ziyaretçi var olan sayfalara tıklar; arada bir yanlış adres yazıp 404 alır. Çok sayıda 404 ise birinin **olmayan sayfaları denediğini** gösterir.",'404 alan istekleri listele: `grep " 404 " /var/log/nginx/access.log`'],gorev:"404 ile sonuçlanan istekleri listele.",ipucu:'`grep " 404 " /var/log/nginx/access.log` (boşluklar önemli; yoksa içinde 404 geçen başka sayılar da gelir)',cozum:['grep " 404 " /var/log/nginx/access.log'],gec:{cikti:"wp-login"}},{k:["`/admin`, `/wp-login.php`, `/.env`, `/backup.sql` ... Bunlar tesadüf değil; yaygın yönetim sayfalarını ve unutulmuş dosyaları sırayla deneyen bir **tarama aracı**.","Hangi adresten geldiğini say. Adres her satırın ilk parçası: `grep \" 404 \" /var/log/nginx/access.log | cut -d ' ' -f 1 | sort | uniq -c | sort -rn`"],gorev:"404 isteklerini adrese göre say.",ipucu:"Önceki komutun sonuna `| cut -d ' ' -f 1 | sort | uniq -c | sort -rn` ekle.",cozum:[`grep " 404 " /var/log/nginx/access.log | cut -d ' ' -f 1 | sort | uniq -c | sort -rn`],gec:{cikti:"^\\s+12 198\\.51\\.100\\.200"}},{k:["12 deneme tek bir adresten: `198.51.100.200`. Diğer adresin tek 404'ü sıradan bir yazım hatası.",'Asıl önemli soru: denemelerden biri tuttu mu? Bu adresin **200** alan isteğine bak: `grep 198.51.100.200 /var/log/nginx/access.log | grep " 200 "`'],gorev:"Tarayıcının başarılı olduğu isteği bul.",ipucu:'`grep 198.51.100.200 /var/log/nginx/access.log | grep " 200 "`',cozum:['grep 198.51.100.200 /var/log/nginx/access.log | grep " 200 "'],gec:{cikti:"yedek\\.zip"}},{k:["`/yedek.zip` indirilmiş: 48 bin baytlık bir dosya. Sitenin yedeği herkese açık bir klasörde unutulmuş ve tarama onu bulmuş.","Bayrak, indirilen dosyanın adı: `QG{dosya_adi}` biçiminde gönder."],gorev:"İndirilen dosyanın adını bayrak olarak gönder.",ipucu:"Dosya adı yedek.zip.",cozum:["bayrak QG{yedek.zip}"],gec:{bayrak:"QG{yedek.zip}"}}],kapanis:"Bir taramanın izi böyle görünür: kısa sürede, tek adresten, art arda 404. Önceki labda unutulmuş yedeği sistemin içinde bulmuştun; burada aynı hatanın dışarıdan nasıl bulunduğunu gördün.",ek:[{gorev:"Sunucuya en çok istek yapan üç adresi, istek sayılarıyla birlikte listele.",cozum:["cut -d ' ' -f 1 /var/log/nginx/access.log | sort | uniq -c | sort -rn | head -n 3"],gec:{cikti:"^\\s*\\d+ 198\\.51\\.100\\.200\\n[^\\n]+\\n[^\\n]+\\n(?![\\s\\S])"}}]},{id:"lx1",alan:"linux",no:1,baslik:"Dosya ve klasör kurmak",seviye:"Başlangıç",sure:20,ozet:"Okumayı biliyorsun; şimdi yazma sırası. Klasör aç, dosya oluştur, içine yaz, kopyala, taşı ve sil.",kazanim:["mkdir, touch","echo ile > ve >>","cp, mv, rm"],dosyalar:{"/home/ogrenci/gorev.txt":`Bir proje klasörü kurulacak. Adımları KAM anlatıyor.
+`,"/home/ogrenci/taslak.txt":`Eski taslak. Artık gerekmiyor ama önce proje klasörüne alınacak.
+`,"/home/ogrenci/denetle.sh":{icerik:`# proje klasörünü denetler
+`,mod:"755",betik:a=>{const e=[];return s(a,"/home/ogrenci/proje")||e.push("proje klasörü yok"),t(a,"/home/ogrenci/proje/notlar.txt").trim().split(`
+`).filter(Boolean).length<2&&e.push("proje/notlar.txt içinde iki satır olmalı"),s(a,"/home/ogrenci/proje/yedek.txt")||e.push("proje/yedek.txt yok"),(s(a,"/home/ogrenci/taslak.txt")||s(a,"/home/ogrenci/proje/eski.txt"))&&e.push("taslak hâlâ duruyor"),e.length?`Eksikler:
+- `+e.join(`
+- `)+`
+`:`Her şey yerinde.
+QG{kur_yaz_tasi_sil}
+`}}},adimlar:[{k:["Önceki lablarda hep okudun. Bu labda dosya sistemini **değiştireceksin**.","Yeni bir klasör `mkdir` ile açılır: `mkdir proje`. Sonra `ls` ile gör."],gorev:"proje adında bir klasör aç.",ipucu:"`mkdir proje`",cozum:["mkdir proje"],gec:{durum:a=>(a.dosya("/home/ogrenci/proje")||{}).tur==="d"}},{k:["`echo` verdiğin metni ekrana yazar. Sonuna `>` koyarsan ekrana değil, **dosyaya** yazar.","Dene: `echo ilk not > proje/notlar.txt`. Dosya yoksa oluşur."],gorev:"proje/notlar.txt dosyasına bir satır yaz.",ipucu:"`echo ilk not > proje/notlar.txt`",cozum:["echo ilk not > proje/notlar.txt"],gec:{durum:a=>t(a,"/home/ogrenci/proje/notlar.txt").trim().length>0}},{k:["Dikkat: tek `>` dosyayı **silip baştan** yazar. Sona eklemek için çift `>>` kullanılır.","`echo ikinci not >> proje/notlar.txt` yaz, sonra `cat proje/notlar.txt` ile iki satırı gör."],gorev:"Aynı dosyanın sonuna ikinci bir satır ekle.",ipucu:"`echo ikinci not >> proje/notlar.txt` (iki tane >)",cozum:["echo ikinci not >> proje/notlar.txt"],gec:{durum:a=>t(a,"/home/ogrenci/proje/notlar.txt").trim().split(`
+`).filter(Boolean).length>=2}},{k:["Önemli bir dosyayı değiştirmeden önce kopyası alınır. `cp kaynak hedef`: `cp proje/notlar.txt proje/yedek.txt`."],gorev:"notlar.txt dosyasının yedek.txt adında bir kopyasını al.",ipucu:"`cp proje/notlar.txt proje/yedek.txt`",cozum:["cp proje/notlar.txt proje/yedek.txt"],gec:{durum:a=>s(a,"/home/ogrenci/proje/yedek.txt")}},{k:["`mv` taşır; aynı komut ad da değiştirir, çünkü ad değiştirmek “aynı yere başka adla taşımak”tır.","Ev dizinindeki `taslak.txt` dosyasını proje klasörüne `eski.txt` adıyla taşı."],gorev:"taslak.txt dosyasını proje/eski.txt olarak taşı.",ipucu:"`mv taslak.txt proje/eski.txt`",cozum:["mv taslak.txt proje/eski.txt"],gec:{durum:a=>s(a,"/home/ogrenci/proje/eski.txt")&&!s(a,"/home/ogrenci/taslak.txt")}},{k:["Son olarak silme: `rm`. Terminalde **çöp kutusu yoktur**; silinen geri gelmez. Gerçek sistemde bu komutu yazmadan önce iki kez bak.","`rm proje/eski.txt`"],gorev:"proje/eski.txt dosyasını sil.",ipucu:"`rm proje/eski.txt`",cozum:["rm proje/eski.txt"],gec:{durum:a=>!s(a,"/home/ogrenci/proje/eski.txt")&&s(a,"/home/ogrenci/proje")}},{k:["Ev dizininde `denetle.sh` adında bir betik var; kurduğun yapıyı denetler. `./denetle.sh` ile çalıştır. Eksik varsa söyler, yoksa bayrağı verir."],gorev:"Denetleme betiğini çalıştır ve bayrağı gönder.",ipucu:"`./denetle.sh` yaz. Eksik sayarsa önceki adımlara bak.",cozum:["./denetle.sh","bayrak QG{kur_yaz_tasi_sil}"],gec:{bayrak:"QG{kur_yaz_tasi_sil}"}}],kapanis:"Bir çalışma alanını baştan kurabiliyorsun: `mkdir`, `echo >`, `>>`, `cp`, `mv`, `rm`. `>` ile `>>` farkını aklında tut; en çok veri kaybettiren hata budur.",ek:[{gorev:"arsiv adında yeni bir klasör aç ve proje/notlar.txt dosyasını içine kopyala.",cozum:["mkdir arsiv","cp proje/notlar.txt arsiv/notlar.txt"],gec:{durum:a=>s(a,"/home/ogrenci/arsiv/notlar.txt")&&s(a,"/home/ogrenci/proje/notlar.txt")}}]},{id:"lx2",alan:"linux",no:2,baslik:"Büyük dosyayı okumadan okumak",seviye:"Başlangıç",sure:25,ozet:"Altmış satırlık bir sipariş tablosu var. Tek tek okumadan kaç satır olduğunu, kaçının iptal edildiğini ve en çok hangi ürünün satıldığını bul.",kazanim:["wc -l, head, tail","grep -c ile sayma","cut, sort, uniq -c zinciri"],dosyalar:{"/home/ogrenci/siparis.csv":p,"/home/ogrenci/gorev.txt":`siparis.csv: no,sehir,urun,durum
+Bayrak biçimi: QG{enCokSatanUrun_iptalSayisi}  örnek: QG{silgi_3}
+`},adimlar:[{k:["Gerçek dosyalar binlerce satır olur; `cat` ile açarsan ekran akar gider. Önce **boyutuna** bakılır.","`wc -l siparis.csv` satır sayısını verir."],gorev:"Dosyada kaç satır olduğunu öğren.",ipucu:"`wc -l siparis.csv`",cozum:["wc -l siparis.csv"],gec:{cikti:"^\\s*61\\b"}},{k:["61 satır: biri başlık, 60'ı sipariş. Başlığı ve ilk kayıtları görmek için `head`: `head -n 3 siparis.csv`."],gorev:"Dosyanın ilk üç satırına bak.",ipucu:"`head -n 3 siparis.csv`",cozum:["head -n 3 siparis.csv"],gec:{komut:"^head\\b.*siparis\\.csv"}},{k:["Sütunlar virgülle ayrılmış: no, şehir, ürün, durum. Son kayıtlar için `tail`: `tail -n 2 siparis.csv`."],gorev:"Son iki satıra bak.",ipucu:"`tail -n 2 siparis.csv`",cozum:["tail -n 2 siparis.csv"],gec:{komut:"^tail\\b.*siparis\\.csv"}},{k:["Kaç sipariş iptal edilmiş? `grep iptal siparis.csv` hepsini listeler; saymak için `-c` eklenir.","`grep -c iptal siparis.csv`. Çıkan sayıyı aklında tut."],gorev:"İptal edilen siparişleri say.",ipucu:"`grep -c iptal siparis.csv`",cozum:["grep -c iptal siparis.csv"],gec:{cikti:"^"+z+"$"}},{k:["Şimdi yalnızca ürün sütununu alalım. `cut -d, -f3` “virgülle böl, üçüncü parçayı ver” demek.","`cut -d, -f3 siparis.csv | head -n 5`"],gorev:"Üçüncü sütunu (ürün) ayır.",ipucu:"`cut -d, -f3 siparis.csv`",cozum:["cut -d, -f3 siparis.csv"],gec:{komut:"^cut\\b.*-f ?3"}},{k:["Aynı ürünleri saymak için üç komut zincirlenir: önce `sort` aynıları yan yana getirir, `uniq -c` her birini sayar, son `sort -n` sayıya göre dizer.","`cut -d, -f3 siparis.csv | sort | uniq -c | sort -n` yaz. En alttaki en çok satandır."],gorev:"Her üründen kaç tane satıldığını say.",ipucu:"`cut -d, -f3 siparis.csv | sort | uniq -c | sort -n`",cozum:["cut -d, -f3 siparis.csv | sort | uniq -c | sort -n"],gec:{cikti:"\\d+ kalem"}},{k:["İki şeyi de biliyorsun: en çok satan ürün ve iptal sayısı. `gorev.txt` bayrağın biçimini söylüyor. Bayrağı kendin kur ve gönder."],gorev:"Bayrağı QG{urun_iptalSayisi} biçiminde gönder.",ipucu:"`cat gorev.txt` ile biçime bak. Ürün: sayımın en altındaki. Sayı: grep -c sonucu.",cozum:["bayrak "+h],gec:{bayrak:h}}],kapanis:"Bir dosyayı açmadan özetleyebiliyorsun: `wc` boyutu, `head` ve `tail` uçları, `grep -c` sayıyı, `cut | sort | uniq -c` dağılımı verir. Kayıt incelemede de aynı zincir kullanılır.",ek:[{gorev:"Yalnızca ankara siparişlerini ankara.csv dosyasına yaz.",cozum:["grep ankara siparis.csv > ankara.csv"],gec:{durum:a=>{const e=t(a,"/home/ogrenci/ankara.csv").split(`
+`).filter(Boolean);return e.length>0&&e.every(r=>/,ankara,/.test(r))}}}]},{id:"lx3",alan:"linux",no:3,baslik:"İlk betiğin",seviye:"Başlangıç",sure:20,ozet:"Aynı komutları her gün elle yazmak yerine bir dosyaya koyup tek adımda çalıştır. Betik yaz, çalıştırma izni ver, çalıştır.",kazanim:["betik dosyası (.sh)","chmod +x","./ ile çalıştırma"],dosyalar:{"/home/ogrenci/liste.txt":`elma
+armut
+kiraz
+muz
+`,"/home/ogrenci/.kasa/bayrak.txt":`QG{yaz_izin_ver_calistir}
+`,"/home/ogrenci/anahtar.sh":{icerik:`# kasayı açar
+cat .kasa/bayrak.txt
+`,mod:"644"}},adimlar:[{k:["**Betik**, içinde komutlar yazan düz bir metin dosyasıdır. Çalıştırınca satırlar sırayla işlenir.","İlk betiğini `echo` ile yaz: `echo 'echo Merhaba' > selam.sh`. Tek tırnak, içteki komutun şimdi değil, betik çalışınca işlemesini sağlar."],gorev:"İçinde tek komut olan selam.sh dosyasını oluştur.",ipucu:"`echo 'echo Merhaba' > selam.sh`",cozum:["echo 'echo Merhaba' > selam.sh"],gec:{durum:a=>/echo\s+Merhaba/.test(t(a,"/home/ogrenci/selam.sh"))}},{k:["Çalıştırmak için başına `./` konur: `./selam.sh`. Dene; hata vereceğini biliyorum, o hatayı görmeni istiyorum."],gorev:"Betiği çalıştırmayı dene.",ipucu:"`./selam.sh`",cozum:["./selam.sh"],gec:{komut:"^\\./selam\\.sh$",hataOlsa:!0}},{k:["“Çalıştırma izni yok.” Linux, bir dosyayı sen izin vermeden program gibi çalıştırmaz. İnternetten inen bir dosyanın kendiliğinden çalışmamasının sebebi de budur.","İzni `chmod +x selam.sh` ile ver."],gorev:"Betiğe çalıştırma izni ver.",ipucu:"`chmod +x selam.sh`",cozum:["chmod +x selam.sh"],gec:{komut:"^chmod\\s+(\\+x|7[0-7][0-7])\\s+selam\\.sh$"}},{k:["Şimdi yeniden çalıştır: `./selam.sh`."],gorev:"Betiği çalıştır.",ipucu:"`./selam.sh`",cozum:["./selam.sh"],gec:{cikti:"^Merhaba$"}},{k:["Betiğe ikinci bir komut ekleyelim. `>>` sona ekliyordu: `echo 'wc -l liste.txt' >> selam.sh`. Sonra yeniden çalıştır; iki komutun çıktısı art arda gelir."],gorev:"Betiğe liste.txt satırlarını sayan komutu ekle ve çalıştır.",ipucu:"`echo 'wc -l liste.txt' >> selam.sh`, sonra `./selam.sh`",cozum:["echo 'wc -l liste.txt' >> selam.sh","./selam.sh"],gec:{cikti:"Merhaba\\n\\s*4\\b"}},{k:["Dizinde hazır bir betik daha var: `anahtar.sh`. Önce `cat anahtar.sh` ile **ne yaptığını oku**. Tanımadığın bir betiği okumadan çalıştırmak, güvenlikte yapılan en yaygın hatalardan biridir.","Zararsız olduğunu gördüysen izin ver, çalıştır, bayrağı gönder."],gorev:"anahtar.sh betiğini oku, çalıştır ve bayrağı gönder.",ipucu:"`cat anahtar.sh`, `chmod +x anahtar.sh`, `./anahtar.sh`",cozum:["cat anahtar.sh","chmod +x anahtar.sh","./anahtar.sh","bayrak QG{yaz_izin_ver_calistir}"],gec:{bayrak:"QG{yaz_izin_ver_calistir}"}}],kapanis:"Betik yazmanın üç adımı: komutları dosyaya koy, `chmod +x` ile izin ver, `./ad.sh` ile çalıştır. Başkasının betiğini çalıştırmadan önce mutlaka oku.",ek:[{gorev:"Argüman alan bir betik yaz: say.sh, adı verilen dosyanın satırlarını saysın ($1). liste.txt ile çalıştır.",cozum:["echo 'wc -l $1' > say.sh","chmod +x say.sh","./say.sh liste.txt"],gec:{komut:"^\\./say\\.sh\\s+liste\\.txt$"}}]},{id:"lx4",alan:"linux",no:4,baslik:"Metni boru hattında dönüştürmek",seviye:"Başlangıç",sure:20,ozet:"Elle tutulmuş dağınık bir isim listesi var: büyük küçük harf karışık, aynı kişi iki kez yazılmış. Komutları uç uca ekleyip temiz bir liste üret.",kazanim:["tr ile harf dönüştürme","sort ve uniq","boru hattı kurmak","sonucu dosyaya yazmak","rev"],dosyalar:{"/home/ogrenci/isimler.txt":`DENIZ
+Ece
+MERT
+ece
+Can
+DENIZ
+mert
+Okan
+`,"/home/ogrenci/sifre.txt":[..."QG{boru_ile_donustur}"].reverse().join("")+`
+`},adimlar:[{k:["Önce elimizdekine bakalım: `cat isimler.txt`. Sekiz satır var ama kaç **farklı** kişi olduğunu söylemek zor."],gorev:"isimler.txt dosyasını oku.",ipucu:"`cat isimler.txt`",cozum:["cat isimler.txt"],gec:{cikti:"DENIZ"}},{k:["`DENIZ` ile `deniz` bilgisayar için farklı metinlerdir. Önce hepsini küçük harfe çevirelim. `tr` bir harf kümesini başkasına çevirir.","`cat isimler.txt | tr 'A-Z' 'a-z'` yaz. Dik çizgi (boru), soldaki komutun çıktısını sağdakine verir."],gorev:"Bütün isimleri küçük harfe çevir.",ipucu:"`cat isimler.txt | tr 'A-Z' 'a-z'`",cozum:["cat isimler.txt | tr 'A-Z' 'a-z'"],gec:{cikti:"^deniz\\nece\\nmert\\nece"}},{k:["Şimdi aynı isimler birebir aynı yazılıyor ama dağınık duruyorlar. Hattın sonuna bir boru daha ekle: `| sort`. Yukarı ok tuşu önceki komutu geri getirir."],gorev:"Küçük harfe çevrilmiş listeyi sırala.",ipucu:"`cat isimler.txt | tr 'A-Z' 'a-z' | sort`",cozum:["cat isimler.txt | tr 'A-Z' 'a-z' | sort"],gec:{cikti:"^can\\ndeniz\\ndeniz"}},{k:["Aynılar artık alt alta. `uniq` art arda gelen aynı satırlardan yalnızca birini bırakır; bu yüzden hep `sort`'tan **sonra** gelir.","Hattı bir halka daha uzat: `| uniq`."],gorev:"Yinelenen isimleri ele.",ipucu:"`cat isimler.txt | tr 'A-Z' 'a-z' | sort | uniq`",cozum:["cat isimler.txt | tr 'A-Z' 'a-z' | sort | uniq"],gec:{cikti:"^can\\ndeniz\\nece\\nmert\\nokan\\n$"}},{k:["Beş kişi. Bu sonuç şu an yalnızca ekranda; saklamak için hattın sonuna `> temiz.txt` ekle. Sonra `wc -l temiz.txt` ile say."],gorev:"Temiz listeyi temiz.txt dosyasına yaz.",ipucu:"`cat isimler.txt | tr 'A-Z' 'a-z' | sort | uniq > temiz.txt`",cozum:["cat isimler.txt | tr 'A-Z' 'a-z' | sort | uniq > temiz.txt"],gec:{durum:a=>t(a,"/home/ogrenci/temiz.txt")===`can
+deniz
+ece
+mert
+okan
+`}},{k:["Son bir dönüştürme: `sifre.txt` içindeki bayrak **tersten** yazılmış. `rev` her satırı ters çevirir.","`rev sifre.txt` ile oku ve bayrağı gönder. Tersten yazmak bir şifreleme değildir; tek komutla çözülür."],gorev:"Ters yazılmış bayrağı çevir ve gönder.",ipucu:"`rev sifre.txt`",cozum:["rev sifre.txt","bayrak QG{boru_ile_donustur}"],gec:{bayrak:"QG{boru_ile_donustur}"}}],kapanis:"Küçük komutları boruyla uç uca ekleyerek büyük bir iş yaptın: `tr` dönüştürdü, `sort` sıraladı, `uniq` eledi, `>` sakladı. Linux'un çalışma biçimi budur: her komut tek iş yapar, hattı sen kurarsın.",ek:[{gorev:"Kaç farklı isim olduğunu tek komutla say (sort -u aynıları eler).",cozum:["cat isimler.txt | tr 'A-Z' 'a-z' | sort -u | wc -l"],gec:{cikti:"^5\\n(?![\\s\\S])"}},{gorev:"isimler.txt ile temiz.txt arasındaki farkı diff ile gör.",cozum:["diff isimler.txt temiz.txt"],gec:{komut:"^diff\\s+\\S+\\s+\\S+$"}}]},{id:"ag1",alan:"ag",no:1,baslik:"Adresin ve komşuların",seviye:"Başlangıç",sure:15,ag:c,ozet:"Ağdaki her makinenin bir adresi var. Kendi adresini bul, komşuna seslen, yanıt vermeyen bir makineyi tanı.",kazanim:["IP adresi","ip addr","ping ve zaman aşımı","ağ geçidi"],dosyalar:{"/home/ogrenci/gorev.txt":`Bayrak biçimi: QG{kendi_IP_adresin}  örnek: QG{10.1.2.3}
+`},adimlar:[{k:["Bir ağda makineler birbirini **IP adresi** ile bulur: noktalarla ayrılmış dört sayı. Posta adresi gibidir; adres yoksa paket teslim edilemez.","Kendi adresine bak: `ip addr`."],gorev:"Bu makinenin IP adresini öğren.",ipucu:"`ip addr` yaz; `eth0` altındaki `inet` satırına bak.",cozum:["ip addr"],gec:{cikti:"192\\.168\\.1\\.25"}},{k:["`eth0` ağ kartın, adresin `192.168.1.25`. Aynı satırda bir de **ağ geçidi** yazıyor: `192.168.1.1`. Ev ağından dışarı çıkan her paket önce ona gider; evdeki modem budur.","Ona ulaşabiliyor muyuz? `ping 192.168.1.1`"],gorev:"Ağ geçidine ping at.",ipucu:"`ping 192.168.1.1`",cozum:["ping 192.168.1.1"],gec:{cikti:"192\\.168\\.1\\.1 adresinden yanıt"}},{k:["`ping` küçük bir paket yollar ve yanıtı bekler. “%0 kayıp” makinenin ayakta olduğunu, `süre` de paketin gidip gelme süresini söyler.","Şimdi yanıt vermeyen birine bakalım: `ping -c 2 192.168.1.60`. `-c 2` yalnızca iki paket yolla demek."],gorev:"192.168.1.60 adresine iki paket yolla.",ipucu:"`ping -c 2 192.168.1.60`",cozum:["ping -c 2 192.168.1.60"],gec:{cikti:"%100 kayıp"}},{k:["“Zaman aşımı, %100 kayıp.” Bu üç şeyden biri demektir: makine kapalı, adres yanlış ya da makine ping'e bilerek yanıt vermiyor. Ping'in sessizliği tek başına “makine yok” anlamına gelmez; bunu aklında tut.","Uzaktaki bir makineyi dene: `ping -c 2 10.0.0.10`. Süreye dikkat et."],gorev:"10.0.0.10 adresine ping at.",ipucu:"`ping -c 2 10.0.0.10`",cozum:["ping -c 2 10.0.0.10"],gec:{cikti:"10\\.0\\.0\\.10 adresinden yanıt"}},{k:["Ağ geçidi 1 ms'de, uzaktaki makine 12 ms'de yanıt verdi; paket daha uzun yol gitti.","`gorev.txt` bayrağın biçimini söylüyor. Kendi adresinle bayrağı kur ve gönder."],gorev:"Bayrağı kendi IP adresinle gönder.",ipucu:"`cat gorev.txt`. Adresin ilk adımda gördüğün `inet` değeri.",cozum:["bayrak QG{192.168.1.25}"],gec:{bayrak:"QG{192.168.1.25}"}}],kapanis:"Üç şey öğrendin: her makinenin bir IP adresi var, dışarıya giden yol ağ geçidinden geçer, `ping` bir makinenin yanıt verip vermediğini söyler. Bir bağlantı sorununda ilk bakılan da budur.",ek:[{gorev:"Ağ geçidine yalnızca bir paket gönder.",cozum:["ping -c 1 192.168.1.1"],gec:{cikti:"1 paket gönderildi, 1 alındı"}}]},{id:"ag2",alan:"ag",no:2,baslik:"İsimden adrese: DNS",seviye:"Başlangıç",sure:20,ag:c,ozet:"İnsanlar isim hatırlar, makineler sayı ister. Bir ismin hangi adrese çıktığını sor, olmayan bir ismin ne döndürdüğünü gör, hosts dosyasının önceliğini fark et.",kazanim:["nslookup","NXDOMAIN","/etc/hosts önceliği","DNS zehirlenmesi fikri"],dosyalar:{"/etc/hosts":{icerik:`127.0.0.1 localhost
+10.0.0.42 depo.lab
+`,sahip:"root",mod:"644"},"/home/ogrenci/gorev.txt":`Bayrak biçimi: QG{arsiv.lab adresi}  örnek: QG{10.1.2.3}
+`},adimlar:[{k:["Tarayıcıya sayı değil isim yazarsın. İsmi adrese çeviren sisteme **DNS** denir; internetin telefon rehberidir.","Rehbere sor: `nslookup okul.lab`."],gorev:"okul.lab isminin adresini öğren.",ipucu:"`nslookup okul.lab`",cozum:["nslookup okul.lab"],gec:{cikti:"10\\.0\\.0\\.10"}},{k:["En üstteki `Sunucu` satırı soruyu kimin yanıtladığını gösterir: ağ geçidin. `Adres` satırı yanıtın kendisi.","Rehberde olmayan bir isim sor: `nslookup olmayan.lab`."],gorev:"Var olmayan bir ismi sorgula.",ipucu:"`nslookup olmayan.lab`",cozum:["nslookup olmayan.lab"],gec:{komut:"^nslookup\\s+\\S+",hataOlsa:!0}},{k:["`NXDOMAIN`: “böyle bir alan adı yok.” Adres çubuğuna yanlış yazdığında tarayıcının verdiği hatanın altında bu yanıt vardır.","`ping` gibi komutlar ismi kendileri çözer. `ping -c 1 okul.lab` yaz; ilk satırda parantez içindeki adrese bak."],gorev:"okul.lab'e ismiyle ping at.",ipucu:"`ping -c 1 okul.lab`",cozum:["ping -c 1 okul.lab"],gec:{cikti:"PING okul\\.lab \\(10\\.0\\.0\\.10\\)"}},{k:["DNS'e sorulmadan **önce** bakılan bir dosya var: `/etc/hosts`. Oku: `cat /etc/hosts`."],gorev:"hosts dosyasını oku.",ipucu:"`cat /etc/hosts`",cozum:["cat /etc/hosts"],gec:{cikti:"depo\\.lab"}},{k:["`depo.lab` rehberde yok ama bu dosyada yazıyor; o yüzden çalışır. Dene: `ping -c 1 depo.lab`.","Bu dosyayı değiştirebilen biri, bir ismi istediği adrese yönlendirebilir. Zararlı yazılımların banka sitesini sahte adrese çevirmek için dokunduğu yer burasıdır; dosyanın sahibi bu yüzden `root`."],gorev:"depo.lab'e ping at.",ipucu:"`ping -c 1 depo.lab`",cozum:["ping -c 1 depo.lab"],gec:{cikti:"PING depo\\.lab \\(10\\.0\\.0\\.42\\)"}},{k:["Son görev: `arsiv.lab` hangi adrese çıkıyor? Bul, `gorev.txt` içindeki biçimle bayrağı gönder."],gorev:"arsiv.lab adresini bul ve bayrağı gönder.",ipucu:"`nslookup arsiv.lab`, sonra `cat gorev.txt`.",cozum:["nslookup arsiv.lab","bayrak QG{10.0.0.42}"],gec:{bayrak:"QG{10.0.0.42}"}}],kapanis:"İsim önce `/etc/hosts` dosyasında, sonra DNS'te aranır. `depo.lab` ile `arsiv.lab` aynı adrese çıktı: bir makinenin birden çok ismi olabilir. Bir site açılmıyorsa `nslookup`, sorunun isimde mi yoksa makinede mi olduğunu ayırır.",ek:[{gorev:"posta.lab isminin hangi adrese çıktığını bul.",cozum:["nslookup posta.lab"],gec:{cikti:"10\\.0\\.0\\.25"}}]},{id:"ag3",alan:"ag",no:3,baslik:"Kapılar: portlar",seviye:"Başlangıç",sure:20,ag:c,ozet:"Adres binayı gösterir, port daireyi. Bir sunucuda hangi kapıların açık olduğunu tek tek yokla ve kapatılması unutulmuş olanı bul.",kazanim:["port kavramı","nc -zv ile yoklama","bilinen portlar: 22, 80","gereksiz açık port riski"],dosyalar:{"/home/ogrenci/portlar.txt":`Sık görülen portlar
+22    ssh    uzaktan komut satırı
+25    smtp   e-posta gönderimi
+53    dns    isim çözme
+80    http   web
+443   https  şifreli web
+8080  http-alt  deneme amaçlı web sunucuları
+`},adimlar:[{k:["Bir makinede aynı anda birçok hizmet çalışır: web, e-posta, uzaktan bağlantı. Hangisine gittiğini **port numarası** belirler. IP binanın adresiyse port daire numarasıdır.","Sık görülenlere bak: `cat portlar.txt`."],gorev:"portlar.txt dosyasını oku.",ipucu:"`cat portlar.txt`",cozum:["cat portlar.txt"],gec:{cikti:"8080"}},{k:["Bir kapının açık olup olmadığını `nc -zv` ile yoklarız: bağlanmayı dener, veri yollamaz.","`nc -zv okul.lab 80`"],gorev:"okul.lab üzerinde 80 numaralı portu yokla.",ipucu:"`nc -zv okul.lab 80`",cozum:["nc -zv okul.lab 80"],gec:{cikti:"80 portu açık"}},{k:["Açık, arkasında bir web sunucusu var. Şimdi kimsenin dinlemediği bir kapı: `nc -zv okul.lab 23`."],gorev:"23 numaralı portu yokla.",ipucu:"`nc -zv okul.lab 23`",cozum:["nc -zv okul.lab 23"],gec:{komut:"^nc\\b.*\\b23$",hataOlsa:!0}},{k:["“Bağlantı reddedildi”: makine ayakta ama o kapının arkasında kimse yok. Zaman aşımından farklıdır; orada hiç yanıt gelmez.","Uzaktan yönetim kapısına bak: `nc -zv okul.lab 22`."],gorev:"22 numaralı portu yokla.",ipucu:"`nc -zv okul.lab 22`",cozum:["nc -zv okul.lab 22"],gec:{cikti:"22 portu açık"}},{k:["Yöneticiler deneme için açtıkları sunucuları kapatmayı unutur. `portlar.txt` içindeki son satırı yokla: `nc -zv okul.lab 8080`."],gorev:"8080 numaralı portu yokla.",ipucu:"`nc -zv okul.lab 8080`",cozum:["nc -zv okul.lab 8080"],gec:{cikti:"8080 portu açık"}},{k:["Açık. Adresin sonuna `:8080` ekleyerek o kapıdaki web sunucusuna gidilir: `curl http://okul.lab:8080/`. İçindeki bayrağı gönder."],gorev:"8080 portundaki sayfayı oku ve bayrağı gönder.",ipucu:"`curl http://okul.lab:8080/`",cozum:["curl http://okul.lab:8080/","bayrak QG{acik_port_acik_kapi}"],gec:{bayrak:"QG{acik_port_acik_kapi}"}}],kapanis:"Her açık port, dışarıya açılan bir kapıdır. Güvenlikte ilk kural, kullanılmayan kapıyı kapatmaktır. Burada yaptığın yoklamayı yalnızca kendi makinende ya da izin verilen alıştırma ortamlarında yap; başkasının sunucusunu izinsiz taramak birçok ülkede suçtur.",ek:[{gorev:"posta.lab üzerinde e-posta portunu (25) yokla.",cozum:["nc -zv posta.lab 25"],gec:{cikti:"25 portu açık"}}]},{id:"ag4",alan:"ag",no:4,baslik:"Bir isteğin yolculuğu: HTTP",seviye:"Başlangıç",sure:25,ag:c,ozet:"Tarayıcının perde arkasında yaptığını elle yap: sayfa iste, yanıtın başlıklarını oku, durum kodlarını tanı ve gizlendiği sanılan bir dosyayı bul.",kazanim:["curl ile istek","durum kodları: 200, 301, 403, 404","yanıt başlıkları","robots.txt"],dosyalar:{"/home/ogrenci/kodlar.txt":`200  tamam
+301  başka adrese taşındı
+403  var ama sana yasak
+404  böyle bir sayfa yok
+`},adimlar:[{k:["Tarayıcı bir sayfa açarken sunucuya “bana şu sayfayı ver” der; buna **HTTP isteği** denir. `curl` aynı isteği komut satırından yapar ve gelen metni olduğu gibi gösterir.","`curl http://okul.lab/`"],gorev:"okul.lab ana sayfasını iste.",ipucu:"`curl http://okul.lab/`",cozum:["curl http://okul.lab/"],gec:{cikti:"Okul Lab"}},{k:["Tarayıcının süsleyip gösterdiği şey bu HTML metnidir. Sunucu sayfayla birlikte, sayfa hakkında bilgi de yollar: **başlıklar**. Yalnızca onları görmek için `-I`:","`curl -I http://okul.lab/`"],gorev:"Ana sayfanın yanıt başlıklarını gör.",ipucu:"`curl -I http://okul.lab/` (büyük i)",cozum:["curl -I http://okul.lab/"],gec:{cikti:"HTTP/1\\.1 200"}},{k:["İlk satırdaki `200` **durum kodu**: istek başarılı. `Server` satırı hangi yazılımın çalıştığını söylüyor; saldırganlar bu satırdan sürüm öğrenip bilinen açıkları arar, bu yüzden çoğu yerde gizlenir.","Olmayan bir sayfa iste: `curl -I http://okul.lab/yok.html`."],gorev:"Var olmayan bir sayfanın durum kodunu gör.",ipucu:"`curl -I http://okul.lab/yok.html`",cozum:["curl -I http://okul.lab/yok.html"],gec:{cikti:"HTTP/1\\.1 404"}},{k:["`404`: sayfa yok. Kodların anlamı `kodlar.txt` içinde. Bir tane daha: `curl -I http://okul.lab/eski`."],gorev:"/eski adresinin durum kodunu gör.",ipucu:"`curl -I http://okul.lab/eski`",cozum:["curl -I http://okul.lab/eski"],gec:{cikti:"Location: /duyuru\\.html"}},{k:["`301` ve bir `Location` başlığı: “aradığın şey taşındı, şuraya git.” Tarayıcı bunu sana sormadan izler.","Sitelerin çoğunda arama motorlarına yön veren bir dosya bulunur: `curl http://okul.lab/robots.txt`."],gorev:"robots.txt dosyasını oku.",ipucu:"`curl http://okul.lab/robots.txt`",cozum:["curl http://okul.lab/robots.txt"],gec:{cikti:"Disallow: /yedek/"}},{k:["`Disallow` satırları arama motoruna “buraya girme” der. Ama bu bir rica, kilit değil; üstelik gizlenmek istenen yerlerin listesini herkese vermiş olur.","İlkini dene: `curl -I http://okul.lab/yonetim`."],gorev:"/yonetim adresinin durum kodunu gör.",ipucu:"`curl -I http://okul.lab/yonetim`",cozum:["curl -I http://okul.lab/yonetim"],gec:{cikti:"HTTP/1\\.1 403"}},{k:["`403`: sayfa var ama sunucu seni içeri almıyor. Doğru korunan bir sayfa böyle davranır.","İkinci satırdaki klasör korunmuş mu? İçinde `notlar.txt` adında bir dosya olduğunu duydun. İste, bayrağı gönder."],gorev:"/yedek/notlar.txt dosyasını oku ve bayrağı gönder.",ipucu:"`curl http://okul.lab/yedek/notlar.txt`",cozum:["curl http://okul.lab/yedek/notlar.txt","bayrak QG{robots_gizlemez_isaret_eder}"],gec:{bayrak:"QG{robots_gizlemez_isaret_eder}"}}],kapanis:"Bir web isteğinin parçalarını gördün: adres, durum kodu, başlıklar, gövde. `robots.txt` bir güvenlik önlemi değildir; bir dosyayı korumanın yolu ona erişimi kapatmaktır (`403`), adını saklamak değil.",ek:[{gorev:"Sunucunun hangi yazılımı kullandığını tek satırda göster (başlıklardan Server satırını süz).",cozum:["curl -I http://okul.lab/ | grep Server"],gec:{cikti:"^Server: nginx/1\\.24\\n(?![\\s\\S])"}}]},{id:"ag5",alan:"ag",no:5,baslik:"Site açılmıyor: sırayla ele",seviye:"Başlangıç",sure:25,ag:_,ozet:"Dört site için “açılmıyor” şikâyeti geldi. Her birinin nedeni farklı. Rastgele denemek yerine dört soruyu sırayla sor: isim çözülüyor mu, makine yanıt veriyor mu, port açık mı, sayfa var mı?",kazanim:["sorun giderme sırası","nslookup, ping, nc, curl birlikte","belirtiden nedene gitmek"],dosyalar:{"/home/ogrenci/sikayet.txt":`Açılmayan siteler:
+- blog.lab
+- haber.lab
+- forum.lab
+- depo.lab/belgeler/rehber.txt
+`},adimlar:[{k:["Bir site açılmadığında neden dört yerden birindedir: **isim**, **makine**, **port** ya da **sayfa**. Bu sırayla bakılır, çünkü her biri bir öncekine dayanır.","Önce şikâyetleri oku: `cat sikayet.txt`."],gorev:"Şikâyet listesini oku.",ipucu:"`cat sikayet.txt`",cozum:["cat sikayet.txt"],gec:{cikti:"blog\\.lab"}},{k:["İlk site `blog.lab`. İlk soru: bu isim bir adrese çıkıyor mu? `nslookup blog.lab`"],gorev:"blog.lab isminin çözülüp çözülmediğine bak.",ipucu:"`nslookup blog.lab`",cozum:["nslookup blog.lab"],gec:{komut:"^nslookup\\s+blog\\.lab$",hataOlsa:!0}},{k:["`NXDOMAIN`: isim rehberde yok. Sorun **isimde**; makineye ya da porta bakmanın anlamı kalmadı. Çözüm alan adı kaydını düzeltmektir.","İkinci site: `nslookup haber.lab`."],gorev:"haber.lab ismini sorgula.",ipucu:"`nslookup haber.lab`",cozum:["nslookup haber.lab"],gec:{cikti:"10\\.0\\.0\\.31"}},{k:["İsim çözülüyor. Sıradaki soru: o adresteki makine yanıt veriyor mu? `ping -c 2 haber.lab`"],gorev:"haber.lab makinesine ping at.",ipucu:"`ping -c 2 haber.lab`",cozum:["ping -c 2 haber.lab"],gec:{cikti:"%100 kayıp"}},{k:["Yanıt yok: sorun **makinede**. Kapalı olabilir ya da ağ bağlantısı kopmuştur; sunucunun başındaki kişiye haber verilir.","Üçüncü site `forum.lab`. İsim ve makineyi tek komutla dene: `ping -c 2 forum.lab`."],gorev:"forum.lab makinesine ping at.",ipucu:"`ping -c 2 forum.lab`",cozum:["ping -c 2 forum.lab"],gec:{cikti:"10\\.0\\.0\\.32 adresinden yanıt"}},{k:["İsim çözüldü, makine ayakta. Üçüncü soru: web kapısı açık mı? `nc -zv forum.lab 80`"],gorev:"forum.lab üzerinde 80 numaralı portu yokla.",ipucu:"`nc -zv forum.lab 80`",cozum:["nc -zv forum.lab 80"],gec:{komut:"^nc\\b.*forum\\.lab\\s+80$",hataOlsa:!0}},{k:["“Bağlantı reddedildi”: makine çalışıyor ama web sunucusu çalışmıyor. Sorun **portta**; hizmetin yeniden başlatılması gerekir.","Son şikâyet bir sayfa: `curl -I http://depo.lab/belgeler/rehber.txt`"],gorev:"Şikâyet edilen sayfanın durum kodunu gör.",ipucu:"`curl -I http://depo.lab/belgeler/rehber.txt`",cozum:["curl -I http://depo.lab/belgeler/rehber.txt"],gec:{cikti:"HTTP/1\\.1 404"}},{k:["`404`: isim, makine ve port sağlam; yalnızca **sayfa** yok. Belki adı yanlış yazılmıştır. Klasörde ne olduğuna bak: `curl http://depo.lab/belgeler`"],gorev:"belgeler klasörünün içeriğini iste.",ipucu:"`curl http://depo.lab/belgeler`",cozum:["curl http://depo.lab/belgeler"],gec:{cikti:"kilavuz\\.txt"}},{k:["Dosyanın adı `rehber.txt` değil, `kilavuz.txt`. Şikâyet eden kişi adresi yanlış yazmış. Doğru adresi iste, içindeki bayrağı gönder."],gorev:"Doğru dosyayı oku ve bayrağı gönder.",ipucu:"`curl http://depo.lab/belgeler/kilavuz.txt`",cozum:["curl http://depo.lab/belgeler/kilavuz.txt","bayrak QG{isim_makine_port_sayfa}"],gec:{bayrak:"QG{isim_makine_port_sayfa}"}}],kapanis:"Dört şikâyet, dört ayrı neden: isim yoktu, makine kapalıydı, hizmet çalışmıyordu, adres yanlıştı. Sıra hep aynı: `nslookup`, `ping`, `nc`, `curl`. İlk takılan adım sorunun yerini söyler.",ek:[{gorev:"depo.lab ana sayfasının durum satırını süz.",cozum:["curl -I http://depo.lab/ | grep HTTP"],gec:{cikti:"^HTTP/1\\.1 200[^\\n]*\\n(?![\\s\\S])"}}]},{id:"lx5",alan:"linux",no:5,baslik:"En büyüğü bulmak: sayıyla sıralamak",seviye:"Başlangıç",sure:20,ozet:"Disk dolmuş. Elinde dosyaların boyut listesi var. Listeyi sayıya göre sırala, en çok yer tutan üçünü bul ve unutulmuş dev yedeğe ulaş.",kazanim:["sort ile alfabetik sıra","sort -n ile sayısal sıra","sort -r ile ters sıra","head -n ile ilk satırlar","cut ile sütun seçmek"],dosyalar:{"/home/ogrenci/boyutlar.txt":`96 notlar.txt
+1024 sunum.pdf
+8 liste.txt
+20480 yedek/eski-proje.tar
+512 foto.png
+4096 video/ders1.mp4
+7 ayar.conf
+300 muzik.mp3
+`,"/home/ogrenci/yedek/eski-proje.tar":`(eski proje arsivi)
+`,"/home/ogrenci/yedek/BENIOKU.txt":`Bu yedek 2019'dan kaldi. Proje coktan bitti, silinebilir.
+QG{sayiyla_sirala_buyugu_bul}
+`,"/home/ogrenci/video/ders1.mp4":`(video)
+`},adimlar:[{k:["Disk doldu ve neyin yer kapladığını bulman gerekiyor. `boyutlar.txt` içinde her satırda bir dosyanın boyutu (KB) ve adı var.","Önce bak: `cat boyutlar.txt`."],gorev:"Boyut listesini oku.",ipucu:"`cat boyutlar.txt`",cozum:["cat boyutlar.txt"],gec:{cikti:"20480 yedek"}},{k:["Sıralamayı dene: `sort boyutlar.txt`. Sonuca dikkatle bak; bir şey ters gidecek."],gorev:"Listeyi sort ile sırala.",ipucu:"`sort boyutlar.txt`",cozum:["sort boyutlar.txt"],gec:{komut:"^sort\\s+boyutlar\\.txt$"}},{k:["`1024`, `8`'den önce geldi. `sort` satırları **metin** gibi karşılaştırır: önce ilk karaktere bakar ve `1`, `8`'den küçüktür. Sözlükte “on”un “sekiz”den önce gelmesi gibi.","Sayı olarak sıralamak için `-n` ekle: `sort -n boyutlar.txt`."],gorev:"Listeyi sayıya göre sırala.",ipucu:"`sort -n boyutlar.txt`",cozum:["sort -n boyutlar.txt"],gec:{cikti:"^7 ayar\\.conf\\n8 liste\\.txt\\n96 notlar\\.txt\\n300 "}},{k:["Şimdi küçükten büyüğe doğru. Ama aradığımız en büyükler; onlar en altta kaldı. `-r` sırayı ters çevirir.","İkisini birlikte kullan: `sort -n -r boyutlar.txt`."],gorev:"Listeyi büyükten küçüğe sırala.",ipucu:"`sort -n -r boyutlar.txt`",cozum:["sort -n -r boyutlar.txt"],gec:{cikti:"^20480 [^\\n]+\\n4096 [^\\n]+\\n1024 "}},{k:["Liste uzun olsaydı hepsini görmek istemezdin. Yalnızca ilk üçünü almak için hattın sonuna `| head -n 3` ekle."],gorev:"En çok yer tutan üç dosyayı listele.",ipucu:"`sort -n -r boyutlar.txt | head -n 3`",cozum:["sort -n -r boyutlar.txt | head -n 3"],gec:{cikti:"^20480 [^\\n]+\\n4096 [^\\n]+\\n1024 [^\\n]+\\n(?![\\s\\S])"}},{k:["Birinci açık ara önde: 20 MB'lık bir yedek. Yalnızca **adını** almak için önce tek satıra indir, sonra ikinci sütunu kes.","`sort -n -r boyutlar.txt | head -n 1 | cut -d ' ' -f 2`"],gorev:"En büyük dosyanın yalnızca adını yazdır.",ipucu:"`sort -n -r boyutlar.txt | head -n 1 | cut -d ' ' -f 2`",cozum:["sort -n -r boyutlar.txt | head -n 1 | cut -d ' ' -f 2"],gec:{cikti:"^yedek/eski-proje\\.tar\\n(?![\\s\\S])"}},{k:["Dosya `yedek` klasöründe. Silmeden önce ne olduğunu anlamak gerekir. Klasöre bak: `ls yedek`. Yanında bir açıklama dosyası var; onu oku ve bayrağı gönder."],gorev:"Yedek klasöründeki açıklamayı oku ve bayrağı gönder.",ipucu:"`ls yedek`, sonra `cat yedek/BENIOKU.txt`",cozum:["ls yedek","cat yedek/BENIOKU.txt","bayrak QG{sayiyla_sirala_buyugu_bul}"],gec:{bayrak:"QG{sayiyla_sirala_buyugu_bul}"}}],kapanis:"`sort` tek başına metin gibi sıralar; sayılar için `-n`, tersten için `-r` gerekir. `sort -n -r | head -n 3` kalıbı “en büyük üç” sorusunun cevabıdır: disk kullanımında, kayıt sayımında, puan tablosunda hep aynı kalıbı kullanırsın.",ek:[{gorev:"En az yer tutan üç dosyayı listele.",cozum:["sort -n boyutlar.txt | head -n 3"],gec:{cikti:"^7 ayar\\.conf\\n8 liste\\.txt\\n96 notlar\\.txt\\n(?![\\s\\S])"}}]},{id:"ag6",alan:"ag",no:6,baslik:"Taşınan sayfanın peşinde: yönlendirme",seviye:"Başlangıç",sure:20,ag:A,ozet:"Bir kısa adres boş sayfa döndürüyor. Sayfa silinmedi, taşındı. Yanıt başlıklarındaki Location satırını izleyerek belgenin son adresine ulaş.",kazanim:["301 yönlendirmesi","Location başlığı","göreli ve tam adres","adreste port yazmak","tarayıcının perde arkasında yaptığı"],dosyalar:{"/home/ogrenci/not.txt":`Kilavuzun kisa adresi: http://kisa.lab/r/kilavuz
+`},adimlar:[{k:["Elinde bir kısa adres var. Önce nota bak: `cat not.txt`, sonra adresi iste: `curl http://kisa.lab/r/kilavuz`."],gorev:"Kısa adresi curl ile iste.",ipucu:"`curl http://kisa.lab/r/kilavuz`",cozum:["cat not.txt","curl http://kisa.lab/r/kilavuz"],gec:{komut:"^curl\\s+(http://)?kisa\\.lab/r/kilavuz$"}},{k:["Hiçbir şey gelmedi ama hata da yok. Gövde boş; açıklama **başlıklarda**. Başlıkları görmek için `-I` ekle: `curl -I http://kisa.lab/r/kilavuz`."],gorev:"Aynı adresin yanıt başlıklarını gör.",ipucu:"`curl -I http://kisa.lab/r/kilavuz`",cozum:["curl -I http://kisa.lab/r/kilavuz"],gec:{cikti:"Location: http://belge\\.lab/kilavuz"}},{k:["`301`: “kalıcı olarak taşındı”. `Location` satırı yeni adresi söylüyor. Tarayıcın bunu görünce sana sormadan yeni adrese gider; sen şimdi aynısını elle yapıyorsun.","Yeni adresin başlıklarına bak: `curl -I http://belge.lab/kilavuz`."],gorev:"Location satırındaki adresin başlıklarını iste.",ipucu:"`curl -I http://belge.lab/kilavuz`",cozum:["curl -I http://belge.lab/kilavuz"],gec:{cikti:"Location: /v2/kilavuz\\.txt"}},{k:["Yine `301`, ama bu kez `Location` bir site adıyla başlamıyor: `/v2/kilavuz.txt`. Bu **göreli** bir adres; “aynı sunucuda, şu yolda” demek.","Sunucu adını başına sen ekle: `curl -I http://belge.lab/v2/kilavuz.txt`."],gorev:"Göreli adresi tam adrese çevirip başlıklarını iste.",ipucu:"`curl -I http://belge.lab/v2/kilavuz.txt`",cozum:["curl -I http://belge.lab/v2/kilavuz.txt"],gec:{cikti:"Location: http://belge\\.lab:8080/"}},{k:["Üçüncü yönlendirme. Bu kez adreste `:8080` var: aynı makine, **başka port**. Port yazılmazsa `http` için 80 varsayılır; farklıysa adreste belirtilir.","Zincirin sonuna geldik mi? Yalnızca durum satırını süz: `curl -I http://belge.lab:8080/v2/kilavuz.txt | grep HTTP`."],gorev:"Son adresin durum kodunu gör.",ipucu:"`curl -I http://belge.lab:8080/v2/kilavuz.txt | grep HTTP`",cozum:["curl -I http://belge.lab:8080/v2/kilavuz.txt | grep HTTP"],gec:{cikti:"HTTP/1\\.1 200"}},{k:["`200`: artık yönlendirme yok, belge burada. `-I` olmadan iste, içindeki bayrağı gönder."],gorev:"Belgeyi oku ve bayrağı gönder.",ipucu:"`curl http://belge.lab:8080/v2/kilavuz.txt`",cozum:["curl http://belge.lab:8080/v2/kilavuz.txt","bayrak QG{location_basligini_izle}"],gec:{bayrak:"QG{location_basligini_izle}"}}],kapanis:"Boş gelen sayfa çoğu zaman taşınmış sayfadır. `301` görünce `Location` satırını izle: tam adres olabilir, göreli olabilir, portu değişmiş olabilir. Gerçek `curl`'de `-L` bu zinciri senin yerine izler; tarayıcılar bunu her gün fark ettirmeden yapar.",ek:[{gorev:"Kısa adresin yanıtından yalnızca Location satırını süz.",cozum:["curl -I http://kisa.lab/r/kilavuz | grep Location"],gec:{cikti:"^Location: http://belge\\.lab/kilavuz\\n(?![\\s\\S])"}}]},{id:"sg7",alan:"siber",no:7,baslik:"Parmak izi: dosya değişti mi?",seviye:"Başlangıç",sure:25,ozet:"Üç dosya indirdin. Yayıncı her birinin özetini (hash) vermiş. Özetleri kendin hesapla, listeyle karşılaştır ve indirildikten sonra değiştirilmiş dosyayı bul.",kazanim:["özet (hash) nedir","sha256sum","tek harf değişince özetin tamamen değişmesi","sort ve uniq -c ile iki listeyi karşılaştırmak","bütünlük denetimi"],dosyalar:{"/home/ogrenci/ozetler.txt":`${m.rapor}  indirilen/rapor.txt
+${m.kur}  indirilen/kur.sh
+${m.ayar}  indirilen/ayar.conf
+`,"/home/ogrenci/indirilen/rapor.txt":y.rapor,"/home/ogrenci/indirilen/kur.sh":y.kur,"/home/ogrenci/indirilen/ayar.conf":y.ayar+`yonetici=misafir
+# QG{ozet_tutmuyorsa_guvenme}
+`},adimlar:[{k:["**Özet** (hash), bir dosyanın parmak izidir: dosyanın içeriğinden hesaplanan 64 karakterlik bir değer. İçerik aynıysa özet aynıdır.","Yayıncı, dosyalarının özetlerini bir listede vermiş. Oku: `cat ozetler.txt`."],gorev:"Yayıncının özet listesini oku.",ipucu:"`cat ozetler.txt`",cozum:["cat ozetler.txt"],gec:{cikti:"indirilen/kur\\.sh"}},{k:["Şimdi indirdiğin bir dosyanın özetini kendin hesapla: `sha256sum indirilen/rapor.txt`. Çıkan değeri listedeki ilk satırla karşılaştır."],gorev:"rapor.txt dosyasının özetini hesapla.",ipucu:"`sha256sum indirilen/rapor.txt`",cozum:["sha256sum indirilen/rapor.txt"],gec:{cikti:"^9e167b0ef16a79e4"}},{k:["İkisi de `9e167b0e` ile başlıyor ve sonuna kadar aynı: dosya yolda değişmemiş.","Küçük bir değişiklik özeti ne kadar etkiler? İki komutu sırayla dene: `echo merhaba | sha256sum`, sonra `echo Merhaba | sha256sum`."],gorev:"Tek harfi farklı iki metnin özetini hesapla.",ipucu:"`echo merhaba | sha256sum`, sonra `echo Merhaba | sha256sum`",cozum:["echo merhaba | sha256sum","echo Merhaba | sha256sum"],gec:{cikti:"^9239257aac927332"}},{k:["Tek harf büyüdü, özetin **tamamı** değişti. Bu yüzden özet tutuyorsa dosyanın tek bir karakteri bile oynamamıştır.","Üç dosyanın özetini birden hesapla ve bir dosyaya yaz: `sha256sum indirilen/rapor.txt indirilen/kur.sh indirilen/ayar.conf > benim.txt`."],gorev:"Üç dosyanın özetini benim.txt dosyasına yaz.",ipucu:"`sha256sum indirilen/rapor.txt indirilen/kur.sh indirilen/ayar.conf > benim.txt`",cozum:["sha256sum indirilen/rapor.txt indirilen/kur.sh indirilen/ayar.conf > benim.txt"],gec:{durum:a=>{const e=t(a,"/home/ogrenci/benim.txt");return e.split(`
+`).filter(Boolean).length===3&&/rapor\.txt/.test(e)&&/kur\.sh/.test(e)&&/ayar\.conf/.test(e)}}},{k:["64 karakteri gözle karşılaştırmak hataya açıktır. İki listeyi alt alta koy, sırala, aynı satırları say: tutan satır **2** kez, tutmayan **1** kez görünür.","`cat ozetler.txt benim.txt | sort | uniq -c`"],gorev:"İki listeyi birleştirip her satırın kaç kez geçtiğini say.",ipucu:"`cat ozetler.txt benim.txt | sort | uniq -c`",cozum:["cat ozetler.txt benim.txt | sort | uniq -c"],gec:{cikti:"\\b1 [0-9a-f]{64}  indirilen/ayar\\.conf"}},{k:["`rapor.txt` ve `kur.sh` ikişer kez: özetleri tutuyor. `ayar.conf` iki ayrı özetle birer kez görünüyor: senin elindeki dosya, yayıncının dosyası **değil**.","Ne değiştiğini gör: `cat indirilen/ayar.conf`. Sonradan eklenen satırları bul, bayrağı gönder."],gorev:"Değiştirilmiş dosyayı oku ve bayrağı gönder.",ipucu:"`cat indirilen/ayar.conf`",cozum:["cat indirilen/ayar.conf","bayrak QG{ozet_tutmuyorsa_guvenme}"],gec:{bayrak:"QG{ozet_tutmuyorsa_guvenme}"}}],kapanis:"Biri dosyaya ikinci bir yönetici eklemiş; gözle fark etmesi zor, özetle kaçması imkânsız. İndirdiğin bir dosyanın özeti yayıncının verdiğiyle tutmuyorsa o dosyayı kullanma. Özet, dosyanın **değişmediğini** gösterir; içeriğini gizlemez, yani şifreleme değildir.",ek:[{gorev:"Yıldızla kısalt: indirilen klasöründeki bütün dosyaların özetini tek komutla hesapla.",cozum:["sha256sum indirilen/*"],gec:{komut:"^sha256sum\\s+indirilen/\\*$"}},{gorev:"İki özet listesini diff ile karşılaştır.",cozum:["diff ozetler.txt benim.txt"],gec:{cikti:"^< [0-9a-f]{64}  indirilen/ayar\\.conf$"}}]},{id:"lx6",alan:"linux",no:6,baslik:"Aradığını süzmek: grep'in bayrakları",seviye:"Başlangıç",sure:20,ozet:"Bir uygulamanın günlüğünde hatalar farklı farklı yazılmış: HATA, Hata, hata. grep'in bayraklarıyla hepsini yakala, say, satır numarasını bul, gürültüyü ele ve bir klasörün tamamında ara.",kazanim:["grep -i (harf ayırmadan)","grep -c (sayma)","grep -n (satır numarası)","grep -v (hariç tutma)","grep -r (klasörde arama)"],dosyalar:{"/home/ogrenci/gunluk.txt":`09:00 BILGI sunucu basladi
+09:02 UYARI disk %81 dolu
+09:05 bilgi kullanici ayse girdi
+09:07 HATA veritabani baglantisi koptu
+09:07 BILGI yeniden deneniyor
+09:08 Hata veritabani yine yanit vermiyor
+09:10 BILGI baglanti kuruldu
+09:15 UYARI bellek %90
+09:20 hata odeme servisi zaman asimi
+09:21 BILGI kullanici can girdi
+`,"/home/ogrenci/kayitlar/web.log":`09:00 BILGI istek /
+09:01 BILGI istek /hakkinda
+`,"/home/ogrenci/kayitlar/posta.log":`09:03 BILGI 2 ileti gonderildi
+`,"/home/ogrenci/kayitlar/eski/odeme.log":`09:19 BILGI odeme istegi alindi
+09:20 HATA zaman asimi, islem kodu QG{grep_ile_suz_bul}
+`},adimlar:[{k:["`gunluk.txt` bir uygulamanın günlüğü. Hataları bulalım: `grep HATA gunluk.txt`."],gorev:"HATA geçen satırları bul.",ipucu:"`grep HATA gunluk.txt`",cozum:["grep HATA gunluk.txt"],gec:{cikti:"^09:07 HATA [^\\n]+\\n(?![\\s\\S])"}},{k:["Yalnızca bir satır geldi. Oysa günlükte `Hata` ve `hata` diye yazılmış satırlar da var; `grep` büyük ve küçük harfi ayrı sayar.","`-i` bu ayrımı kaldırır: `grep -i hata gunluk.txt`."],gorev:"Yazılışı ne olursa olsun bütün hata satırlarını bul.",ipucu:"`grep -i hata gunluk.txt`",cozum:["grep -i hata gunluk.txt"],gec:{cikti:"^09:07 HATA [^\\n]+\\n09:08 Hata [^\\n]+\\n09:20 hata "}},{k:["Üç hata. Satırları değil yalnızca **sayısını** istiyorsan `-c` ekle. Bayraklar yan yana yazılabilir: `grep -i -c hata gunluk.txt`."],gorev:"Hata satırlarını say.",ipucu:"`grep -i -c hata gunluk.txt`",cozum:["grep -i -c hata gunluk.txt"],gec:{cikti:"^3\\n(?![\\s\\S])"}},{k:["Bir arkadaşına “şu satıra bak” diyebilmek için satır numarası gerekir. `-n` her satırın başına numarasını koyar: `grep -i -n hata gunluk.txt`."],gorev:"Hata satırlarını satır numaralarıyla göster.",ipucu:"`grep -i -n hata gunluk.txt`",cozum:["grep -i -n hata gunluk.txt"],gec:{cikti:"^4:09:07 HATA [^\\n]+\\n6:09:08 Hata [^\\n]+\\n9:09:20 hata "}},{k:["Bazen aradığını değil, **istemediğini** bilirsin. Günlüğün çoğu `BILGI` satırı; onları atınca geriye önemli olanlar kalır.","`-v` eşleşmeyen satırları verir: `grep -i -v bilgi gunluk.txt`."],gorev:"Bilgi satırları dışındaki her şeyi göster.",ipucu:"`grep -i -v bilgi gunluk.txt`",cozum:["grep -i -v bilgi gunluk.txt"],gec:{cikti:"^09:02 UYARI [^\\n]+\\n09:07 HATA [^\\n]+\\n09:08 Hata [^\\n]+\\n09:15 UYARI [^\\n]+\\n09:20 hata [^\\n]+\\n(?![\\s\\S])"}},{k:["Son hata bir ödeme zaman aşımıydı. Ayrıntısı başka bir günlükte, ama `kayitlar` klasöründe birkaç dosya ve bir alt klasör var.",'`-r` klasörün içindeki bütün dosyalarda arar ve satırın hangi dosyada olduğunu da yazar: `grep -r -i "zaman asimi" kayitlar`. Bulduğun satırdaki bayrağı gönder.'],gorev:"kayitlar klasörünün tamamında “zaman asimi” ara ve bayrağı gönder.",ipucu:'`grep -r -i "zaman asimi" kayitlar`',cozum:['grep -r -i "zaman asimi" kayitlar',"bayrak QG{grep_ile_suz_bul}"],gec:{bayrak:"QG{grep_ile_suz_bul}"}}],kapanis:"Beş bayrak, beş soru: `-i` yazılış fark etmesin, `-c` kaç tane, `-n` hangi satırda, `-v` bunun dışındakiler, `-r` bütün klasörde. Hepsini unutursan `man grep` yaz; her komutun kısa kılavuzu orada.",ek:[{gorev:"UYARI satırlarını uyarilar.txt dosyasına yaz.",cozum:["grep UYARI gunluk.txt > uyarilar.txt"],gec:{durum:a=>{const e=t(a,"/home/ogrenci/uyarilar.txt").split(`
+`).filter(Boolean);return e.length===2&&e.every(r=>/UYARI/.test(r))}}},{gorev:"man grep yazıp kılavuzu oku.",cozum:["man grep"],gec:{komut:"^man\\s+grep$"}}]},{id:"ag7",alan:"ag",no:7,baslik:"Ağ envanteri: kim ne hizmeti veriyor?",seviye:"Başlangıç",sure:25,ag:S,ozet:"Koruyamadığın şeyi bilemezsin. Dört makinelik küçük bir ağın envanterini çıkar: hangisi ayakta, hangisinde hangi kapı açık. Kapatılması gereken eski bir hizmeti bul.",kazanim:["envanter çıkarmak","ping ile ayakta mı","nc ile hizmet yoklama","sonucu >> ile dosyada biriktirmek","şifresiz eski hizmetler: telnet, ftp"],dosyalar:{"/home/ogrenci/makineler.txt":`web.lab
+dosya.lab
+eski.lab
+yazici.lab
+`},adimlar:[{k:["Bir ağı korumanın ilk adımı içinde ne olduğunu bilmektir. Buna **envanter** denir. Elindeki liste: `cat makineler.txt`."],gorev:"Makine listesini oku.",ipucu:"`cat makineler.txt`",cozum:["cat makineler.txt"],gec:{cikti:"eski\\.lab"}},{k:["İlk soru: makine ayakta mı? Tek paket yeter: `ping -c 1 web.lab`."],gorev:"web.lab makinesinin ayakta olup olmadığına bak.",ipucu:"`ping -c 1 web.lab`",cozum:["ping -c 1 web.lab"],gec:{cikti:"1 paket gönderildi, 1 alındı"}},{k:["Ayakta. Şimdi `yazici.lab`: `ping -c 1 yazici.lab`."],gorev:"yazici.lab makinesini yokla.",ipucu:"`ping -c 1 yazici.lab`",cozum:["ping -c 1 yazici.lab"],gec:{cikti:"yazici\\.lab[\\s\\S]*%100 kayıp"}},{k:["Yanıt yok. Envantere “kapalı ya da yanıt vermiyor” diye geçer; bu da bir bilgidir.","Ayakta olanlarda hangi kapılar açık? Sonuçları ekranda bırakma, bir dosyada biriktir. `>>` sona ekler: `nc -zv web.lab 80 >> envanter.txt`."],gorev:"web.lab üzerinde 80 numaralı portu yokla ve sonucu envanter.txt dosyasına ekle.",ipucu:"`nc -zv web.lab 80 >> envanter.txt`",cozum:["nc -zv web.lab 80 >> envanter.txt"],gec:{durum:a=>/web\.lab.*80 portu açık \[http\]/.test(t(a,"/home/ogrenci/envanter.txt"))}},{k:["Ekrana bir şey yazılmadı, çünkü çıktı dosyaya gitti. Sıradaki makine dosya sunucusu. Dosya aktarımının eski yolu **FTP**'dir ve 21 numaralı portu kullanır.","`nc -zv dosya.lab 21 >> envanter.txt`"],gorev:"dosya.lab üzerinde 21 numaralı portu yokla ve sonucu envantere ekle.",ipucu:"`nc -zv dosya.lab 21 >> envanter.txt`",cozum:["nc -zv dosya.lab 21 >> envanter.txt"],gec:{durum:a=>/dosya\.lab.*21 portu açık \[ftp\]/.test(t(a,"/home/ogrenci/envanter.txt"))}},{k:["FTP açık. FTP parolayı ağda **şifrelemeden** gönderir; bugün yerine SFTP kullanılır. Envanterde yanına not düşülecek bir bulgu.","Son makine `eski.lab`. Uzaktan yönetimin eski yolu **telnet**'tir, port 23: `nc -zv eski.lab 23 >> envanter.txt`."],gorev:"eski.lab üzerinde 23 numaralı portu yokla ve sonucu envantere ekle.",ipucu:"`nc -zv eski.lab 23 >> envanter.txt`",cozum:["nc -zv eski.lab 23 >> envanter.txt"],gec:{durum:a=>/eski\.lab.*23 portu açık \[telnet\]/.test(t(a,"/home/ogrenci/envanter.txt"))}},{k:["Telnet de açık. O da her şeyi, parola dahil, açık metin olarak taşır; yerini SSH (22) almıştır.","Envanterin hazır: `cat envanter.txt`. Bu makinenin ne olduğunu anlamak için web sayfasına bak: `curl http://eski.lab/`. Sayfadaki bayrağı gönder."],gorev:"Envanteri oku, eski.lab sayfasını iste ve bayrağı gönder.",ipucu:"`cat envanter.txt`, sonra `curl http://eski.lab/`",cozum:["cat envanter.txt","curl http://eski.lab/","bayrak QG{sifresiz_hizmeti_kapat}"],gec:{bayrak:"QG{sifresiz_hizmeti_kapat}"}}],kapanis:"Dört makine: biri yanıt vermiyor, biri düzgün, ikisinde şifresiz eski hizmetler açık. Envanter bu yüzden çıkarılır: unutulmuş makine ve unutulmuş hizmet, bir ağın en zayıf yeridir. Kural basit: kullanılmayan hizmet kapatılır, şifresiz olan (telnet, ftp) şifrelisiyle (ssh, sftp) değiştirilir.",ek:[{gorev:"web.lab üzerinde SSH portunu (22) da yokla ve envantere ekle.",cozum:["nc -zv web.lab 22 >> envanter.txt"],gec:{durum:a=>/web\.lab.*22 portu açık \[ssh\]/.test(t(a,"/home/ogrenci/envanter.txt"))}},{gorev:"Envanterde kaç açık port kaydı olduğunu say.",cozum:["grep -c açık envanter.txt"],gec:{komut:"^grep\\s+-c\\s+\\S+\\s+envanter\\.txt$"}}]},{id:"sg8",alan:"siber",no:8,baslik:"Aynı parola, aynı özet",seviye:"Başlangıç",sure:25,ozet:"Bir sistemin hesap listesini denetliyorsun. Parolalar özet olarak saklanmış, ama üç kişinin özeti birebir aynı. Bunun ne anlama geldiğini ve “tuz”un bunu nasıl önlediğini gör.",kazanim:["parolalar neden özet olarak saklanır","aynı parola aynı özeti verir","yaygın parolaların tehlikesi","tuz (salt) ne işe yarar"],dosyalar:{"/home/ogrenci/hesaplar.txt":`ali:${l.zayif}
+ece:${l.kedi}
+can:${l.zayif}
+deniz:${l.guclu}
+mert:${l.zayif}
+okan:${l.futbol}
+`,"/home/ogrenci/tuzlu.txt":`ali:${l.tAli}
+ece:${l.tEce}
+can:${l.tCan}
+deniz:${l.tDeniz}
+mert:${l.tMert}
+okan:${l.tOkan}
+# Tuzlu saklamada ayni parola farkli ozet verir.
+# QG{tuz_ayni_parolayi_farkli_gosterir}
+`},adimlar:[{k:["İyi bir sistem parolaları **olduğu gibi saklamaz**; özetini saklar. Girişte yazdığın parolanın özeti alınır ve kayıttakiyle karşılaştırılır. Dosya sızsa bile parolalar doğrudan okunmaz.","Denetleyeceğin liste: `cat hesaplar.txt`. Her satır `kullanici:ozet`."],gorev:"Hesap listesini oku.",ipucu:"`cat hesaplar.txt`",cozum:["cat hesaplar.txt"],gec:{cikti:"^deniz:"}},{k:["Altı uzun değer; gözle bir şey anlaşılmıyor. Yalnızca özet sütununu al, sırala ve say: `cut -d: -f2 hesaplar.txt | sort | uniq -c`."],gorev:"Her özetin kaç kez geçtiğini say.",ipucu:"`cut -d: -f2 hesaplar.txt | sort | uniq -c`",cozum:["cut -d: -f2 hesaplar.txt | sort | uniq -c"],gec:{cikti:"\\b3 e150a1ec81e8e93e"}},{k:["Bir özet **üç kez** geçiyor. Özet yalnızca içeriğe bağlıdır; aynı özet, aynı parola demektir. Üç kişi aynı parolayı kullanıyor.","Kimler? Özetin başı `e150a1ec`: `grep e150a1ec hesaplar.txt`."],gorev:"Aynı özete sahip hesapları bul.",ipucu:"`grep e150a1ec hesaplar.txt`",cozum:["grep e150a1ec hesaplar.txt"],gec:{cikti:"^ali:[^\\n]+\\ncan:[^\\n]+\\nmert:"}},{k:["Üç kişinin aynı parolayı seçmesi tesadüf değildir; büyük olasılıkla çok yaygın bir paroladır. Dünyanın en yaygın parolası `123456`.","Özetini hesapla ve karşılaştır: `echo 123456 | sha256sum`."],gorev:"123456 parolasının özetini hesapla.",ipucu:"`echo 123456 | sha256sum`",cozum:["echo 123456 | sha256sum"],gec:{cikti:"^e150a1ec81e8e93e"}},{k:["Tuttu. Özeti geri çevirmedin; yalnızca **tahmin edip** özetini aldın. Yaygın parolalar bu yüzden özetlenmiş olsa da güvende değildir.","Çözüm **tuz**dur: özet alınmadan önce parolanın başına her kullanıcı için farklı bir değer eklenir. İki komutu dene: `echo ali123456 | sha256sum`, sonra `echo can123456 | sha256sum`."],gorev:"Aynı parolanın iki farklı tuzla özetini hesapla.",ipucu:"`echo ali123456 | sha256sum`, sonra `echo can123456 | sha256sum`",cozum:["echo ali123456 | sha256sum","echo can123456 | sha256sum"],gec:{cikti:"^008abb8c5d75f816"}},{k:["Parola aynı, özetler bambaşka. Artık listeye bakan kimse hangi hesapların aynı parolayı kullandığını göremez ve tek bir tahminle üç hesabı birden bulamaz.","Aynı hesapların tuzlu saklanmış hâli `tuzlu.txt` içinde. Oku, altındaki bayrağı gönder."],gorev:"Tuzlu listeyi oku ve bayrağı gönder.",ipucu:"`cat tuzlu.txt`",cozum:["cat tuzlu.txt","bayrak QG{tuz_ayni_parolayi_farkli_gosterir}"],gec:{bayrak:"QG{tuz_ayni_parolayi_farkli_gosterir}"}}],kapanis:"Denetim raporun hazır: ali, can ve mert parolalarını hemen değiştirmeli, sistem de parolaları tuzlu saklamalı. Senin payına düşen ders: yaygın bir parola, ne kadar iyi saklanırsa saklansın tahmin edilir. Uzun ve her yerde farklı parola kullan.",ek:[{gorev:"Tuzlu listede aynı özetten iki tane olup olmadığını denetle (önce # ile başlayan satırları ele).",cozum:['grep -v "#" tuzlu.txt | cut -d: -f2 | sort | uniq -c | sort -rn | head -n 1'],gec:{cikti:"^\\s*1 [0-9a-f]{64}\\n(?![\\s\\S])"}}]}],w=[{id:"py",ad:"Python",tur:"dil",durum:"hazir",ozet:"İlk dil için en rahatı. Değişkenlerden veri raporu aracına.",olcu:"20 ders · 60 görev"},{id:"c",ad:"C",tur:"dil",durum:"hazir",ozet:"Bilgisayarın içini anlamak isteyenlere. İşaretçiler, bellek, yapılar.",olcu:"20 ders · 60 görev"},{id:"js",ad:"JavaScript ve Web",tur:"dil",durum:"hazir",ozet:"Dilin temeli, ardından web sayfaları, React, algoritmalar ve sunucu tarafı.",olcu:"50 ders · 150 görev"},{id:"siber",ad:"Siber Güvenlik",tur:"lab",durum:"hazir",ozet:"Sıfırdan: terminal, kayıt inceleme, kodlamalar, izinler, dosya arama, web günlükleri, dosya özetleri. Her konu tarayıcıdaki bir lab makinesinde.",olcu:"8 lab hazır · devamı geliyor"},{id:"linux",ad:"Linux ve Komut Satırı",tur:"lab",durum:"hazir",ozet:"Dosya kurmak, büyük dosyaları özetlemek, metin dönüştürmek, betik yazmak, sayıyla sıralamak. Siber güvenlik lablarının dayandığı temel.",olcu:"15 bölüm · 80 görev · 14 tahmin"},{id:"ag",ad:"Ağ Temelleri",tur:"lab",durum:"hazir",ozet:"IP adresi, DNS, portlar, HTTP, yönlendirme. Bir isteğin tarayıcıdan sunucuya yolculuğunu komut satırından izle.",olcu:"7 lab hazır · devamı geliyor"},{id:"veri",ad:"Veri Analizi",tur:"dil",durum:"yakinda",ozet:"Python ile tabloları okumak, temizlemek, özetlemek ve grafiğe dökmek.",olcu:"hazırlanıyor"},{id:"vt",ad:"Veritabanları ve SQL",tur:"lab",durum:"yakinda",ozet:"Tablolar, sorgular, birleştirmeler. Şu an Backend parkurunun içinde; ayrı bir yol olacak.",olcu:"hazırlanıyor"}];function T(a,e,r){const i=a.gec;return i.bayrak?(e.bayrak||"").trim()===i.bayrak:e.bayrak?!1:i.durum?!!i.durum(r):i.komut?new RegExp(i.komut).test(e.satir||"")&&(i.hataOlsa||!(e.sonuc&&e.sonuc.hata)):i.cikti?new RegExp(i.cikti,"m").test(e.sonuc&&e.sonuc.cikti||""):!1}const v={LABLAR:G,ALANLAR:w,gecti:T};typeof module<"u"&&module.exports&&(module.exports=v),x.KD_LABLAR=v})(typeof window<"u"?window:globalThis);
+;
+/* assets/js/projeler-veri.js */
+(function(s){const d=[null,"Isınma","Temel","Orta","İleri","Usta"],a=(e,r,l,n,i,t,m,o)=>({id:e,ad:r,seviye:l,dk:n,ders:i,ozet:t,adimlar:m,ornek:o}),u=[a("selam-karti","Selamlama kartı",1,15,1,"Adını ve yaşını alıp süslü bir kart basan program.",["Ekrana sabit bir selam yazdır.","Ad ve yaşı değişkenlerde tut, cümlenin içine yerleştir.","Kartın etrafına yıldızlardan bir çerçeve çiz.","On yıl sonraki yaşı hesaplayıp karta ekle."],`*********************
+* Merhaba, Deniz!   *
+* 10 yıl sonra: 29  *
+*********************`),a("sicaklik","Sıcaklık çevirici",1,15,1,"Santigrat dereceyi Fahrenhayt ve Kelvin'e çevirir.",["Bir sıcaklık değerini değişkende tut.","Fahrenhayt karşılığını hesapla: C × 9/5 + 32.","Kelvin karşılığını ekle.","Sonucu tek ondalık basamakla yazdır."],"25.0 °C = 77.0 °F = 298.1 K"),a("bahsis","Hesap bölüştürücü",1,20,1,"Restoran hesabını bahşişiyle birlikte kişilere böler.",["Hesap tutarı, bahşiş yüzdesi ve kişi sayısını değişkenlerde tut.","Bahşiş tutarını ve toplamı hesapla.","Kişi başına düşen payı bul.","Kuruşları iki basamakla göster."],"Toplam: 690.00 TL · Kişi başı: 172.50 TL"),a("tek-cift","Tek mi, çift mi?",1,15,2,"Verilen sayının tek mi çift mi, pozitif mi negatif mi olduğunu söyler.",["Bir sayıyı değişkende tut.","Kalan işlemiyle tek ya da çift olduğunu bul.","Pozitif, negatif ya da sıfır olduğunu ekle.","Sonucu tek cümlede birleştir."],"-7: tek ve negatif"),a("not-harfi","Not harfi",1,20,2,"0–100 arası puanı harf notuna çevirir.",["Puanı değişkende tut.","90 ve üzeri A, 80 ve üzeri B ... diye koşulları yaz.","Geçersiz puanlarda (0'dan küçük, 100'den büyük) uyarı ver.","Geçti ya da kaldı bilgisini ekle."],"87 → B (geçti)"),a("tahmin","Sayı tahmin oyunu",2,30,3,"Program bir sayı tutar; sen bulana kadar “daha büyük”, “daha küçük” der.",["Gizli sayıyı ve tahminler listesini hazırla.","Her tahmin için daha büyük ya da daha küçük ipucu ver.","Doğru tahminde döngüyü bitir ve kaç denemede bulunduğunu yaz.","Deneme hakkını 7 ile sınırla."],`Tahmin 50: daha küçük
+Tahmin 25: daha büyük
+Tahmin 37: bildin! (3 deneme)`),a("carpim","Çarpım tablosu",2,25,3,"1'den 10'a çarpım tablosunu hizalı bir ızgara olarak basar.",["Tek bir sayının 1–10 çarpımlarını yazdır.","İç içe döngüyle bütün tabloyu oluştur.","Sütunları eşit genişlikte hizala.","Üste ve sola başlık satırı ekle."],`    1   2   3
+1   1   2   3
+2   2   4   6`),a("fizzbuzz","FizzBuzz ve ötesi",2,25,3,"Klasik mülakat sorusu, sonra kendi kurallarınla genişlet.",["1'den 30'a say.","3'ün katlarında Fizz, 5'in katlarında Buzz, ikisinde FizzBuzz yaz.","7'nin katları için yeni bir kelime ekle.","Kuralları bir listede tut; yeni kural eklemek tek satır olsun."],"1 2 Fizz 4 Buzz Fizz Bazz 8 Fizz Buzz"),a("asal","Asal sayı bulucu",2,30,4,"Bir sayının asal olup olmadığını söyler, sonra bir aralıktaki asalları listeler.",["asalMi adlı bir fonksiyon yaz.","Karekökten sonrasını denemeyerek hızlandır.","1–100 arasındaki asalları listele.","Kaç asal bulduğunu ve en büyüğünü yaz."],"100'e kadar 25 asal var; en büyüğü 97"),a("hesap-makinesi","Hesap makinesi",2,35,4,"İki sayı ve bir işlem alıp sonucu verir; her işlem ayrı bir fonksiyon.",["Toplama, çıkarma, çarpma, bölme için birer fonksiyon yaz.","İşlem simgesine göre doğru fonksiyonu seç.","Sıfıra bölmeyi yakala ve anlaşılır bir mesaj ver.","Üs alma ve kalan işlemlerini ekle."],"12 / 0 → Hata: sıfıra bölünemez"),a("alisveris","Alışveriş listesi",3,35,5,"Ürünleri ve fiyatlarını tutar, toplamı ve en pahalı ürünü bulur.",["Ürün adları ve fiyatları için iki dizi (ya da bir liste) kur.","Hepsini numaralı olarak yazdır.","Toplam tutarı ve ortalama fiyatı hesapla.","En pahalı ve en ucuz ürünü bul.","100 TL üzeri alışverişe %10 indirim uygula."],"3 ürün · Toplam 184.50 TL · En pahalı: peynir"),a("not-raporu","Sınıf not raporu",3,40,5,"Bir sınıfın notlarından ortalama, en yüksek, en düşük ve geçen sayısını çıkarır.",["Notları bir dizide tut.","Ortalama, en yüksek ve en düşük notu bul.","50 ve üzeri alanları say.","Ortalamanın üstündeki notları listele.","Notları büyükten küçüğe sırala."],"Ortalama 68.4 · En yüksek 95 · 7/10 geçti"),a("kelime-sayaci","Kelime sayacı",3,35,6,"Bir metindeki karakter, kelime ve cümle sayısını bulur.",["Metni bir değişkende tut.","Karakter sayısını (boşluklu ve boşluksuz) bul.","Kelime sayısını bul.","En uzun kelimeyi bul.","Her sesli harfin kaç kez geçtiğini say."],"42 karakter · 8 kelime · en uzun: programlama"),a("palindrom","Palindrom denetçisi",3,30,6,"Bir kelimenin ya da cümlenin tersten okunuşunun aynı olup olmadığını denetler.",["Bir kelimeyi ters çevir.","Aslıyla karşılaştır.","Büyük-küçük harf farkını yok say.","Boşlukları ve noktalamayı atlayarak cümlelerde de çalıştır."],"“Ey Edip Adana'da pide ye” → palindrom"),a("sezar","Sezar şifresi",3,40,6,"Harfleri alfabede kaydırarak şifreler ve çözer. Siber güvenlik lablarına iyi bir hazırlık.",["Tek bir harfi 3 ileri kaydır.","Bütün metni şifrele; z'den sonra a'ya dön.","Aynı fonksiyonla şifreyi çöz.","Harf olmayan karakterlere dokunma.","Anahtarı bilmeden 25 olasılığı deneyip hepsini yazdır."],"merhaba → phukded (anahtar 3)"),a("adam-asmaca","Adam asmaca",4,50,7,"Gizli kelimeyi harf harf tahmin ettiren oyun.",["Gizli kelimeyi alt çizgilerle göster.","Tahmin edilen harf varsa yerlerini aç.","Yanlış tahminleri say; 6'da oyun biter.","Aynı harfi iki kez saymama.","Kazanma ve kaybetme durumunu duyur."],"_ a _ a _ a   (kalan hak: 4)"),a("tkm","Taş, kâğıt, makas turnuvası",4,45,7,"Bilgisayara karşı beş turluk turnuva.",["Tek bir turun kazananını belirleyen fonksiyonu yaz.","Bilgisayarın seçimini sözde rastgele üret.","Beş tur oynat ve skoru tut.","Tur tur sonucu ve genel galibi yazdır."],"Tur 3: taş × makas → sen kazandın (2–1)"),a("matris","Matris işlemleri",4,50,7,"İki boyutlu dizilerle toplama, devrik alma ve çarpma.",["3×3 bir matrisi hizalı yazdır.","İki matrisi topla.","Devriğini (transpozunu) al.","İki matrisi çarp.","Köşegen toplamını (izini) bul."],`| 1 2 |   | 5 6 |   | 19 22 |
+| 3 4 | × | 7 8 | = | 43 50 |`),a("ogrenci-kayit","Öğrenci kayıt sistemi",4,60,8,"Öğrencileri yapı (struct, sınıf ya da nesne) olarak tutar, arar ve sıralar.",["Ad, numara ve ortalama alanlarıyla bir öğrenci yapısı tanımla.","Birkaç öğrenciyi bir listede tut ve tablo olarak yazdır.","Numaraya göre arama yap.","Ortalamaya göre sırala.","Onur listesine girenleri (85 ve üzeri) ayır."],"1042  Ayşe Kaya     91.5  ONUR"),a("banka","Banka hesabı",4,55,8,"Para yatırma, çekme ve işlem geçmişi olan bir hesap.",["Bakiye tutan bir hesap yapısı kur.","Yatırma ve çekme işlemlerini yaz.","Yetersiz bakiyede işlemi reddet.","Her işlemi geçmişe kaydet.","Hesap özetini yazdır."],"ÇEKME 500 TL reddedildi: bakiye 320 TL"),a("macera","Metin tabanlı macera",5,90,9,"Odalar arasında gezilen, eşya toplanan küçük bir oyun.",["Odaları ve aralarındaki geçişleri bir veri yapısında tanımla.","Komutları (kuzey, güney, al, bak) işle.","Envanter tut; kilitli kapı için anahtar gereksin.","Kazanma koşulunu ekle.","Geçersiz komutlarda yardımcı bir mesaj ver."],`> kuzey
+Karanlık bir koridordasın. Yerde bir anahtar var.`),a("envanter","Envanter yöneticisi",5,80,9,"Ürün ekleyen, stok düşen ve rapor veren bir depo programı.",["Ürün kodu, ad, adet ve fiyat tutan yapıyı kur.","Ürün ekleme ve stok güncellemeyi yaz.","Stoğu azalan ürünleri (5'in altı) raporla.","Toplam depo değerini hesapla.","Hatalı girişleri (negatif adet, olmayan kod) reddet."],"UYARI: vida (kod 104) stokta 3 adet kaldı"),a("yasam-oyunu","Yaşam oyunu",5,90,10,"Conway'in hücresel otomatı: basit kurallardan karmaşık desenler.",["Izgarayı iki boyutlu dizide tut ve yazdır.","Bir hücrenin canlı komşularını say.","Kuralları uygulayıp yeni nesli hesapla.","On nesil boyunca ilerlet.","Bir planör (glider) deseniyle başlat."],`. # .
+. . #
+# # #`),a("parola-denetci","Parola güç denetçisi",5,60,10,"Bir parolanın ne kadar güçlü olduğunu puanlar ve neden zayıf olduğunu söyler.",["Uzunluğa göre puan ver.","Büyük harf, küçük harf, rakam ve simge çeşitliliğini denetle.","Yaygın parolaları (123456, parola, qwerty) reddet.","Art arda yinelenen karakterleri cezalandır.","0–100 arası puan ve somut bir öneri yazdır."],"karpuz123 → 35/100: simge ekle, 12 karaktere çıkar"),a("ifade-hesap","İfade hesaplayıcı",5,120,10,"“3 + 4 * (2 - 1)” gibi bir metni işlem önceliğine uyarak hesaplar.",["Metni sayı ve işleç parçalarına ayır.","Yalnızca + ve - içeren ifadeleri hesapla.","Çarpma ve bölmenin önceliğini ekle.","Parantezleri destekle.","Hatalı ifadelerde nerede takıldığını söyle."],"3 + 4 * (2 - 1) = 7")];function y(e,r){const l=r==="py"?"# ":"// ",n=[`${e.ad} — QUAGEN projesi`,e.ozet,"","Adımlar:",...e.adimlar.map((i,t)=>`${t+1}. ${i}`),"","Beklenen çıktıya bir örnek:",...e.ornek.split(`
+`).map(i=>"  "+i)].map(i=>(l+i).trimEnd()).join(`
+`);return r==="py"?`${n}
+
+def main():
+    # 1. adımdan başla
+    print("${e.ad}")
+
+
+main()
+`:r==="c"?`${n}
+
+#include <stdio.h>
+
+int main(void) {
+    /* 1. adımdan başla */
+    printf("${e.ad}\\n");
+    return 0;
+}
+`:`${n}
+
+function main() {
+  // 1. adımdan başla
+  console.log("${e.ad}");
+}
+
+main();
+`}const k={PROJELER:u,SEVIYELER:d,baslangic:y};typeof module<"u"&&module.exports&&(module.exports=k),s.KD_PROJELER=k})(typeof window<"u"?window:globalThis);
+;
+/* assets/js/atolye.js */
+(function(){const H=window.KD;if(!H)return;const h=H.store,c=H.esc,ra=H.md,o=(a,l=document)=>l.querySelector(a),N=(a,l=document)=>[...l.querySelectorAll(a)],g=()=>window.KD_APP||{},z=()=>window.KD_LABLAR,R=()=>window.KD_PROJELER,T=H.lang,J={py:"Python",c:"C",js:"JavaScript"},ea='<span class="kam-av" aria-hidden="true"><b></b><b></b></span>',S=()=>h.state.lab=h.state.lab||{};function ia(a){const{ALANLAR:l,LABLAR:e}=z(),d=(t,r)=>{const m=t.durum==="hazir",k=t.tur==="lab"?e.filter(b=>b.alan===t.id&&(S()[b.id]||{}).bitti).length:0,i=t.tur==="lab"?t.id==="linux"?"#linux":"#lab/"+t.id:`nextgen.html?dil=${t.id}#panel`;return`<${m?`a href="${i}"`:"div"} class="yol-kart ${m?"":"yakinda"} ${t.id===T?"simdiki":""}" style="--i:${r}">
+        <span class="yol-tur">${t.tur==="lab"?"Lab yolu":"Dil yolu"}</span>
+        <h3>${c(t.ad)}</h3>
+        <p>${c(t.ozet)}</p>
+        <span class="yol-alt"><span>${c(t.olcu)}${k?" · "+k+" lab bitti":""}</span><b>${m?t.id===T?"Buradasın":"Aç":"Yakında"}</b></span>
+      </${m?"a":"div"}>`};a.innerHTML=`<div class="page at-sayfa">
+      <header class="at-bas"><h1>Yol haritaları</h1><p class="muted">Her yol sıfırdan başlar ve seni adım adım ileri taşır. Diller derslerle, alanlar tarayıcıda çalışan lablarla öğretilir. Hepsinde anlatan KAM, yazan sensin.</p></header>
+      <h2 class="at-ara">Hazır</h2>
+      <div class="yol-izgara">${l.filter(t=>t.durum==="hazir").map(d).join("")}</div>
+      <h2 class="at-ara">Hazırlanıyor</h2>
+      <div class="yol-izgara">${l.filter(t=>t.durum!=="hazir").map(d).join("")}</div>
+    </div>`}function q(a,l){const{LABLAR:e}=z(),d=S();a.innerHTML=`<div class="page at-sayfa">
+      <header class="at-bas"><h1>Lablar</h1><p class="muted">KAM ile adım adım ilerle. Hafif alıştırmalar komutları taklit eder. Linux atölyesinde komutları tarayıcında çalışan bir Linux çekirdeği yürütür.</p></header>
+      ${!l||l==="linux"?'<a class="btn primary" href="#linux">Linux atölyesi · 80 görev →</a>':""}
+      ${z().ALANLAR.filter(t=>(!l||t.id===l)&&t.tur==="lab"&&e.some(r=>r.alan===t.id)).map(t=>`<h2 class="at-ara" id="alan-${t.id}">${c(t.ad)} · ${e.filter(r=>r.alan===t.id&&(d[r.id]||{}).bitti).length} / ${e.filter(r=>r.alan===t.id).length}</h2>
+      <ol class="lab-liste">${e.filter(r=>r.alan===t.id).map((r,m)=>{const k=d[r.id]||{},i=k.bitti?1:(k.adim||0)/r.adimlar.length;return`<li style="--i:${m}"><a href="#lab/${r.id}" class="lab-kart ${k.bitti?"bitti":""}">
+          <span class="lab-no">${k.bitti?"✓":r.no}</span>
+          <span class="lab-yazi"><b>${c(r.baslik)}</b><span>${c(r.ozet)}</span>
+            <span class="lab-etiket">${r.kazanim.map(b=>`<i>${c(b)}</i>`).join("")}</span></span>
+          <span class="lab-yan"><span>${c(r.seviye)} · ${r.sure} dk</span><span class="lab-cubuk"><i style="width:${i*100}%"></i></span><b>${k.bitti?"Yeniden çöz":k.adim?"Devam et":"Başla"}</b></span>
+        </a></li>`}).join("")}</ol>`).join("")}
+      <p class="muted small at-not">Listedeki hafif lablar birer simülasyondur. Burada öğrendiklerini yalnızca kendi sistemlerinde ya da izin verilen alıştırma ortamlarında kullan.</p>
+    </div>`}let X=0;function F(a,l){const e=z().LABLAR.find(s=>s.id===l);if(!e)return q(a);const d=++X,t=S()[l]=S()[l]||{adim:0};t.bitti&&(t.adim=0);let r=window.KD_KABUK.olustur({dosyalar:e.dosyalar,ag:e.ag});for(let s=0;s<t.adim;s++)e.adimlar[s].cozum.forEach(u=>{/^bayrak\s/.test(u)||r.calistir(u)});r.gecmis.length=0,a.innerHTML=`<div class="page lab-sayfa">
+      <header class="lab-ust"><a class="btn sm ghost" href="#lab">‹ Lablar</a><div><p class="muted small">${c((z().ALANLAR.find(s=>s.id===e.alan)||{}).ad||"Lab")} · Lab ${e.no}</p><h1>${c(e.baslik)}</h1></div><span class="lab-sayac" id="lab-sayac"></span></header>
+      <div class="kam-ders lab-duzen">
+        <section class="kam-sohbet" aria-label="KAM anlatıyor">
+          <header class="kam-bas">${ea}<div><b>KAM</b><small>${c(e.seviye)} · yaklaşık ${e.sure} dakika</small></div><button class="btn sm ghost" id="lab-ipucu">İpucu</button></header>
+          <div class="kam-ilerleme"><i id="lab-ilerleme"></i></div>
+          <div class="kam-akis" id="lab-akis" aria-live="polite"></div>
+          <div class="lab-gorev" id="lab-gorev" hidden></div>
+          <div class="kam-cevap" id="lab-cevap"></div>
+        </section>
+        <section class="term" aria-label="Terminal">
+          <header class="term-bas"><span class="s-isik" aria-hidden="true"><i></i><i></i><i></i></span><span class="file">${c(r.kullanici)}@${c(r.makine)}</span><span class="sahne-durum">sanal makine</span><button class="btn sm ghost" id="lab-sifirla">Sıfırla</button></header>
+          <div class="term-ekran" id="term-ekran" tabindex="-1"><div class="term-cikti" id="term-cikti"></div>
+            <form class="term-satir" id="term-form"><label class="term-istem" id="term-istem" for="term-girdi"></label><input id="term-girdi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Komut" /></form></div>
+          <form class="term-bayrak" id="bayrak-form"><label for="bayrak-girdi">Bayrak</label><input id="bayrak-girdi" placeholder="QG{...}" autocomplete="off" spellcheck="false" /><button class="btn sm primary">Gönder</button></form>
+        </section>
+      </div></div>`;const m=window.KAM.sohbet(o("#lab-akis",a),o("#lab-cevap",a)),k=o("#term-cikti",a),i=o("#term-girdi",a),b=o("#term-ekran",a),$=o("#lab-gorev",a),n=()=>d===X&&a.isConnected&&o(".lab-sayfa",a);let p=-1,v=!1,y=!1;const E=()=>o("#term-istem",a).textContent=r.istem(),L=s=>{k.insertAdjacentHTML("beforeend",s),b.scrollTop=b.scrollHeight},x=()=>{const s=e.adimlar.length;o("#lab-ilerleme",a).style.width=t.adim/s*100+"%",o("#lab-sayac",a).textContent=t.bitti?"Tamamlandı":`Adım ${Math.min(t.adim+1,s)} / ${s}`};L('<div class="t-bilgi">QUAGEN lab makinesi. Komut listesi için <b>help</b> yaz. Tab ile dosya adı tamamlanır, ↑ önceki komutu getirir.</div>'),E(),x();async function O(){if(!n())return;const s=e.adimlar[t.adim];v=!1,y=!0,$.hidden=!0;for(const u of s.k)if(await m.kam(u),!n())return;$.innerHTML=`<span>Görev</span><b>${c(s.gorev)}</b>`,$.hidden=!1,y=!1,i.focus({preventScroll:!0})}const D=e.ek||[],A=new Set,_=()=>{if(!D.length){$.hidden=!0;return}$.innerHTML=`<span>Kendin dene · ${A.size} / ${D.length}</span><ul class="lab-ek">${D.map((s,u)=>`<li class="${A.has(u)?"ok":""}">${c(s.gorev)}</li>`).join("")}</ul>`,$.hidden=!1};function j(s){if(s.bayrak)return;let u=!1;D.forEach((f,B)=>{!A.has(B)&&z().gecti(f,s,r)&&(A.add(B),u=!0)}),u&&(_(),L(`<div class="t-basari">Kendin dene: ${A.size} / ${D.length} tamam.</div>`))}async function K(s){if(t.bitti){y||j(s);return}if(y)return;const u=e.adimlar[t.adim];if(!z().gecti(u,s,r)){if(s.bayrak){const U=e.adimlar[e.adimlar.length-1].gec.bayrak;U&&String(s.bayrak).trim()===U&&t.adim<e.adimlar.length-1?(L(`<div class="t-hata">Bayrak doğru, ama önce adımları bitir. Şu an ${t.adim+1}. adımdasın.</div>`),m.kam("Bayrağı bulmuşsun. Yine de önce sıradaki görevi yap; bayrağı son adımda alacağım.")):(L('<div class="t-hata">Bayrak doğru değil. Biçim: QG{...}</div>'),m.kam("Bu bayrak tutmadı. Metni olduğu gibi, süslü parantezleriyle birlikte yaz."))}return}if(t.adim++,h.save(),x(),$.hidden=!0,t.adim<e.adimlar.length){y=!0,await m.kam("✓ "+(s.bayrak?"Bayrak doğru.":"Tamam.")),O();return}const f=!t.kazanildi;t.bitti=!0,t.kazanildi=!0,h.save(),x(),f&&(h.addXP(60),g().renderBar&&g().renderBar()),g().celebrate&&g().celebrate(o(".term",a)),L(`<div class="t-basari">Bayrak kabul edildi. Lab tamamlandı${f?" · +60 XP":""}.</div>`),y=!0,await m.kam("✓ Bayrak doğru. "+e.kapanis),D.length&&n()&&(await m.kam("İstersen devam et: terminal açık. Aşağıdaki görevlerde anlatım yok, yolu sen bulacaksın."),_()),y=!1;const B=z().LABLAR.find(U=>U.alan===e.alan&&U.no===e.no+1),C=await m.secenek(B?["Sonraki lab: "+B.baslik,"Lab listesine dön"]:["Lab listesine dön"],{beklet:!0});n()&&(location.hash=B&&C===0?"#lab/"+B.id:"#lab")}function na(s){L(`<div class="t-komut"><span>${c(r.istem())}</span> ${c(s)}</div>`);const u=s.trim().match(/^bayrak\s+(.+)$/);if(u)return E(),K({bayrak:u[1]});const f=r.calistir(s);f.temizle?k.innerHTML="":f.cikti&&L(`<pre class="${f.hata?"t-hata":"t-metin"}">${c(f.cikti.replace(/\n$/,""))}</pre>`),E(),K({satir:s.trim(),sonuc:f})}o("#term-form",a).onsubmit=s=>{s.preventDefault();const u=i.value;i.value="",p=-1,u.trim()&&na(u)},i.onkeydown=s=>{const u=r.gecmis;if(s.key==="ArrowUp"){if(s.preventDefault(),!u.length)return;p=p<0?u.length-1:Math.max(0,p-1),i.value=u[p]}else if(s.key==="ArrowDown"){if(s.preventDefault(),p<0)return;p++,p>=u.length?(p=-1,i.value=""):i.value=u[p]}else if(s.key==="Tab"){s.preventDefault();const f=i.value.lastIndexOf(" "),B=i.value.slice(f+1);if(!B)return;const C=r.tamamla(B);C.length===1?i.value=i.value.slice(0,f+1)+C[0]:C.length>1&&L(`<pre class="t-metin">${c(C.join("  "))}</pre>`)}else s.key==="l"&&s.ctrlKey&&(s.preventDefault(),k.innerHTML="")},b.onclick=()=>{String(getSelection())||i.focus({preventScroll:!0})},o("#bayrak-form",a).onsubmit=s=>{s.preventDefault();const u=o("#bayrak-girdi",a),f=u.value.trim();f&&(u.value="",L(`<div class="t-komut"><span>bayrak</span> ${c(f)}</div>`),K({bayrak:f}))},o("#lab-ipucu",a).onclick=()=>{if(t.bitti||y)return;const s=e.adimlar[t.adim];m.kam(v?"Şunu yaz: `"+s.cozum.filter(u=>!/^bayrak\s/.test(u)).join("`, sonra `")+"`":s.ipucu),v=!0},o("#lab-sifirla",a).onclick=()=>{delete S()[l],h.save(),F(a,l)},O()}function ta(a){const{PROJELER:l,SEVIYELER:e}=R(),d=Z(),t=Y().dosyalar;a.innerHTML=`<div class="page at-sayfa">
+      <header class="at-bas"><h1>Projeler</h1><p class="muted">Dersler sana parçaları verir; proje onları birleştirmeyi öğretir. Örnek çıktıyı otomatik karşılaştırabilirsin. Doğru cevap tek değil. Bir projeyi seç, Terminal'de aç, adım adım kur.</p>
+        <p class="at-bilgi">${c(J[T]||T)} ile ${d} dersi bitirdin. Hazır olduğun projeler işaretli; diğerlerini denemek de serbest.</p></header>
+      ${[1,2,3,4,5].map(r=>`<section class="pj-seviye"><h2 class="at-ara"><span class="pj-sv">${r}</span>${e[r]}</h2>
+        <div class="pj-izgara">${l.filter(m=>m.seviye===r).map((m,k)=>{const i=t.find($=>$.proje===m.id),b=i?(i.adimlar||[]).filter(Boolean).length:0;return`<a href="#terminal/${m.id}" class="pj-kart ${m.ders<=d?"hazir":""}" style="--i:${k}">
+            <b>${c(m.ad)}</b><span>${c(m.ozet)}</span>
+            <span class="pj-alt"><i>${m.dk} dk</i><i>${m.adimlar.length} adım</i><i>${m.ders<=d?"hazırsın":"Ders "+m.ders+" sonrası"}</i>${i?`<i class="pj-ilerleme">${b}/${m.adimlar.length} adım</i>`:""}</span>
+          </a>`}).join("")}</div></section>`).join("")}
+    </div>`}const Q="kd-atolye-v1";let M=null;function Y(){if(M&&h.state.atolye===M)return M;if(M=h.state.atolye,!M||!Array.isArray(M.dosyalar)){let a=null;try{a=JSON.parse(localStorage.getItem(Q)||"null")}catch{}if(M=h.state.atolye=a&&Array.isArray(a.dosyalar)?a:{dosyalar:[],acik:null},a){try{localStorage.removeItem(Q)}catch{}h.save()}}return M}let V=null;const w=()=>{clearTimeout(V),V=setTimeout(()=>h.save(),400)},Z=()=>(window.KD_CURRICULUM||[]).filter(a=>(a.language||"js")===T&&a.challenges.every(l=>h.phase(a.id).passed[l.id])).length;function W(){const a=Z();if(!a||!R())return null;const l=new Set(Y().dosyalar.map(e=>e.proje).filter(Boolean));return R().PROJELER.filter(e=>e.ders<=a&&!l.has(e.id)).sort((e,d)=>d.ders-e.ders||e.seviye-d.seviye)[0]||null}function aa(a){if(!a||a.querySelector(".at-serit")||!a.querySelector(".dash, .dash-head, .kam-kart"))return;const l=z().LABLAR.find(m=>!(S()[m.id]||{}).bitti),e=l?S()[l.id]||{}:null,d=W(),t=document.createElement("section");t.className="at-serit",t.innerHTML=`
+      ${l?`<a href="#lab/${l.id}"><span class="as-et">Lab ${l.no}${e.adim?" · adım "+(e.adim+1)+"/"+l.adimlar.length:""}</span><b>${c(l.baslik)}</b><small>${l.sure} dk · sanal makine</small></a>`:'<a href="#lab"><span class="as-et">Lablar</span><b>Hepsini bitirdin</b><small>Yeniden çözebilirsin</small></a>'}
+      <a href="${d?"#terminal/"+d.id:"#projeler"}"><span class="as-et">Proje</span><b>${d?c(d.ad):"Proje fikirleri"}</b><small>${d?d.dk+" dk · "+d.adimlar.length+" adım":"İlk dersi bitirince öneririm"}</small></a>
+      <a href="#terminal"><span class="as-et">Terminal</span><b>Serbest çalış</b><small>${Y().dosyalar.length?Y().dosyalar.length+" dosyan var":"Aklına geleni dene"}</small></a>`;const r=a.querySelector(".kam-kart");r?r.after(t):a.prepend(t)}window.KD_ATOLYE={projeOner:W,serit:aa},function a(){const l=document.getElementById("view");if(!l)return setTimeout(a,60);const e=()=>{(!location.hash||location.hash==="#panel")&&setTimeout(()=>aa(l),30)};new MutationObserver(e).observe(l,{childList:!0}),e()}();const P={py:"py",c:"c",js:"js"},G={py:`ad = "dünya"
+print(f"Merhaba, {ad}!")
+`,c:`#include <stdio.h>
+
+int main(void) {
+    printf("Merhaba, dünya!\\n");
+    return 0;
+}
+`,js:'const ad = "dünya";\nconsole.log(`Merhaba, ${ad}!`);\n'},la={py:"python",c:"text/x-csrc",js:"javascript"},I=()=>"d"+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);function sa(a,l){const e=Y(),d=P[T]?T:"py",t=l?R().PROJELER.find(i=>i.id===l):null;if(t){let i=e.dosyalar.find(b=>b.proje===t.id&&b.dil===d);i||(i={id:I(),ad:t.id+"."+P[d],dil:d,kod:R().baslangic(t,d),proje:t.id,adimlar:[]},e.dosyalar.unshift(i)),e.acik=i.id,w()}e.dosyalar.length||(e.dosyalar.push({id:I(),ad:"deneme."+P[d],dil:d,kod:G[d]}),e.acik=e.dosyalar[0].id,w()),e.dosyalar.some(i=>i.id===e.acik)||(e.acik=e.dosyalar[0].id);let r=null;const m=()=>e.dosyalar.find(i=>i.id===e.acik);function k(){const i=m(),b=i.proje?R().PROJELER.find(n=>n.id===i.proje):null;a.innerHTML=`<div class="page tw-sayfa">
+        <div class="tw ${b?"projeli":""}">
+          <aside class="tw-dosyalar" aria-label="Dosyalar">
+            <header><b>Dosyalar</b><span class="muted small">${e.dosyalar.length}</span></header>
+            <ul>${e.dosyalar.map(n=>`<li><button class="tw-dosya ${n.id===i.id?"on":""}" data-id="${n.id}"><i class="tw-dil d-${n.dil}">${n.dil==="js"?"JS":n.dil==="py"?"Py":"C"}</i><span>${c(n.ad)}</span></button></li>`).join("")}</ul>
+            <div class="tw-yeni"><span class="muted small">Yeni dosya</span><div>${Object.keys(P).map(n=>`<button class="btn sm" data-yeni="${n}">${J[n]}</button>`).join("")}</div></div>
+            <a class="tw-proje-link" href="#projeler">Proje fikirleri</a>
+          </aside>
+          <section class="tw-orta">
+            <header class="tw-cubuk">
+              <input class="tw-ad" id="tw-ad" value="${c(i.ad)}" maxlength="40" aria-label="Dosya adı" spellcheck="false" />
+              <span class="tw-rozet d-${i.dil}">${J[i.dil]}</span>
+              <span class="spacer"></span>
+              <button class="btn sm ghost" id="tw-indir" title="Dosyayı indir">İndir</button>
+              <button class="btn sm ghost" id="tw-sil">Sil</button>
+              <button class="btn primary" id="tw-calistir">▷ Çalıştır <kbd>Ctrl</kbd><kbd>Enter</kbd></button>
+            </header>
+            <div class="tw-editor" id="tw-editor"></div>
+            <div class="tw-alt">
+              <div class="tw-konsol"><header><b>Çıktı</b><span class="muted small" id="tw-sure"></span><button class="btn sm ghost" id="tw-temizle">Temizle</button></header>
+                <div class="preview" id="tw-onizle" hidden></div><div class="console" id="tw-cikti"><div class="log muted">Henüz çalıştırmadın. Ctrl + Enter ile çalıştır.</div></div></div>
+              <div class="tw-girdi"><header><b>Girdi</b><span class="muted small">program okursa buradan okur</span></header><textarea id="tw-stdin" spellcheck="false" placeholder="Her satır bir girdi">${c(i.stdin||"")}</textarea></div>
+            </div>
+          </section>
+          ${b?`<aside class="tw-proje" aria-label="Proje">
+            <p class="muted small">Proje · ${R().SEVIYELER[b.seviye]}</p><h2>${c(b.ad)}</h2><p>${c(b.ozet)}</p>
+            <ol class="tw-adimlar">${b.adimlar.map((n,p)=>`<li><label><input type="checkbox" data-adim="${p}" ${(i.adimlar||[])[p]?"checked":""} /><span>${c(n)}</span></label></li>`).join("")}</ol>
+            <p class="muted small">Beklenen çıktıya bir örnek</p><pre class="tw-ornek">${c(b.ornek)}</pre>
+            <button class="btn sm" id="tw-check">Örnek çıktıyla karşılaştır</button>
+            <p class="muted small" id="tw-result" role="status">Programı örnekteki verilerle çalıştır. Bu denetim yalnızca örnek çıktıyı ölçer.</p>
+            <button class="btn sm" id="tw-kam">Takıldım, KAM'e sor</button>
+          </aside>`:""}
+        </div></div>`;const $=async()=>{const n=o("#tw-calistir",a);if(n.disabled)return;n.disabled=!0;const p=performance.now(),v=o("#tw-cikti",a),y=o("#tw-result",a),E=i.kod;try{if(await g().runSnippet({lang:i.dil,code:E,stdin:i.stdin||""},v,o("#tw-onizle",a)),!y||!y.isConnected||i.kod!==E)return;const L=N(".log",v).filter(j=>!j.matches(".warn,.error,.muted")).map(j=>j.textContent).join(`
+`),x=j=>j.trimEnd().replace(/\r/g,"").split(`
+`).map(K=>K.trimEnd()),O=x(L),D=x(b.ornek),A=Array.from({length:Math.max(O.length,D.length)},(j,K)=>K).find(j=>O[j]!==D[j]),_=!!o(".error",v);y.textContent=_?"Önce konsoldaki hatayı düzelt.":A===void 0?"Örnek çıktı doğrulandı. Şimdi farklı verilerle dene.":A+1+". satır farklı. Beklenen «"+(D[A]??"satır sonu")+"», üretilen «"+(O[A]??"boş")+"».",H.study.record(b.ad,!_&&A===void 0,"proje",b.id,10)}finally{n.disabled=!1,o("#tw-sure",a)&&(o("#tw-sure",a).textContent=((performance.now()-p)/1e3).toFixed(1)+" sn")}};r=g().makeEditor(o("#tw-editor",a),i.kod,n=>{i.kod=n,w()},$,la[i.dil]),o("#tw-calistir",a).onclick=$,b&&(o("#tw-check",a).onclick=$),o("#tw-temizle",a).onclick=()=>o("#tw-cikti",a).innerHTML='<div class="log muted">Temizlendi.</div>',o("#tw-stdin",a).oninput=n=>{i.stdin=n.target.value,w()},o("#tw-ad",a).onchange=n=>{i.ad=n.target.value.trim()||i.ad,w(),k()},o("#tw-indir",a).onclick=()=>{const n=Object.assign(document.createElement("a"),{href:URL.createObjectURL(new Blob([i.kod],{type:"text/plain"})),download:i.ad});n.click(),URL.revokeObjectURL(n.href)},o("#tw-sil",a).onclick=()=>{confirm(`“${i.ad}” silinsin mi? Bu geri alınamaz.`)&&(e.dosyalar=e.dosyalar.filter(n=>n.id!==i.id),e.dosyalar.length||e.dosyalar.push({id:I(),ad:"deneme."+P[d],dil:d,kod:G[d]}),e.acik=e.dosyalar[0].id,w(),location.hash!=="#terminal"?location.hash="#terminal":k())},N(".tw-dosya",a).forEach(n=>n.onclick=()=>{e.acik=n.dataset.id,w(),location.hash!=="#terminal"&&history.replaceState(null,"","#terminal"),k()}),N("[data-yeni]",a).forEach(n=>n.onclick=()=>{const p=n.dataset.yeni,v=e.dosyalar.filter(E=>E.dil===p&&!E.proje).length+1,y={id:I(),ad:`deneme${v>1?v:""}.${P[p]}`,dil:p,kod:G[p]};e.dosyalar.unshift(y),e.acik=y.id,w(),k()}),N("[data-adim]",a).forEach(n=>n.onchange=()=>{i.adimlar=i.adimlar||[],i.adimlar[+n.dataset.adim]=n.checked,w(),b&&b.adimlar.every((p,v)=>i.adimlar[v])&&!i.kutlandi&&(i.kutlandi=!0,w(),h.addXP(40),g().renderBar&&g().renderBar(),g().celebrate&&g().celebrate(o(".tw-proje",a)),g().toast&&g().toast("Projeyi tamamladın. +40 XP"))}),o("#tw-kam",a)&&(o("#tw-kam",a).onclick=()=>window.KAM&&window.KAM.ac())}k()}window.KD_SAYFALAR={yollar:{ad:"Yol haritaları",ciz:a=>ia(a)},lab:{ad:"Lablar",ciz:(a,l,e)=>l==="linux"&&!e?window.KD_SAYFALAR.linux.ciz(a):l&&!z().ALANLAR.some(d=>d.id===l&&d.tur==="lab")?F(a,l):q(a,l)},projeler:{ad:"Projeler",ciz:a=>ta(a)},terminal:{ad:"Terminal",ciz:(a,l)=>sa(a,l)}}})();
+;
+/* assets/js/calisma.js */
+(()=>{const{store:r,lang:h,esc:x}=KD,c=()=>r.state.study||={events:[],history:[],earned:{}},E=KD_CURRICULUM.filter(e=>(e.language||"js")===h);function v(e,t,a){const n=t?Math.min(4,(e?.streak||0)+1):0,o=new Date(a+"T12:00:00Z");return o.setUTCDate(o.getUTCDate()+[0,1,3,7,14][n]),{streak:n,next:o.toISOString().slice(0,10),tries:(e?.tries||0)+1}}function L(e,t,a,n,o=0){const s=c();if(h==="c"&&a==="final"&&/^\d+-\d+$/.test(n)){const l=r.state.cFinal??={marks:{},exams:{}},f=l.lab??={review:{},stars:{},notes:{},errors:{}};f.review[n]=v(f.review[n],t,r.day())}s.events.push({topic:e,pass:!!t,kind:a,key:n,date:r.day()}),s.events=s.events.slice(-500);const i=a+":"+n;t&&o&&!s.earned[i]?(s.earned[i]=!0,r.addXP(o)):r.save()}function k(e=c().events){const t=new Map;for(const a of e){t.has(a.topic)||t.set(a.topic,{topic:a.topic,count:0,wrong:0});const n=t.get(a.topic);n.count++,a.pass||n.wrong++}return[...t.values()].sort((a,n)=>n.wrong/(n.count+2)-a.wrong/(a.count+2))}const d=()=>c().date?Math.round((Date.parse(c().date)-Date.parse(r.day()))/864e5):null;function w(){const e=k(c().events.slice(-20))[0];return e?.wrong?"Son 20 yanıtında en çok zorlandığın konu **"+e.topic+"**. Bu konuda "+e.count+" denemede "+e.wrong+" hata yaptın. Önce kısa bir tekrar yapalım.":d()>=0&&d()!==null?"Sınava "+d()+" gün kaldı. Bugün kısa bir denemeyi tamamla, sonra çözümlerini incele.":""}function M(e){const t=e.slice(0,2),a=c();k(a.events.slice(-20))[0]?.wrong&&t.unshift({metin:"Zorlandığım konuları çalış",href:"#studio/tekrar"}),h==="c"&&d()!==null&&d()>=0&&t.unshift({metin:"Finale hazırlık · Kaldığın yerden devam et",href:"#c-final"}),a.earned["gün:"+r.day()]||t.push({metin:"Günün sorusu",href:"#studio/gun"}),t.push({metin:"Kısa deneme",href:"#studio/deneme"}),a.active&&t.unshift({metin:"Yarım kalan sınavı tamamla",href:"#studio/devam"});const n=t.slice(0,4),o=a.minutes||r.state.kam?.dk||30;return n.map((s,i)=>({...s,sure:Math.floor(o/n.length)+(i<o%n.length?1:0)+" dk"}))}function D(e,t,a){const n=document.createElement("div");n.className="q-keys";const o=a==="text/x-csrc"?["printf","&","%d","++"]:a==="python"?["print","range",":"]:["=>","console.log","==="];for(const i of["    ","(",")","{","}","[","]",";",'"',"==",...o]){const l=document.createElement("button");l.type="button",l.textContent=i.trim()||"⇥",l.onmousedown=f=>f.preventDefault(),l.onclick=()=>{t.focus(),t.replaceSelection?t.replaceSelection(i,"end"):(t.setRangeText(i,t.selectionStart,t.selectionEnd,"end"),t.dispatchEvent(new Event("input")))},n.append(l)}if(e.prepend(n),!["tw-editor","ed","kg-editor"].includes(e.id)||location.hash==="#seviye")return;const s=document.createElement("button");s.className="q-inspect",s.type="button",s.textContent="KAM · Satırları açıkla",s.onclick=async()=>{try{await y("q-kam"),u.inspect(t.getValue?t.getValue():t.value,a)}catch{window.KD_APP.toast("Açıklama yüklenemedi.")}},e.prepend(s)}const m=new Map;function y(e){return m.has(e)||m.set(e,new Promise((t,a)=>{const n=document.createElement("script");n.src="assets/js/"+e+".js",n.onload=t,n.onerror=()=>{m.delete(e),a(new Error("Araç yüklenemedi. Bağlantını kontrol et."))},document.head.append(n)})),m.get(e)}const u=KD.study={clean:e=>e.trim().split(/\r?\n/).map(t=>t.trim().replace(/[ \t]+/g," ")).join(`
+`),state:c,record:L,schedule:v,stats:k,plan:M,advice:w,keyboard:D,phases:E,left:d,load:y,summary:()=>(w()||"Öneri için önce bir deneme çöz.")+" Çalışma planım bölümünde konu grafiğini ve sonraki adımı bulabilirsin.",week:()=>{const e=new Date;return e.setDate(e.getDate()-(e.getDay()+6)%7),r.day(e)},weekly:()=>Object.entries(r.state.daily).reduce((e,[t,a])=>e+(t>=u.week()&&t<=r.day()?a:0),0),history:(e,t)=>{const a=c();a.history=[...a.history,{date:r.day(),score:e,name:t}].slice(-40),r.save()}};for(const[e,t]of Object.entries({"c-lab":"Çıktı laboratuvarı",linux:"Linux atölyesi",rota:"Bugünkü rotam",koc:"KAM ile çalış",sinav:"Sınav merkezi",kod:"Kod stüdyosu",arena:"Canlı arena",kariyer:"Kariyer ve kurslar",merkez:"Hesap merkezi",studio:"Çalışma planım",izle:"Kodu izle",belge:"Ders dosyalarım",grup:"Arkadaşlar ve sınıf"}))KD_SAYFALAR[e]={ad:t,async ciz(a,n,o){const s=document.createElement("section");s.className="qs",s.textContent="Hazırlanıyor…",a.replaceChildren(s);try{await y("q-"+e),s.isConnected&&await u[e](s,n,o)}catch(i){s.textContent=i.message}}};if(u.post=async(e,t={})=>{const a=await fetch("/api/auth/"+e,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(t)}),n=await a.json();if(!a.ok)throw Error(n.error);return n},typeof document.createElement=="function"&&document.body?.append){const e=document.createElement("nav");e.className="qn-dock",e.setAttribute("aria-label","Hızlı erişim"),e.innerHTML=[["panel","Panel","M3 10L12 3L21 10V21H14V14H10V21H3Z"],["rota","Rotam","M4 20L9 4L15 20L20 4"],["kod","Kod","M7 7L2 12L7 17M17 7L22 12L17 17M14 3L10 21"],["koc","KAM","M3 4H21V17H12L6 21V17H3Z"],["merkez","Hesap","M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7M4 21Q4 10 12 14Q20 10 20 21"]].map(([n,o,s])=>'<a href="#'+n+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+s+'"/></svg>'+o+"</a>").join(""),document.body.append(e);const t=()=>{for(const n of e.children)n.setAttribute("aria-current",n.hash===location.hash.split("/")[0]?"page":"false")};t(),addEventListener("hashchange",t);const a=[];addEventListener("error",n=>{n.filename&&n.filename.startsWith(location.origin+"/")&&a.length<10&&a.push(n.filename.split("/").pop().split("?")[0]+" · "+n.lineno)}),u.errors=a}const p=document.getElementById("q-focus");let b;p.onclick=()=>{const e=document.documentElement.classList.toggle("q-focus");p.textContent=e?"Odaktan çık":"Odak",p.setAttribute("aria-pressed",e),e&&(b=document.documentElement.dataset.theme),document.documentElement.dataset.theme=e?"dark":b,dispatchEvent(new Event("resize"))},document.addEventListener("keydown",e=>{e.key==="Escape"&&document.documentElement.classList.contains("q-focus")&&p.click()});function g(){const e=c().skin||"gece";document.documentElement.dataset.skin=e}u.appearance=g,g(),addEventListener("hashchange",g)})();
+;
+/* assets/js/c-final.js */
+(()=>{"use strict";if(KD.lang!=="c")return;let j,k,P;const{store:L,esc:y}=KD,ae=["Ek pratik","1. hafta","2. hafta","3. hafta","4. hafta","6. hafta","Fonksiyonlar","Diziler","Çalışma soruları"],D=[["Bilgisayardan algoritmaya","Girdi, işlem ve çıktıyı ayır. Karar kutusunun iki yolunu da kâğıt üzerinde izle."],["C ile ilk program","İşlem önceliğini işaretle. scanf değer okur, yalnızca printf ile yazılanlar çıktıya girer."],["Koşullar ve karşılaştırmalar","Her koşulun yanına 0 veya 1 yaz. Bir else if zincirinde ilk doğru dalda dur."],["while ve bitiş değerleri","Sayaç, toplam ve okunan değer için üç sütun aç. Bitiş işaretini toplama katma."],["for, switch ve kısa devre","Önce koşulu, sonra gövdeyi, en son güncellemeyi izle. switch içinde break yoksa aşağı doğru devam et."],["İç içe döngüler ve çıktı","Her dış tur için yeni bir satır aç. İç sayacın nerede sıfırlandığını ve satır sonunun yerini bul."],["Hata avı ve karma problemler","İlk iki turu ve son turu elle yürüt. continue sonrasında sayaç ilerliyor mu?"],["Fonksiyon çağrıları","Her çağrıda parametrelere aktarılan değerleri yaz. return ile ekrana yazdırma işlemini ayrı izle."],["Özyineleme ve parametreler","Çağrıları taban duruma kadar alt alta yaz. Sonuçları en içteki çağrıdan başlayarak geri taşı."],["Diziler ve indisler","Diziyi kutulara çiz. İlk kutuya 0, son kutuya n − 1 yaz. Her atamada yalnız değişen kutuyu güncelle."],["Matrisler, giriş ve dizgeler","Satır ve sütun indislerini ayrı tut. Dizgenin sonundaki sıfır karakteri strlen sonucuna eklenmez."],["Rastgele sayılar ve ters tarama","rand() % n için aralık 0 ile n − 1. Tersten yazdırmak dizinin bellekteki sırasını değiştirir mi?"],["Deneme 1 · Temel akış","10 soruyu yardım almadan çöz. Her doğru 10 puan. Çözümler sınavın sonunda açılır."],["Deneme 2 · Karma final","10 soruyu yardım almadan çöz. Her doğru 10 puan. Ardından yanlışlarını yeniden dene."]],c=e=>e.src+"-"+e.n,ne=e=>e.src>=9?"Deneme "+(e.src-8)+" · Soru "+e.n:ae[e.src]+(e.src?" · Slayt "+e.n:""),w=()=>L.state.cFinal||={marks:{},exams:{}},h=e=>w().marks[c(e)],U=e=>k.filter(n=>n.day===e),M=e=>e.src===5||!!e.sample,x=e=>e.filter(n=>h(n)>0).length,V=(e,n)=>{w().marks[c(e)]=n?M(e)?2:1:-1,M(e)||KD.study.record("C · "+e.day+". gün",n,"final",c(e),5)},X=KD.study.clean,Y=(e,n)=>X(n)===X(e.answer),$=(e,n,b="")=>`<a class="btn ${b}" href="#c-final${e}">${y(n)}</a>`,E=e=>`<pre>${KD.hlDoc(e,"c").join(`
+`)}</pre>`,H=e=>`<pre>${y(e)}</pre>`,I=(e,n)=>`<progress value="${e}" max="${n}" aria-label="İlerleme"></progress>`,J=e=>`<small>${y(ne(e))}</small>`,te=e=>`<details><summary>${y(e.title)}</summary>${J(e)}
+    <div class="cf-body">${y(e.body)}</div>
+    ${e.image?`<img src="assets/img/c-final/akis-${e.image}.png" alt="${y(e.title)}">`:""}
+    ${e.video?`<a class="btn" rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=${e.video}">Video dersi aç ↗</a>`:""}
+    </details>`,F=e=>e.day<=12&&e.answer&&!e.options&&e.src!==5,re=()=>'<a class="btn" href="#c-lab">Çıktı laboratuvarı →</a><a class="btn" href="#studio">Süreli deneme ve rapor</a><a class="btn" href="#izle">Kodu izle</a>';function Q(e){const n=k.filter(s=>h(s)===-1),b=x(k),l=k.find(s=>!h(s)),r=k.filter(F),m=r.find(s=>!h(s))||r.find(s=>h(s)<0)||r[0];e.innerHTML=`<header><small>C PROGRAMLAMA · 14 GÜN</small><h1>Finale hazırlık</h1>
+      <p>Önce kodu elle izle, sonra çıktıyı yaz. Her günün ders notlarını ve sorularını istediğin sırayla açabilirsin.</p>
+      <div class="cf-row">${l?$("/"+l.day+"/"+c(l),"Devam et · "+l.day+". gün","primary"):n.length?"":"<b>Plan tamamlandı</b>"}
+      ${$("/cikti/"+c(m),"Çıktı pratiği · "+x(r)+"/"+r.length)}
+      ${n.length?$("/tekrar","Yanlışlarım ("+n.length+")"):""}
+      <strong>${b} / ${k.length} tamamlandı</strong></div>${I(b,k.length)}
+      <p>${x(k.filter(s=>!M(s)))} otomatik doğrulandı · ${x(k.filter(M))} öz değerlendirme. Doğrulanan her yeni soru 5 XP kazandırır.</p>
+      <div class="cf-row">${re()}</div></header>
+      <div class="cf-grid">${D.map(([s],i)=>{const d=i+1,u=U(d),g=x(u),t=w().exams[d];return`<a href="#c-final/${d}" class="cf-day"><small>${d}. GÜN · ${d>12?"DENEME":j.filter(z=>z.day===d).length+" DERS NOTU"}</small>
+          <h2>${s}</h2>${I(g,u.length)}<span>${g} / ${u.length} alıştırma${t?.finished?" · Son puan "+t.score+"/100":""}</span></a>`}).join("")}</div>`}function B(e){return`${e.answer!==void 0?"<b>"+(e.options?"Doğru cevap":"Beklenen çıktı")+"</b>"+H(e.answer):"<b>"+(e.solution?"Sonuç":"Olası bir çıktı")+"</b>"+H(e.sample)}
+      <p>${y(e.why)}</p>${e.solution||e.fix?"<b>Çözüm</b>"+E(e.solution||e.fix):""}
+      ${e.src===5?"<b>Örnek program</b>"+E(e.code):""}`}function N(e,n){const l=n.src===5||n.src===6||n.src===7||n.code.includes("main(")?n.code:`#include <stdio.h>
+int main(void) {
+`+(n.solution||n.code)+`
+}`,r=n.src===5||!!n.solution;e.innerHTML=`<h3>Kodu dene</h3><div class="cf-editor"></div>
+      <label>Standart girdi<textarea rows="2" spellcheck="false">${y(n.stdin||"")}</textarea></label>
+      <div class="cf-row"><button class="btn primary">Çalıştır</button><button class="btn">Örneği yükle</button></div>
+      <div class="cf-log" role="status"></div>`;const[m,s]=e.querySelectorAll("button"),i=e.querySelector("textarea"),d=e.querySelector(".cf-log"),u=KD_APP.makeEditor(e.querySelector(".cf-editor"),r?`#include <stdio.h>
+int main(void) {
+    // Çözümünü yaz
+    return 0;
+}`:l,()=>{},()=>m.click(),"text/x-csrc");s.onclick=()=>{u.set(l),i.value=n.stdin||""},m.onclick=async()=>{m.disabled=!0;try{await KD_APP.runSnippet({lang:"c",code:u.get(),stdin:i.value+`
+`},d)}catch{d.textContent="Program çalıştırılamadı. Bağlantını kontrol edip tekrar dene."}finally{m.disabled=!1}}}function A(e,n,b){e.innerHTML='<section class="cf"></section>';const l=e.firstElementChild,r=n==="tekrar",m=n==="cikti",s=Number(n);if(!r&&!m&&!D[s-1])return Q(l);const i=r?k.filter(a=>h(a)===-1):m?k.filter(F):U(s);if(!i.length)return Q(l);const d=!r&&!m&&s>12,u=d?w().exams[s]||={answers:{}}:null,g=a=>d?Object.hasOwn(u.answers,c(a)):!!h(a),t=i.find(a=>c(a)===b)||i.find(a=>!g(a))||i[0],z=i.indexOf(t),Z="/"+n,O=a=>Z+"/"+c(a),se=m?"Çıktı pratiği · "+(z+1)+" / "+i.length:r?"Yanlışlarım":s+". gün · "+D[s-1][0];if(l.innerHTML=`<div class="cf-row">${$("","← Plan")}<small>${y(se)}</small></div>`,u?.finished){l.insertAdjacentHTML("beforeend",`<h1>${u.score} / 100 puan</h1><p>Yanıtlarını karşılaştır. Yanlış yaptığın soruları plandaki Yanlışlarım bölümünden çalışabilirsin.</p>
+        <div class="cf-row"><button class="btn primary">Yeniden çöz</button>${s===13?$("/14","İkinci deneme"):$("","Plana dön")}</div>
+        ${i.map((a,o)=>`<details><summary>${o+1}. soru · ${Y(a,u.answers[c(a)])?"Doğru":"Yanlış"}</summary>
+          ${E(a.code)}<b>Yanıtın</b>${H(u.answers[c(a)]||"Boş")}${B(a)}</details>`).join("")}`),l.querySelector("button").onclick=()=>{delete w().exams[s];for(const a of i)delete w().marks[c(a)];L.save(),b?location.hash="c-final"+Z:A(e,n)};return}const K=r||m?[]:j.filter(a=>a.day===s),le=r?"Önceki yanıtını görmeden bir kez daha çöz.":D[t.day-1][1],G=m?Math.floor(z/15)*15:0,ie=m?i.slice(G,G+15):i;l.insertAdjacentHTML("beforeend",`<p>${le}</p>
+      ${K.length?`<details class="cf-notes"><summary>Ders notları · ${K.length} konu</summary>
+        <input type="search" placeholder="Bu günün notlarında ara" aria-label="Ders notlarında ara">${K.map(te).join("")}</details>`:""}
+      <nav aria-label="Sorular">${ie.map((a,o)=>`<a href="#c-final${O(a)}" title="${y(a.title).replaceAll('"',"&quot;")}"
+        class="${a===t?"current":d?g(a)?"ok":"":h(a)>0?"ok":h(a)===-1?"bad":""}">${G+o+1}</a>`).join("")}</nav>
+      <article>${J(t)}${t.label?" · "+y(t.label):""}<h2>${y(t.title)}</h2>
+      ${t.task?`<details><summary>Fonksiyonu kendin yaz</summary>${H(t.task)}</details>`:""}
+      ${t.src===5?"":t.code?E(t.code):""}
+      ${t.stdin?"<b>Girdi</b>"+H(t.stdin):""}
+      <div class="cf-response"></div><div class="cf-result" aria-live="polite"></div><div class="cf-work"></div></article>`);const v=a=>l.querySelector(a);K.length&&(v("input").oninput=a=>{const o=a.target.value.toLocaleLowerCase("tr");l.querySelectorAll(".cf-notes details").forEach(f=>{f.hidden=!f.textContent.toLocaleLowerCase("tr").includes(o)})});const S=v(".cf-response"),C=v(".cf-result"),R=v(".cf-work"),oe=i.slice(z+1).find(a=>!g(a))||i.find(a=>a!==t&&!g(a))||i[z+1];function q(a){V(t,a),L.save();const o=v("nav .current");o.className=a?"ok":"bad";const f=r?i.slice(z+1).find(p=>h(p)===-1)||i.find(p=>p!==t):oe;C.insertAdjacentHTML("beforeend",`<div class="cf-row">
+        ${F(t)?'<a class="btn" href="#c-lab/'+c(t)+'/izle">Satır satır incele</a>':""}
+        ${f?$(O(f),"Sıradaki soru →","primary"):$("","Plana dön","primary")}
+        ${a?"":'<button class="btn cf-again">Tekrar dene</button>'}</div>`),a||(v(".cf-again").onclick=()=>A(e,n,c(t)))}function _(a){if(d){u.answers[c(t)]=a;const f=i.find(p=>!g(p));if(!f){let p=0;for(const T of i){const ee=Y(T,u.answers[c(T)]);ee&&(p+=10),V(T,ee)}Object.assign(u,{score:p,finished:!0}),KD.study.history(p,D[s-1][0])}L.save(),f?location.hash="c-final"+O(f):(window.scrollTo(0,0),A(e,n));return}const o=Y(t,a);S.querySelectorAll("button,textarea").forEach(f=>f.disabled=!0),C.innerHTML=`<h3 class="${o?"ok":"bad"}">${o?"Doğru":"Tekrar incele"}</h3>${B(t)}`,q(o),t.options||N(R,t)}if(t.options)for(const a of t.options){const o=document.createElement("button");o.className="btn",o.textContent=a,o.onclick=()=>_(a),S.append(o)}else if(t.src===5||t.sample){const a=t.src===7;S.innerHTML=`<p>${a?"Sayılar değişebilir. Aralığı, eleman sayısını ve döngünün ne yaptığını açıkla.":"Önce kendi çözümünü oluştur. Örneği açınca adımları karşılaştır."}</p>
+        <button class="btn primary">Çözümü incele</button>`,a||N(R,t),v(".cf-response button").onclick=()=>{S.innerHTML="",C.innerHTML=B(t)+'<div class="cf-row"><button class="btn primary">Çözdüm</button><button class="btn">Tekrara ekle</button></div>',a&&N(R,t);const o=C.querySelectorAll("button");o.forEach((f,p)=>f.onclick=()=>{o.forEach(T=>T.disabled=!0),q(p===0)})}}else{S.innerHTML=`<label>Programın çıktısını yaz<textarea rows="3" spellcheck="false" autocapitalize="off" placeholder="Çıktı…">${y(u?.answers[c(t)]||"")}</textarea></label>
+        <p>Satır sonlarına ve büyük harflere dikkat et. Fazladan yatay boşluklar sayılmaz.</p>
+        <div class="cf-row"><button class="btn primary">${d?"Yanıtı kaydet":"Kontrol et"}</button>
+        <button class="btn">${d?"Boş bırak":"Çözümü göster"}</button></div>`;const a=v(".cf-response textarea"),[o,f]=S.querySelectorAll("button");o.onclick=()=>{a.value.trim()?_(a.value):a.focus()},f.onclick=()=>_("")}}async function W(e,n,b){if(k)return A(e,n,b);const l=document.createElement("p");l.textContent="Final soruları yükleniyor…",e.replaceChildren(l);try{P||=fetch("assets/c-final.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),{notes:j,questions:k}=await P}catch{P=null,l.textContent="Dersler yüklenemedi. ";const r=document.createElement("button");r.className="btn",r.textContent="Yeniden dene",r.onclick=()=>W(e,n,b),l.append(r);return}l.isConnected&&A(e,n,b)}window.KD_SAYFALAR["c-final"]={ad:"Finale hazırlık",ciz:W}})();
+;
+/* assets/js/app.js */
+(function(){const y=KD.lang,j=y==="linux",Je="nextgen.html?dil=linux#linux";j&&document.body.classList.add("linux-mode");const E=window.KD_CURRICULUM.filter(e=>(e.language||"js")===y),p=KD.store,o=KD.esc,_=KD.md,r=(e,a=document)=>a.querySelector(e),$=(e,a=document)=>[...a.querySelectorAll(e)],L=r("#view"),ae=.66,be=!!window.KAM,Se=be,Ae=[["tahmin","Tahmin et"],["incele",Se?"KAM anlatıyor":"İncele"],["sorular","Sorular"],["alistir","Alıştır"],["kodla","Kodla"],["hatirla","Hatırla"]],We=be?"KAM":"Mentor",Y=E.flatMap(e=>e.cards.map(a=>Object.assign({phase:e},a))),ge=E.flatMap(e=>e.challenges.map(a=>Object.assign({phase:e},a))),Ze=/Mac|iPhone|iPad/.test(navigator.platform);let ve=!1;const z=(e,a="")=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${a}>${e}</svg>`,v={menu:z('<path d="M4 6h16M4 12h16M4 18h16"/>'),search:z('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),sun:z('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),moon:z('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>'),gear:z('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>'),home:z('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>'),cards:z('<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),shuffle:z('<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'),award:z('<circle cx="12" cy="9" r="6"/><path d="M8.2 13.8 7 22l5-3 5 3-1.2-8.2"/>'),lock:z('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>','width="14" height="14"'),check:z('<path d="m5 12.5 4.5 4.5L19 7.5"/>','width="14" height="14"'),x:z('<path d="M6 6l12 12M18 6 6 18"/>','width="14" height="14"'),play:z('<path d="M7 4.5v15l13-7.5Z"/>','width="15" height="15"'),flame:z('<path d="M12 22c4 0 7-2.7 7-6.8 0-3.5-2.4-5.8-4.1-8.2-.6 2-1.6 3-2.9 3.5.3-2.8-.6-5.5-3-8.5C8.4 5.6 5 8.8 5 14.6 5 18.9 8 22 12 22Z"/>','width="15" height="15"'),chevron:z('<path d="m9 6 6 6-6 6"/>','width="14" height="14"'),chart:z('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),user:z('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),globe:z('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>','width="15" height="15"'),reset:z('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>','width="15" height="15"')},Z={linux:[],c:[{id:"c",title:"C temelleri",short:"C",req:null,desc:"Türler, işaretçiler, struct'lar ve dinamik bellek; gerçek derleyici ve bellek hatası denetimiyle."},{id:"c2",title:"İleri C ve veri yapıları",short:"İleri C",req:"c",desc:"Bitler, fonksiyon işaretçileri, makrolar, hash tablosu, ağaçlar ve bir komut satırı aracı."}],py:[{id:"py",title:"Python temelleri",short:"Python",req:null,desc:"Değişkenlerden istisnalara: listeler, sözlükler, kavramalar ve ilk komut satırı programın. Tarayıcıda gerçek Python 3.12."},{id:"py2",title:"Python ile veri ve otomasyon",short:"İleri Python",req:"py",desc:"Sınıflar, üreteçler, dekoratörler, collections, re, csv ve json; sonunda bir veri raporu aracı."}]}[y]||[{id:"js",title:"JavaScript temelleri",short:"JavaScript",req:null,desc:"Değişkenlerden asenkron koda: dilin kendisi."},{id:"web",title:"Web temelleri",short:"Web",req:"js",desc:"HTML, CSS, DOM, formlar, fetch ve ilk uygulaman."},{id:"react",title:"React",short:"React",req:"web",desc:"Bileşenler, state, hook'lar ve bir katalog projesi."},{id:"algo",title:"Algoritmalar ve veri yapıları",short:"Algoritmalar",req:"js",desc:"Big-O, hash map, iki işaretçi, ağaçlar: mülakat hazırlığı."},{id:"backend",title:"Backend ve veritabanı",short:"Backend",req:"js",desc:"HTTP, doğrulama, güvenlik, gerçek SQLite ile SQL ve bir API projesi."}],S=e=>e.track||"js",V=e=>Z.find(a=>a.id===e),x=e=>E.filter(a=>S(a)===e),ce=e=>window.KD_KUCUK?window.KD_KUCUK.sayi(e):0,je=e=>{const a=p.phase(e.id).mini||{},t=ce(e);let n=0;for(let s=0;s<t;s++)a[s]&&n++;return n},q=e=>{const a=p.phase(e.id);return(e.challenges.filter(t=>a.passed[t.id]).length+je(e))/(e.challenges.length+ce(e))},le=e=>!!p.state.placed[e],Ee=e=>{const a=V(e);if(!a.req||le(a.req))return!0;const t=x(a.req);return q(t[t.length-1])>=ae},J=e=>{if(le(S(e)))return!0;const a=x(S(e)),t=a.indexOf(e);return t===0?Ee(S(e)):q(a[t-1])>=ae},re=e=>{const a=x(e),t=a.reduce((s,i)=>s+i.challenges.length,0),n=a.reduce((s,i)=>s+i.challenges.filter(l=>p.phase(i.id).passed[l.id]).length,0);return{passed:n,total:t,done:a.filter(s=>q(s)===1).length,phases:a.length,ratio:n/t}},fe=e=>re(e).ratio===1,He=e=>Math.max(0,Math.ceil((ce(e)+e.challenges.length)*ae)-je(e)-e.challenges.filter(a=>p.phase(e.id).passed[a.id]).length),Qe=e=>{const a=x(S(e)),t=a.indexOf(e);return t>0?`Önceki derste ${He(a[t-1])} görev daha tamamla.`:`${V(V(S(e)).req).title} parkurunu bitirince açılır.`},ea=e=>{const a=p.phase(e.id);return le(S(e))?"kodla":a.predict===null?"tahmin":a.viewed?!a.quiz&&!a.drill&&!Object.keys(a.passed).length?"sorular":!a.drill&&!Object.keys(a.passed).length?"alistir":"kodla":"incele"},aa=e=>{const a=KD.bkt.get(e.id);return a==null?null:Math.round(a*100)};function ye(){for(const e of Z)for(const a of x(e.id)){if(!J(a)||q(a)===1)continue;const t=p.phase(a.id),n=ea(a),s=je(a)<ce(a)?null:a.challenges.find(i=>!t.passed[i.id]);return{p:a,step:n,ch:s}}return null}const Pe=()=>(ye()||{p:E[0]}).p,B=()=>p.state.prefs;function pe(){let e=B().theme;e==="system"&&(e=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),document.documentElement.dataset.theme=e,document.documentElement.style.setProperty("--code-size",B().font+"px"),r("#btn-theme").innerHTML=e==="dark"?v.sun:v.moon,r("#btn-theme").setAttribute("aria-label",e==="dark"?"Açık temaya geç":"Koyu temaya geç")}matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>B().theme==="system"&&pe());function ta(){const e=ge.filter(t=>p.phase(t.phase.id).passed[t.id]).length,a=E.reduce((t,n)=>t+Object.keys(p.phase(n.id).explain||{}).length,0);return{passed:e,explains:a,best:p.state.streak.best||0,reviews:p.state.stats.reviews,hintless:p.state.stats.hintless,mix:p.state.mix||0}}const Ce=[{id:"ilk",t:"İlk test",d:"İlk görevini geçtin.",ok:e=>e.passed>=1},{id:"on",t:"On görev",d:"10 görev geçtin.",ok:e=>e.passed>=10},{id:"elli",t:"Elli görev",d:"50 görev geçtin.",ok:e=>e.passed>=50},{id:"yuz",t:"Yüz görev",d:"100 görev geçtin.",ok:e=>e.passed>=100},{id:"kendi",t:"Kendi başına",d:"10 görevi ipucu almadan geçtin.",ok:e=>e.hintless>=10},{id:"seri3",t:"Üç gün üst üste",d:"3 günlük seriye ulaştın.",ok:e=>e.best>=3},{id:"seri7",t:"Bir hafta",d:"7 günlük seriye ulaştın.",ok:e=>e.best>=7},{id:"hafiza",t:"Hafıza",d:"25 kart tekrar ettin.",ok:e=>e.reviews>=25},{id:"karma",t:"Karışık antrenman",d:"10 karma görev çözdün.",ok:e=>e.mix>=10},{id:"ogretmen",t:"Öğretir gibi",d:"10 çözümünü kendi cümlelerinle açıkladın.",ok:e=>e.explains>=10},{id:"kalibre",t:"Kendini tanıyor",d:"En az 20 tahminde Brier skorun 0,15'in altında.",ok:()=>{const e=KD.calib.summary();return!!e&&e.n>=20&&e.brier<.15}},{id:"usta",t:"Ustalık",d:"Beş becerinde hâkimiyet tahmini %95'i geçti.",ok:()=>Object.values(p.state.skills).filter(e=>e>=KD.bkt.MASTERY).length>=5},{id:"seviye",t:"Hızlı başlangıç",d:"Seviye sınavını geçtin.",ok:()=>le(y)},...Z.map(e=>({id:"parkur-"+e.id,t:e.short+" parkuru",d:e.title+" parkurunu bitirdin.",ok:()=>fe(e.id)}))];function Be(){if(j)return;const e=ta();let a=!1;for(const t of Ce)!p.state.badges[t.id]&&t.ok(e)&&(p.state.badges[t.id]=p.day(),a=!0,setTimeout(()=>T(`<b>Yeni rozet:</b> ${o(t.t)}`,"badge"),900));a&&p.save()}function T(e,a=""){const t=r("#toast");t.className="toast show "+a,t.innerHTML=e,clearTimeout(T._t),T._t=setTimeout(()=>t.className="toast",2800)}KD.emit=(e,a)=>{if(e!=="xp")return;T(`+${a} XP`,"xp"),H(),Be();const t=r("#st-xp");if(t&&!Ke()){t.classList.remove("bump"),t.offsetWidth,t.classList.add("bump");const n=document.createElement("span");n.className="xp-float",n.textContent="+"+a;const s=t.getBoundingClientRect();n.style.left=s.left+s.width/2+"px",n.style.top=s.bottom+"px",document.body.appendChild(n),setTimeout(()=>n.remove(),1100)}};function H(){const e=p.state.streak;r("#st-streak").innerHTML=`${v.flame}<b>${e.count}</b><span class="sr">günlük seri</span>`,r("#st-xp").innerHTML=`<b>${p.state.xp.toLocaleString("tr-TR")}</b> XP`;const a=KD.srs.due(Y).length,t=r("#due-badge");t&&(t.textContent=a,t.hidden=!a)}function I(e){r("#crumbs").innerHTML=e.map((a,t)=>t===e.length-1?`<span aria-current="page">${o(a.t)}</span>`:`<a href="${a.h}">${o(a.t)}</a><span class="sep" aria-hidden="true">/</span>`).join("")}const $a='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 10.5 11C10.5 7 12 2 12 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',$e='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z M9 9h6M9 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',wa='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',Da='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4Zm0 5l8 4 8-4M4 17l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',we='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v14H4zM7.5 9.5l3 2.5-3 2.5M12.5 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',na='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 20V9a3 3 0 0 1 3-3h8M14 3l3 3-3 3M6 20h.01M12 14h.01M18 14v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';function R(e){if(j)return;const a=KD.srs.due(Y).length,t=p.state.daily[p.day()]||0,n=B().goal||50,s=Math.min(1,t/n),i=p.state.streak,l=[["Çalış",[["#panel","panel",v.home,"Panel","Bugünün planı",""],...y==="c"?[["#c-final","c-final",$e,"Finale hazırlık","14 günlük C programı",""]]:[],...y==="c"?[["#c-lab","c-lab",we,"Çıktı laboratuvarı","204 soruyu adım adım izle",""]]:[],["#tekrar","tekrar",v.cards,"Tekrar",a?"Bugün "+a+" kart bekliyor":"Bugünlük kart yok",`<span class="count" id="due-badge" ${a?"":"hidden"}>${a}</span>`],["#karma","karma",v.shuffle,"Karma antrenman","Eski görevleri yeniden yaz",""],["pratik.html?dil="+y,"pratik",$a,"Pratik","Günde beş dakika",""]]],["Çalışma alanı",[["#rota","rota",v.home,"Bugünkü rotam","Kısayollar ve yol haritası",""],["#koc","koc",v.user,"KAM ile çalış","Kişisel tekrar",""],["#sinav","sinav",$e,"Sınav merkezi","Ders notu ve geçmiş sınav",""],["#studio","studio",v.chart,"Çalışma planım","Sınavlar ve gelişim",""],["#belge","belge",$e,"Ders dosyalarım","PDF ve PowerPoint",""]]],["Topluluk",[["#arena","arena",v.chart,"Canlı arena","Düello ve takımlar",""],["#grup","grup",v.user,"Arkadaşlar ve sınıf","Lig ve ödevler",""]]],["Atölye",[["#kod","kod",we,"Kod stüdyosu","Dosyalarım ve konsol",""],["#izle","izle",we,"Kodu izle","Adım adım yürüt",""],["#lab","lab",wa,"Lablar","Güvenlik, Linux, ağ",""],["#projeler","projeler",Da,"Projeler","Basitten zora 25 fikir",""],["#terminal","terminal",we,"Terminal","Serbest çalışma alanı",""]]],["Keşfet",[["#kariyer","kariyer",na,"Kariyer ve kurslar","Mülakat ve özgeçmiş",""],["#yollar","yollar",na,"Yol haritaları","Diller ve alanlar",""],["rehber.html","kutuphane",$e,"Kütüphane","Nasıl yazılır? Sor, bul",""]]],["Gelişimin",[["#icgoruler","icgoruler",v.chart,"İçgörüler","Güçlü ve zayıf konuların",""],["#merkez","merkez",v.user,"Hesap merkezi","Bağlantılar ve destek",""],["#profil","profil",v.user,"Profil","Tüm dillerdeki ilerlemen",""],["#sertifika","sertifika",v.award,"Sertifikalar","Bitirdiğin parkurlar",""]]]];r("#side-main").innerHTML=`
+      <a class="side-ozet" href="#panel" aria-label="Bugünkü durum">
+        <span class="so-halka" style="--o:${s}"><b>${Math.round(s*100)}</b></span>
+        <span class="so-yazi"><b>${o(B().name||"Bugün")}</b><small>${t} / ${n} XP${i.count?" · "+i.count+" gün seri":""}</small></span>
+      </a>`+l.map(([b,u])=>`
+      <div class="side-grup"><p class="side-grup-ad">${b}</p>
+        ${u.map(([m,d,g,K,X,f],M)=>`<a href="${m}" class="side-link ${e===d?"on":""}" data-id="${d}" style="--k:${M}"><span class="sl-ik">${g}</span><span class="sl-yazi"><b>${K}</b><small>${X}</small></span>${f}</a>`).join("")}
+      </div>`).join("");const c=e&&e.startsWith("p")?S(E.find(b=>b.id===e)||E[0]):null;r("#tracks").innerHTML=Z.map(b=>{const u=re(b.id),m=Ee(b.id);return`<details class="trk" ${c===b.id||!c&&b.id===S(Pe())?"open":""}>
+        <summary><span class="trk-name">${o(b.title)}</span><span class="trk-num">${u.done}/${u.phases}</span><span class="trk-bar" aria-hidden="true"><i style="width:${u.phases?u.done/u.phases*100:0}%"></i></span></summary>
+        <ol>${x(b.id).map(d=>{const g=J(d),K=q(d);return`<li><a href="#${d.id}" class="ph ${g?"":"locked"} ${K===1?"done":""} ${d.id===e?"on":""}" ${g?"":`aria-disabled="true" title="${o(Qe(d))}"`}>
+            <span class="ph-no">${g?K===1?v.check:d.no:v.lock}</span>
+            <span class="ph-name">${o(d.short)}</span>
+            <span class="ph-bar" style="--m:${K}"></span>
+          </a></li>`}).join("")}</ol>
+        ${m?"":`<p class="trk-lock">${o(V(b.req).title)} bitince açılır.</p>`}
+      </details>`}).join("")}function ue(e,a="",t="js"){return`<pre class="code ${a}">${KD.hlDoc(e,t).map((n,s)=>`<span class="ln" data-l="${s+1}"><i class="n">${s+1}</i>${n||" "}</span>`).join("")}</pre>`}const Ka=e=>e&&(e.lang==="html"||e.lang==="css"||e.lang==="js"||e.lang==="jsx"),me=e=>e==="html"?"html":e==="css"?"css":e==="jsx"?"jsx":e==="sql"?"sql":e==="c"?"c":e==="py"?"py":"js";function Re(e){if(!e||!e.columns||!e.columns.length)return"";const a=e.values.slice(0,50);return`<div class="sqltable"><table><thead><tr>${e.columns.map(t=>`<th>${o(t)}</th>`).join("")}</tr></thead><tbody>${a.map(t=>`<tr>${t.map(n=>`<td class="${n===null?"null":typeof n=="number"?"num":""}">${n===null?"NULL":o(n)}</td>`).join("")}</tr>`).join("")}</tbody></table>${e.values.length>50?`<p class="muted small">İlk 50 satır gösteriliyor (toplam ${e.values.length}).</p>`:`<p class="muted small">${e.values.length} satır</p>`}</div>`}async function De(e,a,t){if(a.hidden=!1,a.innerHTML='<div class="log muted">Çalışıyor…</div>',e.lang==="html"||e.lang==="jsx")t.hidden=!1,a.innerHTML=te(await KD.runWeb({lang:e.lang,code:e.code,host:t}));else if(e.lang==="c")a.innerHTML='<div class="log muted">Derleniyor (clang)…</div>',a.innerHTML=te(await KD.runC(e.code,{stdin:e.stdin||""}));else if(e.lang==="py")a.innerHTML='<div class="log muted">Python hazırlanıyor…</div>',a.innerHTML=te(await KD.runPy(e.code,{stdin:e.stdin||""}));else if(e.lang==="sql"){const n=await KD.run(e.code,{mode:"sql",setup:e.setup,timeout:15e3});a.innerHTML=n.error?te(n):Re(n.table)||'<div class="log muted">Komut çalıştı; döndürülen satır yok.</div>'}else a.innerHTML=te(await KD.run(e.code,{timeout:e.db?15e3:8e3,wait:300,db:e.db}))}function te(e){const a=(e.logs||[]).map(t=>`<div class="log ${t.level}">${o(t.text)}</div>`);return e.error&&a.push(`<div class="log error">${o(e.error)}</div>`),a.length||a.push('<div class="log muted">Çıktı yok. console.log ile bir şey yazdır.</div>'),a.join("")}function sa(e){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const a=document.createElement("div");a.className="confetti";const t=["var(--marker)","var(--ink)","var(--pass)","var(--marker)"];for(let n=0;n<24;n++){const s=document.createElement("i");s.style.setProperty("--dx",(Math.random()*2-1)*200+"px"),s.style.setProperty("--dy",-(60+Math.random()*200)+"px"),s.style.setProperty("--r",Math.random()*540+"deg"),s.style.background=t[n%4],a.appendChild(s)}e.appendChild(a),setTimeout(()=>a.remove(),1300)}function ia(e,a,t,n,s="javascript"){if(window.CodeMirror){const l=CodeMirror(e,{value:a,mode:s,lineNumbers:!0,tabSize:2,indentUnit:2,lineWrapping:!0,styleActiveLine:!0,autoCloseBrackets:!0,matchBrackets:!0,autoCloseTags:!0,theme:"kodera",extraKeys:{"Ctrl-Enter":n,"Cmd-Enter":n,Tab:c=>c.execCommand("insertSoftTab")}});return l.on("change",()=>t(l.getValue())),KD.study.keyboard(e,l,s),setTimeout(()=>l.refresh(),30),{cm:l,get:()=>l.getValue(),set:c=>l.setValue(c),focus:()=>l.focus(),mark(c){l.addLineClass(c-1,"background","cm-errline"),setTimeout(()=>l.removeLineClass(c-1,"background","cm-errline"),2600)}}}const i=document.createElement("textarea");return i.className="ta-editor",i.value=a,i.spellcheck=!1,i.addEventListener("input",()=>t(i.value)),i.addEventListener("keydown",l=>{l.key==="Tab"&&(l.preventDefault(),i.setRangeText("  ",i.selectionStart,i.selectionEnd,"end")),l.key==="Enter"&&(l.ctrlKey||l.metaKey)&&(l.preventDefault(),n())}),e.appendChild(i),KD.study.keyboard(e,i,s),{get:()=>i.value,set:l=>i.value=l,focus:()=>i.focus(),mark(){}}}const Ke=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function la(e=document){$("[data-count]",e).forEach(a=>{const t=Number(a.dataset.count)||0;if(Ke()||t===0){a.textContent=t.toLocaleString("tr-TR");return}const n=performance.now(),s=700+Math.min(600,t*4),i=l=>{const c=Math.min(1,(l-n)/s);a.textContent=Math.round(t*(1-Math.pow(1-c,3))).toLocaleString("tr-TR"),c<1&&requestAnimationFrame(i)};requestAnimationFrame(i)})}function Ma(e=document){Ke()||$(".ring-fg",e).forEach(a=>{const t=a.getAttribute("stroke-dashoffset");a.style.strokeDashoffset=a.getAttribute("stroke-dasharray"),requestAnimationFrame(()=>requestAnimationFrame(()=>a.style.strokeDashoffset=t))})}function Q(){const e=()=>{La(),requestAnimationFrame(()=>{la(L),Ma(L)})};document.startViewTransition&&!Ke()&&Q.ilk?document.startViewTransition(e):e(),Q.ilk=!0}function La(){const[e,a,t]=(location.hash.slice(1)||"panel").split("/");if(Le(),window.scrollTo(0,0),document.body.classList.toggle("q-panel",e==="panel"),!j&&(e==="linux"||e==="lab"&&a==="linux"&&!t)){location.replace(Je+(e==="linux"&&a?"/"+encodeURIComponent(a):""));return}if(j){if(e!=="linux"&&e!=="panel"){location.replace("nextgen.html?dil="+(KD.LANGS.find(i=>i.id===KD.readProfile().lastLang)?.id||"js")+location.hash);return}return document.body.classList.remove("q-panel"),H(),I([{t:"Linux",h:"#linux"},{t:a==="tahmin"?"Çıktı tahmini":a==="sozluk"?"Komut rehberi":a==="tekrar"?"Tekrar":a==="belge"?"Belge":a?"Uygulama":"Eğitim yolu"}]),document.title="Linux · QUAGEN",window.KD_SAYFALAR.linux.ciz(L,a,t)}if(e==="panel")return ra();if(e==="tekrar")return Pa();if(e==="karma")return Ue();if(e==="sertifika")return Xa(a);if(e==="icgoruler")return Ba();if(e==="seviye")return Ie();if(e==="profil")return Na();const n=window.KD_SAYFALAR&&window.KD_SAYFALAR[e];if(n)return document.title=n.ad+" · QUAGEN NextGen",R(e),H(),I([{t:"Panel",h:"#panel"},...a?[{t:n.ad,h:"#"+e},{t:e==="lab"?"Lab":"Çalışma"}]:[{t:n.ad}]]),n.ciz(L,a,t);const s=E.find(i=>i.id===e);if(!s)return ra();if(!J(s)){T(`Ders ${s.no} henüz kilitli. ${Qe(s)}`,"warn"),location.replace("#"+Pe().id);return}Sa(s,Ae.some(i=>i[0]===a)?a:ea(s),t)}function za(){const e=new Date().getHours();return e<6?"İyi geceler":e<12?"Günaydın":e<18?"İyi günler":"İyi akşamlar"}function xa(){const a=new Date;a.setHours(0,0,0,0);const t=new Date(a);t.setDate(t.getDate()-(26*7-1)-((a.getDay()+6)%7===6,0));const n=(t.getDay()+6)%7;t.setDate(t.getDate()-n);const s=[];let i=0,l=0;for(let c=new Date(t);c<=a;c.setDate(c.getDate()+1)){const b=c.toLocaleDateString("sv"),u=p.state.daily[b]||0;u&&(i+=u,l++);const m=u===0?0:u<20?1:u<50?2:u<100?3:4;s.push(`<i class="hm-${m}" title="${c.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}: ${u} XP"></i>`)}return{html:`<div class="hm" style="--weeks:${Math.ceil(s.length/7)}">${s.join("")}</div>`,total:i,activeDays:l}}function Ta(e,a){const n=2*Math.PI*34,s=Math.min(1,e/a);return`<svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="ring-bg"/><circle cx="40" cy="40" r="34" class="ring-fg" stroke-dasharray="${n}" stroke-dashoffset="${n*(1-s)}"/></svg>`}function ra(){R("panel"),H(),I([{t:"Panel"}]);const e=ye(),a=B().name,t=p.state.daily[p.day()]||0,n=B().goal,s=xa(),i=KD.srs.due(Y).length,l=p.state.streak,c=ta(),b=e?`<a class="continue" href="#${e.p.id}/${e.step}${e.step==="kodla"&&e.ch?"/"+e.ch.id:""}">
+          <span class="continue-meta">${o(V(S(e.p)).title)} · Ders ${e.p.no}</span>
+          <span class="continue-title">${o(e.p.title)}</span>
+          <span class="continue-next">${e.step==="kodla"&&e.ch?"Sıradaki görev: "+o(e.ch.title):"Sıradaki adım: "+Ae.find(u=>u[0]===e.step)[1]}</span>
+          <span class="btn primary">Devam et</span>
+        </a>`:'<div class="continue done"><span class="continue-title">Tüm açık dersleri bitirdin.</span><span class="continue-next">Tekrar ve karma antrenmanla kalıcı hale getir.</span></div>';L.innerHTML=`
+      <div class="dash">
+        <header class="dash-head">
+          <h1>${za()}${a?", "+o(a):""}.</h1>
+          <p class="lead">${t>=n?"Bugünkü hedefini tamamladın. Bir tekrar turu öğrendiklerini kalıcı yapar.":t?`Bugün ${t} XP topladın; hedefe ${n-t} XP kaldı.`:"Bugün henüz başlamadın. Kısa bir görev bile seriyi korur."}</p>
+        </header>
+
+        ${y==="c"?'<a href="#c-final" class="cf-banner"><strong>C finaline hazırlık</strong><span>14 günlük plan · Kod çıktısı soruları · 2 deneme</span><b>Başla →</b></a>':""}
+        <section class="dash-grid">
+          <div class="tile tile-continue">${b}</div>
+
+          <div class="tile tile-goal">
+            <h2 class="tile-h">Bugünkü hedef</h2>
+            <div class="goal-wrap">${Ta(t,n)}<div class="goal-num"><b data-count="${t}">${t}</b><span>/ ${n} XP</span></div></div>
+            <button class="link" data-act="settings">Hedefi değiştir</button>
+          </div>
+
+          <div class="tile tile-review">
+            <h2 class="tile-h">Tekrar</h2>
+            <p class="big" data-count="${i}">${i}</p>
+            <p class="muted">${i?"kart seni bekliyor. Unutmak üzere olduğun şeyler bunlar.":"Bugün bekleyen kart yok."}</p>
+            ${i?'<a class="btn" href="#tekrar">Tekrara başla</a>':'<a class="btn" href="#karma">Karma antrenman yap</a>'}
+          </div>
+
+          <div class="tile tile-focus">
+            <h2 class="tile-h">Odak</h2>
+            ${(()=>{const u=oa(2);return!le(y)&&!fe(y)&&re(y).passed<3?'<p>Temellere hâkimsen seviye sınavıyla sonraki parkura geçebilirsin.</p><a class="btn" href="#seviye">Seviye sınavına gir</a>':u.length?`<p class="muted small">Beceri tahminine göre en çok tekrara ihtiyaç duyan konular:</p><ul class="weak">${u.map(m=>`<li><a href="#${m.id}/kodla"><b>Ders ${m.no}: ${o(m.short)}</b><span class="muted small">%${Math.round(KD.bkt.get(m.id)*100)}</span></a></li>`).join("")}</ul><a class="btn" href="#icgoruler">Tüm içgörüler</a>`:'<p class="muted">Görev çözdükçe ve kart tekrar ettikçe burada zayıf becerilerin görünecek.</p><a class="btn" href="#icgoruler">İçgörüler</a>'})()}
+          </div>
+
+          <div class="tile tile-activity">
+            <div class="tile-row">
+              <h2 class="tile-h">Etkinlik</h2>
+              <p class="muted small">Son 6 ay: ${s.activeDays} aktif gün, ${s.total.toLocaleString("tr-TR")} XP</p>
+            </div>
+            ${s.html}
+            <div class="streaks">
+              <span>${v.flame} Seri: <b>${l.count} gün</b></span>
+              <span>En uzun: <b>${l.best||0} gün</b></span>
+              <span class="hm-legend" aria-hidden="true">Az <i class="hm-0"></i><i class="hm-1"></i><i class="hm-2"></i><i class="hm-3"></i><i class="hm-4"></i> Çok</span>
+            </div>
+          </div>
+
+          <div class="tile tile-tracks">
+            <h2 class="tile-h">Parkurlar</h2>
+            <ul class="track-list">${Z.map(u=>{const m=re(u.id),d=Ee(u.id),g=x(u.id)[0];return`<li class="${d?"":"locked"}">
+                <div class="tl-main">
+                  <a class="tl-title" href="#${d?g.id:""}" ${d?"":'aria-disabled="true"'}>${o(u.title)}</a>
+                  <p class="muted small">${d?o(u.desc):o(V(u.req).title)+" parkurunu bitirince açılır."}</p>
+                </div>
+                <div class="tl-prog"><div class="meter"><i style="width:${m.ratio*100}%"></i></div><span>${m.passed}/${m.total} görev</span></div>
+              </li>`}).join("")}</ul>
+          </div>
+
+          <div class="tile tile-badges">
+            <div class="tile-row"><h2 class="tile-h">Rozetler</h2><p class="muted small">${Object.keys(p.state.badges).length}/${Ce.length}</p></div>
+            <ul class="badges">${Ce.map(u=>{const m=!!p.state.badges[u.id];return`<li class="${m?"on":""}" title="${o(u.d)}"><span class="bd-ico">${m?v.award:v.lock}</span><span class="bd-t">${o(u.t)}</span><span class="bd-d">${o(u.d)}</span></li>`}).join("")}</ul>
+            <p class="muted small">${c.passed} görev geçtin · ${c.hintless} tanesi ipucusuz · ${c.reviews} kart tekrarı</p>
+          </div>
+        </section>
+      </div>`,$("[data-act=settings]",L).forEach(u=>u.onclick=()=>se("plan"))}function Sa(e,a,t){R(e.id),H();const n=V(S(e));I([{t:"Panel",h:"#panel"},{t:n.short,h:"#"+x(n.id)[0].id},{t:`Ders ${e.no}: ${e.short}`}]);const s=p.phase(e.id),i=q(e),l={tahmin:s.predict!==null,incele:s.viewed,sorular:!!s.quiz,alistir:!!s.drill,kodla:i===1,hatirla:e.cards.every(d=>p.state.cards[d.id]?.reps>0)},c=x(n.id),b=c[c.indexOf(e)+1];L.innerHTML=`
+      <header class="ph-head ${a==="kodla"||a==="alistir"||a==="sorular"||Se&&a==="incele"?"compact":""}">
+        <div class="ph-title">
+          <p class="ph-label">Ders ${e.no} <span>${o(n.title)}</span></p>
+          <h1>${o(e.title)}</h1>
+          <p class="lead">${o(e.goal)}</p>
+          <ul class="concepts">${e.concepts.map(d=>`<li>${o(d)}</li>`).join("")}</ul>
+        </div>
+        <div class="mastery" title="Ustalık: geçilen görev oranı">
+          <div class="mastery-top"><span>Ustalık</span><b>${Math.round(i*100)}%</b></div>
+          <div class="meter tall"><i style="width:${i*100}%"></i><em style="left:${ae*100}%" title="Sonraki dersi açan eşik"></em></div>
+          ${aa(e)!=null?`<div class="mastery-top skill" title="Bayesçi bilgi takibi: testler, tahminler ve kartlardan hesaplanan hâkimiyet olasılığı"><span>Beceri tahmini</span><b>${aa(e)}%</b></div>`:""}
+          <p class="small muted" id="mastery-note">${i>=ae?b?"Sonraki ders açık.":"Bu parkurun son dersi.":`Sonraki ders için ${He(e)} görev daha tamamla.`}</p>
+        </div>
+      </header>
+      <nav class="steps" aria-label="Ders adımları">
+        ${Ae.map(([d,g],K)=>`<a href="#${e.id}/${d}" class="step ${d===a?"on":""} ${l[d]?"done":""}" ${d===a?'aria-current="step"':""}><span class="step-n">${l[d]?v.check:K+1}</span><span class="step-l">${g}</span></a>`).join("")}
+      </nav>
+      <section class="stage" id="stage"></section>`;const u=r("#stage"),m=()=>{const d=r(`.steps .step[href="#${e.id}/${a}"]`);if(d&&!d.classList.contains("done")){d.classList.add("done");const g=r(".step-n",d);g&&(g.innerHTML=v.check)}R(e.id)};({tahmin:Aa,incele:ja,sorular:(d,g)=>window.KD_SORULAR.baslat(d,g,{bitince:m}),alistir:(d,g)=>window.KD_ALISTIR.baslat(d,g,{bitince:m}),kodla:Ea,hatirla:Ha})[a](e,u,t),L.focus({preventScroll:!0})}function Aa(e,a){const t=p.phase(e.id),n=e.predict;a.innerHTML=`
+      <div class="panel narrow">
+        <h2>Bu kod ne yapar?</h2>
+        <p class="muted">Konuyu görmeden önce tahmin et. Yanlış tahmin de işe yarar: beynin cevabı aramaya başlar ve açıklama daha kalıcı olur.</p>
+        ${ue(n.code,"",me(n.lang))}
+        <div class="options" role="group" aria-label="Seçenekler">${n.options.map((i,l)=>`<button class="opt" data-i="${l}"><kbd>${"ABCD"[l]}</kbd><span>${o(i)}</span></button>`).join("")}</div>
+        <div id="pfb"></div>
+      </div>`;const s=i=>{$(".opt",a).forEach((c,b)=>{c.disabled=!0,c.classList.toggle("right",b===n.answer),c.classList.toggle("wrong",b===i&&i!==n.answer)});const l=i===n.answer;r("#pfb").innerHTML=`
+        <div class="feedback ${l?"good":"learn"}">
+          <b>${l?"Doğru tahmin.":"Doğru cevap işaretli."}</b>
+          <p>${o(n.why)}</p>
+        </div>
+        <div class="row">
+          ${n.run===!1?"":`<button class="btn" id="prun">${v.play} Çalıştır ve gör</button>`}
+          <a class="btn primary" href="#${e.id}/incele">Çözümlü örneğe geç</a>
+        </div>
+        <div class="preview" id="pprev" hidden></div>
+        <div class="console" id="pcon" hidden></div>`,r("#prun")&&(r("#prun").onclick=()=>De(n,r("#pcon"),r("#pprev")))};$(".opt",a).forEach(i=>i.onclick=()=>{const l=+i.dataset.i;t.predict===null&&(KD.study.record(e.short,l===n.answer,"tahmin",e.id),t.predict=l===n.answer,t.predictPick=l,KD.bkt.observe(e.id,l===n.answer,.5),p.addXP(l===n.answer?20:10)),s(l)}),a.onkeydown=i=>{const l="abcd".indexOf(i.key.toLowerCase());l>=0&&!i.metaKey&&!i.ctrlKey&&$(".opt",a)[l]&&!$(".opt",a)[l].disabled&&$(".opt",a)[l].click()},t.predict!==null&&s(t.predictPick??n.answer)}function ja(e,a){if(Se&&e.example&&e.example.code)return window.KAM.ders(e,a);const t=e.example;let n=0;a.innerHTML=`
+      <div class="panel">
+        <div class="panel-head"><h2>${o(t.title)}</h2><span class="muted small">${t.steps.length} adım · ← → tuşlarıyla ilerle</span></div>
+        <div class="walk">
+          <div class="walk-code">${ue(t.code,"walk-pre",me(t.lang))}</div>
+          <div class="walk-side">
+            <ol class="walk-steps">${t.steps.map((c,b)=>`<li data-k="${b}"><button>${b+1}</button></li>`).join("")}</ol>
+            <p class="walk-text" id="wtext" aria-live="polite"></p>
+            <div class="row">
+              <button class="btn" id="wprev">Önceki</button>
+              <button class="btn primary" id="wnext">Sonraki adım</button>
+            </div>
+            <label class="selfq" for="wself">Bu kodu bir arkadaşına tek cümleyle nasıl anlatırdın?
+              <textarea id="wself" rows="2" placeholder="Kendi cümlelerinle yaz. Bunu kimse görmeyecek; amaç düşünmek."></textarea>
+            </label>
+          </div>
+        </div>
+        <div class="row end"><button class="btn" id="wrun">${v.play} Örneği çalıştır</button></div>
+        <div class="preview" id="wprev-box" hidden></div>
+        <div class="console" id="wcon" hidden></div>
+      </div>`;const s=$(".walk-pre .ln",a),i=()=>{const c=t.steps[n];s.forEach(m=>{const d=c.lines.includes(+m.dataset.l);m.classList.toggle("hi",d),m.classList.toggle("dim",!d)}),$(".walk-steps li",a).forEach((m,d)=>{m.classList.toggle("on",d===n),m.classList.toggle("seen",d<n)});const b=r("#wtext");b.classList.remove("swap"),b.offsetWidth,b.classList.add("swap"),b.textContent=c.text,r("#wprev").disabled=n===0,r("#wnext").textContent=n===t.steps.length-1?"Kodlamaya geç":"Sonraki adım";const u=s.find(m=>m.classList.contains("hi"));u&&u.scrollIntoView&&window.innerWidth>1100&&u.scrollIntoView({block:"nearest"})},l=()=>{if(n<t.steps.length-1){n++,i();return}const c=p.phase(e.id);c.viewed||(c.viewed=!0,p.addXP(10)),location.hash=`#${e.id}/sorular`};r("#wprev").onclick=()=>{n>0&&(n--,i())},r("#wnext").onclick=l,$(".walk-steps li",a).forEach(c=>r("button",c).onclick=()=>{n=+c.dataset.k,i()}),a.onkeydown=c=>{c.target.tagName!=="TEXTAREA"&&(c.key==="ArrowRight"&&(c.preventDefault(),l()),c.key==="ArrowLeft"&&n>0&&(c.preventDefault(),n--,i()))},a.tabIndex=-1,a.focus({preventScroll:!0}),r("#wrun").onclick=()=>De(t,r("#wcon"),r("#wprev-box")),i()}function Ea(e,a,t){const n=p.phase(e.id);if(!(t==="ileri"||e.challenges.some(l=>l.id===t))&&window.KD_KUCUK&&ce(e))return window.KD_KUCUK.baslat(e,a,{no:/^\d+$/.test(t||"")?+t-1:void 0,bitince:()=>{R(e.id);const l=r(".mastery-top b");l&&(l.textContent=Math.round(q(e)*100)+"%");const c=r(".meter.tall i");c&&(c.style.width=q(e)*100+"%");const b=r("#mastery-note");b&&(b.textContent=q(e)>=ae?"Sonraki ders açık.":`Sonraki ders için ${He(e)} görev daha tamamla.`)}});const i=e.challenges.find(l=>l.id===t)||e.challenges.find(l=>!n.passed[l.id])||e.challenges[0];a.innerHTML=`
+      <div class="ileri-not"><a class="btn sm ghost" href="#${e.id}/kodla">‹ Küçük görevler</a><p><b>İleri görevler.</b> Bunlar isteğe bağlıdır ve derste anlatılanın bir adım ötesini isteyebilir (ör. klavyeden girdi almak, fonksiyon yazmak). Her birinin “Örnek” sekmesinde gereken yeni yapı çözülmüş olarak gösterilir.</p></div>
+      <nav class="tasks" aria-label="Görevler">${e.challenges.map((l,c)=>`<a href="#${e.id}/kodla/${l.id}" class="task ${l.id===i.id?"on":""} ${n.passed[l.id]?"ok":""}" ${l.id===i.id?'aria-current="page"':""}>
+        <span class="task-n">${n.passed[l.id]?v.check:c+1}</span><span class="task-t"><small>${l.kind}</small>${o(l.title)}</span></a>`).join("")}</nav>
+      <div id="ide-host"></div>`,Ge(r("#ide-host"),Object.assign({phase:e},i),"phase")}function Ge(e,a,t){const n=a.phase,s=p.phase(n.id);s.solSeen=s.solSeen||{};const i=t==="phase"?p.state.code[a.id]:null,l=n.challenges.findIndex(k=>k.id===a.id),c=n.challenges[l+1];let b=null,u=t==="phase"&&s.attempts[a.id]||0,m=t==="phase"&&s.hintsUsed[a.id]||0;const d=Ka(a),g=a.lang==="sql",K=a.lang==="c",X=a.lang==="py",f=a.lang==="html"?"index.html":a.lang==="css"?"style.css":a.lang==="js"?"app.js":a.lang==="jsx"?"App.jsx":g?"sorgu.sql":K?"main.c":X?"main.py":a.fn+".js",M=a.lang==="html"?"htmlmixed":a.lang==="css"?"css":a.lang==="jsx"?"jsx":g?"text/x-sqlite":K?"text/x-csrc":X?"python":"javascript",P=(k,h)=>d?KD.runWeb({lang:a.lang,code:k,scaffold:a.scaffold,tests:h,host:r("#out-prev",e)}):K?KD.runC(k,{mode:a.mode||"fn",tests:h}):X?KD.runPy(k,{mode:a.mode||"fn",tests:h,stdin:!h&&a.mode==="stdout"&&(a.tests.find(D=>D.stdin)||{}).stdin||""}):g?KD.run(k,{mode:"sql",setup:a.setup,tests:h,timeout:a.timeout||15e3}):KD.run(k,h?{fn:a.fn,tests:h,timeout:a.timeout,db:a.db}:{timeout:a.timeout,wait:300,db:a.db});let W=null;const C=t==="phase"&&(window.KD_ORNEKLER||{})[a.id]||null,ba=C?C.lang||(K?"c":X?"py":g?"sql":"js"):null;s.ornekSeen=s.ornekSeen||{};const Wa=a.kind==="Hata Ayıkla"?"bug":a.kind==="Değiştir"?"mod":"make",ga=k=>k.stdin!==void 0||k.stdout!==void 0,Za=k=>ga(k)?"Klavyeden girilen: "+(String(k.stdin||"").trim().replace(/\n/g,", ")||k.label||"(yok)"):k.label||a.fn+"("+(k.args||[]).map(h=>JSON.stringify(h)).join(", ")+")",Qa=k=>ga(k)?"ekranda: "+String(k.stdout==null?"":k.stdout).trim():"throws"in k?"hata: "+k.throws:k.maxMs?JSON.stringify(k.expected)+" · en fazla "+k.maxMs+" ms":JSON.stringify(k.expected);e.innerHTML=`
+      <div class="ws ${C?"":"ws-orneksiz"}">
+        <aside class="ws-left" aria-label="Görev paneli">
+          <div class="ws-tabs" role="tablist" aria-label="Çalışma adımları">
+            ${C?'<button role="tab" data-p="ornek"><span class="ws-n">1</span><span><b>Örnek</b><small>Benzeri çözülmüş</small></span></button>':""}
+            <button role="tab" data-p="gorev"><span class="ws-n">${C?2:1}</span><span><b>Görev</b><small>${a.tests.length} test</small></span></button>
+            <button role="tab" data-p="mentor"><span class="ws-n">${C?3:2}</span><span><b>${We}</b><small>İpucu al</small></span><i class="ws-dot" hidden></i></button>
+          </div>
+          ${C?`<div class="ws-pane" id="pane-ornek" role="tabpanel" hidden>
+            <section class="brief ornek">
+              <p class="ornek-k">Çözümlü örnek</p>
+              <h2>${o(C.t)}</h2>
+              <p class="muted small">Bu örnek, görevde kullanacağın tekniği <b>başka bir problemde</b> çözülmüş olarak gösterir. Oku, çalıştır, sonra kapatıp görevi kendin yaz.</p>
+              ${ue(C.c,"ornek-kod",me(ba))}
+              <div class="row"><button class="btn sm" id="b-ornek-run">${v.play} Örneği çalıştır</button></div>
+              <div class="ornek-prev" id="ornek-prev" hidden></div>
+              <div class="out-body console ornek-con" id="ornek-con" hidden></div>
+              <div class="ornek-not"><b>Göreve taşı</b><p>${_(C.n)}</p></div>
+              <button class="btn primary blok" id="b-ornek-gec">Anladım, göreve geç →</button>
+            </section>
+          </div>`:""}
+          <div class="ws-pane" id="pane-gorev" role="tabpanel" hidden>
+          <section class="brief">
+            <div class="brief-top">
+              <span class="kind kind-${Wa}">${a.kind}</span>
+              ${t==="mix"?`<span class="kind">Ders ${n.no}: ${o(n.short)}</span>`:""}
+              <h2>${o(a.title)}</h2>
+            </div>
+            <p class="brief-text">${_(a.prompt)}</p>
+            <h3 class="sub">Testler <small class="muted">sırayla açılır: biri geçince sonraki görünür</small></h3>
+            <ul class="tests" id="tests">${a.tests.map((k,h)=>`<li ${h>0?"hidden":""}><span class="t-ico" aria-hidden="true"></span><code>${o(Za(k))}</code><span class="t-exp">${o(Qa(k))}</span></li>`).join("")}</ul>
+            ${a.schema?`<details class="scaffold" open><summary>Veritabanı şeması</summary><pre class="schema">${o(a.schema)}</pre></details>`:""}
+            ${K?`<p class="muted small db-note">${a.mode==="stdout"?"Bu görevde <code>main</code> yazıyorsun; testler programı farklı girdilerle çalıştırıp çıktısını karşılaştırır.":"Bu görevde <code>main</code> yazma; testler fonksiyonlarını kendi <code>main</code>'leriyle çağırır."} Kod gerçek clang ile, bellek ve tanımsız davranış denetimi açık derlenir.</p>`:""}
+            ${X?`<p class="muted small db-note">${a.mode==="stdout"?"Bu görevde bütün bir program yazıyorsun; testler onu farklı girdilerle (<code>input()</code>) çalıştırıp çıktısını karşılaştırır. Çalıştır, ilk testin girdisini kullanır.":"Testler fonksiyonlarını kendileri çağırır; <code>input()</code> kullanma, değeri <code>return</code> et."} Python tarayıcında WebAssembly üzerinde çalışır.</p>`:""}
+            ${a.db?'<p class="muted small db-note">Bu görevde <code>sorgu(sql, params)</code> ve <code>calistir(sql, params)</code> gerçek bir SQLite veritabanına bağlı.</p>':""}
+            ${a.scaffold?`<details class="scaffold"><summary>Sayfanın HTML'i (değiştirilemez, kodun buna uygulanır)</summary>${ue(a.scaffold,"mini","html")}</details>`:""}
+          </section>
+          </div>
+          <div class="ws-pane" id="pane-mentor" role="tabpanel" hidden><div class="mentor">
+          <div class="m-head">${be?'<span class="kam-av" aria-hidden="true"><b></b><b></b></span>':'<span class="m-av" aria-hidden="true">M</span>'}<div><b>${We}</b><small id="m-mode">${ve?"Yapay zekâ, Sokratik mod":"Yerel ipucu motoru"}</small></div></div>
+          <div class="m-feed" id="feed" aria-live="polite"></div>
+          <div class="m-actions">
+            <button class="btn sm" id="b-hint" ${t==="placement"?"hidden":""}>İpucu al (${Math.min(m+1,a.hints.length)}/${a.hints.length})</button>
+            <button class="btn sm danger" id="b-sol" ${u>=3?"":"hidden"}>Çözümü göster</button>
+          </div>
+          <form class="m-ask" id="ask"><label class="sr" for="ask-in">Mentora soru sor</label><input id="ask-in" placeholder="Örn: neden NaN çıkıyor?" autocomplete="off" /><button class="btn primary sm" aria-label="Gönder">Sor</button></form>
+</div></div>
+        </aside>
+        <div class="ws-right">
+          <section class="editor" aria-label="Kod editörü">
+            <div class="ed-bar"><span class="file">${f}</span><span class="kbd-hint"><kbd>${Ze?"⌘":"Ctrl"}</kbd><kbd>Enter</kbd> testleri çalıştırır</span></div>
+            <div class="ed-host" id="ed"></div>
+            <div class="ed-actions">
+              <button class="btn ghost" id="b-reset" title="Başlangıç koduna dön">${v.reset} Sıfırla</button>
+              ${t==="placement"?"":`<div class="conf" role="radiogroup" aria-label="Testler geçecek mi, ne kadar eminsin?"><span class="conf-l">Geçer mi?</span>${[[.3,"Emin değilim"],[.6,"Sanırım"],[.9,"Eminim"]].map(([k,h])=>`<button type="button" role="radio" aria-checked="false" data-c="${k}">${h}</button>`).join("")}</div>`}
+              <span class="spacer"></span>
+              <button class="btn" id="b-run">${v.play} Çalıştır</button>
+              <button class="btn primary" id="b-test">Testleri çalıştır</button>
+            </div>
+          </section>
+          <section class="out" aria-label="Çıktı">
+            <div class="out-tabs" role="tablist">${d?'<button role="tab" data-t="prev">Önizleme</button>':""}<button role="tab" class="on" data-t="res">Test sonuçları</button><button role="tab" data-t="con">Konsol</button></div>
+            ${d?'<div class="out-body preview" id="out-prev" hidden></div>':""}
+            <div class="out-body" id="out-res"><p class="empty-line">Henüz test çalıştırmadın. Kodunu yaz, sonra <b>Testleri çalıştır</b>'a bas.</p></div>
+            <div class="out-body console" id="out-con" hidden><div class="log muted">console.log çıktıları burada görünür.</div></div>
+          </section>
+          <div id="after"></div>
+        </div>
+      </div>`;const he=r("#feed",e);let Ve=null;const ze=k=>{Ve=k,$(".ws-tabs [data-p]",e).forEach(h=>{const D=h.dataset.p===k;h.classList.toggle("on",D),h.setAttribute("aria-selected",D)}),$(".ws-pane",e).forEach(h=>h.hidden=h.id!=="pane-"+k),k==="mentor"&&(r(".ws-dot",e).hidden=!0,he.scrollTop=he.scrollHeight)};$(".ws-tabs [data-p]",e).forEach(k=>k.onclick=()=>ze(k.dataset.p));const A=(k,h="m")=>{const D=document.createElement("div");return D.className="msg "+h,D.innerHTML=k,he.appendChild(D),he.scrollTop=he.scrollHeight,Ve&&Ve!=="mentor"&&(r(".ws-dot",e).hidden=!1),D};C&&(r("#b-ornek-run",e).onclick=()=>De({lang:ba,code:C.c,setup:a.setup,db:a.db,stdin:C.stdin},r("#ornek-con",e),r("#ornek-prev",e)),r("#b-ornek-gec",e).onclick=()=>{s.ornekSeen[a.id]=!0,p.save(),ze("gorev"),O.focus&&O.focus()}),A(t==="placement"?"Seviye sınavındasın: ipucu ve çözüm kapalı. Testleri istediğin kadar çalıştırabilirsin. Emin değilsen soruyu atlayabilirsin.":t==="mix"?"Bu görevi daha önce çözdün. Şimdi <b>hafızandan, sıfırdan</b> yaz. Konuların karışık gelmesi, hangi aracı ne zaman kullanacağını seçme becerini geliştirir.":"Cevabı vermem; seni cevaba götürecek soruyu sorarım. Önce kendin dene. Testleri çalıştırdığında hatanı birlikte inceleriz.");for(let k=0;k<m;k++)A(`<span class="lvl">İpucu ${k+1}</span>${_(a.hints[k])}`);ze(C&&!s.passed[a.id]&&!u&&!s.ornekSeen[a.id]&&!i?"ornek":"gorev");let va=null;const O=ia(r("#ed",e),i||a.starter,k=>{t==="phase"&&(p.state.code[a.id]=k,p.save()),d&&a.lang!=="js"&&a.lang!=="jsx"&&(clearTimeout(va),va=setTimeout(()=>{r("#out-prev",e).hidden||P(O.get())},500))},()=>fa(),M);$(".out-tabs button",e).forEach(k=>k.onclick=()=>{$(".out-tabs button",e).forEach(h=>{h.classList.toggle("on",h===k),h.setAttribute("aria-selected",h===k)}),$(".out > .out-body",e).forEach(h=>h.hidden=h.id!=="out-"+k.dataset.t)});const xe=k=>e.querySelector(`.out-tabs [data-t="${k}"]`).click();d&&(xe("prev"),P(O.get())),$(".conf button",e).forEach(k=>k.onclick=()=>{W=W===+k.dataset.c?null:+k.dataset.c,$(".conf button",e).forEach(h=>h.setAttribute("aria-checked",+h.dataset.c===W))}),r("#b-reset",e).onclick=()=>{confirm("Kodun başlangıç haline dönsün mü? Yazdıkların silinir.")&&O.set(a.starter)},r("#b-run",e).onclick=async()=>{const k=r("#out-con",e);k.innerHTML='<div class="log muted">Çalışıyor…</div>',xe(d?"prev":"con");const h=await P(O.get());if(K&&h.compileError){k.innerHTML=`<pre class="cc-out">${o(h.compileOutput)}</pre>`,h.line&&O.mark(h.line);return}k.innerHTML=g&&!h.error?Re(h.table)||'<div class="log muted">Komut çalıştı; döndürülen satır yok.</div>':te(h),d&&(h.logs.length||h.error)&&e.querySelector('.out-tabs [data-t="con"]').classList.add("has"),h.line&&O.mark(h.line)},r("#b-test",e).onclick=()=>fa();async function fa(){const k=r("#b-test",e);k.disabled=!0,k.textContent="Test ediliyor…",r("#tests",e).classList.add("running");const h=await P(O.get(),a.tests);k.disabled=!1,k.textContent="Testleri çalıştır",r("#tests",e).classList.remove("running"),b=h,u++,t==="phase"&&(s.attempts[a.id]=u,p.save()),r("#out-con",e).innerHTML=g&&h.table?Re(h.table):te(h);const D=h.results||[],ie=$("#tests li",e),U=D.findIndex(w=>!w.pass);ie.forEach((w,F)=>w.hidden=U>=0?F>U:!1),ie.forEach((w,F)=>{const Te=D[F];w.style.setProperty("--i",F),w.className=Te?Te.pass?"pass flip":"fail flip":"",w.querySelector(".t-ico").innerHTML=Te?Te.pass?v.check:v.x:""});const N=D.filter(w=>w.pass).length;r("#out-res",e).innerHTML=h.error&&!D.length?`<div class="res-head fail">Kod çalışmadı</div><div class="log error">${o(h.error)}</div>`:`<div class="res-head ${N===D.length?"pass":"fail"}">${N===D.length?"Tüm testler geçti":`${U+1}. test geçmedi`}</div>`+D.filter((w,F)=>U<0||F<=U).map((w,F)=>`<div class="tr ${w.pass?"pass":"fail"}" style="--i:${F}"><span class="tr-ico">${w.pass?v.check:v.x}</span><code>${o(w.label)}</code>${w.pass?`<span class="tr-got">${o(w.got)}${w.ms!=null?` · ${w.ms} ms`:""}</span>`:`<span class="tr-diff"><span>Beklenen <em>${o(w.expected)}</em></span><span>Gelen <em class="bad">${o(w.got)}</em></span></span>`}</div>`).join(""),xe("res");const oe=h.line||(D.find(w=>w.line)||{}).line;oe&&O.mark(oe),K&&h.compileError&&(r("#out-res",e).innerHTML=`<div class="res-head fail">Derlenemedi</div><pre class="cc-out">${o(h.compileOutput||h.error)}</pre>`);const ee=!h.error&&D.length&&D.every(w=>w.pass);if(W!=null&&(KD.calib.record(W,ee),W=null,$(".conf button",e).forEach(w=>w.setAttribute("aria-checked","false"))),t!=="placement"&&KD.study.record(n.short,ee,"kod",a.id),t!=="placement"&&KD.bkt.observe(n.id,!!ee,s.solSeen[a.id]||m>=2?.4:m===1?.7:1),t==="placement")return ee?Ra(a):void 0;if(ee)return et();KD.tutor.diagnose(h,a).forEach(w=>A(_(w),"m diag")),ze("mentor"),u>=3&&t!=="placement"&&(r("#b-sol",e).hidden=!1),u===3&&A("Üç deneme oldu; bu normal. Bir ipucu daha alabilir ya da çözümü inceleyebilirsin. Çözümü görürsen bu görev karma antrenmanda tekrar karşına çıkar.")}function et(){if(sa(e.querySelector(".out")),t==="mix"){p.state.mix=(p.state.mix||0)+1,s.solSeen[a.id]=!1,p.addXP(30),A("<b>Hafızandan yeniden yazdın.</b> Kalıcı öğrenme budur: bilgiyi ihtiyaç anında çağırabilmek.","m good"),r("#after",e).innerHTML=`<div class="row end"><a class="btn primary" href="#karma/${Date.now()}">Sonraki karma görev</a></div>`;return}if(!s.passed[a.id]){const N=x(S(n))[x(S(n)).indexOf(n)+1],oe=N&&!J(N);s.passed[a.id]=!0;const ee=m===0&&!s.solSeen[a.id];ee&&p.state.stats.hintless++;const w=s.solSeen[a.id]?10:50+(ee?20:0)+(u===1?10:0);p.addXP(w),oe&&J(N)&&setTimeout(()=>T(`<b>Ders ${N.no} açıldı:</b> ${o(N.title)}`,"unlock"),1200),KD.srs.enroll(n.cards.map(F=>F.id))}A(m===0&&!s.solSeen[a.id]?"<b>İpucu almadan çözdün.</b> Son bir adım: çözümünün neden çalıştığını aşağıya kendi cümlelerinle yaz.":"<b>Tüm testler geçti.</b> Pekiştirmek için çözümünü kendi cümlelerinle açıkla.","m good"),R(n.id),H();const h=q(n),D=r(".ph-head .mastery");D&&(D.querySelector("b").textContent=Math.round(h*100)+"%",D.querySelector(".meter i").style.width=h*100+"%",h>=ae&&(r("#mastery-note").textContent="Sonraki ders açık."));const ie=s.explain[a.id]||"";r("#after",e).innerHTML=`
+        <section class="explain">
+          <label for="ex-in"><b>Kendini açıkla.</b> Bu kod neden çalışıyor, hangi kavramı kullandın? <span class="muted">En az 30 karakter, +15 XP.</span></label>
+          <textarea id="ex-in" rows="3" placeholder="Örn: Döngü 1'den n'e kadar dönüyor ve her turda toplamı artırıyor…">${o(ie)}</textarea>
+          <div class="row end">
+            <button class="btn" id="ex-save">Açıklamayı kaydet</button>
+            ${c?`<a class="btn primary" href="#${n.id}/kodla/${c.id}">Sonraki görev: ${o(c.title)}</a>`:`<a class="btn primary" href="#${n.id}/hatirla">Hatırla adımına geç</a>`}
+          </div>
+        </section>`,r("#ex-save",e).onclick=()=>{const N=r("#ex-in",e).value.trim();if(N.length<30)return T("Açıklama kısa kaldı. En az 30 karakter yaz.","warn");const oe=!s.explain[a.id];s.explain[a.id]=N,p.save(),oe?p.addXP(15):T("Açıklama kaydedildi.")};const U=r(`.task[href$="/${a.id}"]`);U&&(U.classList.add("ok"),U.querySelector(".task-n").innerHTML=v.check)}r("#b-hint",e).onclick=()=>{if(m>=a.hints.length)return A("Tüm ipuçlarını gördün. Kodunu console.log ile adım adım izle ya da çözümü incele.");A(`<span class="lvl">İpucu ${m+1}</span>${_(a.hints[m])}`),m++,t==="phase"&&(s.hintsUsed[a.id]=m,p.save()),r("#b-hint",e).textContent=m>=a.hints.length?"İpuçları bitti":`İpucu al (${m+1}/${a.hints.length})`},r("#b-sol",e).onclick=()=>{confirm("Çözümü görmek istiyor musun? Bu görev daha sonra karma antrenmanda tekrar sorulacak.")&&(s.solSeen[a.id]=!0,p.save(),A(`<span class="lvl">Çözüm</span>${ue(a.solution,"mini",me(a.lang))}<p>Satır satır oku, sonra kapatıp <b>kendin yeniden yaz</b>. Okumak değil, yazmak öğretir.</p>`))},r("#ask",e).onsubmit=async k=>{k.preventDefault();const h=r("#ask-in",e),D=h.value.trim();if(D)if(h.value="",A(o(D),"u"),ve){const ie=A('<span class="typing"><i></i><i></i><i></i></span>');try{const U=await KD.tutor.ask({lang:K?"c":X?"py":"js",challenge:{title:a.title,prompt:a.prompt},code:O.get(),results:b&&b.results,error:b&&b.error,question:D});ie.innerHTML=_(U).replace(/\n/g,"<br>")}catch(U){ie.innerHTML=o(U.message)+" Yerel ipucu motoruna geçildi.",ya()}}else ya()};function ya(){if(!b)return A("Önce testleri çalıştır. Sonucu görmeden hatayı teşhis edemem.");const k=KD.tutor.diagnose(b,a);k.length?k.forEach(h=>A(_(h),"m diag")):A("Testlerin geçiyor. Çözümünü kendi cümlelerinle açıklamayı unutma."),m<a.hints.length&&A("Daha fazla yön istersen <b>İpucu al</b>'a bas.")}}function Ha(e,a){KD.srs.enroll(e.cards.map(t=>t.id)),a.innerHTML='<div class="panel narrow"><h2>Bakmadan hatırla</h2><p class="muted">Cevabı önce hafızandan yaz, sonra kontrol et. Verdiğin puana göre kart, unutmak üzere olduğun gün tekrar gelir.</p><div id="fc"></div></div>',da(r("#fc"),Y.filter(t=>t.phase===e),()=>{const t=x(S(e)),n=t[t.indexOf(e)+1];return n&&J(n)?`<a class="btn primary" href="#${n.id}">Ders ${n.no}: ${o(n.title)}</a>`:n?`<a class="btn primary" href="#${e.id}/kodla">Görevlere dön</a>`:'<a class="btn primary" href="#panel">Panele dön</a>'})}function da(e,a,t){let n=0;const s={0:0,3:0,4:0,5:0},i=()=>{if(n>=a.length){e.innerHTML=`<div class="fc-done"><p class="big">${a.length} kart</p><p>Unuttum ${s[0]}, zor ${s[3]}, iyi ${s[4]}, kolay ${s[5]}.</p><p class="muted">Unuttuğun kartlar 10 dakika sonra tekrar gelecek. Her kartın bir sonraki tarihi, onu hatırlama olasılığın %90'a düştüğü gün olarak FSRS ile hesaplanır.</p><div class="row">${t?t():""}</div></div>`,H(),R(location.hash.slice(1).split("/")[0]);return}const l=a[n];e.innerHTML=`
+        <div class="fc">
+          <div class="fc-meta"><span>${n+1} / ${a.length}</span><span>Ders ${l.phase.no}: ${o(l.phase.short)}</span></div>
+          <div class="meter thin"><i style="width:${n/a.length*100}%"></i></div>
+          <h3 class="fc-q">${_(l.q)}</h3>
+          <label class="sr" for="fc-try">Cevabın</label>
+          <textarea class="fc-try" id="fc-try" rows="2" placeholder="Hafızandan yaz…"></textarea>
+          <button class="btn primary" id="fc-rev">Cevabı göster</button>
+          <div class="fc-a" id="fc-a" hidden>
+            <div class="fc-ans">${_(l.a)}</div>
+            <p class="muted">Ne kadar iyi hatırladın? <span class="small">(1–4 tuşları)</span></p>
+            <div class="rates">
+              ${(()=>{const u=KD.srs.preview(l.id);return[[0,"Unuttum","r0"],[3,"Zor","r3"],[4,"İyi","r4"],[5,"Kolay","r5"]].map(([m,d,g])=>`<button data-q="${m}" class="${g}">${d}<small>${u[m]} sonra</small></button>`).join("")})()}
+            </div>
+          </div>
+        </div>`,r("#fc-try",e).focus();const c=()=>{const u=r("#fc-a",e);u.hidden=!1,u.classList.add("flip-in"),r("#fc-rev",e).hidden=!0,r(".fc",e).classList.add("revealed"),r(".rates button",e).focus()};r("#fc-rev",e).onclick=c,r("#fc-try",e).onkeydown=u=>{u.key==="Enter"&&!u.shiftKey&&(u.preventDefault(),c())};const b=u=>{s[u]++,KD.srs.review(l.id,u),KD.bkt.observe(l.phase.id,u>=3,.6),p.state.stats.reviews++,p.addXP(5),n++,i()};$(".rates button",e).forEach(u=>u.onclick=()=>b(+u.dataset.q)),e.onkeydown=u=>{if(r("#fc-a",e)&&!r("#fc-a",e).hidden&&u.target.tagName!=="TEXTAREA"){const m={1:0,2:3,3:4,4:5}[u.key];m!=null&&b(m)}}};i()}function Pa(){R("tekrar"),H(),I([{t:"Panel",h:"#panel"},{t:"Tekrar"}]);const e=KD.srs.due(Y),a=Y.filter(n=>p.state.cards[n.id]);L.innerHTML='<header class="page-head"><h1>Günlük tekrar</h1><p class="lead">Unutma eğrisini kırmanın en etkili yolu: bir bilgiyi tam unutmak üzereyken hatırlamak.</p></header><section class="stage"><div class="panel narrow" id="rv"></div></section>';const t=r("#rv");if(!e.length){const n=a.map(s=>p.state.cards[s.id].due).sort((s,i)=>s-i)[0];t.innerHTML=`<div class="empty"><h2>Şu an tekrar edilecek kart yok.</h2><p class="muted">${a.length?`Destende ${a.length} kart var. Sıradaki kart ${new Date(n).toLocaleString("tr-TR",{weekday:"long",hour:"2-digit",minute:"2-digit"})} zamanında gelecek.`:"Bir derste görev geçtiğinde o dersin kartları destene eklenir."}</p><div class="row"><a class="btn primary" href="#karma">Karma antrenman yap</a></div></div>`;return}da(t,e.sort(()=>Math.random()-.5),()=>'<a class="btn primary" href="#panel">Panele dön</a>')}function Ue(){R("karma"),H(),I([{t:"Panel",h:"#panel"},{t:"Karma antrenman"}]);const e=ge.filter(i=>p.phase(i.phase.id).passed[i.id]);if(L.innerHTML=`<header class="page-head"><h1>Karma antrenman</h1><p class="lead">Geçtiğin görevler karışık sırayla ve boş editörle gelir. Seçim uyarlanabilir: beceri tahminin düşük olan konular daha sık çıkar. Şu ana kadar ${p.state.mix||0} karma görev çözdün.</p></header><section class="stage" id="mix"></section>`,!e.length){r("#mix").innerHTML=`<div class="panel narrow empty"><h2>Havuzda henüz görev yok.</h2><p class="muted">Bir derste en az bir görevi geçtiğinde burada karışık sırayla tekrar karşına çıkar.</p><div class="row"><a class="btn primary" href="#${Pe().id}">İlk görevine başla</a></div></div>`;return}const a=e.filter(i=>i.id!==Ue.prev||e.length===1),t=i=>.5+3*(1-(KD.bkt.get(i.phase.id)??.5))+(p.phase(i.phase.id).solSeen?.[i.id]?2:0);let n=Math.random()*a.reduce((i,l)=>i+t(l),0),s=a[0];for(const i of a)if(n-=t(i),n<=0){s=i;break}Ue.prev=s.id,Ge(r("#mix"),s,"mix")}const Ca=e=>e==null?0:e<.4?1:e<.7?2:e<KD.bkt.MASTERY?3:4;function oa(e=3){return E.filter(a=>KD.bkt.get(a.id)!=null&&KD.bkt.get(a.id)<KD.bkt.MASTERY&&J(a)).sort((a,t)=>KD.bkt.get(a.id)-KD.bkt.get(t.id)).slice(0,e)}function Ba(){R("icgoruler"),H(),I([{t:"Panel",h:"#panel"},{t:"İçgörüler"}]);const e=Y.filter(f=>p.state.cards[f.id]),a=e.map(f=>KD.srs.retrievability(f.id)).filter(f=>f!=null),t=a.length?a.reduce((f,M)=>f+M,0)/a.length:null,n=KD.srs.upcoming(7),s=Math.max(1,...n),i=["Bugün",...Array.from({length:6},(f,M)=>{const P=new Date;return P.setDate(P.getDate()+M+1),P.toLocaleDateString("tr-TR",{weekday:"short"})})],l=KD.calib.summary(),c=ge.filter(f=>p.phase(f.phase.id).passed[f.id]),b=c.filter(f=>(p.phase(f.phase.id).attempts[f.id]||0)===1).length,u=c.reduce((f,M)=>f+(p.phase(M.phase.id).hintsUsed[M.id]||0),0),m=c.filter(f=>p.phase(f.phase.id).solSeen?.[f.id]).length,d=c.filter(f=>p.phase(f.phase.id).explain?.[f.id]).length,g=(f,M)=>M?Math.round(f/M*100)+"%":"–",K=oa(),X=l?Math.abs(l.bias)<=.1?"Tahminlerin sonuçlarla uyumlu: kendini iyi tanıyorsun.":l.bias>0?"Kendine sonuçların gösterdiğinden fazla güveniyorsun. Testi çalıştırmadan önce kodu kafanda bir örnekle izlemeyi dene.":"Kendini olduğundan düşük değerlendiriyorsun. Bildiğin şeylerde daha cesur olabilirsin.":"";L.innerHTML=`
+      <header class="page-head"><h1>İçgörüler</h1><p class="lead">Öğrenme sürecinin ölçümleri. Tüm hesaplar bu tarayıcıdaki ilerlemenden yapılır; yöntemler aşağıda kaynaklarıyla yazılı.</p></header>
+      <div class="dash-grid">
+        <section class="tile tile-span-12">
+          <div class="tile-row"><h2 class="tile-h">Beceri haritası</h2><p class="muted small">Her kare bir ders. Renk, Bayesçi bilgi takibiyle hesaplanan hâkimiyet olasılığı (Corbett ve Anderson, 1994).</p></div>
+          <div class="skillmap">${Z.map(f=>`<div class="sm-row"><span class="sm-t">${o(f.short)}</span><div class="sm-cells">${x(f.id).map(M=>{const P=KD.bkt.get(M.id),W=J(M);return`<a class="sm-c lv-${Ca(P)} ${W?"":"locked"}" href="#${M.id}" ${W?"":'aria-disabled="true"'} title="Ders ${M.no}: ${o(M.title)} — ${P==null?"henüz veri yok":"%"+Math.round(P*100)}"><b>${M.no}</b><span>${P==null?"":Math.round(P*100)}</span></a>`}).join("")}</div></div>`).join("")}</div>
+          <div class="sm-legend"><span>Veri yok <i class="lv-0"></i></span><span>Başlangıç <i class="lv-1"></i></span><span>Gelişiyor <i class="lv-2"></i></span><span>Yakın <i class="lv-3"></i></span><span>Hâkim (%95+) <i class="lv-4"></i></span></div>
+        </section>
+
+        <section class="tile tile-span-6">
+          <h2 class="tile-h">Odaklanman gerekenler</h2>
+          ${K.length?`<ol class="weak">${K.map(f=>`<li><a href="#${f.id}/kodla"><b>Ders ${f.no}: ${o(f.title)}</b><span class="muted small">Tahmini hâkimiyet %${Math.round(KD.bkt.get(f.id)*100)}</span></a></li>`).join("")}</ol><div class="row"><a class="btn primary" href="#karma/${Date.now()}">Bu konularla karma antrenman</a></div>`:'<p class="muted">Henüz yeterli veri yok. Birkaç görev ve tekrar kartından sonra burada en zayıf becerilerin görünecek.</p>'}
+        </section>
+
+        <section class="tile tile-span-6">
+          <h2 class="tile-h">Hafıza</h2>
+          <div class="kpis">
+            <div><b data-count="${e.length}">${e.length}</b><span>kart destede</span></div>
+            <div><b>${t==null?"–":Math.round(t*100)+"%"}</b><span>şu an ortalama hatırlama olasılığı</span></div>
+            <div><b>${KD.srs.due(Y).length}</b><span>kart bugün bekliyor</span></div>
+          </div>
+          <div class="bars" aria-label="Önümüzdeki 7 günün tekrar yükü">${n.map((f,M)=>`<div class="bar-col"><i style="height:${f/s*100}%"></i><b>${f}</b><span>${i[M]}</span></div>`).join("")}</div>
+          <p class="muted small">Zamanlama FSRS ile yapılır (Ye ve diğerleri, 2022): her kart, hatırlama olasılığın %90'a düştüğü güne planlanır.</p>
+        </section>
+
+        <section class="tile tile-span-6">
+          <h2 class="tile-h">Kalibrasyon</h2>
+          ${l?`<p>${X}</p>
+          <div class="calib">${l.buckets.map(f=>`<div class="cb"><span class="cb-l">${f.c===.3?"Emin değilim":f.c===.6?"Sanırım":"Eminim"}</span><div class="cb-bars"><span class="cb-pred" style="width:${f.c*100}%"></span><span class="cb-act" style="width:${(f.rate??0)*100}%"></span></div><span class="cb-n">${f.n?`%${Math.round(f.rate*100)} geçti · ${f.n}`:"veri yok"}</span></div>`).join("")}</div>
+          <p class="muted small">Brier skoru <b>${l.brier.toFixed(2)}</b> (${l.n} tahmin). 0 mükemmel, 0,25 yazı tura. Üst çizgi tahminin, alt çizgi gerçekleşen. Kendini doğru değerlendirmek, neyi tekrar çalışacağını seçmenin ön koşuludur (Dunlosky ve Rawson, 2012).</p>`:'<p class="muted">Testleri çalıştırmadan önce editörün altındaki <b>Geçer mi?</b> sorusunu yanıtla. Birkaç tahminden sonra burada tahminlerinin ne kadar isabetli olduğunu göreceksin.</p>'}
+        </section>
+
+        <section class="tile tile-span-6">
+          <h2 class="tile-h">Çalışma alışkanlıkları</h2>
+          <div class="kpis">
+            <div><b>${g(b,c.length)}</b><span>ilk denemede geçilen görev</span></div>
+            <div><b>${c.length?(u/c.length).toFixed(1):"–"}</b><span>geçilen görev başına ipucu</span></div>
+            <div><b>${g(d,c.length)}</b><span>kendi cümlenle açıklanan çözüm</span></div>
+            <div><b>${m}</b><span>çözümü görülen görev</span></div>
+          </div>
+          <p class="muted small">İpucu sayısının azalması ve açıklama oranının artması, desteğe bağımlılığın azaldığını gösterir.</p>
+        </section>
+      </div>`}const ne=j?[]:y==="js"?["p3c3","p4c3","p6c3","p7c3","p9c2","p10c3"]:[1,2,3,4,5,7].map(e=>x(y)[e].challenges[1].id),qe=5;function ca(){return p.state.placement||(p.state.placement={i:0,results:{},done:!1})}function Ie(){R("panel"),H(),I([{t:"Panel",h:"#panel"},{t:"Seviye sınavı"}]);const e=ca(),a=ne.map((s,i)=>`<li class="${e.results[s]===!0?"ok":e.results[s]===!1?"no":i===e.i&&!e.done?"on":""}">${i+1}</li>`).join(""),t=`<header class="page-head"><h1>${o(KD.langInfo().ad)} seviye sınavı</h1><p class="lead">Altı görevden en az ${qe} tanesini ipucusuz geçersen temel dersleri atlayıp sonraki parkura geçebilirsin.</p><ol class="pl-dots">${a}</ol></header>`;if(le(y)){L.innerHTML=t+'<div class="panel narrow"><h2>Sınavı geçtin.</h2><p class="muted">Temel parkuru geçtin. Panelde sıradaki hedefini görebilirsin.</p><div class="row"><a class="btn primary" href="#panel">Panele dön</a></div></div>';return}if(e.done){const s=ne.filter(i=>e.results[i]).length;L.innerHTML=t+`<div class="panel narrow"><h2>${s}/${ne.length} görev geçti.</h2><p class="muted">Eşik ${qe}. Temel derslerle devam etmek seni daha sağlam bir temele taşır; istersen sınavı daha sonra tekrar deneyebilirsin.</p><div class="row"><a class="btn primary" href="#${E[0].id}">Temel derslere başla</a><button class="btn" id="pl-retry">Sınavı tekrar dene</button></div></div>`,r("#pl-retry").onclick=()=>{p.state.placement=null,p.save(),Ie()};return}const n=ge.find(s=>s.id===ne[e.i]);L.innerHTML=t+'<section class="stage"><div id="pl-host"></div><div class="row end"><button class="btn" id="pl-skip">Bu görevi atla</button></div></section>',Ge(r("#pl-host"),n,"placement"),r("#pl-skip").onclick=()=>{confirm("Bu görev başarısız sayılacak. Atlansın mı?")&&pa(n.id,!1)}}function Ra(e){T("Görev geçti.","xp"),setTimeout(()=>pa(e.id,!0),700)}function pa(e,a){const t=ca();t.done||ne[t.i]!==e||(t.results[e]=a,t.i++,t.i>=ne.length&&(t.done=!0,ne.filter(s=>t.results[s]).length>=qe&&(p.state.placed[y]=!0,x(y).forEach(s=>KD.bkt.prior(s.id,.85)),p.addXP(100),T("<b>Seviye sınavını geçtin.</b> Sonraki parkur açıldı.","unlock"))),p.save(),Be(),Ie(),window.scrollTo(0,0))}function Ga(){const e=r("#dlg"),a=B();e.innerHTML=`
+      <form method="dialog" class="settings onboarding">
+        <header><div><p class="muted small">QUAGEN NextGen · ${o(KD.langInfo().ad)}</p><h2>${KD.readProfile().name?"Yeni bir dile hoş geldin":"Seni biraz tanıyalım"}</h2></div></header>
+        <label>Adın <span class="muted small">İsteğe bağlı. Tüm dillerde ortak; selamlamada ve sertifikada görünür.</span><input name="name" value="${o(a.name)}" maxlength="60" autocomplete="name" /></label>
+        <fieldset><legend>${o(KD.langInfo().ad)} deneyimin</legend>
+          <div class="choices">
+            ${(y==="js"?[["yeni","Hiç kod yazmadım","Ders 1'den, adım adım başlarız."],["biraz","Biraz yazdım","Ders 1'den başla; bildiğin yerleri hızlı geçersin."],["js","JavaScript'i biliyorum","Seviye sınavıyla temel parkuru atlayabilirsin."]]:y==="py"?[["yeni","Hiç Python yazmadım","Ders 1'den başlarız: print, değişkenler, girinti."],["biraz","Başka bir dil biliyorum","Python'un farkları (girinti, dinamik türler, kavramalar) üzerine odaklanırsın."],["py","Biraz Python biliyorum","Temel dersleri hızlı geçip sınıflar, üreteçler ve veri işlemeye gelirsin."]]:[["yeni","Hiç C yazmadım","Ders 1'den başlarız: derleme, türler, printf."],["biraz","Başka bir dil biliyorum","C'nin farkları (türler, bellek, işaretçiler) üzerine odaklanırsın."],["c","Biraz C biliyorum","Bildiğin dersleri hızlı geçip işaretçi ve bellek konularına gelirsin."]]).map(([n,s,i],l)=>`<label class="choice"><input type="radio" name="level" value="${n}" ${l===0?"checked":""}/><span><b>${s}</b><small>${i}</small></span></label>`).join("")}
+          </div>
+        </fieldset>
+        <fieldset><legend>Günlük hedefin</legend>
+          <div class="seg">${[[20,"Hafif"],[50,"Düzenli"],[100,"Yoğun"]].map(([n,s])=>`<label><input type="radio" name="goal" value="${n}" ${n===50?"checked":""}/><span>${s} · ${n} XP</span></label>`).join("")}</div>
+          <p class="muted small">Düzenli, günde yaklaşık 20–30 dakika. Kısa ve her gün çalışmak, seyrek ve uzun çalışmaktan daha kalıcıdır.</p>
+        </fieldset>
+        <div class="row end"><button class="btn primary" value="ok">Başla</button></div>
+      </form>`;const t=r("form",e);t.onsubmit=()=>{const n=new FormData(t);Object.assign(p.state.prefs,{name:(n.get("name")||"").trim(),goal:+n.get("goal"),level:n.get("level"),onboarded:!0}),p.save(),e.onclose=null;const s=location.hash.slice(1);n.get("level")===y?location.hash="#seviye":!s||s==="panel"?location.hash="#p1":Q()},e.onclose=()=>{p.state.prefs.onboarded=!0,p.save()},e.showModal()}function Oe(e){if(e==="linux"){const u=(j?p.state:KD.readLangState(e))?.linuxLab,m=Object.keys(u?.earned||{}).length;return{started:m>0,passed:m,total:80,phases:15,phasesDone:Object.keys(u?.done||{}).length}}const a=e===y?p.state:KD.readLangState(e),t=window.KD_CURRICULUM.filter(u=>(u.language||"js")===e),n=t.reduce((u,m)=>u+m.challenges.length,0);if(!a)return{started:!1,total:n,passed:0,phasesDone:0,phases:t.length,xp:0,streak:0,best:0,cards:0,badges:0,last:null};const s=a.phases||{},i=(u,m)=>s[u.id]&&s[u.id].passed&&s[u.id].passed[m.id],l=t.reduce((u,m)=>u+m.challenges.filter(d=>i(m,d)).length,0),c=t.filter(u=>u.challenges.every(m=>i(u,m))).length,b=Object.keys(a.daily||{}).sort();return{started:l>0||(a.xp||0)>0,total:n,passed:l,phasesDone:c,phases:t.length,xp:a.xp||0,streak:(a.streak||{}).count||0,best:(a.streak||{}).best||0,cards:Object.keys(a.cards||{}).length,badges:Object.keys(a.badges||{}).length,last:b[b.length-1]||null}}function Me(e){if(e==="linux"){j?location.hash="#linux":location.href=Je;return}if(e===y){location.hash="#panel";return}try{localStorage.setItem("kd-lang",e)}catch{}const a=matchMedia("(prefers-reduced-motion: reduce)").matches,t=()=>location.href="nextgen.html?dil="+e+"#panel";if(a)return t();const n=document.createElement("div");n.className="lang-veil",n.innerHTML=`<div class="lv-in"><span class="lv-from">${o(KD.langInfo().ad)}</span><span class="lv-arrow" aria-hidden="true"></span><span class="lv-to">${o(KD.langInfo(e).ad)}</span></div>`,document.body.appendChild(n);try{sessionStorage.setItem("kd-warp","1")}catch{}requestAnimationFrame(()=>n.classList.add("on")),setTimeout(t,900)}function Ua(){const e=r("#dlg");e.innerHTML=`
+      <form method="dialog" class="settings">
+        <header><h2>Eğitim alanı seç</h2><button class="icon-btn" value="close" aria-label="Kapat">${v.x}</button></header>
+        <p class="muted small">Linux bağımsız bir eğitim alanıdır. Hangi dilden geçersen geç aynı noktadan devam edersin.</p>
+        <div class="lang-list">${KD.paths.map(a=>{const t=Oe(a.id);return`
+          <button type="button" class="lang-card ${a.id===y?"on":""}" data-lang="${a.id}">
+            <span class="lc-mark">${o(a.kisa)}</span>
+            <span class="lc-body"><b>${o(a.ad)}</b><small>${o(a.aciklama)}</small>
+              <span class="lc-prog"><span class="meter thin"><i style="width:${t.total?t.passed/t.total*100:0}%"></i></span><span>${t.started?`${t.passed}/${t.total} görev`:"Henüz başlamadın"}</span></span></span>
+            <span class="lc-cta">${a.id===y?"Şu an burada":t.started?"Devam et":"Başla"}</span>
+          </button>`}).join("")}</div>
+      </form>`,$(".lang-card",e).forEach(a=>a.onclick=()=>{e.close(),Me(a.dataset.lang)}),e.onclose=null,e.showModal()}const qa={js:"JavaScript temelleri",web:"Web temelleri",react:"React",algo:"Algoritmalar ve veri yapıları",backend:"Backend ve veritabanı",c:"C temelleri",c2:"İleri C ve veri yapıları",py:"Python temelleri",py2:"Python ile veri ve otomasyon"};function Ia(){return KD.LANGS.map(e=>{const a=e.id===y?p.state:KD.readLangState(e.id),t=window.KD_CURRICULUM.filter(l=>(l.language||"js")===e.id),n=(l,c)=>a&&a.phases&&a.phases[l.id]&&a.phases[l.id].passed&&a.phases[l.id].passed[c.id],s=[...new Set(t.map(l=>l.track||"js"))],i=Oe(e.id);return{dil:e.id,ad:e.ad,gecilen:i.passed,toplam:i.total,fazTamam:i.phasesDone,faz:i.phases,xp:i.xp,enUzunSeri:i.best,rozet:i.badges,parkurlar:s.map(l=>{const c=t.filter(m=>(m.track||"js")===l),b=c.reduce((m,d)=>m+d.challenges.length,0),u=c.reduce((m,d)=>m+d.challenges.filter(g=>n(d,g)).length,0);return{id:l,ad:qa[l]||l,gecilen:u,toplam:b}}),beceriler:t.map(l=>({no:l.no,ad:l.short,v:a&&a.skills&&a.skills[l.id]!=null?Math.round(a.skills[l.id]*100):null}))}}).filter(e=>e.gecilen>0||e.xp>0)}function Oa(){const e=[];for(const a of KD.LANGS){const t=a.id===y?p.state:KD.readLangState(a.id);if(!(!t||!t.phases))for(const n of window.KD_CURRICULUM.filter(s=>(s.language||"js")===a.id))for(const s of n.challenges){const i=t.code&&t.code[s.id];t.phases[n.id]&&t.phases[n.id].passed&&t.phases[n.id].passed[s.id]&&i&&e.push({dil:a.id,dilAd:a.ad,gorevId:s.id,baslik:s.title,faz:`Ders ${n.no}: ${n.title}`,kod:i,kodDili:s.lang==="c"?"c":s.lang==="py"?"py":s.lang==="jsx"?"jsx":s.lang==="html"?"html":s.lang==="css"?"css":s.lang==="sql"?"sql":"js"})}}return e}function Na(){R("profil"),H(),I([{t:"Panel",h:"#panel"},{t:"Profil"}]);const e=KD.hesap.kullanici,a=e&&e.ad||B().name;L.innerHTML=`
+      <header class="page-head prof-head">
+        <div class="avatar xl" aria-hidden="true">${o(Ye(a||e&&e.kullaniciAdi||"K"))}</div>
+        <div>
+          <h1>${a?o(a):"Profil"}</h1>
+          <p class="lead">${e?`@${o(e.kullaniciAdi)} · Öğrendiğin her dilin ilerlemesi ayrı tutulur ve hesabına eşitlenir.`:"Öğrendiğin her dilin ilerlemesi ayrı tutulur. Hesap açarsan ilerlemen tüm cihazlarında seninle olur."}</p>
+          <div class="row">${e?`<a class="btn" href="${o(KD.portfoyUrl(e.kullaniciAdi))}" target="_blank" rel="noopener">Portföyümü aç</a>`:`<a class="btn primary" href="hesap.html?sonra=${encodeURIComponent("nextgen.html?dil="+y+"#profil")}#kayit">Ücretsiz hesap aç</a>`}<button class="btn" data-act="settings">Ayarlar</button></div>
+        </div>
+      </header>
+      <div class="profile-langs">${KD.LANGS.map((t,n)=>{const s=Oe(t.id),i=t.id===y,l=i?Z.filter(c=>fe(c.id)).map(c=>c.title):[];return`<section class="tile pl-card ${i?"on":""}" style="--i:${n}">
+          <div class="pl-head"><span class="lc-mark big">${o(t.kisa)}</span><div><h2>${o(t.ad)}</h2><p class="muted small">${o(t.aciklama)}</p></div>${i?'<span class="pl-here">Şu an burada</span>':""}</div>
+          ${s.started?`
+          <div class="meter tall"><i style="width:${s.total?s.passed/s.total*100:0}%"></i></div>
+          <div class="kpis">
+            <div><b data-count="${s.passed}">${s.passed}</b><span>/ ${s.total} görev</span></div>
+            <div><b data-count="${s.phasesDone}">${s.phasesDone}</b><span>/ ${s.phases} ders tamam</span></div>
+            <div><b data-count="${s.xp}">${s.xp.toLocaleString("tr-TR")}</b><span>XP</span></div>
+            <div><b data-count="${s.best}">${s.best}</b><span>en uzun seri</span></div>
+            <div><b data-count="${s.cards}">${s.cards}</b><span>tekrar kartı</span></div>
+            <div><b data-count="${s.badges}">${s.badges}</b><span>rozet</span></div>
+          </div>
+          <p class="muted small">${s.last?"Son çalışma: "+new Date(s.last).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}):""}${l.length?" · Sertifika: "+l.map(o).join(", "):""}</p>`:'<p class="muted">Bu dile henüz başlamadın.</p>'}
+          <div class="row">${i?'<a class="btn primary" href="#panel">Panele dön</a>':`<button class="btn primary" data-lang="${t.id}">${s.started?"Bu dilde devam et":"Bu dili öğrenmeye başla"}</button>`}</div>
+        </section>`}).join("")}</div>
+      <section class="pf-editor" id="pf-editor"></section>`,$("[data-lang]",L).forEach(t=>t.onclick=()=>Me(t.dataset.lang)),$("[data-act=settings]",L).forEach(t=>t.onclick=()=>se("plan")),la(L),_a(r("#pf-editor"))}function _a(e){const a=KD.hesap.kullanici;if(KD.hesapYok){e.innerHTML=`<div class="pf-cta"><div><h2>Kişisel portföyün</h2><p class="muted">Herkese açık portföy ve hesaplar bu çevrimiçi demoda kapalı. İlerlemen bu tarayıcıda saklanıyor; Ayarlar'daki dışa aktarma ile yedekleyebilirsin.</p></div></div>`;return}if(!a){e.innerHTML=`<div class="pf-cta"><div><h2>Kişisel portföyün</h2><p class="muted">Geçtiğin görevlerden en iyilerini seç, sertifikaların ve beceri haritanla birlikte <b>kendi portföy sayfanda</b> adresinde yayınla. İşverenlere ve topluluğa ne yapabildiğini kodla göster.</p></div><a class="btn primary" href="hesap.html?sonra=${encodeURIComponent("nextgen.html?dil="+y+"#profil")}#kayit">Hesap aç ve portföyünü oluştur</a></div>`;return}const t=KD.hesap.portfoy||{acik:!1,baglantilar:{},projeler:[]},n=new Set((t.projeler||[]).map(c=>c.gorevId)),s=Object.fromEntries((t.projeler||[]).map(c=>[c.gorevId,c.not||""])),i=Oa();e.innerHTML=`
+      <div class="pf-head"><div><h2>Portföyün</h2><p class="muted">Herkese açık adresin: <a href="${o(KD.portfoyUrl(a.kullaniciAdi))}" target="_blank" rel="noopener">${o(KD.portfoyUrl(a.kullaniciAdi).replace(/^https?:\/\//,""))}</a></p></div>
+        <label class="switch-row"><input type="checkbox" id="pf-acik" ${t.acik?"checked":""}/><span class="switch-ui" aria-hidden="true"></span><span>Herkese açık</span></label></div>
+      <form class="pf-form" id="pf-form">
+        <div class="pf-grid">
+          <label>Başlık <input name="baslik" maxlength="90" placeholder="Örn: Frontend geliştirici adayı · React ve C" value="${o(t.baslik||"")}"/></label>
+          <label>Konum <input name="konum" maxlength="60" placeholder="Örn: İzmir" value="${o(t.konum||"")}"/></label>
+          <label class="span2">Hakkımda <textarea name="bio" rows="3" maxlength="600" placeholder="Ne öğreniyorsun, neyi kurmak istiyorsun?">${o(t.bio||"")}</textarea></label>
+          <label>GitHub <input name="github" type="url" placeholder="https://github.com/…" value="${o((t.baglantilar||{}).github||"")}"/></label>
+          <label>LinkedIn <input name="linkedin" type="url" placeholder="https://linkedin.com/in/…" value="${o((t.baglantilar||{}).linkedin||"")}"/></label>
+          <label class="span2">Kişisel site <input name="web" type="url" placeholder="https://…" value="${o((t.baglantilar||{}).web||"")}"/></label>
+        </div>
+        <h3 class="sub">Öne çıkan projeler <span class="muted small" id="pf-count">${n.size}/6 seçili</span></h3>
+        ${i.length?`<div class="pf-projects">${i.map(c=>`
+          <label class="pf-proj ${n.has(c.gorevId)?"on":""}">
+            <input type="checkbox" value="${o(c.gorevId)}" ${n.has(c.gorevId)?"checked":""}/>
+            <span class="pf-proj-top"><span class="pf-lang">${o(c.dilAd)}</span><b>${o(c.baslik)}</b></span>
+            <span class="muted small">${o(c.faz)}</span>
+            <input class="pf-note" data-note="${o(c.gorevId)}" maxlength="400" placeholder="Bu çözümde ne öğrendin? (isteğe bağlı)" value="${o(s[c.gorevId]||"")}"/>
+          </label>`).join("")}</div>`:'<p class="muted">Görev geçtikçe çözümlerin burada listelenir; en iyi altı tanesini portföyüne ekleyebilirsin.</p>'}
+        <div class="row end"><span class="muted small" id="pf-status"></span><button class="btn primary" type="submit">Portföyü kaydet</button></div>
+      </form>`;const l=r("#pf-form",e);$(".pf-proj input[type=checkbox]",e).forEach(c=>c.addEventListener("change",()=>{const b=$(".pf-proj input[type=checkbox]:checked",e).length;if(b>6){c.checked=!1,T("En fazla altı proje seçebilirsin.","warn");return}c.closest(".pf-proj").classList.toggle("on",c.checked),r("#pf-count",e).textContent=Math.min(b,6)+"/6 seçili"})),l.onsubmit=async c=>{c.preventDefault();const b=new FormData(l),u=$(".pf-proj input[type=checkbox]:checked",e).map(d=>{const g=i.find(K=>K.gorevId===d.value);return{dil:g.dil,gorevId:g.gorevId,baslik:g.baslik,faz:g.faz,kod:g.kod,kodDili:g.kodDili,not:(r(`[data-note="${d.value}"]`,e)||{}).value||""}}),m=r("button[type=submit]",l);m.disabled=!0,m.textContent="Kaydediliyor…";try{await KD.hesap.portfoyKaydet({acik:r("#pf-acik",e).checked,baslik:b.get("baslik"),konum:b.get("konum"),bio:b.get("bio"),baglantilar:{github:b.get("github"),linkedin:b.get("linkedin"),web:b.get("web")},projeler:u,ozet:{diller:Ia(),rozetler:Object.keys(p.state.badges||{}).length,guncelleme:new Date().toISOString()}}),T(r("#pf-acik",e).checked?`<b>Portföyün yayında.</b> <a href="${o(KD.portfoyUrl(a.kullaniciAdi))}" target="_blank" rel="noopener">Aç</a>`:"Portföy kaydedildi (gizli).","badge"),r("#pf-status",e).textContent="Kaydedildi."}catch(d){T(o(d.message),"warn")}m.disabled=!1,m.textContent="Portföyü kaydet"}}function Ya(e,a,t){let n=2166136261;for(const s of e+"|"+a+"|"+t)n^=s.charCodeAt(0),n=Math.imul(n,16777619);return"KD-"+a.toUpperCase()+"-"+(n>>>0).toString(16).toUpperCase().padStart(8,"0")}function Xa(e){R("sertifika"),H();const a=e&&V(e);if(!a){I([{t:"Panel",h:"#panel"},{t:"Sertifikalar"}]),L.innerHTML=`<header class="page-head"><h1>Sertifikalar</h1><p class="lead">Bir parkurdaki görevlerin tamamını geçtiğinde o parkurun tamamlama belgesi açılır. Belgeyi yazdırabilir ya da PDF olarak kaydedebilirsin.</p></header>
+        <ul class="cert-list">${Z.map(s=>{const i=re(s.id),l=i.ratio===1;return`<li class="${l?"ok":""}"><div><h2>${o(s.title)}</h2><p class="muted small">${i.passed}/${i.total} görev</p><div class="meter"><i style="width:${i.ratio*100}%"></i></div></div>${l?`<a class="btn primary" href="#sertifika/${s.id}">Belgeyi aç</a>`:`<span class="muted small">${i.total-i.passed} görev kaldı</span>`}</li>`}).join("")}</ul>`;return}if(I([{t:"Panel",h:"#panel"},{t:"Sertifikalar",h:"#sertifika"},{t:a.short}]),!fe(e)){location.replace("#sertifika");return}const t=B().name,n=p.state.badges["parkur-"+e]||p.day();L.innerHTML=`
+      <div class="cert-actions no-print">
+        ${t?"":'<p class="feedback learn">Belgede adının görünmesi için önce <button class="link" data-act="settings">ayarlardan adını yaz</button>.</p>'}
+        <button class="btn primary" id="print">Yazdır veya PDF kaydet</button>
+      </div>
+      <article class="cert" aria-label="Tamamlama belgesi">
+        <p class="cert-brand">QUAGEN</p>
+        <p class="cert-kicker">Tamamlama belgesi</p>
+        <h1 class="cert-name">${o(t||"Adını ayarlardan ekle")}</h1>
+        <p class="cert-body"><span class="mark">${o(a.title)}</span> parkurundaki ${re(e).total} kodlama görevini, otomatik testlerle doğrulanarak tamamladı.</p>
+        <ol class="cert-phases">${x(e).map(s=>`<li>${o(s.title)}</li>`).join("")}</ol>
+        <footer class="cert-foot">
+          <span>${new Date(n).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}</span>
+          <span class="cert-code">${Ya(t,e,n)}</span>
+        </footer>
+      </article>`,r("#print").onclick=()=>window.print(),$("[data-act=settings]",L).forEach(s=>s.onclick=()=>se("plan"))}function se(e){const a=r("#dlg"),t=B(),n=p.state.kam=p.state.kam||{},s=KD.hesap&&KD.hesap.kullanici,i=[["hesap","Hesap",v.user],["plan","Öğrenme planı",v.flame],["gorunum","Görünüm",v.sun],["kam","KAM",v.spark||v.award],["veri","Veriler",v.cards]],l=i.some(d=>d[0]===e)?e:"hesap",c=E.filter(d=>q(d)===1).length;a.classList.add("genis"),a.innerHTML=`
+      <form method="dialog" class="settings yonetim">
+        <header><div><h2>Yönetim</h2><p class="muted small">Hesabın, planın, görünüm ve verilerin tek yerde.</p></div><button class="icon-btn" value="close" aria-label="Kapat">${v.x}</button></header>
+        <div class="yn">
+          <nav class="yn-sekme" role="tablist" aria-label="Bölümler">${i.map(([d,g,K])=>`<button type="button" role="tab" data-s="${d}" aria-selected="${d===l}">${K}<span>${g}</span></button>`).join("")}</nav>
+          <div class="yn-govde">
+            <section data-b="hesap" ${l==="hesap"?"":"hidden"}>
+              <label>Adın <span class="muted small">KAM sana böyle seslenir; sertifikada da bu yazar.</span>
+                <input name="name" value="${o(t.name)}" maxlength="60" autocomplete="name" /></label>
+              <div class="yn-kutu">${KD.hesapYok?'<b>Hesaplar bu sürümde kapalı</b><p class="muted small">İlerlemen bu tarayıcıda saklanıyor.</p>':s?`<b>@${o(s.kullaniciAdi)} olarak giriş yaptın</b><p class="muted small">İlerlemen hesabına kaydediliyor; başka cihazda giriş yapınca kaldığın yerden devam edersin.</p><div class="row"><a class="btn" href="#profil" data-kapat>Profilim</a><button type="button" class="btn" id="yn-cikis">Çıkış yap</button></div>`:`<b>Henüz hesabın yok</b><p class="muted small">Kayıt olursan ilerlemen hesabında saklanır ve hiçbir cihazda kaybolmaz.</p><div class="row"><a class="btn primary" href="hesap.html?sonra=${encodeURIComponent("nextgen.html?dil="+y)}#kayit">Kayıt ol</a><a class="btn" href="hesap.html?sonra=${encodeURIComponent("nextgen.html?dil="+y)}">Giriş yap</a></div>`}</div>
+              <fieldset><legend>Öğrendiğin dil</legend>
+                <div class="seg">${KD.LANGS.map(d=>`<label><input type="radio" name="dil" value="${d.id}" ${d.id===y?"checked":""}/><span>${o(d.ad)}</span></label>`).join("")}</div>
+                <p class="muted small">Her dilin ilerlemesi ayrı tutulur; değiştirince kaldığın yerden açılır.</p>
+              </fieldset>
+            </section>
+            <section data-b="plan" ${l==="plan"?"":"hidden"}>
+              <div class="yn-ozet"><div><b>${c}/${E.length}</b><small>ders bitti</small></div><div><b>${p.state.streak.count}</b><small>gün seri</small></div><div><b>${p.state.xp.toLocaleString("tr-TR")}</b><small>toplam XP</small></div></div>
+              <fieldset><legend>Günde ayırdığın süre</legend>
+                <div class="seg">${[10,15,30,60].map(d=>`<label><input type="radio" name="dk" value="${d}" ${(n.dk||30)===d?"checked":""}/><span>${d} dk</span></label>`).join("")}</div>
+                <p class="muted small" id="yn-plan"></p>
+              </fieldset>
+              <fieldset><legend>Günlük XP hedefi</legend>
+                <div class="seg">${[20,50,100,150].map(d=>`<label><input type="radio" name="goal" value="${d}" ${t.goal===d?"checked":""}/><span>${d} XP</span></label>`).join("")}</div>
+                <p class="muted small">50 XP yaklaşık bir görev ve bir tekrar turudur.</p>
+              </fieldset>
+            </section>
+            <section data-b="gorunum" ${l==="gorunum"?"":"hidden"}>
+              <fieldset><legend>Tema</legend>
+                <div class="seg">${[["system","Sistem"],["light","Açık"],["dark","Koyu"]].map(([d,g])=>`<label><input type="radio" name="theme" value="${d}" ${t.theme===d?"checked":""}/><span>${g}</span></label>`).join("")}</div>
+              </fieldset>
+              <fieldset><legend>Editör yazı boyutu</legend>
+                <div class="seg">${[13,14,15,16,18].map(d=>`<label><input type="radio" name="font" value="${d}" ${t.font===d?"checked":""}/><span>${d}</span></label>`).join("")}</div>
+                <pre class="code yn-onizle"><code>printf("Merhaba, ${o(t.name||"dünya")}!\\n");</code></pre>
+              </fieldset>
+              <fieldset><legend>Kısayollar</legend>
+                <ul class="yn-kisayol"><li><kbd>Ctrl</kbd><kbd>K</kbd><span>Ders, görev ya da komut ara</span></li><li><kbd>Ctrl</kbd><kbd>Enter</kbd><span>Testleri çalıştır</span></li><li><kbd>Esc</kbd><span>Açık pencereyi kapat</span></li></ul>
+              </fieldset>
+            </section>
+            <section data-b="kam" ${l==="kam"?"":"hidden"}>
+              <div class="yn-kutu"><b>KAM seni nasıl tanıyor?</b><p class="muted small">${n.tanisti?`Günde ${n.dk||30} dakika ayırdığını söyledin${n.baslangic?"; "+o(n.baslangic)+" tarihinde başladın":""}.`:"Henüz tanışmadınız."}</p>
+                <div class="row"><button type="button" class="btn" id="yn-tanis">Tanışmayı yeniden yap</button><button type="button" class="btn" id="yn-tur">Tanıtımı yeniden izle</button></div></div>
+              <div class="yn-kutu"><b>Yapay zekâ</b><p class="muted small">${ve?"Çevrimiçi: serbest sorularını yapay zekâ cevaplıyor.":"Şu an kapalı. KAM hazırlanmış anlatımlar ve Kütüphane bilgisiyle cevap veriyor; dersler ve ipuçları bundan etkilenmez."}</p></div>
+            </section>
+            <section data-b="veri" ${l==="veri"?"":"hidden"}>
+              <div class="yn-kutu"><b>Yedek</b><p class="muted small">İlerlemeni bir dosyaya indirip başka bir tarayıcıda geri yükleyebilirsin.</p>
+                <div class="row"><button type="button" class="btn" id="exp">Dışa aktar</button><label class="btn" for="imp-file">İçe aktar</label><input type="file" id="imp-file" accept="application/json" hidden /></div></div>
+              <div class="yn-kutu tehlike"><b>İlerlemeyi sil</b><p class="muted small">Bu dildeki tüm ilerleme, XP, kartlar ve rozetler silinir. Geri alınamaz.</p>
+                <div class="row"><button type="button" class="btn danger" id="wipe">İlerlemeyi sil</button></div></div>
+            </section>
+          </div>
+        </div>
+      </form>`;const b=d=>{$(".yn-sekme button",a).forEach(g=>g.setAttribute("aria-selected",g.dataset.s===d)),$(".yn-govde section",a).forEach(g=>g.hidden=g.dataset.b!==d)};$(".yn-sekme button",a).forEach(d=>d.onclick=()=>b(d.dataset.s));const u=()=>{const d=r("#yn-plan",a);d&&window.KAM&&(d.innerHTML=_(window.KAM.planMetni(window.KAM.planHesapla(n.dk||30,E.length-c))))};u(),$("[data-kapat]",a).forEach(d=>d.onclick=()=>a.close()),r("#yn-cikis",a)&&(r("#yn-cikis",a).onclick=async()=>{try{await KD.hesap.cikis()}catch{}a.close(),Xe()}),r("#yn-tanis",a).onclick=()=>{a.close(),t.onboarded=!1,p.save(),window.KAM&&window.KAM.tanis()},r("#yn-tur",a).onclick=()=>{a.close(),location.hash="#panel",setTimeout(()=>window.KAM&&window.KAM.tur(null,!0),400)};const m=r("form",a);m.oninput=()=>{const d=new FormData(m);Object.assign(p.state.prefs,{name:(d.get("name")||"").trim(),goal:+d.get("goal"),theme:d.get("theme"),font:+d.get("font")}),n.dk=+d.get("dk")||n.dk,p.save(),pe(),u(),d.get("dil")&&d.get("dil")!==y&&Me(d.get("dil"))},r("#exp",a).onclick=()=>{const d=new Blob([JSON.stringify(p.state,null,2)],{type:"application/json"}),g=Object.assign(document.createElement("a"),{href:URL.createObjectURL(d),download:`quagen-ilerleme-${p.day()}.json`});g.click(),URL.revokeObjectURL(g.href)},r("#imp-file",a).onchange=async d=>{try{const g=JSON.parse(await d.target.files[0].text());if(!g||typeof g!="object"||!("phases"in g))throw new Error;if(!confirm("Bu dosyadaki ilerleme mevcut ilerlemenin yerine geçecek. Devam edilsin mi?"))return;p.replace(g),location.reload()}catch{T("Dosya okunamadı. QUAGEN'den dışa aktarılmış bir JSON dosyası seç.","warn")}},r("#wipe",a).onclick=()=>{confirm("Tüm ilerleme, XP, kartlar ve rozetler silinecek. Bu geri alınamaz. Devam edilsin mi?")&&(p.reset(),location.hash="#panel",location.reload())},a.onclose=()=>{a.classList.remove("genis"),Q()},a.showModal()}const ua=e=>e.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");function Fa(){const e=[{g:"Git",t:"Panel",h:"#panel"},...[...y==="c"?["c-lab"]:[],"rota","koc","sinav","kod","linux","arena","kariyer","merkez","studio","izle","belge","grup"].map(a=>({g:"Git",t:window.KD_SAYFALAR[a].ad,h:"#"+a})),...y==="c"?[{g:"Git",t:"Finale hazırlık",sub:"C · Çıktı pratiği ve denemeler",h:"#c-final"}]:[],{g:"Git",t:"Tekrar",sub:`${KD.srs.due(Y).length} kart bekliyor`,h:"#tekrar"},{g:"Git",t:"Karma antrenman",h:"#karma/"+Date.now()},{g:"Git",t:"İçgörüler",sub:"Beceri haritası, hafıza ve kalibrasyon",h:"#icgoruler"},{g:"Git",t:"Sertifikalar",h:"#sertifika"},{g:"Git",t:"Günlük pratik",sub:"5 dakikalık oyunlaştırılmış alıştırma",run:()=>location.href="pratik.html?dil="+y},{g:"Git",t:"Lablar",sub:"Güvenlik, Linux ve ağ: sanal makinede adım adım",h:"#lab"},{g:"Git",t:"Projeler",sub:"Basitten zora 25 proje fikri",h:"#projeler"},{g:"Git",t:"Terminal",sub:"Serbest çalışma alanı",h:"#terminal"},{g:"Git",t:"Yol haritaları",sub:"Diller ve alanlar",h:"#yollar"},...(window.KD_LABLAR||{LABLAR:[]}).LABLAR.map(a=>({g:"Lab",t:a.baslik,sub:`Lab ${a.no} · ${a.sure} dk`,h:"#lab/"+a.id})),...(window.KD_PROJELER||{PROJELER:[]}).PROJELER.map(a=>({g:"Proje",t:a.ad,sub:a.ozet,h:"#terminal/"+a.id})),{g:"Git",t:"Kütüphane",sub:"Türkçe başvuru: ne yapmak istediğini yaz",run:()=>location.href="rehber.html"},{g:"Git",t:"Seviye belirleme sınavı",sub:"Temel parkuru atla",h:"#seviye"},{g:"Git",t:"Profil",sub:"Tüm dillerdeki ilerlemen",h:"#profil"},...KD.LANGS.filter(a=>a.id!==y).map(a=>({g:"Komut",t:`Dili değiştir: ${a.ad}`,sub:"Kaldığın yerden devam et",run:()=>Me(a.id)})),{g:"Komut",t:"Ayarları aç",run:se},{g:"Komut",t:"Temayı değiştir",run:ha},{g:"Komut",t:"Kaldığın yerden devam et",h:(()=>{const a=ye();return a?`#${a.p.id}/${a.step}`:"#panel"})()}];for(const a of E){const t=J(a);e.push({g:"Dersler",t:`Ders ${a.no}: ${a.title}`,sub:V(S(a)).short+" · "+a.concepts.join(", "),h:"#"+a.id,off:!t}),t&&a.challenges.forEach(n=>e.push({g:"Görevler",t:n.title,sub:`Ders ${a.no}: ${a.short} · ${n.kind}`,h:`#${a.id}/kodla/${n.id}`,ok:p.phase(a.id).passed[n.id]}))}return e}let G=0,de=[];function Ne(){if(j){location.hash="#linux/sozluk",document.querySelector("#lx-search")?.focus();return}const e=r("#palette");e.hidden=!1;const a=r("#pal-in");a.value="",ma(),a.focus()}function ke(){r("#palette").hidden=!0}function ma(){const e=ua(r("#pal-in").value.trim()),a=Fa();de=(e?a.filter(n=>ua(n.t+" "+(n.sub||"")).includes(e)):a.filter(n=>n.g!=="Görevler")).slice(0,40),G=Math.min(G,Math.max(0,de.length-1));let t=null;r("#pal-list").innerHTML=de.length?de.map((n,s)=>{const i=n.g!==t?`<li class="pal-g" role="presentation">${n.g}</li>`:"";return t=n.g,`${i}<li role="option" class="pal-i ${s===G?"on":""} ${n.off?"off":""}" data-i="${s}" aria-selected="${s===G}">
+        <span class="pal-t">${o(n.t)}${n.ok?` <span class="pal-ok">${v.check}</span>`:""}${n.off?` <span class="pal-lock">${v.lock}</span>`:""}</span>${n.sub?`<span class="pal-sub">${o(n.sub)}</span>`:""}</li>`}).join(""):`<li class="pal-empty">"${o(r("#pal-in").value)}" için sonuç yok.</li>`,$(".pal-i").forEach(n=>{n.onmousemove=()=>{G!==+n.dataset.i&&(G=+n.dataset.i,_e())},n.onclick=()=>ka(+n.dataset.i)})}function _e(){$(".pal-i").forEach(e=>{const a=+e.dataset.i===G;e.classList.toggle("on",a),e.setAttribute("aria-selected",a),a&&e.scrollIntoView({block:"nearest"})})}function ka(e){const a=de[e];if(a){if(a.off){T("Bu ders henüz kilitli.","warn");return}ke(),a.run?a.run():location.hash=a.h}}r("#pal-in").oninput=()=>{G=0,ma()},r("#pal-in").onkeydown=e=>{e.key==="ArrowDown"&&(e.preventDefault(),G=Math.min(de.length-1,G+1),_e()),e.key==="ArrowUp"&&(e.preventDefault(),G=Math.max(0,G-1),_e()),e.key==="Enter"&&(e.preventDefault(),ka(G)),e.key==="Escape"&&ke()},r("#palette").onclick=e=>{e.target.id==="palette"&&ke()};function Va(){document.body.classList.add("side-open"),r("#scrim").hidden=!1}function Le(){document.body.classList.remove("side-open"),r("#scrim").hidden=!0}function ha(){const e=document.documentElement.dataset.theme;p.state.prefs.theme=e==="dark"?"light":"dark",p.save(),pe()}function Ye(e){return String(e||"K").trim().split(/\s+/).map(a=>a[0]).slice(0,2).join("").toLocaleUpperCase("tr")}function Xe(){const e=r("#acct");if(!e)return;const a=KD.hesap.kullanici;if(KD.hesapYok){e.innerHTML='<span class="demo-pill" title="Çevrimiçi demo: ilerlemen bu tarayıcıda saklanır. Hesaplar ve C derleyicisi kurulu sürümde.">Demo</span>';return}if(!a){e.innerHTML=`<a class="pill-login" href="hesap.html?sonra=${encodeURIComponent("nextgen.html?dil="+y+location.hash)}">Giriş yap</a>`;return}const t=KD.hesap.durum;e.innerHTML=`<button class="avatar-btn" id="acct-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Hesap menüsü"><span class="avatar">${o(Ye(a.ad||a.kullaniciAdi))}</span><span class="sync-dot ${t}" title="${t==="esitlendi"?"İlerleme hesabına eşitlendi":t==="esitleniyor"?"Eşitleniyor…":t==="hata"?"Eşitlenemedi; tekrar denenecek":t==="cevrimdisi"?"Çevrimdışı; bağlanınca eşitlenecek":""}"></span></button>
+      <div class="acct-menu" id="acct-menu" role="menu" hidden>
+        <div class="am-head"><span class="avatar lg">${o(Ye(a.ad||a.kullaniciAdi))}</span><div><b>${o(a.ad||a.kullaniciAdi)}</b><small>@${o(a.kullaniciAdi)}</small></div></div>
+        <p class="am-sync"><span class="sync-dot ${t}"></span>${t==="esitlendi"?"İlerleme hesabına eşitlendi":t==="esitleniyor"?"Eşitleniyor…":t==="hata"?"Eşitlenemedi, tekrar denenecek":t==="cevrimdisi"?"Çevrimdışı, bağlanınca eşitlenecek":"Yerel"}</p>
+        <a role="menuitem" href="#profil">Profil ve portföy</a>
+        <a role="menuitem" href="${o(KD.portfoyUrl(a.kullaniciAdi))}" target="_blank" rel="noopener">Herkese açık portföyüm</a>
+        <button role="menuitem" data-am="settings">Ayarlar</button>
+        <button role="menuitem" data-am="out" class="danger">Çıkış yap</button>
+      </div>`;const n=r("#acct-btn"),s=r("#acct-menu"),i=()=>{s.hidden=!0,n.setAttribute("aria-expanded","false")};n.onclick=l=>{l.stopPropagation();const c=s.hidden;s.hidden=!c,n.setAttribute("aria-expanded",c),c&&(s.classList.remove("pop"),s.offsetWidth,s.classList.add("pop"),r("a,button",s).focus())},document.addEventListener("click",l=>{e.contains(l.target)||i()}),s.addEventListener("keydown",l=>{l.key==="Escape"&&(i(),n.focus())}),$("a",s).forEach(l=>l.addEventListener("click",i)),r("[data-am=settings]",s).onclick=()=>{i(),se()},r("[data-am=out]",s).onclick=async()=>{i(),await KD.hesap.cikis(),location.href="index.html"}}KD.hesap.dinle(()=>{r("#acct-menu")&&!r("#acct-menu").hidden?$(".sync-dot").forEach(t=>t.className="sync-dot "+KD.hesap.durum):Xe()});const Ja=KD.hesap.ben().then(async e=>{Xe(),e&&(await KD.hesap.esitle()&&(pe(),j||Q()),!B().name&&e.ad&&(p.state.prefs.name=e.ad,p.save()))}),Fe=r("#lang-switch");if(Fe&&(Fe.innerHTML=`${v.globe}<span>${o(KD.langInfo().ad)}</span>`,Fe.onclick=Ua),document.title="QUAGEN NextGen · "+KD.langInfo().ad,r("#btn-menu").innerHTML=v.menu,r(".search-ico").innerHTML=v.search,r("#btn-settings").innerHTML=v.gear,r("#kbd-k").textContent=Ze?"⌘K":"Ctrl K",r("#btn-menu").onclick=()=>document.body.classList.contains("side-open")?Le():Va(),r("#scrim").onclick=Le,r("#btn-search").onclick=Ne,j&&(r(".search-txt").textContent="Linux komutu ara"),j&&r("#btn-search").setAttribute("aria-label","Linux komutu ara"),r("#btn-theme").onclick=ha,r("#btn-settings").onclick=()=>se(),addEventListener("keydown",e=>{const a=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.closest?.(".CodeMirror");(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"?(e.preventDefault(),r("#palette").hidden?Ne():ke()):e.key==="/"&&!a&&r("#palette").hidden?(e.preventDefault(),Ne()):e.key==="Escape"&&(ke(),Le())}),addEventListener("hashchange",Q),pe(),KD.tutor.available().then(e=>{ve=e;const a=r("#ai-status");a.textContent=e?"Yapay zekâ mentor çevrimiçi":"Mentor yerel modda",a.classList.toggle("on",e);const t=r("#m-mode");t&&(t.textContent=e?"Yapay zekâ, Sokratik mod":"Yerel ipucu motoru")}),window.KD_APP={nextTarget:ye,mastery:q,renderBar:H,runSnippet:De,hlLang:me,makeEditor:ia,toast:T,celebrate:sa,openSettings:e=>se(e),due:()=>KD.srs.due(Y).length},j?Ja.finally(Q):Q(),Be(),!j&&!B().onboarded&&setTimeout(()=>{location.hash&&location.hash!=="#panel"||(be?window.KAM.tanis():Ga())},document.documentElement.classList.contains("entering")?1800:300),document.documentElement.classList.contains("entering")){try{sessionStorage.removeItem("kd-warp")}catch{}const e=document.documentElement;setTimeout(()=>e.classList.add("entered"),30),setTimeout(()=>e.classList.remove("entering","entered"),1700)}})();
 ;
 /* assets/js/gecis.js */
 (function(){const c=matchMedia("(prefers-reduced-motion: reduce)").matches;try{sessionStorage.getItem("kd-gecis")&&(sessionStorage.removeItem("kd-gecis"),document.documentElement.classList.add("varis"))}catch{}function r(e,t){const i=e.getAttribute("href");if(!i||e.hasAttribute("aria-current")&&/index\.html$|^#$/.test(i)&&!/rehber|pratik/.test(location.pathname)||t.metaKey||t.ctrlKey||t.shiftKey||t.button===1||c||e.classList.contains("js-warp"))return;t.preventDefault();const a=/index\.html/.test(i)||i==="./",n=e.getBoundingClientRect(),s=document.createElement("div");s.className="gecis "+(a?"quagen":"nextgen"),s.style.setProperty("--gx",n.left+n.width/2+"px"),s.style.setProperty("--gy",n.top+n.height/2+"px"),s.innerHTML=`<div class="gecis-ic"><span class="kam-av" aria-hidden="true"><b></b><b></b></span><div class="gecis-ad">${a?"QUAGEN":"NextGen"}</div><div class="gecis-alt">${a?"Tanışma ve bilgi":"Dersler, Pratik, Kütüphane"}</div><div class="gecis-cizgi"><i></i></div></div>`,document.body.append(s),requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("ac")));try{sessionStorage.setItem("kd-gecis","1")}catch{}setTimeout(()=>location.href=i,1150)}document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".dunya a, .quagen-don, .ng-git");t&&r(t,e)}),addEventListener("pageshow",e=>{e.persisted&&document.querySelectorAll(".gecis").forEach(t=>t.remove())})})();
