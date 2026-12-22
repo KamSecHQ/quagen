@@ -690,7 +690,7 @@ function App() {
       <Bilgi secili={secili} />
     </>
   );
-}`,steps:[{lines:[12],text:"State, onu kullanan TÜM bileşenlerin en yakın ortak ebeveyninde yaşar."},{lines:[15,16],text:"Veri aşağı akar (props), …"},{lines:[1,3],text:"… olaylar yukarı: çocuk state'i değiştiremez ama ebeveynin verdiği fonksiyonu (onSec) çağırabilir."},{lines:[7,8],text:"Bilgi ve Secici birbirini tanımaz; ikisi de aynı kaynaktan beslenir → her zaman tutarlı."}]},challenges:[{id:"p27c1",lang:"jsx",kind:"Değiştir",title:"Arama Kutusu",fn:"App",prompt:"Arama kutusu çalışmıyor çünkü `q` state'i `Arama`'nın içinde hapsolmuş. State'i **App'e taşı**, `Arama`'ya değeri ve değiştiricisini, `Liste`'ye `q`'yu props olarak ver.",starter:`const KURSLAR = ["JavaScript", "CSS", "React"];
+}`,steps:[{lines:[12],text:"State, onu kullanan TÜM bileşenlerin en yakın ortak ebeveyninde yaşar."},{lines:[15,16],text:"Veri aşağı akar: ebeveyn, değeri props ile çocuklara verir."},{lines:[1,3],text:"Olaylar yukarı akar: çocuk state'i değiştiremez ama ebeveynin verdiği fonksiyonu (onSec) çağırabilir."},{lines:[7,8],text:"Bilgi ve Secici birbirini tanımaz; ikisi de aynı kaynaktan beslenir → her zaman tutarlı."}]},challenges:[{id:"p27c1",lang:"jsx",kind:"Değiştir",title:"Arama Kutusu",fn:"App",prompt:"Arama kutusu çalışmıyor çünkü `q` state'i `Arama`'nın içinde hapsolmuş. State'i **App'e taşı**, `Arama`'ya değeri ve değiştiricisini, `Liste`'ye `q`'yu props olarak ver.",starter:`const KURSLAR = ["JavaScript", "CSS", "React"];
 
 function Arama() {
   const [q, setQ] = useState("");
