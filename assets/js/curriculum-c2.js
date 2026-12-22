@@ -198,7 +198,7 @@ int main(void) {
   int (*f)(int) = kare;
   printf("%d\\n", f(f(2)));
   return 0;
-}`,options:["4","8","16","Derleme hatası"],answer:2,why:"f, kare fonksiyonunu gösteren bir işaretçi. f(2) = 4, f(4) = 16. JavaScript'te fonksiyonları değer gibi aktarmıştın (map, filter); C'de bunu fonksiyon işaretçileriyle yaparsın."},example:{title:"qsort ile sıralama",lang:"c",code:`#include <stdio.h>
+}`,options:["4","8","16","Derleme hatası"],answer:2,why:"f, kare fonksiyonunu gösteren bir işaretçi. f(2) = 4, f(4) = 16. Bir fonksiyonu başka bir fonksiyona böyle gönderirsin; qsort karşılaştırma fonksiyonunu bu yolla alır."},example:{title:"qsort ile sıralama",lang:"c",code:`#include <stdio.h>
 #include <stdlib.h>
 
 int artan(const void *a, const void *b) {
@@ -364,7 +364,7 @@ bool parantez_dengeli(const char *s) {
     }
   }
   return ust == 0;
-}`})],cards:[{id:"c15k1",q:"Bir basamak karakterini sayıya çevirmek?",a:"c − '0'. Biriktirmek için n = n * 10 + (c − '0')."},{id:"c15k2",q:"ctype.h fonksiyonlarına char neden unsigned char olarak verilir?",a:"char işaretliyse ASCII dışı karakterler negatif olur; negatif değer (EOF hariç) tanımsız davranıştır."},{id:"c15k3",q:"atoi yerine neden strtol?",a:"strtol hata ve taşmayı bildirebilir, nerede durduğunu söyler; atoi geçersiz girdide sessizce 0 döndürür."}]},{id:"c16",no:16,language:"c",track:"c2",title:"Hash tablosu",short:"Hash tablosu",goal:"JavaScript'teki Map'in altında yatan yapıyı kendin kur: hash fonksiyonu, kovalar ve zincirleme.",concepts:["hash fonksiyonu (djb2)","kova ve mod","zincirleme","sahiplik ve free"],predict:{code:`// 64 kovalı bir hash tablosunda iki farklı anahtarın
+}`})],cards:[{id:"c15k1",q:"Bir basamak karakterini sayıya çevirmek?",a:"c − '0'. Biriktirmek için n = n * 10 + (c − '0')."},{id:"c15k2",q:"ctype.h fonksiyonlarına char neden unsigned char olarak verilir?",a:"char işaretliyse ASCII dışı karakterler negatif olur; negatif değer (EOF hariç) tanımsız davranıştır."},{id:"c15k3",q:"atoi yerine neden strtol?",a:"strtol hata ve taşmayı bildirebilir, nerede durduğunu söyler; atoi geçersiz girdide sessizce 0 döndürür."}]},{id:"c16",no:16,language:"c",track:"c2",title:"Hash tablosu",short:"Hash tablosu",goal:"Anahtardan değere hızla ulaşan hash tablosunu kendin kur: hash fonksiyonu, kovalar ve zincirleme.",concepts:["hash fonksiyonu (djb2)","kova ve mod","zincirleme","sahiplik ve free"],predict:{code:`// 64 kovalı bir hash tablosunda iki farklı anahtarın
 // hash % 64 değeri aynı çıktı. Ne olur?`,options:["İkinci anahtar birincinin üzerine yazılır","Program çöker","İkisi aynı kovadaki bağlı listede birlikte durur","İkinci anahtar eklenemez"],answer:2,why:"Buna çakışma denir ve normaldir. Zincirlemede her kova bir bağlı listedir; aynı kovaya düşen anahtarlar listeye eklenir. Arama, kovadaki listeyi anahtarları karşılaştırarak dolaşır.",run:!1},example:{title:"djb2 hash fonksiyonu",lang:"c",code:`#include <stdio.h>
 
 unsigned long djb2(const char *s) {

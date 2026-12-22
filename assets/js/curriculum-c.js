@@ -27,7 +27,7 @@ int main(void) {
   printf("%d\\n", 7 / 2);
   printf("%.1f\\n", 7 / 2.0);
   return 0;
-}`,options:["3.5 ve 3.5","3 ve 3.5","4 ve 3.5","Derleme hatası"],answer:1,why:"İki tam sayının bölümü tam sayıdır: 7 / 2 = 3, kesir atılır. İşlenenlerden biri double olursa (2.0) sonuç da double olur: 3.5. JavaScript'te sayı tek türdü; C'de tür her şeyi belirler."},example:{title:"Bir C programının anatomisi",lang:"c",code:`#include <stdio.h>
+}`,options:["3.5 ve 3.5","3 ve 3.5","4 ve 3.5","Derleme hatası"],answer:1,why:"İki tam sayının bölümü tam sayıdır: 7 / 2 = 3, kesir atılır. İşlenenlerden biri double olursa (2.0) sonuç da double olur: 3.5. C'de sonucun türünü işlenenlerin türü belirler."},example:{title:"Bir C programının anatomisi",lang:"c",code:`#include <stdio.h>
 
 int main(void) {
   int yas = 21;
@@ -349,7 +349,7 @@ int main(void) {
   *p = 9;
   printf("%d\\n", a);
   return 0;
-}`,options:["5","9","a'nın adresi","Derleme hatası"],answer:1,why:"p, a'nın adresini tutar. *p 'p'nin gösterdiği yer' demektir; *p = 9, a'nın kendisine 9 yazar. JavaScript'te nesneler bu şekilde paylaşılıyordu; C'de bunu açıkça işaretçilerle yaparsın."},example:{title:"İşaretçiyle iki değer döndürmek",lang:"c",code:`#include <stdio.h>
+}`,options:["5","9","a'nın adresi","Derleme hatası"],answer:1,why:"p, a'nın adresini tutar. *p 'p'nin gösterdiği yer' demektir; *p = 9, a'nın kendisine 9 yazar. Bir işaretçi böylece başka bir değişkeni adresinden okuyup değiştirebilir."},example:{title:"İşaretçiyle iki değer döndürmek",lang:"c",code:`#include <stdio.h>
 
 void bol(int a, int b, int *bolum, int *kalan) {
   *bolum = a / b;
@@ -401,7 +401,7 @@ int main(void) {
   b.x = 2;
   printf("%d\\n", a.x);
   return 0;
-}`,options:["1","2","0","Derleme hatası"],answer:0,why:"C'de struct ataması tüm alanları kopyalar: b, a'nın bağımsız bir kopyasıdır. JavaScript'te nesne ataması aynı nesneyi paylaşıyordu (Ders 6); C'de paylaşım için işaretçi gerekir."},example:{title:"Struct, işaretçi ve ok operatörü",lang:"c",code:`#include <stdio.h>
+}`,options:["1","2","0","Derleme hatası"],answer:0,why:"C'de struct ataması tüm alanları kopyalar: b, a'nın bağımsız bir kopyasıdır. Aynı struct'ı paylaşmak istersen adresini tutan bir işaretçi kullanırsın."},example:{title:"Struct, işaretçi ve ok operatörü",lang:"c",code:`#include <stdio.h>
 #include <string.h>
 
 typedef struct {
