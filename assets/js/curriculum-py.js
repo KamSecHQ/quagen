@@ -12,7 +12,7 @@ print(f"5 yıl sonra {yas + 5} yaşında olacak.")
 print(type(yas).__name__, type(boy).__name__, type(ad).__name__)
 `,steps:[{lines:[1,2,3],text:"Değişken, bir değere verilen addır. Türü yazmazsın; Python değerden anlar: metin (str), tam sayı (int), ondalıklı sayı (float)."},{lines:[5],text:"print birden çok değeri virgülle alır ve aralarına boşluk koyar."},{lines:[6,7],text:"f-string: tırnaktan önce f yazarsan süslü parantez içindeki her ifade hesaplanıp metne yerleştirilir."},{lines:[8],text:"type() bir değerin türünü söyler. Çıktı: int float str."}]},challenges:[a({id:"py1c1",kind:"Hata Ayıkla",title:"İlk program",fn:"main",mode:"stdout",prompt:"Program ekrana tam olarak `Merhaba, QUAGEN!` yazmalı ama çalışmıyor. Hatayı bul ve düzelt.",starter:e`
 Print("Merhaba, QUAGEN!")
-`,tests:[{label:"çıktı",stdin:"",stdout:"Merhaba, QUAGEN!"}],hints:["Hata mesajı hangi ismin tanımlı olmadığını söylüyor?","Python büyük/küçük harfe duyarlıdır: Print ile print farklı isimlerdir.",'print("Merhaba, QUAGEN!")'],solution:e`
+`,tests:[{label:"çıktı",stdin:"",stdout:"Merhaba, QUAGEN!"}],hints:["Hata mesajı hangi ismin tanımlı olmadığını söylüyor?","Python büyük/küçük harfe duyarlıdır: Print ile print farklı isimlerdir.","Yalnızca ilk harfi küçült; tırnakların içindeki metne dokunma."],solution:e`
 print("Merhaba, QUAGEN!")
 `}),a({id:"py1c2",kind:"Yaz",title:"Yaş hesaplayıcı",fn:"main",mode:"stdout",prompt:"Kullanıcıdan önce adını, sonra yaşını al (`input()`). Ekrana `Merhaba Ece, 10 yıl sonra 30 yaşında olacaksın.` biçiminde yaz.",starter:e`
 ad = input()
