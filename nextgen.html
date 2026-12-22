@@ -19,13 +19,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
-  <link rel="stylesheet" href="assets/css/tokens.css?v=457d8f97" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=87e2e72b" />
   <link rel="stylesheet" href="assets/css/nextgen.css?v=2b691265" />
   <link rel="stylesheet" href="assets/css/c-final.css?v=4d4f6772" />
   <link rel="stylesheet" href="assets/css/kam.css?v=6ebd11b5" />
-  <link rel="stylesheet" href="assets/css/atolye.css?v=169a8871" />
+  <link rel="stylesheet" href="assets/css/atolye.css?v=12a0dbee" />
   <link rel="stylesheet" href="assets/css/cam.css?v=cbc4dc3e" />
-  <link rel="stylesheet" href="assets/css/nextgen-premium.css?v=0a3e40e6" />
+  <link rel="stylesheet" href="assets/css/nextgen-premium.css?v=8e0183e8" />
   <script>
     /* Tema ve giriş animasyonu ilk boyamadan önce uygulanır (yanıp sönme olmasın) */
     (function () {
@@ -37,7 +37,7 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/css/calisma.css?v=7b1c1b41" />
-  <link rel="stylesheet" href="assets/css/linux.css?v=742e5868" />
+  <link rel="stylesheet" href="assets/css/linux.css?v=ca73e687" />
 </head>
 <body>
   <a class="skip" href="#view">İçeriğe geç</a>
@@ -45,10 +45,10 @@
 
   <header class="bar">
     <button class="icon-btn only-narrow" id="btn-menu" aria-expanded="false" aria-label="Menüyü aç" aria-controls="side"></button>
-    <a class="quagen-don" href="index.html" aria-label="QUAGEN ana sayfasına dön"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>QUAGEN'e dön</span></a>
-    <button class="lang-switch" id="lang-switch" aria-label="Eğitim alanını değiştir"></button>
+    <a class="quagen-don" href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>QUAGEN'e dön</span></a>
+    <button class="lang-switch" id="lang-switch" title="Eğitim alanını değiştir"></button>
     <nav class="crumbs" id="crumbs" aria-label="Konum"></nav>
-    <button class="search" id="btn-search" aria-label="Ara (Ctrl+K)">
+    <button class="search" id="btn-search" title="Ara (Ctrl+K)">
       <span class="search-ico" aria-hidden="true"></span>
       <span class="search-txt">Ders, görev veya komut ara</span>
       <kbd id="kbd-k">Ctrl K</kbd>
@@ -77,8 +77,8 @@
 
   <div class="palette" id="palette" hidden>
     <div class="palette-box" role="dialog" aria-modal="true" aria-label="Komut paleti">
-      <input id="pal-in" type="text" placeholder="Ne yapmak istiyorsun? Örn: closure, sepet, tekrar" autocomplete="off" spellcheck="false" />
-      <ul id="pal-list" role="listbox"></ul>
+      <input id="pal-in" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-label="Ders, görev veya komut ara" placeholder="Ne yapmak istiyorsun? Örn: closure, sepet, tekrar" autocomplete="off" spellcheck="false" />
+      <ul id="pal-list" role="listbox" aria-label="Sonuçlar"></ul>
       <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> seç</span><span><kbd>Enter</kbd> aç</span><span><kbd>Esc</kbd> kapat</span></div>
     </div>
   </div>
@@ -98,6 +98,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
-  <script src="assets/js/paket-e72343bb5b.js?v=e72343bb"></script>
+  <script src="assets/js/paket-56b0274cc4.js?v=56b0274c"></script>
 </body>
 </html>

@@ -17,17 +17,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/tokens.css?v=457d8f97" />
-  <link rel="stylesheet" href="assets/css/hesap.css?v=55f66d58" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=87e2e72b" />
+  <link rel="stylesheet" href="assets/css/hesap.css?v=b941977a" />
   <link rel="stylesheet" href="assets/css/cam.css?v=cbc4dc3e" />
-  <link rel="stylesheet" href="assets/css/quagen-premium.css?v=ed4a8f82" />
+  <link rel="stylesheet" href="assets/css/quagen-premium.css?v=bd82abee" />
   <script>(function () { var t = "system"; try { t = JSON.parse(localStorage.getItem("kd-profile") || "{}").theme || "system"; } catch (e) {} if (t !== "light") t = "dark"; document.documentElement.dataset.theme = t; })();</script>
 </head>
 <body>
+  <a class="skip" href="#card">İçeriğe geç</a>
   <main class="auth">
-    <aside class="auth-art" aria-hidden="true">
+    <aside class="auth-art">
       <a class="logo" href="index.html">QUAGEN</a>
-      <div class="art-stage">
+      <div class="art-stage" aria-hidden="true">
         <p class="art-kicker">Bugün yazacağın kod</p>
         <pre class="art-code" id="art-code"></pre>
         <div class="art-tests" id="art-tests">
@@ -41,7 +42,7 @@
 
     <section class="auth-panel">
       <a class="back" href="index.html">Ana sayfaya dön</a>
-      <div class="card" id="card">
+      <div class="card" id="card" tabindex="-1">
         <div class="tabs" role="tablist" aria-label="Hesap">
           <button role="tab" id="tab-giris" aria-controls="form-giris" aria-selected="true" data-tab="giris">Giriş yap</button>
           <button role="tab" id="tab-kayit" aria-controls="form-kayit" aria-selected="false" data-tab="kayit" tabindex="-1">Kayıt ol</button>

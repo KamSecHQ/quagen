@@ -76,7 +76,7 @@ int main(void) {
             <div class="tw-alt">
               <div class="tw-konsol"><header><b>Çıktı</b><span class="muted small" id="tw-sure"></span><button class="btn sm ghost" id="tw-temizle">Temizle</button></header>
                 <div class="preview" id="tw-onizle" hidden></div><div class="console" id="tw-cikti"><div class="log muted">Henüz çalıştırmadın. Ctrl + Enter ile çalıştır.</div></div></div>
-              <div class="tw-girdi"><header><b>Girdi</b><span class="muted small">program okursa buradan okur</span></header><textarea id="tw-stdin" spellcheck="false" placeholder="Her satır bir girdi">${c(t.stdin||"")}</textarea></div>
+              <div class="tw-girdi"><header><b>Girdi</b><span class="muted small">program okursa buradan okur</span></header><textarea id="tw-stdin" aria-label="Program girdisi" spellcheck="false" placeholder="Her satır bir girdi">${c(t.stdin||"")}</textarea></div>
             </div>
           </section>
           ${b?`<aside class="tw-proje" aria-label="Proje">
