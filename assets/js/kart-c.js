@@ -1,4 +1,7 @@
-(function(i){"use strict";const n=i.KD_KART=i.KD_KART||{},a=String.raw;Object.assign(n,{c1:[["C sonucu, işleme girenlere bakarak seçer. İki tam sayı girerse tam sayı çıkar; 3,5'in yarımı yuvarlanmaz, atılır. Birini `2.0` yazınca kesir korunur.",a`printf("%d %.1f\n", 7 / 2, 7 / 2.0);`,"3 3.5"],["`printf` değerin türünü göremez; sen söylersin. Yanlış harf yazarsan sayı yerine anlamsız bir şey çıkar.",a`printf("%d %.2f %c %s\n", 5, 2.5, 'A', "kod");`,"5 2.50 A kod"],["`scanf`'e kutunun içindekini değil, kutunun **yerini** vermelisin ki değeri oraya koyabilsin. Birine kargo gönderirken adres vermek gibi. Diziler zaten yer bildirdiği için `%s`'te `&` yazılmaz."]],c2:[["Tek `=` soru sormaz, değer koyar. `a` 0 olur, sonuç da 0 olduğu için içeri hiç girilmez. Daha kötüsü, `a`'nın eski değeri de gitmiştir.",a`int a = 5;
+(function(i){"use strict";const n=i.KD_KART=i.KD_KART||{},a=String.raw;Object.assign(n,{c1:[["C sonucu, işleme girenlere bakarak seçer. İki tam sayı girerse tam sayı çıkar; 3,5'in yarımı yuvarlanmaz, atılır. Birini `2.0` yazınca kesir korunur.",a`printf("%d %.1f\n", 7 / 2, 7 / 2.0);`,"3 3.5"],["`printf` değerin türünü göremez; sen söylersin. Yanlış harf yazarsan sayı yerine anlamsız bir şey çıkar.",a`printf("%d %.2f %c %s\n", 5, 2.5, 'A', "kod");`,"5 2.50 A kod"],["`scanf`'e kutunun içindekini değil, kutunun **yerini** vermelisin ki değeri oraya koyabilsin. Birine kargo gönderirken adres vermek gibi. Diziler zaten yer bildirdiği için `%s`'te `&` yazılmaz.",a`int x = 0;
+char ad[10];
+sscanf("42 Ece", "%d %9s", &x, ad); // x'in yeri verilir, ad zaten yerdir
+printf("%d %s\n", x, ad);`,"42 Ece"]],c2:[["Tek `=` soru sormaz, değer koyar. `a` 0 olur, sonuç da 0 olduğu için içeri hiç girilmez. Daha kötüsü, `a`'nın eski değeri de gitmiştir.",a`int a = 5;
 if (a = 0) printf("girdi\n");
 printf("%d\n", a);`,"0"],["C'ye göre soru basittir: sıfır mı, değil mi? −3 de 100 de “doğru” sayılır. Karşılaştırmalar doğruysa 1, yanlışsa 0 verir.",a`printf("%d %d\n", 5 > 3, 5 < 3);
 if (-3) printf("dogru\n");`,`1 0
@@ -29,7 +32,14 @@ int main(void) { printf("%d\n", geri(5)); }`,"0"]],c5:[["Fonksiyona dizinin tama
 int main(void) {
   int d[] = {1, 2, 3};
   printf("%d\n", topla(d, 3));
-}`,"6"],["Beş kutunun numaraları 0, 1, 2, 3, 4'tür. C seni 5 numarada durdurmaz; orada başka bir değişken olabilir ve onu bozarsın. Hata bazen çok sonra ortaya çıkar."],["−3, −7, −1 içinde en büyüğü ararken 0'dan başlarsan cevap 0 çıkar; oysa listede 0 yok. İlk eleman gerçekten listede olduğu için güvenli başlangıçtır.",a`int d[] = {-3, -7, -1}, m = d[0];
+}`,"6"],["Beş kutunun numaraları 0, 1, 2, 3, 4'tür. C seni 5 numarada durdurmaz; orada başka bir değişken olabilir ve onu bozarsın. Hata bazen çok sonra ortaya çıkar.",a`int d[5] = {10, 20, 30, 40, 50};
+int n = sizeof d / sizeof d[0];
+for (int i = 0; i < n; i++)      // i <= n yazarsan d[5]'e taşar
+  printf("d[%d] = %d\n", i, d[i]);`,`d[0] = 10
+d[1] = 20
+d[2] = 30
+d[3] = 40
+d[4] = 50`],["−3, −7, −1 içinde en büyüğü ararken 0'dan başlarsan cevap 0 çıkar; oysa listede 0 yok. İlk eleman gerçekten listede olduğu için güvenli başlangıçtır.",a`int d[] = {-3, -7, -1}, m = d[0];
 for (int i = 1; i < 3; i++) if (d[i] > m) m = d[i];
 printf("%d\n", m);`,"-1"]],c6:[["Yazı, yan yana harf kutularıdır; sonuncusunda “bitti” işareti durur. Uzunluğu öğrenmek için baştan sayıp o işarete kadar gitmek gerekir.",a`char s[] = "kod";
 int n = 0;
@@ -55,7 +65,14 @@ printf("%s\n", ad);`,"Mus"]],c9:[["`malloc` yer ister ama yer kalmamış olabili
 if (d == NULL) return 1;
 d[0] = 5;
 printf("%d\n", d[0]);
-free(d);`,"5"],["Kütüphaneden alıp geri vermediğin, üstelik nerede olduğunu unuttuğun kitap gibi. Uzun süre çalışan programda bunlar birikir. Her `malloc`'un bir `free`'si olmalı."],["Yeni yer bulunamazsa sonuç `NULL` olur ve elindeki tek adresin üstüne yazılır; eski yer duruyor ama artık ulaşamazsın. Önce ayrı bir ada al, doluysa değiştir.",a`int *p = malloc(sizeof *p);
+free(d);`,"5"],["Kütüphaneden alıp geri vermediğin, üstelik nerede olduğunu unuttuğun kitap gibi. Uzun süre çalışan programda bunlar birikir. Her `malloc`'un bir `free`'si olmalı.",a`int *p = malloc(3 * sizeof *p);
+if (p == NULL) return 1;
+p[0] = 7;
+printf("%d\n", p[0]);
+free(p);      // bunu yazmadan p = NULL dersen blok kaybolur
+p = NULL;
+printf("geri verildi\n");`,`7
+geri verildi`],["Yeni yer bulunamazsa sonuç `NULL` olur ve elindeki tek adresin üstüne yazılır; eski yer duruyor ama artık ulaşamazsın. Önce ayrı bir ada al, doluysa değiştir.",a`int *p = malloc(sizeof *p);
 int *yeni = realloc(p, 10 * sizeof *p);
 if (yeni) p = yeni;
 printf("%d\n", yeni != NULL);
@@ -76,7 +93,19 @@ printf("%u\n", x >> 31);`,"1"]],c12:[["`case` yalnızca nereden girileceğini s�
   case 1: printf("bir ");
   case 2: printf("iki\n");
 }`,"bir iki"],["Kodda `if (d == 2)` görünce 2'nin ne olduğunu hatırlaman gerekir. `if (d == SARI)` kendini anlatır.",a`enum { KIRMIZI, SARI, YESIL };
-printf("%d\n", YESIL);`,"2"],["Trafik ışığı gibi: kırmızı, yeşil, sarı. Her an yalnızca birindedir ve hangisinden hangisine geçileceği bellidir. Böyle yazınca “hem açık hem kapalı” gibi saçma durumlar oluşmaz."]],c13:[["Fonksiyonların da bellekte bir yeri vardır; `f` o yeri tutar. Böylece “hangi işi yapacağını” başka bir fonksiyona değer gibi verebilirsin.",a`int iki(int x) { return x * 2; }
+printf("%d\n", YESIL);`,"2"],["Trafik ışığı gibi: kırmızı, yeşil, sarı. Her an yalnızca birindedir ve hangisinden hangisine geçileceği bellidir. Böyle yazınca “hem açık hem kapalı” gibi saçma durumlar oluşmaz.",a`enum { KIRMIZI, YESIL, SARI } isik = KIRMIZI;
+const char *ad[] = {"kirmizi", "yesil", "sari"};
+for (int i = 0; i < 4; i++) {
+  printf("%s\n", ad[isik]);
+  switch (isik) {
+    case KIRMIZI: isik = YESIL; break;
+    case YESIL: isik = SARI; break;
+    case SARI: isik = KIRMIZI; break;
+  }
+}`,`kirmizi
+yesil
+sari
+kirmizi`]],c13:[["Fonksiyonların da bellekte bir yeri vardır; `f` o yeri tutar. Böylece “hangi işi yapacağını” başka bir fonksiyona değer gibi verebilirsin.",a`int iki(int x) { return x * 2; }
 int main(void) {
   int (*f)(int) = iki;
   printf("%d\n", f(5));
@@ -105,12 +134,50 @@ for (const char *s = "427"; *s; s++) n = n * 10 + (*s - '0');
 printf("%d\n", n);`,"427"],["“ş” gibi harflerin baytları bazı bilgisayarlarda eksi sayı olur. Bu fonksiyonlar değeri bir çizelgede sıra numarası gibi kullanabilir; eksi numara çizelgenin dışına çıkar.",a`char c = '7';
 printf("%d\n", isdigit((unsigned char)c) != 0);`,"1"],['`atoi("abc")` da `atoi("0")` da 0 verir; hangisi olduğunu anlayamazsın. `strtol` nerede durduğunu gösterir: hiç ilerlemediyse yazı sayı değildir.',a`char *son;
 long n = strtol("12kg", &son, 10);
-printf("%ld %s\n", n, son);`,"12 kg"]],c16:[["Posta kutuları gibi: iki kişinin mektubu aynı kutuya düşebilir. Kutunun içinde ikisi de durur; ararken o kutudaki birkaç mektuba tek tek bakarsın."],["Adresi saklarsan, oradaki yazı değişince tablondaki anahtar da değişir ve bir daha bulamazsın. Kopya yalnızca tablonundur; silerken `free` etmek de onun işidir.",a`char tampon[8] = "elma";
+printf("%ld %s\n", n, son);`,"12 kg"]],c16:[["Posta kutuları gibi: iki kişinin mektubu aynı kutuya düşebilir. Kutunun içinde ikisi de durur; ararken o kutudaki birkaç mektuba tek tek bakarsın.",a`struct Dugum { const char *ad; struct Dugum *sonraki; };
+int main(void) {
+  struct Dugum ali = {"Ali", NULL};
+  struct Dugum ece = {"Ece", &ali};   // ikisi de 2 numaralı kutuya düştü
+  struct Dugum *kutu[4] = {NULL, NULL, &ece, NULL};
+  for (struct Dugum *d = kutu[2]; d != NULL; d = d->sonraki)
+    printf("%s\n", d->ad);
+  return 0;
+}`,`Ece
+Ali`],["Adresi saklarsan, oradaki yazı değişince tablondaki anahtar da değişir ve bir daha bulamazsın. Kopya yalnızca tablonundur; silerken `free` etmek de onun işidir.",a`char tampon[8] = "elma";
 char *kopya = malloc(strlen(tampon) + 1);
 strcpy(kopya, tampon);
 strcpy(tampon, "armut");
 printf("%s\n", kopya);
-free(kopya);`,"elma"],["Anahtardan kutu numarası hesaplanır ve doğrudan oraya gidilir; tabloda kaç kayıt olduğu pek fark etmez. Kutular çok dolarsa listeler uzar, o yüzden tablo büyütülür."]],c17:[["Ararken her düğümde tek soru yeter: aradığım küçük mü, büyük mü? Küçükse sola, büyükse sağa; öteki tarafa hiç bakmazsın. Kural yalnızca çocuk için değil, o yandaki **bütün** değerler için geçerlidir."],["Önce soldakiler (küçükler), sonra kendisi, sonra sağdakiler (büyükler) yazılır. Her düğümde aynı sıra izlenince liste kendiliğinden küçükten büyüğe çıkar."],["Çocukların adresi yalnızca ebeveynin içinde yazar. Ebeveyni önce verirsen adresler de gider ve çocuklara ulaşamazsın.",a`void sil(Dugum *d) {
+free(kopya);`,"elma"],["Anahtardan kutu numarası hesaplanır ve doğrudan oraya gidilir; tabloda kaç kayıt olduğu pek fark etmez. Kutular çok dolarsa listeler uzar, o yüzden tablo büyütülür.",a`int kutu_sayisi = 8;
+int anahtarlar[] = {13, 42, 7};
+for (int i = 0; i < 3; i++)           // tek işlemle kutu numarası bulunur
+  printf("%d -> kutu %d\n", anahtarlar[i], anahtarlar[i] % kutu_sayisi);`,`13 -> kutu 5
+42 -> kutu 2
+7 -> kutu 7`]],c17:[["Ararken her düğümde tek soru yeter: aradığım küçük mü, büyük mü? Küçükse sola, büyükse sağa; öteki tarafa hiç bakmazsın. Kural yalnızca çocuk için değil, o yandaki **bütün** değerler için geçerlidir.",a`struct D { int s; struct D *sol, *sag; };
+int main(void) {
+  struct D uc = {3, NULL, NULL}, on = {10, NULL, NULL}, kok = {8, &uc, &on};
+  int aranan = 10;
+  struct D *d = &kok;
+  while (d != NULL && d->s != aranan) {
+    printf("%d: %s\n", d->s, aranan < d->s ? "sola" : "saga");
+    d = aranan < d->s ? d->sol : d->sag;
+  }
+  printf(d ? "bulundu\n" : "yok\n");
+  return 0;
+}`,`8: saga
+bulundu`],["Önce soldakiler (küçükler), sonra kendisi, sonra sağdakiler (büyükler) yazılır. Her düğümde aynı sıra izlenince liste kendiliğinden küçükten büyüğe çıkar.",a`struct D { int s; struct D *sol, *sag; };
+void gez(struct D *d) {
+  if (d == NULL) return;
+  gez(d->sol);          // önce küçükler
+  printf("%d ", d->s);  // sonra kendisi
+  gez(d->sag);          // en son büyükler
+}
+int main(void) {
+  struct D uc = {3, NULL, NULL}, on = {10, NULL, NULL}, kok = {8, &uc, &on};
+  gez(&kok);
+  printf("\n");
+  return 0;
+}`,"3 8 10"],["Çocukların adresi yalnızca ebeveynin içinde yazar. Ebeveyni önce verirsen adresler de gider ve çocuklara ulaşamazsın.",a`void sil(Dugum *d) {
   if (!d) return;
   sil(d->sol);
   sil(d->sag);

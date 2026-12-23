@@ -32,7 +32,7 @@ Tab tablo ve sütun adını tamamlar, ↑ önceki komutu getirir.
 `).join("")}:{cikti:`.schema: ${u[1]||""} tablosu yok
 `,hata:!0}}if(k.startsWith("."))return{cikti:`Bilinmeyen komut: ${k.split(" ")[0]}. Liste için .help yaz.
 `,hata:!0}}t+=E+`
-`;const d=L(t);if(!d.tamam)return{cikti:"",bekliyor:!0};const R=t.trim();if(t="",!d.parca.length)return{cikti:""};const b=d.parca[d.parca.length-1],A=/^(INSERT|UPDATE|DELETE|REPLACE)$/.test(p(b))&&!/\bRETURNING\b/i.test(b),T=await s(d.parca.join(`;
+`;const d=L(t);if(!d.tamam)return{cikti:"",bekliyor:!0,yarim:t};const R=t.trim();if(t="",!d.parca.length)return{cikti:""};const b=d.parca[d.parca.length-1],A=/^(INSERT|UPDATE|DELETE|REPLACE)$/.test(p(b))&&!/\bRETURNING\b/i.test(b),T=await s(d.parca.join(`;
 `)+(A?`;
 SELECT changes()`:""),m());if(T.error){const u=String(T.error).replace(/^SQL hatası: /,""),o=F.find(([I])=>I.test(u));return{cikti:(T.timeout||/yüklenemedi/.test(u)?u:"Hata: "+u+(o?`
 `+o[1](u.match(o[0])).replace(/`/g,""):""))+`
