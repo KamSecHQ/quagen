@@ -244,7 +244,7 @@ Ankara      860.00`,`Şehir       Toplam
 İzmir      3510.75
 Ankara      860.00`],c1:[`Yas: 20
 Boy: 1.85`,"Merhaba!","Merhaba!",`Yas: 23
-Boy: 2.15`,"Toplam: 7","Toplam: 7","Merhaba!"],c2:["B","Gecti","B","B","A","bu her zaman calisir","A"],c3:["1 2 3 4 5","5050","5050","4 basamak","4 basamak","5050","1 2 3 4 5"],c4:["7",`49
+Boy: 2.15`,"Toplam: 7","Toplam: 7","Merhaba!"],c2:["A","Gecti","B","B","A","bu her zaman calisir","A"],c3:["1 2 3 4 5","5050","5050","4 basamak","4 basamak","5050","1 2 3 4 5"],c4:["7",`49
 25`,"9","10","10","10","10"],c5:[`70
 60`,"Ortalama: 76.8","92","92","92","92",`70
 60`],c6:["7","MERHABA","MERHABA","MERHABA","MERHABA","MERHABA",`Ada
@@ -255,7 +255,7 @@ A d a
 99 yok`,`bulundu: 8
 99 yok`,`bulundu: 8
 99 yok`,`bulundu: 8
-99 yok`],c8:["Ece, 20 yasinda, ort 3.45","Ece, 20 yasinda, ort 3.45","Ece artik 21 yasinda","Ece artik 21 yasinda","Ece artik 21 yasinda","Ece, 20 yasinda, ort 3.45","Ece, 20 yasinda, ort 3.45"],c9:["0 4 16","0 4 16","0 4 16","0 4 16","0 4 16","QUAGEN","0 4 16"],c10:["10 20 30","60","30 20 10","30 20 10","30 20 10","10 20 30","30 20 10"],c11:[`yazabilir mi: 1
+99 yok`],c8:["Ece, 20 yasinda, ort 3.45","Ece, 20 yasinda, ort 3.45","Ece artik 21 yasinda","Ece artik 21 yasinda","Ece artik 21 yasinda","Ece, 20 yasinda, ort 3.45","Ece, 20 yasinda, ort 3.45"],c9:["0 20 40","0 4 16","0 4 16","0 4 16","0 4 16","QUAGEN","0 4 16"],c10:["10 20 30","60","30 20 10","30 20 10","30 20 10","10 20 30","30 20 10"],c11:[`yazabilir mi: 1
 izin = 5`,`yazabilir mi: 1
 izin = 5`,`yazabilir mi: 1
 izin = 5`,`yazabilir mi: 1
@@ -336,12 +336,12 @@ it(5): dolu
 number`,"Zeynep","Kaan",`26
 27`,`Bora 27 yaşında
 number`,`Selin 28 yaşında
-number`,"Selin"],p2:["İndirimli","Bilet: 103 TL",`true
+number`,"Selin"],p2:["Tam","Bilet: 103 TL",`true
 false
 true
 1
 true`,"İndirimli","İndirimli",`50
-100`,"İndirimli"],p3:["4",`Tur 1
+100`,"İndirimli"],p3:["5",`Tur 1
 Tur 2
 Tur 3`,"15","120","4","4","4"],p4:[`5
 5`,`5
