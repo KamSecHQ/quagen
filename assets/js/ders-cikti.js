@@ -2550,4 +2550,32 @@ C | 150
 Python | 200`],[9,12,">=","=",`SQL | 100
 C | 150
 React | 250`],[9,12,">=","<>","Python | 200"],[12,15,"ASC","DESC",`C | 150
-SQL | 100`]],y:[]}]},typeof module<"u"&&module.exports&&(module.exports=n.KD_DERS_CIKTI)})(typeof window<"u"?window:globalThis);
+SQL | 100`]],y:[]}],p48:[{k:`-- Kurala uymayan satırlar atlanır (OR IGNORE)
+CREATE TABLE odevler (
+  baslik TEXT UNIQUE,
+  zorluk INTEGER CHECK (zorluk <= 3)
+);
+INSERT OR IGNORE INTO odevler VALUES
+  ('Dizi', 2), ('Metin', 3), ('Dizi', 1), ('Dosya', 5);
+SELECT baslik, zorluk
+FROM odevler
+ORDER BY zorluk ASC;`,c:`Dizi | 2
+Metin | 3`,d:[[3,31,"<=","<","Dizi | 2"],[3,31,"<=",">","Dosya | 5"],[3,31,"<=",">=",`Metin | 3
+Dosya | 5`],[3,31,"<=","=","Metin | 3"],[3,31,"<=","<>",`Dizi | 2
+Dosya | 5`],[9,16,"ASC","DESC",`Metin | 3
+Dizi | 2`]],y:[]},{k:`-- Kurala uymayan satırlar atlanır (OR IGNORE)
+CREATE TABLE notlar (
+  ad TEXT NOT NULL,
+  puan INTEGER CHECK (puan >= 0 AND puan <= 100)
+);
+INSERT OR IGNORE INTO notlar VALUES
+  ('Ece', 90), (NULL, 70), ('Can', 120), ('Mert', 0);
+SELECT ad, puan
+FROM notlar
+ORDER BY puan DESC;`,c:`Ece | 90
+Mert | 0`,d:[[3,27,">=","<=","Mert | 0"],[3,27,">=",">","Ece | 90"],[3,27,">=","=","Mert | 0"],[3,27,">=","<>","Ece | 90"],[3,41,"<=",">","Can | 120"],[3,41,"<=",">=","Can | 120"],[3,41,"<=","<>",`Can | 120
+Ece | 90
+Mert | 0`],[3,32,"AND","OR",`Can | 120
+Ece | 90
+Mert | 0`],[9,14,"DESC","ASC",`Mert | 0
+Ece | 90`]],y:[]}]},typeof module<"u"&&module.exports&&(module.exports=n.KD_DERS_CIKTI)})(typeof window<"u"?window:globalThis);
