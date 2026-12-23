@@ -115,7 +115,7 @@ def basamak_toplami(n):
         toplam += n % 10
         n = n / 10
     return toplam
-`,tests:[{label:"1234",expr:"basamak_toplami(1234)",expected:10},{label:"9",expr:"basamak_toplami(9)",expected:9},{label:"1000001",expr:"basamak_toplami(1000001)",expected:2},{label:"0",expr:"basamak_toplami(0)",expected:0},{label:"sonuç tam sayı",expr:"type(basamak_toplami(55)).__name__",expected:"int"}],hints:["Örnekteki programla karşılaştır: hangi bölme işleci farklı?","/ her zaman float verir; 123 / 10 = 12.3 olur ve son basamak 2.3 gibi çıkar.","n = n // 10"],solution:e`
+`,tests:[{label:"1234",expr:"basamak_toplami(1234)",expected:10},{label:"9",expr:"basamak_toplami(9)",expected:9},{label:"1000001",expr:"basamak_toplami(1000001)",expected:2},{label:"0",expr:"basamak_toplami(0)",expected:0},{label:"sonuç tam sayı",expr:"type(basamak_toplami(55)).__name__",expected:"int"}],hints:["KAM'in anlattığı örnekteki programla karşılaştır: hangi bölme işleci farklı?","/ her zaman float verir; 123 / 10 = 12.3 olur ve son basamak 2.3 gibi çıkar.","n = n // 10"],solution:e`
 def basamak_toplami(n):
     toplam = 0
     while n > 0:
@@ -283,7 +283,7 @@ print(a & b, a | b, a - b)
 `,steps:[{lines:[5],text:"Sayma kalıbı: get ile mevcut değeri al (yoksa 0), bir artır. Doğrudan sayac[m] += 1 yazsaydın ilk görüşte KeyError alırdın."},{lines:[8,9],text:"items() anahtar-değer çiftlerini verir. Sözlükler ekleme sırasını korur."},{lines:[11,12],text:"Küme işlemleri: kesişim (&), birleşim (|), fark (-)."}]},challenges:[a({id:"py7c1",kind:"Yaz",title:"Kelime sayacı",fn:"kelime_say",prompt:"`kelime_say(metin)` metindeki kelimeleri (boşluklardan bölünmüş, küçük harfe çevrilmiş) sayıp `{kelime: adet}` sözlüğü döndürsün.",starter:e`
 def kelime_say(metin):
     pass
-`,tests:[{label:'"kod yaz kod oku"',expr:'kelime_say("kod yaz kod oku")',expected:{kod:2,yaz:1,oku:1}},{label:"büyük/küçük harf",expr:'kelime_say("Elma elma ELMA")',expected:{elma:3}},{label:"boş",expr:'kelime_say("")',expected:{}}],hints:["metin.lower().split() kelimeleri verir.","Örnekteki sayma kalıbını kullan.","d[k] = d.get(k, 0) + 1"],solution:e`
+`,tests:[{label:'"kod yaz kod oku"',expr:'kelime_say("kod yaz kod oku")',expected:{kod:2,yaz:1,oku:1}},{label:"büyük/küçük harf",expr:'kelime_say("Elma elma ELMA")',expected:{elma:3}},{label:"boş",expr:'kelime_say("")',expected:{}}],hints:["metin.lower().split() kelimeleri verir.","KAM'in anlattığı örnekteki sayma kalıbını kullan.","d[k] = d.get(k, 0) + 1"],solution:e`
 def kelime_say(metin):
     sayac = {}
     for kelime in metin.lower().split():

@@ -47,7 +47,7 @@
   <p>Unutmadan hemen önce hatırla.</p>
 </article>`},{id:"p11c3",lang:"html",kind:"Yaz",title:"Erişilebilir Görsel & Güvenli Bağlantı",fn:"index",prompt:'Görsele anlamlı bir **alt** metni ekle. Bağlantıyı `https://quagen.dev` adresine yönlendir, **yeni sekmede** açılsın (`target="_blank"`) ve güvenlik için `rel="noopener"` içersin.',starter:`<img src="logo.png">
 <a href="#">Siteyi ziyaret et</a>
-`,tests:[{label:"img src korunmuş",check:`${e("img")}?.getAttribute("src")`,expected:"logo.png"},{label:"alt metni dolu",check:`(${e("img")}?.alt || "").trim().length > 0`,expected:!0},{label:"href doğru",check:`${e("a")}?.getAttribute("href")`,expected:"https://quagen.dev"},{label:"yeni sekmede açılır",check:`${e("a")}?.target`,expected:"_blank"},{label:"rel noopener içerir",check:`(${e("a")}?.rel || "").includes("noopener")`,expected:!0}],hints:["Bir etikete ek bilgi nasıl verilir? Örnekte img'nin yanında ne vardı?",'Özellikler açılış etiketine isim="değer" olarak yazılır: alt="…"','<a href="https://quagen.dev" target="_blank" rel="noopener">'],solution:`<img src="logo.png" alt="QUAGEN logosu">
+`,tests:[{label:"img src korunmuş",check:`${e("img")}?.getAttribute("src")`,expected:"logo.png"},{label:"alt metni dolu",check:`(${e("img")}?.alt || "").trim().length > 0`,expected:!0},{label:"href doğru",check:`${e("a")}?.getAttribute("href")`,expected:"https://quagen.dev"},{label:"yeni sekmede açılır",check:`${e("a")}?.target`,expected:"_blank"},{label:"rel noopener içerir",check:`(${e("a")}?.rel || "").includes("noopener")`,expected:!0}],hints:["Bir etikete ek bilgi nasıl verilir? KAM'in anlattığı örnekte img'nin yanında ne vardı?",'Özellikler açılış etiketine isim="değer" olarak yazılır: alt="…"','<a href="https://quagen.dev" target="_blank" rel="noopener">'],solution:`<img src="logo.png" alt="QUAGEN logosu">
 <a href="https://quagen.dev" target="_blank" rel="noopener">Siteyi ziyaret et</a>`}],cards:[{id:"p11k1",q:"<div> yerine <nav>, <main> gibi semantik etiket kullanmanın faydası?",a:"Erişilebilirlik (ekran okuyucular bölgeleri tanır), SEO ve okunabilir kod. Görünüm aynı, anlam farklı."},{id:"p11k2",q:"Bir sayfada kaç <h1> olmalı ve başlıklar nasıl sıralanmalı?",a:"Bir tane. Seviye atlamadan: h1 → h2 → h3."},{id:"p11k3",q:"img etiketinde alt özelliği ne işe yarar?",a:"Görseli göremeyenlere okunur ve görsel yüklenmezse gösterilir. Anlamlı bir açıklama olmalı."}]},{id:"p12",no:12,track:"web",title:"Listeler, Tablolar & Formlar",short:"Liste & Form",goal:"Veriyi doğru yapıda sun; kullanıcıdan veri alan erişilebilir formlar kur.",concepts:["ol / ul / li","table · thead · tbody","label + input","input türleri & required"],predict:{lang:"html",code:`<label for="e">E-posta</label>
 <input id="e" type="email">`,options:["Hiçbir şey olmaz","Kutu odaklanır (imleç kutuya gider)","Form gönderilir","Hata verir"],answer:1,why:"label'ın for değeri input'un id'siyle eşleşirse ikisi bağlanır: etikete tıklamak kutuyu odaklar ve ekran okuyucu kutuyu 'E-posta' diye okur. Önizlemede dene!"},example:{title:"Erişilebilir bir kayıt formu",lang:"html",code:`<form>
   <label for="ad">Ad</label>
@@ -93,7 +93,7 @@
   Şifre <input>
   <button>Giriş</button>
 </form>
-`,tests:[{label:"email alanı zorunlu",check:`!!${e('input[type="email"]')}?.required`,expected:!0},{label:"email name özelliği",check:`${e('input[type="email"]')}?.name`,expected:"email"},{label:"şifre minlength 8",check:`${e('input[type="password"]')}?.minLength`,expected:8},{label:"her input'un label'ı var",check:'[...document.querySelectorAll("input")].every(i => i.labels.length > 0)',expected:!0}],hints:["Örnekteki label'ın input'a nasıl bağlandığını hatırla. Hangi iki özellik eşleşmeliydi?",'<label for="email">E-posta</label> <input id="email" …>','type="email" name="email" required · type="password" minlength="8"'],solution:`<form>
+`,tests:[{label:"email alanı zorunlu",check:`!!${e('input[type="email"]')}?.required`,expected:!0},{label:"email name özelliği",check:`${e('input[type="email"]')}?.name`,expected:"email"},{label:"şifre minlength 8",check:`${e('input[type="password"]')}?.minLength`,expected:8},{label:"her input'un label'ı var",check:'[...document.querySelectorAll("input")].every(i => i.labels.length > 0)',expected:!0}],hints:["KAM'in anlattığı örnekteki label'ın input'a nasıl bağlandığını hatırla. Hangi iki özellik eşleşmeliydi?",'<label for="email">E-posta</label> <input id="email" …>','type="email" name="email" required · type="password" minlength="8"'],solution:`<form>
   <label for="email">E-posta</label>
   <input id="email" name="email" type="email" required>
   <label for="sifre">Şifre</label>
@@ -138,7 +138,7 @@
   padding: 20px;
   border: 5px solid #121110;
 }
-`,tests:[{label:"toplam genişlik 300px",check:`${e(".kutu")}.offsetWidth`,expected:300},{label:"padding korunmuş",check:n(".kutu","paddingLeft"),expected:"20px"},{label:"border korunmuş",check:n(".kutu","borderLeftWidth"),expected:"5px"}],hints:["Şu an gerçek genişlik kaç? Hesapla: 300 + padding + border.","width'in neyi ölçtüğünü değiştiren bir özellik vardı. Örneğe bak.","box-sizing: border-box;"],solution:`.kutu {
+`,tests:[{label:"toplam genişlik 300px",check:`${e(".kutu")}.offsetWidth`,expected:300},{label:"padding korunmuş",check:n(".kutu","paddingLeft"),expected:"20px"},{label:"border korunmuş",check:n(".kutu","borderLeftWidth"),expected:"5px"}],hints:["Şu an gerçek genişlik kaç? Hesapla: 300 + padding + border.","width'in neyi ölçtüğünü değiştiren bir özellik vardı. KAM'in anlattığı örneğe bak.","box-sizing: border-box;"],solution:`.kutu {
   box-sizing: border-box;
   width: 300px;
   padding: 20px;
@@ -217,7 +217,7 @@
 .linkler {
   
 }
-`,tests:[{label:".nav flex",check:n(".nav","display"),expected:"flex"},{label:"uçlara dağıtılmış",check:n(".nav","justifyContent"),expected:"space-between"},{label:"dikeyde ortalı",check:n(".nav","alignItems"),expected:"center"},{label:".linkler flex",check:n(".linkler","display"),expected:"flex"},{label:"linkler arası 16px",check:n(".linkler","columnGap"),expected:"16px"}],hints:["Örnekteki navbar'ın neredeyse aynısı. Hangi iki kapsayıcı flex olmalı?",".nav'a display, justify-content ve align-items.",".linkler { display: flex; gap: 16px; }"],solution:`.nav {
+`,tests:[{label:".nav flex",check:n(".nav","display"),expected:"flex"},{label:"uçlara dağıtılmış",check:n(".nav","justifyContent"),expected:"space-between"},{label:"dikeyde ortalı",check:n(".nav","alignItems"),expected:"center"},{label:".linkler flex",check:n(".linkler","display"),expected:"flex"},{label:"linkler arası 16px",check:n(".linkler","columnGap"),expected:"16px"}],hints:["KAM'in anlattığı örnekteki navbar'ın neredeyse aynısı. Hangi iki kapsayıcı flex olmalı?",".nav'a display, justify-content ve align-items.",".linkler { display: flex; gap: 16px; }"],solution:`.nav {
   padding: 12px 20px;
   background: #0f1218;
   display: flex;
@@ -310,7 +310,7 @@
   background: #141822;
   color: #e8ecf4;
 }
-`,tests:[{label:".yan 200px",check:`Math.round(${e(".yan")}.getBoundingClientRect().width)`,expected:200},{label:".ust tam genişlik",check:`Math.round(${e(".ust")}.getBoundingClientRect().width) === Math.round(${e(".sayfa")}.getBoundingClientRect().width)`,expected:!0},{label:".icerik yanın sağında, aynı hizada",check:`(() => { const y = ${e(".yan")}.getBoundingClientRect(), i = ${e(".icerik")}.getBoundingClientRect(); return i.left >= y.right - 0.5 && Math.round(i.top) === Math.round(y.top); })()`,expected:!0}],hints:["İki sütun gerekiyor: biri sabit, biri esnek. Üst satır iki sütunu kaplamalı.","grid-template-columns: 200px 1fr; ve grid-template-areas ya da grid-column: 1 / -1",".ust { grid-column: 1 / -1; } — ya da örnekteki areas yöntemi."],solution:`.sayfa {
+`,tests:[{label:".yan 200px",check:`Math.round(${e(".yan")}.getBoundingClientRect().width)`,expected:200},{label:".ust tam genişlik",check:`Math.round(${e(".ust")}.getBoundingClientRect().width) === Math.round(${e(".sayfa")}.getBoundingClientRect().width)`,expected:!0},{label:".icerik yanın sağında, aynı hizada",check:`(() => { const y = ${e(".yan")}.getBoundingClientRect(), i = ${e(".icerik")}.getBoundingClientRect(); return i.left >= y.right - 0.5 && Math.round(i.top) === Math.round(y.top); })()`,expected:!0}],hints:["İki sütun gerekiyor: biri sabit, biri esnek. Üst satır iki sütunu kaplamalı.","grid-template-columns: 200px 1fr; ve grid-template-areas ya da grid-column: 1 / -1",".ust { grid-column: 1 / -1; } — ya da KAM'in anlattığı örnekteki areas yöntemi."],solution:`.sayfa {
   display: grid;
   grid-template-columns: 200px 1fr;
   grid-template-areas: "ust ust" "yan icerik";
@@ -362,7 +362,7 @@ baslik.textContent = "Merhaba QUAGEN";
 baslik.classList.add("aktif");`},{id:"p16c2",lang:"js",kind:"Yaz",title:"Diziden Liste",fn:"app",prompt:"`meyveler` dizisindeki her eleman için bir `<li>` oluştur ve `#liste`'ye ekle.",scaffold:'<ul id="liste"></ul>',starter:`const meyveler = ["elma", "armut", "muz"];
 const liste = document.querySelector("#liste");
 
-`,tests:[{label:"3 li oluştu",check:'document.querySelectorAll("#liste li").length',expected:3},{label:"metinler doğru sırada",check:'[...document.querySelectorAll("#liste li")].map(li => li.textContent)',expected:["elma","armut","muz"]}],hints:["Ders 5'teki for...of + örnekteki createElement → ikisini birleştir.",'for (const m of meyveler) { const li = document.createElement("li"); … }',"li.textContent = m; liste.append(li);"],solution:`const meyveler = ["elma", "armut", "muz"];
+`,tests:[{label:"3 li oluştu",check:'document.querySelectorAll("#liste li").length',expected:3},{label:"metinler doğru sırada",check:'[...document.querySelectorAll("#liste li")].map(li => li.textContent)',expected:["elma","armut","muz"]}],hints:["Ders 5'teki for...of + KAM'in anlattığı örnekteki createElement → ikisini birleştir.",'for (const m of meyveler) { const li = document.createElement("li"); … }',"li.textContent = m; liste.append(li);"],solution:`const meyveler = ["elma", "armut", "muz"];
 const liste = document.querySelector("#liste");
 
 for (const m of meyveler) {
@@ -407,7 +407,7 @@ const sayiEl = document.querySelector("#sayi");
 let sayi = 0;
 
 // tıklama dinleyicisi ekle
-`,tests:[{label:"1 tıklama → 1",check:`(${e("#arttir")}.click(), ${e("#sayi")}.textContent)`,expected:"1"},{label:"2 tıklama daha → 3",check:`(${e("#arttir")}.click(), ${e("#arttir")}.click(), ${e("#sayi")}.textContent)`,expected:"3"}],hints:["Örnekteki sayacın neredeyse aynısı. Hangi metotla 'tıklanınca şunu yap' denir?",'buton.addEventListener("click", () => { … });',"İçinde: sayi++; sayiEl.textContent = sayi;"],solution:`const buton = document.querySelector("#arttir");
+`,tests:[{label:"1 tıklama → 1",check:`(${e("#arttir")}.click(), ${e("#sayi")}.textContent)`,expected:"1"},{label:"2 tıklama daha → 3",check:`(${e("#arttir")}.click(), ${e("#arttir")}.click(), ${e("#sayi")}.textContent)`,expected:"3"}],hints:["KAM'in anlattığı örnekteki sayacın neredeyse aynısı. Hangi metotla 'tıklanınca şunu yap' denir?",'buton.addEventListener("click", () => { … });',"İçinde: sayi++; sayiEl.textContent = sayi;"],solution:`const buton = document.querySelector("#arttir");
 const sayiEl = document.querySelector("#sayi");
 let sayi = 0;
 
@@ -467,7 +467,7 @@ form.addEventListener("submit", (e) => {
   // 1) sayfanın yenilenmesini engelle
   // 2) şifreyi kontrol et
 });
-`,tests:[{label:"kısa şifrede hata mesajı",check:`(() => { ${e("#sifre")}.value = "123"; ${e("#kayit")}.requestSubmit(); return ${e("#hata")}.textContent; })()`,expected:"Şifre en az 8 karakter olmalı"},{label:"geçerli şifrede başarı",check:`(() => { ${e("#sifre")}.value = "12345678"; ${e("#kayit")}.requestSubmit(); return [${e("#hata")}.textContent, ${e("#kayit")}.classList.contains("basarili")]; })()`,expected:["",!0]},{label:"preventDefault kullanıldı",check:"window.__kdNoPrevent !== true",expected:!0}],hints:["Örnekteki submit dinleyicisinin ilk satırı neydi?",'e.preventDefault(); sonra const sifre = document.querySelector("#sifre").value;','if (sifre.length < 8) { hata.textContent = "…"; } else { hata.textContent = ""; form.classList.add("basarili"); }'],solution:`const form = document.querySelector("#kayit");
+`,tests:[{label:"kısa şifrede hata mesajı",check:`(() => { ${e("#sifre")}.value = "123"; ${e("#kayit")}.requestSubmit(); return ${e("#hata")}.textContent; })()`,expected:"Şifre en az 8 karakter olmalı"},{label:"geçerli şifrede başarı",check:`(() => { ${e("#sifre")}.value = "12345678"; ${e("#kayit")}.requestSubmit(); return [${e("#hata")}.textContent, ${e("#kayit")}.classList.contains("basarili")]; })()`,expected:["",!0]},{label:"sayfa yenilenmez (preventDefault)",check:"window.__kdNoPrevent !== true",expected:!0}],hints:["KAM'in anlattığı örnekteki submit dinleyicisinin ilk satırı neydi?",'e.preventDefault(); sonra const sifre = document.querySelector("#sifre").value;','if (sifre.length < 8) { hata.textContent = "…"; } else { hata.textContent = ""; form.classList.add("basarili"); }'],solution:`const form = document.querySelector("#kayit");
 const hata = document.querySelector("#hata");
 
 form.addEventListener("submit", (e) => {
@@ -489,7 +489,7 @@ form.addEventListener("submit", (e) => {
 </form>`,starter:`function formuNesneyeCevir(form) {
   
 }
-`,tests:[{label:"tüm alanlar",check:`formuNesneyeCevir(${e("#profil")})`,expected:{ad:"Deniz",sehir:"İzmir",bulten:"evet"}},{label:"checkbox işaretsizken",check:`(${e('[name="bulten"]')}.checked = false, formuNesneyeCevir(${e("#profil")}))`,expected:{ad:"Deniz",sehir:"İzmir"}}],hints:["Formdaki tüm alanları name'leriyle toplayan hazır bir yapı vardı. Örneğe bak.","new FormData(form) → [anahtar, değer] çiftleri üretir.","return Object.fromEntries(new FormData(form));"],solution:`function formuNesneyeCevir(form) {
+`,tests:[{label:"tüm alanlar",check:`formuNesneyeCevir(${e("#profil")})`,expected:{ad:"Deniz",sehir:"İzmir",bulten:"evet"}},{label:"checkbox işaretsizken",check:`(${e('[name="bulten"]')}.checked = false, formuNesneyeCevir(${e("#profil")}))`,expected:{ad:"Deniz",sehir:"İzmir"}}],hints:["Formdaki tüm alanları name'leriyle toplayan hazır bir yapı vardı. KAM'in anlattığı örneğe bak.","new FormData(form) → [anahtar, değer] çiftleri üretir.","return Object.fromEntries(new FormData(form));"],solution:`function formuNesneyeCevir(form) {
   return Object.fromEntries(new FormData(form));
 }`}],cards:[{id:"p18k1",q:"e.preventDefault() ne işe yarar?",a:"Olayın varsayılan tarayıcı davranışını iptal eder (form gönderip sayfayı yenilemek, linke gitmek…)."},{id:"p18k2",q:"Neden butonun click'i değil formun submit olayı dinlenir?",a:"submit; Enter tuşuyla gönderimi ve tarayıcının yerleşik doğrulamasını (required…) da kapsar."},{id:"p18k3",q:"İstemci tarafı doğrulama yeterli mi?",a:"Hayır. Kullanıcı deneyimi içindir; güvenlik için sunucu da mutlaka doğrulamalı."}]},{id:"p19",no:19,track:"web",title:"Fetch & API",short:"Fetch & API",goal:"Sunucudan veri çek, hataları yönet ve gelen veriyi sayfada göster.",concepts:["fetch","res.ok · res.json()","JSON","yükleniyor / hata durumları"],predict:{lang:"js",code:`const sonuc = fetch("/api/kurslar");
 console.log(sonuc);`,options:["Kurs dizisi","Bir Promise","JSON metni","undefined"],answer:1,why:"fetch hemen bir Promise döndürür; ağ cevabı (Response) ileride gelir. Değeri almak için await (veya then) gerekir — Ders 10'u hatırla.",run:!1},example:{title:"Veri çek ve göster",lang:"html",code:`<p id="durum">Yükleniyor…</p>
@@ -516,7 +516,7 @@ console.log(sonuc);`,options:["Kurs dizisi","Bir Promise","JSON metni","undefine
 }`},{id:"p19c2",lang:"js",kind:"Yaz",title:"Güvenli Kullanıcı Getir",fn:"app",prompt:"`kullaniciGetir(id)` `/api/kullanici/ID` adresinden kullanıcıyı getirsin. Cevap başarısızsa (`res.ok` false) **null** döndürsün.",scaffold:"",starter:`async function kullaniciGetir(id) {
   
 }
-`,tests:[{label:"kullaniciGetir(1)",check:"kullaniciGetir(1)",expected:{id:1,ad:"Deniz",rol:"öğrenci"}},{label:"kullaniciGetir(99) → null",check:"kullaniciGetir(99)",expected:null}],hints:["fetch 404'te hata fırlatır mı? Örnekteki 7. satıra bak.","URL'yi template literal ile kur: `/api/kullanici/${id}`","if (!res.ok) return null; return await res.json();"],solution:`async function kullaniciGetir(id) {
+`,tests:[{label:"kullaniciGetir(1)",check:"kullaniciGetir(1)",expected:{id:1,ad:"Deniz",rol:"öğrenci"}},{label:"kullaniciGetir(99) → null",check:"kullaniciGetir(99)",expected:null}],hints:["fetch 404'te hata fırlatır mı? KAM'in anlattığı örnekteki 7. satıra bak.","URL'yi template literal ile kur: `/api/kullanici/${id}`","if (!res.ok) return null; return await res.json();"],solution:`async function kullaniciGetir(id) {
   const res = await fetch(\`/api/kullanici/\${id}\`);
   if (!res.ok) return null;
   return await res.json();

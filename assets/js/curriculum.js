@@ -5,14 +5,14 @@ let yas = 21;
 yas = yas + 1;
 const mesaj = \`\${isim} \${yas} yaşında\`;
 console.log(mesaj);
-console.log(typeof yas);`,steps:[{lines:[1],text:'const: değeri bir daha değişmeyecek bir isim. "Deniz" bir string (metin).'},{lines:[2],text:"let: değeri sonradan değişebilir. 21 bir number."},{lines:[3],text:"Sağ taraf önce hesaplanır (21 + 1 = 22), sonra yas'a atanır. const olsaydı burada hata alırdık."},{lines:[4],text:"Backtick (`) ile template literal: ${...} içine yazılan değer metne gömülür."},{lines:[5,6],text:'Çıktı: "Deniz 22 yaşında" ve "number". typeof bir değerin tipini metin olarak verir.'}]},challenges:[{id:"p1c1",kind:"Değiştir",title:"Selamlama",fn:"selamla",prompt:'`selamla(isim)` fonksiyonu verilen isimle **"Merhaba, İSİM!"** metnini döndürsün. Örnekteki template literal yapısını kullan.',starter:`function selamla(isim) {
+console.log(typeof yas);`,steps:[{lines:[1],text:'const: değeri bir daha değişmeyecek bir isim. "Deniz" bir string (metin).'},{lines:[2],text:"let: değeri sonradan değişebilir. 21 bir number."},{lines:[3],text:"Sağ taraf önce hesaplanır (21 + 1 = 22), sonra yas'a atanır. const olsaydı burada hata alırdık."},{lines:[4],text:"Backtick (`) ile template literal: ${...} içine yazılan değer metne gömülür."},{lines:[5,6],text:'Çıktı: "Deniz 22 yaşında" ve "number". typeof bir değerin tipini metin olarak verir.'}]},challenges:[{id:"p1c1",kind:"Değiştir",title:"Selamlama",fn:"selamla",prompt:'`selamla(isim)` fonksiyonu verilen isimle **"Merhaba, İSİM!"** metnini döndürsün. KAM\'in anlattığı örnekteki template literal yapısını kullan.',starter:`function selamla(isim) {
   // template literal kullan: \`...\${isim}...\`
   return "";
 }
 `,tests:[{args:["Ayşe"],expected:"Merhaba, Ayşe!"},{args:["Mert"],expected:"Merhaba, Mert!"},{args:[""],expected:"Merhaba, !"}],hints:["Döndürmen gereken metnin hangi kısmı sabit, hangi kısmı değişken?","Template literal backtick ile yazılır: `Merhaba, ${...}!`","return `Merhaba, ${isim}!`; — virgül ve ünlem işaretine dikkat."],solution:"function selamla(isim) {\n  return `Merhaba, ${isim}!`;\n}"},{id:"p1c2",kind:"Yaz",title:"Tip Dedektifi",fn:"tipiNe",prompt:'`tipiNe(deger)` verilen değerin tipini metin olarak döndürsün ("number", "string" ...).',starter:`function tipiNe(deger) {
   
 }
-`,tests:[{args:[42],expected:"number"},{args:["kod"],expected:"string"},{args:[!0],expected:"boolean"},{expr:"tipiNe(undefined)",label:"tipiNe(undefined)",expected:"undefined"}],hints:["JavaScript'te bir değerin tipini söyleyen hazır bir operatör var. Örnekte gördün mü?","typeof operatörü tipi string olarak verir.","return typeof deger;"],solution:`function tipiNe(deger) {
+`,tests:[{args:[42],expected:"number"},{args:["kod"],expected:"string"},{args:[!0],expected:"boolean"},{expr:"tipiNe(undefined)",label:"tipiNe(undefined)",expected:"undefined"}],hints:["JavaScript'te bir değerin tipini söyleyen hazır bir operatör var. KAM'in anlattığı örnekte gördün mü?","typeof operatörü tipi string olarak verir.","return typeof deger;"],solution:`function tipiNe(deger) {
   return typeof deger;
 }`},{id:"p1c3",kind:"Yaz",title:"Sıcaklık Çevirici",fn:"celsiusToF",prompt:"`celsiusToF(c)` Celsius değerini Fahrenheit'a çevirsin. Formül: **F = C × 9 / 5 + 32**",starter:`function celsiusToF(c) {
   
@@ -37,7 +37,7 @@ console.log(biletFiyati(8), biletFiyati(30), biletFiyati(70));`,steps:[{lines:[1
 }`},{id:"p2c2",kind:"Yaz",title:"Harf Notu",fn:"notHarfi",prompt:'`notHarfi(puan)`: 90+ → "A", 80+ → "B", 70+ → "C", 60+ → "D", altı → "F".',starter:`function notHarfi(puan) {
   
 }
-`,tests:[{args:[95],expected:"A"},{args:[90],expected:"A"},{args:[85],expected:"B"},{args:[70],expected:"C"},{args:[61],expected:"D"},{args:[12],expected:"F"}],hints:["Örnekteki bilet fiyatı yapısına benziyor. Koşulları hangi sırayla yazmalısın?","En yüksek eşikten başla: if (puan >= 90) ... else if (puan >= 80) ...",'Sınırlarda >= kullandığından emin ol: 90 tam olarak "A" olmalı.'],solution:`function notHarfi(puan) {
+`,tests:[{args:[95],expected:"A"},{args:[90],expected:"A"},{args:[85],expected:"B"},{args:[70],expected:"C"},{args:[61],expected:"D"},{args:[12],expected:"F"}],hints:["KAM'in anlattığı örnekteki bilet fiyatı yapısına benziyor. Koşulları hangi sırayla yazmalısın?","En yüksek eşikten başla: if (puan >= 90) ... else if (puan >= 80) ...",'Sınırlarda >= kullandığından emin ol: 90 tam olarak "A" olmalı.'],solution:`function notHarfi(puan) {
   if (puan >= 90) return "A";
   if (puan >= 80) return "B";
   if (puan >= 70) return "C";
@@ -59,7 +59,7 @@ console.log(sonuc);`,steps:[{lines:[1],text:"Biriktirici: çarpımda başlangı�
   // for döngüsü yaz
   return toplam;
 }
-`,tests:[{args:[5],expected:15},{args:[1],expected:1},{args:[0],expected:0},{args:[100],expected:5050}],hints:["Örnekteki çarpım döngüsünü toplamaya nasıl çevirirsin?","for (let i = 1; i <= n; i++) { ... } içinde toplam'a i ekle.","toplam = toplam + i;  (veya toplam += i;)"],solution:`function toplamaKadar(n) {
+`,tests:[{args:[5],expected:15},{args:[1],expected:1},{args:[0],expected:0},{args:[100],expected:5050}],hints:["KAM'in anlattığı örnekteki çarpım döngüsünü toplamaya nasıl çevirirsin?","for (let i = 1; i <= n; i++) { ... } içinde toplam'a i ekle.","toplam = toplam + i;  (veya toplam += i;)"],solution:`function toplamaKadar(n) {
   let toplam = 0;
   for (let i = 1; i <= n; i++) toplam += i;
   return toplam;
@@ -158,7 +158,7 @@ for (const meyve of Object.keys(stok)) {
 }`},{id:"p6c2",kind:"Yaz",title:"Anahtar Say",fn:"anahtarSay",prompt:"`anahtarSay(nesne)` nesnedeki anahtar sayısını döndürsün.",starter:`function anahtarSay(nesne) {
   
 }
-`,tests:[{args:[{a:1,b:2}],expected:2},{args:[{}],expected:0},{args:[{x:null,y:0,z:""}],expected:3}],hints:["Örnekte anahtarları dizi olarak veren bir fonksiyon vardı.","Object.keys(nesne) bir dizi döndürür. Dizinin uzunluğu?","return Object.keys(nesne).length;"],solution:`function anahtarSay(nesne) {
+`,tests:[{args:[{a:1,b:2}],expected:2},{args:[{}],expected:0},{args:[{x:null,y:0,z:""}],expected:3}],hints:["KAM'in anlattığı örnekte anahtarları dizi olarak veren bir fonksiyon vardı.","Object.keys(nesne) bir dizi döndürür. Dizinin uzunluğu?","return Object.keys(nesne).length;"],solution:`function anahtarSay(nesne) {
   return Object.keys(nesne).length;
 }`},{id:"p6c3",kind:"Yaz",title:"Karakter Frekansı",fn:"karakterFrekansi",prompt:'`karakterFrekansi(metin)` her karakterin kaç kez geçtiğini nesne olarak döndürsün. "aab" → `{ a: 2, b: 1 }`',starter:`function karakterFrekansi(metin) {
   const sayim = {};
@@ -214,7 +214,7 @@ console.log(enUzunKelime("  bugün çok güzel kodladım "));`,steps:[{lines:[1]
 }`},{id:"p8c2",kind:"Yaz",title:"Kelime Say",fn:"kelimeSay",prompt:"`kelimeSay(cumle)` cümledeki kelime sayısını döndürsün. Fazla boşluklar ve boş metin doğru sayılmalı.",starter:`function kelimeSay(cumle) {
   
 }
-`,tests:[{args:["merhaba dünya"],expected:2},{args:["  çok   boşluk  var "],expected:3},{args:[""],expected:0},{args:["   "],expected:0}],hints:["Örnekteki enUzunKelime kelimelere nasıl ayırıyordu?","trim() + split(/\\s+/). Ama boş metinde split ne döndürür? Dene!",`Önce trim'le; sonuç "" ise 0 döndür.`],solution:`function kelimeSay(cumle) {
+`,tests:[{args:["merhaba dünya"],expected:2},{args:["  çok   boşluk  var "],expected:3},{args:[""],expected:0},{args:["   "],expected:0}],hints:["KAM'in anlattığı örnekteki enUzunKelime kelimelere nasıl ayırıyordu?","trim() + split(/\\s+/). Ama boş metinde split ne döndürür? Dene!",`Önce trim'le; sonuç "" ise 0 döndür.`],solution:`function kelimeSay(cumle) {
   const t = cumle.trim();
   if (t === "") return 0;
   return t.split(/\\s+/).length;
@@ -284,7 +284,7 @@ main();`,steps:[{lines:[2],text:"Promise: 'ileride bir değer vereceğim' sözü
     
   });
 }
-`,tests:[{expr:'bekle(20, "tamam")',label:'bekle(20, "tamam")',expected:"tamam"},{expr:"bekle(5, 42)",label:"bekle(5, 42)",expected:42},{expr:"bekle(1, 0) instanceof Promise",label:"Promise döndürüyor mu?",expected:!0}],hints:["Örnekte setTimeout ve resolve nasıl birlikte kullanıldı?","setTimeout(() => ..., ms)","setTimeout(() => resolve(deger), ms);"],solution:`function bekle(ms, deger) {
+`,tests:[{expr:'bekle(20, "tamam")',label:'bekle(20, "tamam")',expected:"tamam"},{expr:"bekle(5, 42)",label:"bekle(5, 42)",expected:42},{expr:"bekle(1, 0) instanceof Promise",label:"Promise döndürüyor mu?",expected:!0}],hints:["KAM'in anlattığı örnekte setTimeout ve resolve nasıl birlikte kullanıldı?","setTimeout(() => ..., ms)","setTimeout(() => resolve(deger), ms);"],solution:`function bekle(ms, deger) {
   return new Promise((resolve) => {
     setTimeout(() => resolve(deger), ms);
   });

@@ -215,7 +215,7 @@ long us(long taban, int ust) {
 `,tests:[{label:"ebob(48, 18)",expr:"ebob(48, 18)",type:"int",expected:6},{label:"ebob(17, 5)",expr:"ebob(17, 5)",type:"int",expected:1},{label:"ebob(9, 0)",expr:"ebob(9, 0)",type:"int",expected:9},{label:"ebob(1071, 462)",expr:"ebob(1071, 462)",type:"int",expected:21}],hints:["Tanım zaten özyinelemeli. Temel durum hangisi?","if (b == 0) return a;","return ebob(b, a % b);"],solution:`int ebob(int a, int b) {
   if (b == 0) return a;
   return ebob(b, a % b);
-}`}),n({id:"c4c2",kind:"Değiştir",title:"Hızlı üs",fn:"us",prompt:"`long us(long taban, int ust)` taban^ust döndürsün. Başlangıç kodu doğru ama O(n) çağrı yapıyor; örnekteki gibi **yarıya bölerek** O(log n) yap.",starter:`long us(long taban, int ust) {
+}`}),n({id:"c4c2",kind:"Değiştir",title:"Hızlı üs",fn:"us",prompt:"`long us(long taban, int ust)` taban^ust döndürsün. Başlangıç kodu doğru ama O(n) çağrı yapıyor; KAM'in anlattığı örnekteki gibi **yarıya bölerek** O(log n) yap.",starter:`long us(long taban, int ust) {
   if (ust == 0) return 1;
   return taban * us(taban, ust - 1);
 }
@@ -266,7 +266,7 @@ int main(void) {
 }`}),n({id:"c5c2",kind:"Yaz",title:"Yerinde ters çevir",fn:"ters_cevir",prompt:"`void ters_cevir(int *d, int n)` diziyi **yerinde** (yeni dizi oluşturmadan) ters çevirsin.",starter:`void ters_cevir(int *d, int n) {
   
 }
-`,tests:[{label:"{1, 2, 3, 4, 5}",setup:"int a[] = {1, 2, 3, 4, 5}; ters_cevir(a, 5);",expr:"a[0] * 10000 + a[1] * 1000 + a[2] * 100 + a[3] * 10 + a[4]",type:"int",expected:54321},{label:"çift uzunluk",setup:"int a[] = {1, 2, 3, 4}; ters_cevir(a, 4);",expr:"a[0] * 1000 + a[1] * 100 + a[2] * 10 + a[3]",type:"int",expected:4321},{label:"tek eleman",setup:"int a[] = {9}; ters_cevir(a, 1);",expr:"a[0]",type:"int",expected:9}],hints:["İki uçtan başlayıp ortada buluşan iki indeks kullan.","i = 0 ve j = n − 1; i < j olduğu sürece takas et.","int t = d[i]; d[i] = d[j]; d[j] = t;"],solution:`void ters_cevir(int *d, int n) {
+`,tests:[{label:"{1, 2, 3, 4, 5}",setup:"int a[] = {1, 2, 3, 4, 5}; ters_cevir(a, 5);",expr:'"{%d, %d, %d, %d, %d}", a[0], a[1], a[2], a[3], a[4]',type:"yaz",expected:"{5, 4, 3, 2, 1}"},{label:"çift uzunluk",setup:"int a[] = {1, 2, 3, 4}; ters_cevir(a, 4);",expr:'"{%d, %d, %d, %d}", a[0], a[1], a[2], a[3]',type:"yaz",expected:"{4, 3, 2, 1}"},{label:"tek eleman",setup:"int a[] = {9}; ters_cevir(a, 1);",expr:"a[0]",type:"int",expected:9}],hints:["İki uçtan başlayıp ortada buluşan iki indeks kullan.","i = 0 ve j = n − 1; i < j olduğu sürece takas et.","int t = d[i]; d[i] = d[j]; d[j] = t;"],solution:`void ters_cevir(int *d, int n) {
   for (int i = 0, j = n - 1; i < j; i++, j--) {
     int t = d[i];
     d[i] = d[j];
@@ -366,14 +366,14 @@ int main(void) {
   a = b;
   b = t;
 }
-`,tests:[{label:"1 ve 2",setup:"int x = 1, y = 2; takas(&x, &y);",expr:"x * 10 + y",type:"int",expected:21},{label:"aynı değerler",setup:"int x = 7, y = 7; takas(&x, &y);",expr:"x * 10 + y",type:"int",expected:77},{label:"negatif",setup:"int x = -3, y = 4; takas(&x, &y);",expr:"x * 10 + y",type:"int",expected:37}],hints:["İşaretçilerin kendisini değiştirmek kopyaları değiştirir. Göstedikleri yeri değiştirmen gerek.","Değerlere *a ve *b ile eriş.","int t = *a; *a = *b; *b = t;"],solution:`void takas(int *a, int *b) {
+`,tests:[{label:"1 ve 2",setup:"int x = 1, y = 2; takas(&x, &y);",expr:'"x = %d, y = %d", x, y',type:"yaz",expected:"x = 2, y = 1"},{label:"aynı değerler",setup:"int x = 7, y = 7; takas(&x, &y);",expr:'"x = %d, y = %d", x, y',type:"yaz",expected:"x = 7, y = 7"},{label:"negatif",setup:"int x = -3, y = 4; takas(&x, &y);",expr:'"x = %d, y = %d", x, y',type:"yaz",expected:"x = 4, y = -3"}],hints:["İşaretçilerin kendisini değiştirmek kopyaları değiştirir. Göstedikleri yeri değiştirmen gerek.","Değerlere *a ve *b ile eriş.","int t = *a; *a = *b; *b = t;"],solution:`void takas(int *a, int *b) {
   int t = *a;
   *a = *b;
   *b = t;
 }`}),n({id:"c7c2",kind:"Yaz",title:"En küçük ve en büyük",fn:"min_max",prompt:"`void min_max(const int *d, int n, int *enk, int *enb)` dizinin en küçük ve en büyük elemanını çıktı parametrelerine yazsın (n ≥ 1).",starter:`void min_max(const int *d, int n, int *enk, int *enb) {
   
 }
-`,tests:[{label:"{4, -1, 9, 3}",setup:"int a[] = {4, -1, 9, 3}; int k, b; min_max(a, 4, &k, &b);",expr:"k * 100 + b",type:"int",expected:-91},{label:"tek eleman",setup:"int a[] = {5}; int k, b; min_max(a, 1, &k, &b);",expr:"k * 100 + b",type:"int",expected:505}],hints:["Başlangıç değerini dizinin ilk elemanı yap.","*enk = *enb = d[0];","Döngüde d[i] < *enk ise *enk = d[i]; aynısı büyük için."],solution:`void min_max(const int *d, int n, int *enk, int *enb) {
+`,tests:[{label:"{4, -1, 9, 3}",setup:"int a[] = {4, -1, 9, 3}; int k, b; min_max(a, 4, &k, &b);",expr:'"en küçük = %d, en büyük = %d", k, b',type:"yaz",expected:"en küçük = -1, en büyük = 9"},{label:"tek eleman",setup:"int a[] = {5}; int k, b; min_max(a, 1, &k, &b);",expr:'"en küçük = %d, en büyük = %d", k, b',type:"yaz",expected:"en küçük = 5, en büyük = 5"}],hints:["Başlangıç değerini dizinin ilk elemanı yap.","*enk = *enb = d[0];","Döngüde d[i] < *enk ise *enk = d[i]; aynısı büyük için."],solution:`void min_max(const int *d, int n, int *enk, int *enb) {
   *enk = *enb = d[0];
   for (int i = 1; i < n; i++) {
     if (d[i] < *enk) *enk = d[i];
@@ -427,7 +427,7 @@ Ogrenci ogrenci_olustur(const char *ad, int yas) {
   
   return o;
 }
-`,tests:[{label:"ad",setup:'Ogrenci o = ogrenci_olustur("Ece", 24);',expr:"o.ad",type:"str",expected:"Ece"},{label:"yaş ve ortalama",setup:'Ogrenci o = ogrenci_olustur("Ece", 24);',expr:"o.yas * 10 + (int)o.ortalama",type:"int",expected:240},{label:"uzun ad kırpılır",setup:'Ogrenci o = ogrenci_olustur("Bu ad otuz bir karakterden çok daha uzun", 30);',expr:"strlen(o.ad) <= 31",type:"bool",expected:!0}],hints:["Metni struct'taki diziye kopyalamalısın; = ile olmaz.","Taşmayı önlemek için hedefin boyutunu bilen bir fonksiyon kullan.",'snprintf(o.ad, sizeof o.ad, "%s", ad); o.yas = yas; o.ortalama = 0;'],solution:i+`#include <stdio.h>
+`,tests:[{label:"ad",setup:'Ogrenci o = ogrenci_olustur("Ece", 24);',expr:"o.ad",type:"str",expected:"Ece"},{label:"yaş ve ortalama",setup:'Ogrenci o = ogrenci_olustur("Ece", 24);',expr:'"yas = %d, ortalama = %.0f", o.yas, (double)o.ortalama',type:"yaz",expected:"yas = 24, ortalama = 0"},{label:"uzun ad kırpılır",setup:'Ogrenci o = ogrenci_olustur("Bu ad otuz bir karakterden çok daha uzun", 30);',expr:"strlen(o.ad) <= 31",type:"bool",expected:!0}],hints:["Metni struct'taki diziye kopyalamalısın; = ile olmaz.","Taşmayı önlemek için hedefin boyutunu bilen bir fonksiyon kullan.",'snprintf(o.ad, sizeof o.ad, "%s", ad); o.yas = yas; o.ortalama = 0;'],solution:i+`#include <stdio.h>
 #include <string.h>
 
 Ogrenci ogrenci_olustur(const char *ad, int yas) {
@@ -450,7 +450,7 @@ double sinif_ortalamasi(const Ogrenci *d, int n) {
 void yasa_gore_sirala(Ogrenci *d, int n) {
   
 }
-`,tests:[{label:"yaşlar",setup:'Ogrenci s[4] = {{"A", 30, 0}, {"B", 19, 0}, {"C", 25, 0}, {"D", 22, 0}}; yasa_gore_sirala(s, 4);',expr:"s[0].yas * 1000000 + s[1].yas * 10000 + s[2].yas * 100 + s[3].yas",type:"int",expected:19222530},{label:"adlar yaşlarıyla birlikte taşınır",setup:'Ogrenci s[3] = {{"Can", 30, 0}, {"Ece", 19, 0}, {"Ali", 25, 0}}; yasa_gore_sirala(s, 3);',expr:"s[0].ad",type:"str",expected:"Ece"}],hints:["Struct'lar bütün olarak atanabilir ve kopyalanabilir: Ogrenci t = d[j];","Eklemeli sıralama: her elemanı solundaki sıralı kısımda doğru yere kaydır.","for (int i = 1; i < n; i++) { Ogrenci k = d[i]; int j = i - 1; while (j >= 0 && d[j].yas > k.yas) { d[j + 1] = d[j]; j--; } d[j + 1] = k; }"],solution:i+`
+`,tests:[{label:"yaşlar",setup:'Ogrenci s[4] = {{"A", 30, 0}, {"B", 19, 0}, {"C", 25, 0}, {"D", 22, 0}}; yasa_gore_sirala(s, 4);',expr:'"%d, %d, %d, %d", s[0].yas, s[1].yas, s[2].yas, s[3].yas',type:"yaz",expected:"19, 22, 25, 30"},{label:"adlar yaşlarıyla birlikte taşınır",setup:'Ogrenci s[3] = {{"Can", 30, 0}, {"Ece", 19, 0}, {"Ali", 25, 0}}; yasa_gore_sirala(s, 3);',expr:"s[0].ad",type:"str",expected:"Ece"}],hints:["Struct'lar bütün olarak atanabilir ve kopyalanabilir: Ogrenci t = d[j];","Eklemeli sıralama: her elemanı solundaki sıralı kısımda doğru yere kaydır.","for (int i = 1; i < n; i++) { Ogrenci k = d[i]; int j = i - 1; while (j >= 0 && d[j].yas > k.yas) { d[j + 1] = d[j]; j--; } d[j + 1] = k; }"],solution:i+`
 void yasa_gore_sirala(Ogrenci *d, int n) {
   for (int i = 1; i < n; i++) {
     Ogrenci k = d[i];
@@ -493,7 +493,7 @@ int main(void) {
 int *aralik(int bas, int son) {
   return NULL;
 }
-`,tests:[{label:"aralik(3, 7)",setup:"int *p = aralik(3, 7);",expr:"p[0] * 1000 + p[1] * 100 + p[2] * 10 + p[3]",type:"int",expected:3456},{label:"büyük aralık",setup:"int *p = aralik(0, 10000);",expr:"p[9999]",type:"int",expected:9999},{label:"fazladan ayırma yok",setup:"long once = kd_ayrilan; int *p = aralik(0, 100); free(p);",expr:"kd_ayrilan - once",type:"long",expected:0}],hints:["Kaç eleman gerekiyor? Kaç bayt?","int *p = malloc((son - bas) * sizeof *p); if (!p) return NULL;","for (int i = 0; i < son - bas; i++) p[i] = bas + i;"],solution:`#include <stdlib.h>
+`,tests:[{label:"aralik(3, 7)",setup:"int *p = aralik(3, 7);",expr:'"{%d, %d, %d, %d}", p[0], p[1], p[2], p[3]',type:"yaz",expected:"{3, 4, 5, 6}"},{label:"büyük aralık",setup:"int *p = aralik(0, 10000);",expr:"p[9999]",type:"int",expected:9999},{label:"fazladan ayırma yok",setup:"long once = kd_ayrilan; int *p = aralik(0, 100); free(p);",expr:"kd_ayrilan - once",type:"long",expected:0}],hints:["Kaç eleman gerekiyor? Kaç bayt?","int *p = malloc((son - bas) * sizeof *p); if (!p) return NULL;","for (int i = 0; i < son - bas; i++) p[i] = bas + i;"],solution:`#include <stdlib.h>
 
 int *aralik(int bas, int son) {
   int n = son - bas;
@@ -535,7 +535,7 @@ void dizi_ekle(Dizi *d, int x) {
 void dizi_temizle(Dizi *d) {
   
 }
-`,tests:[{label:"1000 ekleme",setup:"Dizi d = {0}; for (int i = 0; i < 1000; i++) dizi_ekle(&d, i);",expr:"d.boyut * 10000 + d.veri[999] % 10000",type:"long",expected:10000999},{label:"ikiye katlama",setup:"Dizi d = {0}; for (int i = 0; i < 1000; i++) dizi_ekle(&d, i);",expr:"d.kapasite",type:"int",expected:1024},{label:"temizle ve sızıntı yok",setup:"long once = kd_ayrilan; Dizi d = {0}; for (int i = 0; i < 50; i++) dizi_ekle(&d, i); dizi_temizle(&d);",expr:"(kd_ayrilan - once) == 0 && d.veri == NULL && d.boyut == 0 && d.kapasite == 0",type:"bool",expected:!0}],hints:["Önce yer var mı diye bak: boyut == kapasite ise büyüt.","int yeni_kap = d->kapasite ? d->kapasite * 2 : 4; int *y = realloc(d->veri, yeni_kap * sizeof *y);","Temizle: free(d->veri); d->veri = NULL; d->boyut = d->kapasite = 0;"],solution:`#include <stdlib.h>
+`,tests:[{label:"1000 ekleme",setup:"Dizi d = {0}; for (int i = 0; i < 1000; i++) dizi_ekle(&d, i);",expr:'"boyut = %ld, son eleman = %d", (long)d.boyut, d.veri[999]',type:"yaz",expected:"boyut = 1000, son eleman = 999"},{label:"ikiye katlama",setup:"Dizi d = {0}; for (int i = 0; i < 1000; i++) dizi_ekle(&d, i);",expr:"d.kapasite",type:"int",expected:1024},{label:"temizle ve sızıntı yok",setup:"long once = kd_ayrilan; Dizi d = {0}; for (int i = 0; i < 50; i++) dizi_ekle(&d, i); dizi_temizle(&d);",expr:'"geri verilmeyen = %ld, veri = %s, boyut = %ld, kapasite = %ld", kd_ayrilan - once, d.veri == NULL ? "NULL" : "NULL değil", (long)d.boyut, (long)d.kapasite',type:"yaz",expected:"geri verilmeyen = 0, veri = NULL, boyut = 0, kapasite = 0"}],hints:["Önce yer var mı diye bak: boyut == kapasite ise büyüt.","int yeni_kap = d->kapasite ? d->kapasite * 2 : 4; int *y = realloc(d->veri, yeni_kap * sizeof *y);","Temizle: free(d->veri); d->veri = NULL; d->boyut = d->kapasite = 0;"],solution:`#include <stdlib.h>
 
 typedef struct {
   int *veri;
@@ -591,7 +591,7 @@ int main(void) {
 Dugum *basa_ekle(Dugum *bas, int deger) {
   
 }
-`,tests:[{label:"1 → 2 → 3",setup:e,expr:"l->deger * 100 + l->sonraki->deger * 10 + l->sonraki->sonraki->deger",type:"int",expected:123},{label:"son düğüm NULL'a bakar",setup:e,expr:"l->sonraki->sonraki->sonraki == NULL",type:"bool",expected:!0},{label:"her düğüm için bir malloc",setup:"long once = kd_ayrilan; "+e,expr:"kd_ayrilan - once",type:"long",expected:3}],hints:["Yeni düğümün sonraki'si eski baş olmalı.","Dugum *d = malloc(sizeof(Dugum)); if (!d) return bas;","d->deger = deger; d->sonraki = bas; return d;"],solution:`#include <stdlib.h>
+`,tests:[{label:"1 → 2 → 3",setup:e,expr:'"%d → %d → %d", l->deger, l->sonraki->deger, l->sonraki->sonraki->deger',type:"yaz",expected:"1 → 2 → 3"},{label:"son düğüm NULL'a bakar",setup:e,expr:"l->sonraki->sonraki->sonraki == NULL",type:"bool",expected:!0},{label:"her düğüm için bir malloc",setup:"long once = kd_ayrilan; "+e,expr:"kd_ayrilan - once",type:"long",expected:3}],hints:["Yeni düğümün sonraki'si eski baş olmalı.","Dugum *d = malloc(sizeof(Dugum)); if (!d) return bas;","d->deger = deger; d->sonraki = bas; return d;"],solution:`#include <stdlib.h>
 
 `+a+`
 `+t}),n({id:"c10c2",kind:"Yaz",title:"Uzunluk ve silme",fn:"liste_sil",prompt:"`int uzunluk(const Dugum *bas)` düğüm sayısını döndürsün. `void liste_sil(Dugum *bas)` tüm düğümleri free etsin; **hiç sızıntı** kalmasın ve free edilmiş belleğe dokunulmasın.",starter:`#include <stdlib.h>
@@ -623,7 +623,7 @@ int uzunluk(const Dugum *bas) {
 Dugum *ters_cevir(Dugum *bas) {
   
 }
-`,tests:[{label:"1 → 2 → 3 ⇒ 3 → 2 → 1",setup:e+" l = ters_cevir(l);",expr:"l->deger * 100 + l->sonraki->deger * 10 + l->sonraki->sonraki->deger",type:"int",expected:321},{label:"boş liste",expr:"ters_cevir(NULL) == NULL",type:"bool",expected:!0},{label:"yeni düğüm ayrılmıyor, silince sızıntı yok",setup:"long once = kd_ayrilan; "+e+" long sonra = kd_ayrilan; l = ters_cevir(l); long fark = kd_ayrilan - sonra; liste_sil(l);",expr:"fark == 0 && kd_ayrilan == once",type:"bool",expected:!0}],hints:["Algoritmalar parkurundaki ters çevirmeyle aynı fikir: üç işaretçi.","Dugum *onceki = NULL; while (bas) { … }","Dugum *sonraki = bas->sonraki; bas->sonraki = onceki; onceki = bas; bas = sonraki; — sonunda onceki'yi döndür."],solution:`#include <stdlib.h>
+`,tests:[{label:"1 → 2 → 3 ⇒ 3 → 2 → 1",setup:e+" l = ters_cevir(l);",expr:'"%d → %d → %d", l->deger, l->sonraki->deger, l->sonraki->sonraki->deger',type:"yaz",expected:"3 → 2 → 1"},{label:"boş liste",expr:"ters_cevir(NULL) == NULL",type:"bool",expected:!0},{label:"yeni düğüm ayrılmıyor, silince sızıntı yok",setup:"long once = kd_ayrilan; "+e+" long sonra = kd_ayrilan; l = ters_cevir(l); long fark = kd_ayrilan - sonra; liste_sil(l);",expr:'"yeni ayrılan = %ld, geri verilmeyen = %ld", fark, kd_ayrilan - once',type:"yaz",expected:"yeni ayrılan = 0, geri verilmeyen = 0"}],hints:["Algoritmalar parkurundaki ters çevirmeyle aynı fikir: üç işaretçi.","Dugum *onceki = NULL; while (bas) { … }","Dugum *sonraki = bas->sonraki; bas->sonraki = onceki; onceki = bas; bas = sonraki; — sonunda onceki'yi döndür."],solution:`#include <stdlib.h>
 
 `+a+`
 `+t+`

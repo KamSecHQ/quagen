@@ -1,4 +1,4 @@
-(function(){const a=(i,...e)=>String.raw(i,...e).replace(/^\n/,"").replace(/\s+$/,"").replace(/#\{/g,"${"),r={js:{ad:"JavaScript",kisa:"JS",renk:"#f7df1e"},py:{ad:"Python",kisa:"Py",renk:"#4b8bbe"},c:{ad:"C",kisa:"C",renk:"#a8b9cc"},sql:{ad:"SQL",kisa:"SQL",renk:"#e38c00"},html:{ad:"HTML",kisa:"HTML",renk:"#e34c26"},css:{ad:"CSS",kisa:"CSS",renk:"#2965f1"}},n=a`
+(function(){const a=(e,...i)=>String.raw(e,...i).replace(/^\n/,"").replace(/\s+$/,"").replace(/#\{/g,"${"),r={js:{ad:"JavaScript",kisa:"JS",renk:"#f7df1e"},py:{ad:"Python",kisa:"Py",renk:"#4b8bbe"},c:{ad:"C",kisa:"C",renk:"#a8b9cc"},sql:{ad:"SQL",kisa:"SQL",renk:"#e38c00"},html:{ad:"HTML",kisa:"HTML",renk:"#e34c26"},css:{ad:"CSS",kisa:"CSS",renk:"#2965f1"}},n=a`
 CREATE TABLE ogrenciler (id INTEGER PRIMARY KEY, ad TEXT, sehir TEXT, puan INTEGER);
 INSERT INTO ogrenciler (ad, sehir, puan) VALUES ('Ada', 'İzmir', 90), ('Can', 'Ankara', 72), ('Ece', 'İzmir', 85), ('Bora', 'Van', 78), ('Deniz', 'Ankara', NULL);
 CREATE TABLE kurslar (id INTEGER PRIMARY KEY, ad TEXT);
@@ -26,7 +26,7 @@ int main(void) {
         s[i] = (char)toupper((unsigned char)s[i]);
     printf("%s\n", s);
     return 0;
-}`,not:"char'ı unsigned char'a dönüştürerek ver; negatif değerler tanımsız davranıştır."},sql:{ad:"UPPER()",sozdizimi:"UPPER(sütun)",aciklama:"Sorgu sonucunda metni büyük harfle döndürür; tablodaki veri değişmez.",ornek:a`
+}`,not:"char'ı unsigned char'a dönüştürerek ver; negatif değerler tanımsız davranıştır."},sql:{ad:"UPPER()",sozdizimi:"UPPER(sütun)",aciklama:'Sorgu sonucunda metni büyük harfle döndürür; tablodaki veri değişmez. Büyük ve küçük harf karışık yazılmış kayıtları karşılaştırırken işe yarar: iki tarafı da büyütürsen "ada" ile "Ada" eşit sayılır.',ornek:a`
 SELECT ad, UPPER(sehir) AS sehir FROM ogrenciler;`},css:{ad:"text-transform: uppercase",sozdizimi:"seçici { text-transform: uppercase; }",aciklama:'Metni yalnızca **görünüşte** büyük harfle gösterir; HTML\'deki metin değişmez (kopyalayınca orijinali gelir). `lang="tr"` verilirse Türkçe kurallar uygulanır.',ornek:a`
 <p lang="tr" style="text-transform: uppercase">istanbul, iğdır, izmir</p>
 <p style="text-transform: capitalize">her kelimenin baş harfi</p>`,tur:"html"}}},{id:"kucuk-harf",baslik:"Metni küçük harfe çevirmek",kategori:"Metin",niyet:["küçük harf","küçük harfe çevir","harfleri küçült","lowercase","büyük küçük harf duyarsız karşılaştır"],diller:{js:{ad:"toLowerCase()",sozdizimi:`metin.toLowerCase()
@@ -38,7 +38,7 @@ console.log("Ada".toLowerCase() === "ADA".toLowerCase()); // true`},py:{ad:"str.
 metin.casefold()`,aciklama:"Küçük harfli yeni metin döndürür. Dil bağımsız karşılaştırma için daha güçlü olan `casefold()` da vardır.",ornek:a`
 print("QuAgEn".lower())                 # quagen
 print("Ada".lower() == "ADA".lower())   # True`},c:{ad:"tolower()",sozdizimi:`#include <ctype.h>
-int tolower(int c);`,aciklama:"Tek bir karakteri küçük harfe çevirir; metin için döngü kurulur.",ornek:a`
+int tolower(int c);`,aciklama:`Tek bir karakteri küçük harfe çevirir; metin için döngü kurulur. C'de metin, yan yana duran harflerdir; hazır "hepsini küçült" komutu yoktur. Bu yüzden baştan sona gidip her harfi tek tek çevirirsin.`,ornek:a`
 #include <stdio.h>
 #include <ctype.h>
 
@@ -63,7 +63,7 @@ int main(void) {
     printf("%zu\n", strlen("QUAGEN"));  /* 6 */
     printf("%zu\n", strlen("ç"));       /* 2: UTF-8'de iki bayt */
     return 0;
-}`,not:"strlen her çağrıda metni baştan sayar (O(n)). Döngü koşulunda tekrar tekrar çağırma."},sql:{ad:"LENGTH()",sozdizimi:"LENGTH(sütun)",aciklama:"Metnin karakter sayısını döndürür.",ornek:a`
+}`,not:"strlen her çağrıda metni baştan sayar (O(n)). Döngü koşulunda tekrar tekrar çağırma."},sql:{ad:"LENGTH()",sozdizimi:"LENGTH(sütun)",aciklama:'Metnin karakter sayısını döndürür. Boşluklar da sayılır: "Ada Can" 7 karakterdir.',ornek:a`
 SELECT ad, LENGTH(ad) AS uzunluk FROM ogrenciler ORDER BY uzunluk DESC;`}}},{id:"metin-bolme",baslik:"Metni parçalara bölmek",kategori:"Metin",niyet:["metni böl","virgülden ayır","kelimelere ayır","split","parçala","ayraçla ayırmak","boşluktan bölmek","satırlara ayır"],diller:{js:{ad:"split()",sozdizimi:"metin.split(ayraç, sınır?)",aciklama:"Metni ayraçtan böler ve bir dizi döndürür. Ayraç düzenli ifade de olabilir.",ornek:a`
 console.log("elma,armut,muz".split(","));        // ["elma", "armut", "muz"]
 console.log("  çok   boşluk ".trim().split(/\s+/)); // ["çok", "boşluk"]
@@ -96,14 +96,14 @@ int main(void) {
     snprintf(tam, sizeof tam, "%s %s", "Ada", "Lovelace");
     printf("%s\n", tam);
     return 0;
-}`},sql:{ad:"|| işleci",sozdizimi:"a || ' ' || b",aciklama:"SQLite'ta metinler || ile birleştirilir (bazı veritabanlarında CONCAT()).",ornek:a`
+}`},sql:{ad:"|| işleci",sozdizimi:"a || ' ' || b",aciklama:"SQLite'ta metinler || ile birleştirilir (bazı veritabanlarında CONCAT()). Sütunların arasına boşluk kendiliğinden gelmez; istiyorsan ' ' diye ayrıca eklersin. Parçalardan biri NULL ise sonuç da NULL olur.",ornek:a`
 SELECT ad || ' (' || sehir || ')' AS etiket FROM ogrenciler;`}}},{id:"bosluk-temizleme",baslik:"Baştaki ve sondaki boşlukları silmek",kategori:"Metin",niyet:["boşlukları sil","boşluk temizle","trim","strip","kenar boşluk","satır sonunu sil"],diller:{js:{ad:"trim()",sozdizimi:`metin.trim()
 metin.trimStart()
 metin.trimEnd()`,aciklama:"Baştaki ve sondaki boşluk, sekme ve satır sonlarını silinmiş yeni metin döndürür. Aradaki boşluklara dokunmaz.",ornek:a`
 const giris = "   ada@quagen.dev \n";
 console.log("[" + giris.trim() + "]");`},py:{ad:"str.strip()",sozdizimi:"metin.strip(karakterler=None)",aciklama:"Baştaki ve sondaki boşlukları (ya da verilen karakterleri) siler. lstrip yalnızca baştan, rstrip yalnızca sondan.",ornek:a`
 print("[" + "   ada \n".strip() + "]")
-print("...quagen!!".strip(".!"))   # quagen`},sql:{ad:"TRIM()",sozdizimi:"TRIM(sütun)",aciklama:"Baştaki ve sondaki boşlukları siler.",ornek:a`
+print("...quagen!!".strip(".!"))   # quagen`},sql:{ad:"TRIM()",sozdizimi:"TRIM(sütun)",aciklama:'Baştaki ve sondaki boşlukları siler. Kelimelerin arasındaki boşluğa dokunmaz. Formdan gelen " Ada " ile "Ada" eşit sayılmadığı için karşılaştırmadan önce temizlenir.',ornek:a`
 SELECT '[' || TRIM('   Ada  ') || ']' AS temiz;`}}},{id:"alt-metin-arama",baslik:"Metinde bir şey geçiyor mu?",kategori:"Metin",niyet:["metinde ara","içeriyor mu","geçiyor mu","kelime var mı","includes","contains","indexof","find","alt metin bul"],diller:{js:{ad:"includes() / indexOf()",sozdizimi:`metin.includes(aranan)
 metin.indexOf(aranan)`,aciklama:"includes true/false döndürür. indexOf ilk geçtiği konumu, yoksa -1 döndürür.",ornek:a`
 const s = "kod yazarak öğren";
@@ -125,7 +125,7 @@ int main(void) {
     const char *p = strstr(s, "yaz");
     if (p) printf("bulundu, konum %ld\n", (long)(p - s));
     return 0;
-}`},sql:{ad:"LIKE / INSTR()",sozdizimi:"sütun LIKE '%aranan%'",aciklama:"LIKE'ta % herhangi sayıda karakter, _ tek karakter demektir.",ornek:a`
+}`},sql:{ad:"LIKE / INSTR()",sozdizimi:"sütun LIKE '%aranan%'",aciklama:`LIKE'ta % herhangi sayıda karakter, _ tek karakter demektir. Yani 'A%' A ile başlayanları, '%a' a ile bitenleri, '%an%' içinde "an" geçenleri bulur. INSTR ise parçanın kaçıncı karakterde başladığını söyler; yoksa 0 verir.`,ornek:a`
 SELECT ad FROM ogrenciler WHERE ad LIKE '%e%';`}}},{id:"metin-degistirme",baslik:"Metindeki bir parçayı değiştirmek",kategori:"Metin",niyet:["metin değiştir","kelimeyi değiştir","replace","bul ve değiştir","karakteri sil","yerine koy"],diller:{js:{ad:"replaceAll() / replace()",sozdizimi:`metin.replaceAll(eski, yeni)
 metin.replace(/kalıp/g, yeni)`,aciklama:"replace yalnızca İLK eşleşmeyi değiştirir (g bayraklı düzenli ifade hariç). Hepsini değiştirmek için replaceAll.",ornek:a`
 const s = "a-b-c";
@@ -135,7 +135,7 @@ console.log("0532 123 45 67".replace(/\s/g, "")); // 05321234567`},py:{ad:"str.r
 print("a-b-c".replace("-", "+"))      # a+b+c
 print("a-b-c".replace("-", "+", 1))   # a+b-c
 import re
-print(re.sub(r"\s", "", "0532 123 45 67"))`},sql:{ad:"REPLACE()",sozdizimi:"REPLACE(sütun, eski, yeni)",aciklama:"Tüm eşleşmeleri değiştirilmiş metni döndürür.",ornek:a`
+print(re.sub(r"\s", "", "0532 123 45 67"))`},sql:{ad:"REPLACE()",sozdizimi:"REPLACE(sütun, eski, yeni)",aciklama:"Metinde aradığın parçanın geçtiği her yeri yenisiyle değiştirir ve sonucu gösterir. Tablodaki kayıt aynı kalır; kalıcı olması için UPDATE yazman gerekir.",ornek:a`
 SELECT REPLACE(sehir, 'İzmir', 'IZMIR') FROM ogrenciler;`}}},{id:"alt-metin",baslik:"Metnin bir bölümünü almak",kategori:"Metin",niyet:["metnin bir kısmı","ilk 3 harf","son karakter","substring","slice","dilim","metni kes","kırp"],diller:{js:{ad:"slice() / at()",sozdizimi:`metin.slice(baş, son?)
 metin.at(-1)`,aciklama:"slice başlangıçtan bitişe kadar (bitiş hariç) olan bölümü verir. Negatif sayılar sondan sayar.",ornek:a`
 const s = "QUAGEN";
@@ -148,13 +148,13 @@ s = "QUAGEN"
 print(s[0:3])   # Kod
 print(s[-2:])   # ra
 print(s[::2])   # Kdr
-print(s[:100])  # QUAGEN`},sql:{ad:"SUBSTR()",sozdizimi:"SUBSTR(sütun, başlangıç, uzunluk)",aciklama:"SQL'de konum 1'den başlar.",ornek:a`
-SELECT ad, SUBSTR(ad, 1, 2) AS ilk_iki FROM ogrenciler;`}}},{id:"metin-ters",baslik:"Metni tersine çevirmek",kategori:"Metin",niyet:["metni ters çevir","tersten yaz","reverse string","palindrom","tersine"],diller:{js:{ad:'[...s].reverse().join("")',sozdizimi:'[...metin].reverse().join("")',aciklama:"Metinlerin reverse metodu yoktur: önce karakter dizisine yayılır, ters çevrilir, birleştirilir.",ornek:a`
+print(s[:100])  # QUAGEN`},sql:{ad:"SUBSTR()",sozdizimi:"SUBSTR(sütun, başlangıç, uzunluk)",aciklama:"Metnin içinden bir parça alır: nereden başlayacağını ve kaç karakter alacağını söylersin. SQL'de ilk harfin konumu 1'dir; JavaScript ve Python'daki gibi 0 değil.",ornek:a`
+SELECT ad, SUBSTR(ad, 1, 2) AS ilk_iki FROM ogrenciler;`}}},{id:"metin-ters",baslik:"Metni tersine çevirmek",kategori:"Metin",niyet:["metni ters çevir","tersten yaz","reverse string","palindrom","tersine"],diller:{js:{ad:'[...s].reverse().join("")',sozdizimi:'[...metin].reverse().join("")',aciklama:'Metinlerin reverse metodu yoktur: önce karakter dizisine yayılır, ters çevrilir, birleştirilir. Adım adım: [...s] metni harflerine ayırır, reverse() harflerin sırasını çevirir, join("") aralarına bir şey koymadan yeniden tek metin yapar.',ornek:a`
 const s = "quagen";
-console.log([...s].reverse().join(""));  // aredok`},py:{ad:"s[::-1]",sozdizimi:"metin[::-1]",aciklama:"Adımı -1 olan dilim metni tersine çevirir.",ornek:a`
+console.log([...s].reverse().join(""));  // aredok`},py:{ad:"s[::-1]",sozdizimi:"metin[::-1]",aciklama:"Adımı -1 olan dilim metni tersine çevirir. Dilim [başlangıç:bitiş:adım] diye okunur. Başlangıç ve bitiş boşsa metnin tamamı alınır; adım -1 olunca sondan başa birer birer gidilir.",ornek:a`
 s = "quagen"
 print(s[::-1])               # aredok
-print(s == s[::-1])          # palindrom mu? False`},c:{ad:"iki işaretçiyle yerinde",sozdizimi:"takas(s[i], s[n - 1 - i])",aciklama:"Baştan ve sondan gelen iki indeksi ortada buluşana kadar takas edersin.",ornek:a`
+print(s == s[::-1])          # palindrom mu? False`},c:{ad:"iki işaretçiyle yerinde",sozdizimi:"takas(s[i], s[n - 1 - i])",aciklama:"Baştan ve sondan gelen iki indeksi ortada buluşana kadar takas edersin. İlk harf ile son harf yer değiştirir, sonra ikinci ile sondan ikinci. Ortaya gelince durursun; devam edersen harfler eski yerine döner.",ornek:a`
 #include <stdio.h>
 #include <string.h>
 
@@ -172,7 +172,7 @@ console.log(Number("42"), Number("42px"));   // 42 NaN
 console.log(parseInt("42px", 10));          // 42
 console.log(parseFloat("3.14"));            // 3.14
 console.log(Number.isNaN(Number("abc")));    // true`},py:{ad:"int() / float()",sozdizimi:`int(metin)
-float(metin)`,aciklama:"Metin geçerli bir sayı değilse ValueError fırlatır; baştaki ve sondaki boşlukları tolere eder.",ornek:a`
+float(metin)`,aciklama:'Metin geçerli bir sayı değilse ValueError fırlatır; baştaki ve sondaki boşlukları tolere eder. Neden gerekir: input() her zaman metin verir. "7" + "7" 77 yapar, int("7") + int("7") ise 14.',ornek:a`
 print(int("42"), float("3.14"), int(" 7 "))
 try:
     int("42px")
@@ -186,13 +186,13 @@ int main(void) {
     long n = strtol("42px", &son, 10);
     printf("%ld, kalan: \"%s\"\n", n, son);
     return 0;
-}`},sql:{ad:"CAST()",sozdizimi:"CAST(ifade AS INTEGER)",aciklama:"Değeri başka bir türe dönüştürür.",ornek:a`
+}`},sql:{ad:"CAST()",sozdizimi:"CAST(ifade AS INTEGER)",aciklama:"Değeri başka bir türe dönüştürür. Örneğin '12' bir metindir; CAST('12' AS INTEGER) onu hesap yapılabilen 12 sayısına çevirir.",ornek:a`
 SELECT CAST('42' AS INTEGER) + 1 AS sonuc;`}}},{id:"bicimli-yazdirma",baslik:"Sayıyı biçimli yazdırmak (ondalık, hizalama)",kategori:"Metin",niyet:["iki ondalık","virgülden sonra 2 basamak","format","biçimlendir","hizala","para birimi","printf","f-string","tofixed","sıfırla doldur"],diller:{js:{ad:"toFixed() / Intl.NumberFormat / padStart()",sozdizimi:`sayi.toFixed(2)
 new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(sayi)`,aciklama:"toFixed ondalık basamak sayısını sabitler ve metin döndürür. Intl yerel biçimi (binlik ayırıcı, para birimi) uygular.",ornek:a`
 const fiyat = 1234.5;
 console.log(fiyat.toFixed(2));                         // 1234.50
 console.log(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(fiyat));
-console.log(String(7).padStart(3, "0"));               // 007`},py:{ad:"f-string biçim belirteçleri",sozdizimi:'f"{x:.2f}"  f"{x:>8}"  f"{x:,}"  f"{n:03d}"',aciklama:"İki noktadan sonra biçim: .2f iki ondalık, > sağa, < sola yaslama, , binlik ayırıcı, 03d sıfırla doldurma.",ornek:a`
+console.log(String(7).padStart(3, "0"));               // 007`},py:{ad:"f-string biçim belirteçleri",sozdizimi:'f"{x:.2f}"  f"{x:>8}"  f"{x:,}"  f"{n:03d}"',aciklama:'İki noktadan sonra biçim: .2f iki ondalık, > sağa, < sola yaslama, , binlik ayırıcı, 03d sıfırla doldurma. Örneğin f"{3.14159:.2f}" 3.14 yazar. Sayının kendisi değişmez; yalnızca ekranda görünüşü değişir.',ornek:a`
 fiyat = 1234.5
 print(f"{fiyat:.2f}")        # 1234.50
 print(f"{fiyat:,.2f}")       # 1,234.50
@@ -207,13 +207,13 @@ int main(void) {
     printf("%03d\n", 7);
     return 0;
 }`}}},{id:"baslar-mi",baslik:"Metin şununla mı başlıyor / bitiyor?",kategori:"Metin",niyet:["ile başlıyor mu","ile bitiyor mu","startswith","endswith","uzantı kontrol","önek","sonek"],diller:{js:{ad:"startsWith() / endsWith()",sozdizimi:`metin.startsWith(önek)
-metin.endsWith(sonek)`,aciklama:"true/false döndürür.",ornek:a`
+metin.endsWith(sonek)`,aciklama:"startsWith metnin verdiğin parçayla başlayıp başlamadığını, endsWith onunla bitip bitmediğini söyler. Cevap true ya da false olur, yani doğrudan if içinde kullanılır. Büyük ve küçük harf farklı sayılır.",ornek:a`
 const dosya = "rapor.pdf";
 console.log(dosya.endsWith(".pdf"), dosya.startsWith("rap"));`},py:{ad:"str.startswith() / endswith()",sozdizimi:`metin.startswith(önek)
-metin.endswith((".jpg", ".png"))`,aciklama:"Birden fazla seçeneği demet olarak verebilirsin.",ornek:a`
+metin.endswith((".jpg", ".png"))`,aciklama:'startswith metnin verdiğin parçayla başlayıp başlamadığını, endswith onunla bitip bitmediğini söyler. Cevap True ya da False olur. Birden fazla seçeneği parantez içinde verebilirsin: ad.endswith((".jpg", ".png")).',ornek:a`
 dosya = "foto.png"
 print(dosya.endswith((".jpg", ".png")))   # True
-print("https://quagen.dev".startswith("https"))`},c:{ad:"strncmp()",sozdizimi:"strncmp(metin, önek, strlen(önek)) == 0",aciklama:"İlk n karakteri karşılaştırır; 0 eşit demektir.",ornek:a`
+print("https://quagen.dev".startswith("https"))`},c:{ad:"strncmp()",sozdizimi:"strncmp(metin, önek, strlen(önek)) == 0",aciklama:'İlk n karakteri karşılaştırır; 0 eşit demektir. Sonucun 0 olması "fark yok" demektir. Bu yüzden koşula == 0 yazılır; yazmazsan koşul tam tersine çalışır.',ornek:a`
 #include <stdio.h>
 #include <string.h>
 
@@ -240,13 +240,13 @@ int main(void) {
     return 0;
 }`}}},{id:"karakter-kodu",baslik:"Karakter ↔ sayı kodu",kategori:"Metin",niyet:["ascii kodu","karakter kodu","harfin sayısı","ord","chr","charcodeat","unicode"],diller:{js:{ad:"charCodeAt() / String.fromCharCode()",sozdizimi:`metin.charCodeAt(i)
 String.fromCharCode(kod)
-metin.codePointAt(i)`,aciklama:"Karakterin sayısal kodunu ve tersini verir.",ornek:a`
+metin.codePointAt(i)`,aciklama:`charCodeAt bir harfin sayı kodunu verir, String.fromCharCode ise koddan harfi. Bilgisayar harfleri sayı olarak saklar: "A" 65'tir, "B" 66. Koda 1 eklemek bu yüzden sonraki harfi verir.`,ornek:a`
 console.log("A".charCodeAt(0), String.fromCharCode(66));  // 65 B
 console.log("ç".codePointAt(0));                          // 231`},py:{ad:"ord() / chr()",sozdizimi:`ord(karakter)
-chr(kod)`,aciklama:"ord karakterin Unicode kodunu, chr koddan karakteri verir.",ornek:a`
+chr(kod)`,aciklama:`ord karakterin Unicode kodunu, chr koddan karakteri verir. Bilgisayar harfleri sayı olarak saklar: "A" 65'tir, "B" 66. Koda 1 ekleyip chr ile geri çevirirsen sonraki harfi bulursun.`,ornek:a`
 print(ord("A"), chr(66))   # 65 B
 print(chr(ord("a") + 2))   # c`},c:{ad:"char aritmetiği",sozdizimi:`int kod = c;
-char d = 'a' + 2;`,aciklama:"C'de char zaten küçük bir tam sayıdır; doğrudan aritmetik yapılır.",ornek:a`
+char d = 'a' + 2;`,aciklama:"C'de char zaten küçük bir tam sayıdır; doğrudan aritmetik yapılır. Örneğin 'A' + 1, 'B' harfinin kodudur. Rakamı sayıya çevirmek için de '7' - '0' yazılır; rakamların kodları art arda geldiği için sonuç 7 olur.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -264,14 +264,14 @@ int(x)`,aciklama:"round(2.5) → 2: Python 'bankacı yuvarlaması' yapar (eşitl
 import math
 print(round(2.5), round(3.5), round(3.14159, 2))  # 2 4 3.14
 print(math.floor(2.7), math.ceil(2.1), int(-2.7))`},c:{ad:"round() / floor() / ceil()",sozdizimi:`#include <math.h>
-double round(double x);`,aciklama:"math.h fonksiyonları double döndürür; tam sayı gerekiyorsa dönüştürürsün.",ornek:a`
+double round(double x);`,aciklama:"math.h fonksiyonları double döndürür; tam sayı gerekiyorsa dönüştürürsün. round en yakına, floor aşağıya, ceil yukarıya yuvarlar: 2.3 için sırayla 2, 2 ve 3.",ornek:a`
 #include <stdio.h>
 #include <math.h>
 
 int main(void) {
     printf("%.0f %.0f %.0f\n", round(2.5), floor(2.7), ceil(2.1));
     return 0;
-}`},sql:{ad:"ROUND()",sozdizimi:"ROUND(sütun, basamak)",aciklama:"Sayıyı verilen ondalık basamağa yuvarlar.",ornek:a`
+}`},sql:{ad:"ROUND()",sozdizimi:"ROUND(sütun, basamak)",aciklama:"Sayıyı verilen ondalık basamağa yuvarlar. ROUND(3.14159, 2) 3.14 verir. İkinci sayıyı yazmazsan en yakın tam sayıya yuvarlar.",ornek:a`
 SELECT ROUND(AVG(puan), 1) AS ortalama FROM ogrenciler;`}}},{id:"rastgele-sayi",baslik:"Rastgele sayı üretmek",kategori:"Sayılar",niyet:["rastgele sayı","random","zar at","rastgele seç","karıştır","shuffle","rasgele"],diller:{js:{ad:"Math.random()",sozdizimi:`Math.random()  // 0 ≤ x < 1
 Math.floor(Math.random() * (max - min + 1)) + min`,aciklama:"0 ile 1 arasında (1 hariç) ondalık sayı verir; tam sayı aralığına ölçeklenir. Güvenlik (parola, belirteç) için crypto.getRandomValues kullan.",ornek:a`
 const zar = () => Math.floor(Math.random() * 6) + 1;
@@ -285,7 +285,7 @@ import random
 print(random.randint(1, 6))
 print(random.choice(["kırmızı", "yeşil", "mavi"]))
 l = [1, 2, 3, 4]; random.shuffle(l); print(l)`},c:{ad:"rand() / srand()",sozdizimi:`srand((unsigned)time(NULL));
-int x = rand() % 6 + 1;`,aciklama:"rand sözde rastgele sayı üretir; her çalıştırmada farklı olması için srand ile tohumlanır.",ornek:a`
+int x = rand() % 6 + 1;`,aciklama:"rand sözde rastgele sayı üretir; her çalıştırmada farklı olması için srand ile tohumlanır. Tohumlamazsan program her çalıştığında aynı sayılar gelir. Belli bir aralık için kalan işlemi kullanılır: rand() % 6 sonucu 0 ile 5 arasındadır, 1 ekleyince zar olur.",ornek:a`
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -339,7 +339,7 @@ puanlar = [72, 90, 85]
 print(max(puanlar), min(puanlar))
 ogr = [("Ada", 90), ("Can", 72)]
 print(max(ogr, key=lambda t: t[1])[0])
-print(max([], default=0))`},c:{ad:"döngüyle",sozdizimi:"int en = d[0]; for (...) if (d[i] > en) en = d[i];",aciklama:"Standart kütüphanede hazır bir dizi maksimumu yoktur; ilk elemanla başlayıp döngüyle bulunur.",ornek:a`
+print(max([], default=0))`},c:{ad:"döngüyle",sozdizimi:"int en = d[0]; for (...) if (d[i] > en) en = d[i];",aciklama:"Standart kütüphanede hazır bir dizi maksimumu yoktur; ilk elemanla başlayıp döngüyle bulunur. Şimdiye kadarki en büyüğü bir değişkende tutarsın; daha büyüğünü görünce onu değiştirirsin. 0 ile başlama: bütün sayılar eksi ise sonuç yanlış çıkar.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -347,7 +347,7 @@ int main(void) {
     for (int i = 1; i < n; i++) if (d[i] > en) en = d[i];
     printf("%d\n", en);
     return 0;
-}`},sql:{ad:"MAX() / MIN()",sozdizimi:"SELECT MAX(sütun) FROM tablo;",aciklama:"Toplama fonksiyonlarıdır; NULL değerleri yok sayar.",ornek:a`
+}`},sql:{ad:"MAX() / MIN()",sozdizimi:"SELECT MAX(sütun) FROM tablo;",aciklama:"MAX bir sütundaki en büyük, MIN en küçük değeri verir. Bütün satırlara bakıp tek bir sonuç üretirler; boş (NULL) olanları hesaba katmazlar.",ornek:a`
 SELECT MAX(puan) AS en_yuksek, MIN(puan) AS en_dusuk FROM ogrenciler;`}}},{id:"diziye-ekleme",baslik:"Listeye / diziye eleman eklemek",kategori:"Listeler ve diziler",niyet:["listeye ekle","diziye ekle","sona ekle","başa ekle","push","append","araya ekle","insert"],diller:{js:{ad:"push() / unshift() / splice()",sozdizimi:`dizi.push(x)
 dizi.unshift(x)
 dizi.splice(i, 0, x)`,aciklama:"push sona, unshift başa ekler; splice istenen konuma. Hepsi diziyi yerinde değiştirir. Değiştirmeden yeni dizi için [...dizi, x].",ornek:a`
@@ -382,7 +382,7 @@ console.log(a.pop(), a);            // d [a, b, c]
 a.splice(1, 1); console.log(a);     // [a, c]
 console.log(a.filter((x) => x !== "a"));`},py:{ad:"pop() / remove() / del",sozdizimi:`liste.pop(i=-1)
 liste.remove(deger)
-del liste[i]`,aciklama:"pop konumdan çıkarıp döndürür; remove değere göre ilk eşleşmeyi siler (yoksa ValueError).",ornek:a`
+del liste[i]`,aciklama:"pop konumdan çıkarıp döndürür; remove değere göre ilk eşleşmeyi siler (yoksa ValueError). Kaçıncı sırada olduğunu biliyorsan pop, değerin kendisini biliyorsan remove kullan. del de konuma göre siler ama sildiğini geri vermez.",ornek:a`
 l = ["a", "b", "c", "d"]
 print(l.pop(), l)        # d ['a', 'b', 'c']
 l.remove("a"); del l[0]
@@ -390,7 +390,7 @@ print(l)                  # ['c']
 print([x for x in [1, 2, 1] if x != 1])`}}},{id:"dizi-uzunlugu",baslik:"Listenin eleman sayısı",kategori:"Listeler ve diziler",niyet:["kaç eleman","eleman sayısı","dizi uzunluğu","liste boyu","length","len","sizeof","boş mu"],diller:{js:{ad:"length",sozdizimi:"dizi.length",aciklama:"Dizinin eleman sayısı. Boş mu kontrolü: dizi.length === 0.",ornek:a`
 const a = [3, 1, 4];
 console.log(a.length, a.length === 0);`},py:{ad:"len()",sozdizimi:`len(liste)
-if not liste:`,aciklama:"Boş liste yanlış (False) sayıldığı için 'boş mu' kontrolü genellikle if not liste: diye yazılır.",ornek:a`
+if not liste:`,aciklama:"Listede kaç eleman olduğunu verir. Sayma 1'den, sıra numaraları 0'dan başlar: 3 elemanlı listenin son elemanı l[2]'dir. Liste boş mu diye bakmak için genellikle if not liste: yazılır, çünkü boş liste yanlış sayılır.",ornek:a`
 l = [3, 1, 4]
 print(len(l))
 if not []:
@@ -401,7 +401,7 @@ int main(void) {
     int d[] = {3, 1, 4, 1, 5};
     printf("%zu\n", sizeof d / sizeof d[0]);
     return 0;
-}`},sql:{ad:"COUNT()",sozdizimi:"SELECT COUNT(*) FROM tablo;",aciklama:"Satır sayısını verir; COUNT(sütun) NULL olmayanları sayar.",ornek:a`
+}`},sql:{ad:"COUNT()",sozdizimi:"SELECT COUNT(*) FROM tablo;",aciklama:"Satır sayısını verir; COUNT(sütun) NULL olmayanları sayar. COUNT(*) bütün satırları sayar. Bu yüzden puanı boş olan bir öğrenci COUNT(*) içinde vardır, COUNT(puan) içinde yoktur.",ornek:a`
 SELECT COUNT(*) AS toplam, COUNT(puan) AS puani_olan FROM ogrenciler;`}}},{id:"siralama",baslik:"Listeyi sıralamak",kategori:"Listeler ve diziler",niyet:["sırala","küçükten büyüğe","büyükten küçüğe","sort","sorted","alfabetik sırala","azalan sıra","puana göre sırala"],diller:{js:{ad:"sort() / toSorted()",sozdizimi:`dizi.sort((a, b) => a - b)
 dizi.toSorted(karsilastir)`,aciklama:"sort varsayılan olarak elemanları METİN olarak sıralar: [10, 9, 1] → [1, 10, 9]. Sayılar için karşılaştırıcı şart. sort diziyi yerinde değiştirir; toSorted yeni dizi döndürür.",ornek:a`
 const s = [10, 9, 1, 100];
@@ -414,7 +414,7 @@ liste.sort()`,aciklama:"sorted yeni liste döndürür, sort yerinde sıralar ve 
 s = [10, 9, 1, 100]
 print(sorted(s), sorted(s, reverse=True))
 ogr = [("Can", 72), ("Ada", 90), ("Ece", 72)]
-print(sorted(ogr, key=lambda t: (-t[1], t[0])))`},c:{ad:"qsort()",sozdizimi:"qsort(dizi, n, sizeof dizi[0], karsilastir);",aciklama:"Her türü sıralayabilen standart fonksiyon; karşılaştırıcı void * alır.",ornek:a`
+print(sorted(ogr, key=lambda t: (-t[1], t[0])))`},c:{ad:"qsort()",sozdizimi:"qsort(dizi, n, sizeof dizi[0], karsilastir);",aciklama:"Her türü sıralayabilen standart fonksiyon; karşılaştırıcı void * alır. qsort elemanların türünü bilmez; hangisinin önce geleceğini ona sen söylersin. Karşılaştırıcı eksi verirse ilki önce gelir, artı verirse sonra gelir, 0 verirse eşittir.",ornek:a`
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -430,17 +430,17 @@ int main(void) {
     printf("\n");
     return 0;
 }`},sql:{ad:"ORDER BY",sozdizimi:"SELECT ... ORDER BY sütun ASC|DESC, sütun2;",aciklama:"Sonuç satırlarını sıralar. Birden çok sütun virgülle verilir.",ornek:a`
-SELECT ad, puan FROM ogrenciler ORDER BY puan DESC, ad;`}}},{id:"donusturme-map",baslik:"Her elemanı dönüştürmek (map)",kategori:"Listeler ve diziler",niyet:["her elemanı dönüştür","her elemana uygula","map","liste kavraması","hepsini iki katına","dizi dönüştür"],diller:{js:{ad:"map()",sozdizimi:"dizi.map((eleman, i) => yeniDeger)",aciklama:"Her eleman için fonksiyonu çağırıp sonuçlardan yeni bir dizi oluşturur; orijinal değişmez.",ornek:a`
+SELECT ad, puan FROM ogrenciler ORDER BY puan DESC, ad;`}}},{id:"donusturme-map",baslik:"Her elemanı dönüştürmek (map)",kategori:"Listeler ve diziler",niyet:["her elemanı dönüştür","her elemana uygula","map","liste kavraması","hepsini iki katına","dizi dönüştür"],diller:{js:{ad:"map()",sozdizimi:"dizi.map((eleman, i) => yeniDeger)",aciklama:"Her eleman için fonksiyonu çağırıp sonuçlardan yeni bir dizi oluşturur; orijinal değişmez. Eleman sayısı hiç değişmez: 5 fiyat girer, 5 sonuç çıkar. Eleman elemek istiyorsan filter kullanılır.",ornek:a`
 const fiyatlar = [10, 25, 40];
 console.log(fiyatlar.map((f) => f * 1.2));
 console.log(["ada", "can"].map((a) => a[0].toUpperCase() + a.slice(1)));`},py:{ad:"liste kavraması / map()",sozdizimi:`[ifade for x in liste]
-list(map(fonksiyon, liste))`,aciklama:"Python'da tercih edilen yol liste kavramasıdır.",ornek:a`
+list(map(fonksiyon, liste))`,aciklama:"Bir listenin her elemanına aynı işi yapıp yeni bir liste kurar. [x * 2 for x in l] şöyle okunur: l içindeki her x için x * 2 hesapla ve listeye koy. map() de aynı işi yapar ama Python'da genellikle bu yazım tercih edilir.",ornek:a`
 fiyatlar = [10, 25, 40]
 print([f * 1.2 for f in fiyatlar])
-print(list(map(str.title, ["ada", "can"])))`}}},{id:"suzme-filter",baslik:"Koşula uyan elemanları seçmek (filter)",kategori:"Listeler ve diziler",niyet:["süz","filtrele","koşula uyanlar","filter","çift sayıları seç","sadece geçenler","eleme"],diller:{js:{ad:"filter()",sozdizimi:"dizi.filter((eleman) => kosul)",aciklama:"Fonksiyonun true döndürdüğü elemanlardan yeni bir dizi oluşturur.",ornek:a`
+print(list(map(str.title, ["ada", "can"])))`}}},{id:"suzme-filter",baslik:"Koşula uyan elemanları seçmek (filter)",kategori:"Listeler ve diziler",niyet:["süz","filtrele","koşula uyanlar","filter","çift sayıları seç","sadece geçenler","eleme"],diller:{js:{ad:"filter()",sozdizimi:"dizi.filter((eleman) => kosul)",aciklama:"Fonksiyonun true döndürdüğü elemanlardan yeni bir dizi oluşturur. Fonksiyon false döndürürse eleman yeni diziye girmez. Orijinal dizi aynı kalır.",ornek:a`
 const puanlar = [45, 90, 72, 30];
 console.log(puanlar.filter((p) => p >= 50));
-console.log([1, 2, 3, 4, 5, 6].filter((n) => n % 2 === 0));`},py:{ad:"koşullu liste kavraması / filter()",sozdizimi:"[x for x in liste if kosul]",aciklama:"Kavramanın sonuna if eklenir.",ornek:a`
+console.log([1, 2, 3, 4, 5, 6].filter((n) => n % 2 === 0));`},py:{ad:"koşullu liste kavraması / filter()",sozdizimi:"[x for x in liste if kosul]",aciklama:"Listeden yalnızca koşula uyan elemanları alır. [x for x in l if x > 0] şöyle okunur: l içindeki her x'e bak, 0'dan büyükse listeye koy. Orijinal liste aynı kalır.",ornek:a`
 puanlar = [45, 90, 72, 30]
 print([p for p in puanlar if p >= 50])`},sql:{ad:"WHERE",sozdizimi:"SELECT ... FROM tablo WHERE kosul;",aciklama:"Koşula uyan satırları seçer. AND, OR, NOT, IN, BETWEEN, IS NULL ile birleştirilir.",ornek:a`
 SELECT ad, puan FROM ogrenciler WHERE puan >= 80 AND sehir = 'İzmir';`}}},{id:"toplama-reduce",baslik:"Elemanları toplamak / tek değere indirgemek",kategori:"Listeler ve diziler",niyet:["topla","toplamını bul","dizi toplamı","sayıların toplamı","sum","reduce","ortalama","hepsini çarp","listenin toplamı"],diller:{js:{ad:"reduce()",sozdizimi:"dizi.reduce((birikim, x) => ..., baslangic)",aciklama:"Diziyi tek bir değere indirger. Başlangıç değerini her zaman ver; boş dizide hata almazsın.",ornek:a`
@@ -449,10 +449,10 @@ const toplam = s.reduce((t, x) => t + x, 0);
 console.log(toplam, toplam / s.length);
 console.log([].reduce((t, x) => t + x, 0));`},py:{ad:"sum() / math.prod()",sozdizimi:`sum(dizi)
 math.prod(dizi)
-statistics.mean(dizi)`,aciklama:"Toplama ve çarpım için hazır fonksiyonlar vardır; genel indirgeme için functools.reduce.",ornek:a`
+statistics.mean(dizi)`,aciklama:"Toplama ve çarpım için hazır fonksiyonlar vardır; genel indirgeme için functools.reduce. reduce elemanları soldan sağa ikişer ikişer birleştirir: önce ilk ikisini, sonra çıkan sonuçla üçüncüyü.",ornek:a`
 import math, statistics
 s = [3, 4, 5]
-print(sum(s), math.prod(s), statistics.mean(s))`},c:{ad:"döngüyle",sozdizimi:"long t = 0; for (...) t += d[i];",aciklama:"Toplamı taşmaması için yeterince geniş bir türde (long, long long) tut.",ornek:a`
+print(sum(s), math.prod(s), statistics.mean(s))`},c:{ad:"döngüyle",sozdizimi:"long t = 0; for (...) t += d[i];",aciklama:"Bir değişkeni 0 yapıp her elemanı sırayla üstüne eklersin. Başta 0 yazmazsan değişkende rastgele bir değer olur ve sonuç yanlış çıkar. Toplam büyüyebilecekse int yerine long long kullan; int'in tutabileceği sayı sınırlıdır.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -461,17 +461,17 @@ int main(void) {
     for (int i = 0; i < 3; i++) t += d[i];
     printf("%ld %.2f\n", t, t / 3.0);
     return 0;
-}`},sql:{ad:"SUM() / AVG()",sozdizimi:"SELECT SUM(sütun), AVG(sütun) FROM tablo;",aciklama:"Toplama fonksiyonları NULL değerleri yok sayar.",ornek:a`
+}`},sql:{ad:"SUM() / AVG()",sozdizimi:"SELECT SUM(sütun), AVG(sütun) FROM tablo;",aciklama:"SUM bir sütunu toplar, AVG ortalamasını alır. İkisi de boş (NULL) değerleri yok sayar. Ortalamada bu önemlidir: puanı boş olan öğrenci sıfır almış gibi sayılmaz, hesaba hiç girmez.",ornek:a`
 SELECT SUM(puan) AS toplam, AVG(puan) AS ortalama FROM ogrenciler;`}}},{id:"dizide-arama",baslik:"Listede eleman aramak",kategori:"Listeler ve diziler",niyet:["listede var mı","dizide ara","bul","find","includes","index","konumunu bul","içinde mi"],diller:{js:{ad:"includes() / indexOf() / find()",sozdizimi:`dizi.includes(x)
 dizi.indexOf(x)
-dizi.find(e => kosul)`,aciklama:"includes var mı, indexOf konum (yoksa -1), find koşula uyan ilk elemanı (yoksa undefined) verir.",ornek:a`
+dizi.find(e => kosul)`,aciklama:`includes var mı, indexOf konum (yoksa -1), find koşula uyan ilk elemanı (yoksa undefined) verir. Yalnızca "var mı?" diye soruyorsan includes yeter. find ise bir koşulu denemek içindir: puanı 90'dan büyük ilk öğrenci gibi.`,ornek:a`
 const a = [5, 8, 13];
 console.log(a.includes(8), a.indexOf(13), a.find((x) => x > 6));`},py:{ad:"in / index() / next()",sozdizimi:`x in liste
 liste.index(x)
 next((e for e in liste if kosul), None)`,aciklama:"in True/False verir. index yoksa ValueError fırlatır. Çok arama yapacaksan kümeye (set) çevir: O(1).",ornek:a`
 a = [5, 8, 13]
 print(8 in a, a.index(13))
-print(next((x for x in a if x > 6), None))`},c:{ad:"döngü / bsearch()",sozdizimi:"for (...) if (d[i] == x) ...",aciklama:"Sırasız dizide döngü (O(n)); sıralı dizide ikili arama (bsearch, O(log n)).",ornek:a`
+print(next((x for x in a if x > 6), None))`},c:{ad:"döngü / bsearch()",sozdizimi:"for (...) if (d[i] == x) ...",aciklama:"Sırasız dizide döngü (O(n)); sıralı dizide ikili arama (bsearch, O(log n)). Sırasız dizide baştan başlayıp tek tek bakmak zorundasın. Sıralı dizide ortaya bakar, aradığın küçükse sol yarıda, büyükse sağ yarıda devam edersin; 1000 elemanda en fazla 10 kadar bakış yeter.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -479,13 +479,13 @@ int main(void) {
     for (int i = 0; i < 3; i++) if (d[i] == x) { konum = i; break; }
     printf("%d\n", konum);
     return 0;
-}`}}},{id:"tekrarlari-kaldirma",baslik:"Tekrar eden elemanları kaldırmak",kategori:"Listeler ve diziler",niyet:["tekrarları sil","benzersiz","unique","distinct","aynı olanları kaldır","set","kopyaları kaldır"],diller:{js:{ad:"new Set()",sozdizimi:"[...new Set(dizi)]",aciklama:"Set yalnızca benzersiz değerleri tutar ve ekleme sırasını korur.",ornek:a`
+}`}}},{id:"tekrarlari-kaldirma",baslik:"Tekrar eden elemanları kaldırmak",kategori:"Listeler ve diziler",niyet:["tekrarları sil","benzersiz","unique","distinct","aynı olanları kaldır","set","kopyaları kaldır"],diller:{js:{ad:"new Set()",sozdizimi:"[...new Set(dizi)]",aciklama:"Set yalnızca benzersiz değerleri tutar ve ekleme sırasını korur. Set dizi değildir; yeniden dizi yapmak için köşeli paranteze yayarsın: [...new Set(dizi)].",ornek:a`
 const a = [3, 1, 3, 2, 1];
 console.log([...new Set(a)]);   // [3, 1, 2]`},py:{ad:"set() / dict.fromkeys()",sozdizimi:`set(liste)
-list(dict.fromkeys(liste))`,aciklama:"set sırayı korumaz; sırayı korumak için dict.fromkeys.",ornek:a`
+list(dict.fromkeys(liste))`,aciklama:"set sırayı korumaz; sırayı korumak için dict.fromkeys. Sözlükte bir anahtar yalnızca bir kez bulunabilir; dict.fromkeys tekrarları bu sayede eler. Sonucu list() ile yeniden listeye çevirirsin.",ornek:a`
 a = [3, 1, 3, 2, 1]
 print(set(a))
-print(list(dict.fromkeys(a)))   # [3, 1, 2]`},sql:{ad:"DISTINCT",sozdizimi:"SELECT DISTINCT sütun FROM tablo;",aciklama:"Sonuçtaki tekrar eden satırları kaldırır.",ornek:a`
+print(list(dict.fromkeys(a)))   # [3, 1, 2]`},sql:{ad:"DISTINCT",sozdizimi:"SELECT DISTINCT sütun FROM tablo;",aciklama:"Sonuçtaki tekrar eden satırları kaldırır. Birden çok sütun yazarsan hepsi birlikte aynı olan satırlar tekrar sayılır. Yani DISTINCT ad, sehir yazınca Ankara'daki Ada ile İzmir'deki Ada ayrı kalır.",ornek:a`
 SELECT DISTINCT sehir FROM ogrenciler ORDER BY sehir;`}}},{id:"dizi-kopyalama",baslik:"Listeyi kopyalamak",kategori:"Listeler ve diziler",niyet:["kopyala","kopya oluştur","copy","klonla","derin kopya","deep copy","referans sorunu"],diller:{js:{ad:"[...dizi] / structuredClone()",sozdizimi:`const b = [...a];
 const derin = structuredClone(a);`,aciklama:"b = a kopya değildir, aynı diziye ikinci addır. Yayma sığ kopyadır; iç içe nesneler için structuredClone.",ornek:a`
 const a = [1, [2, 3]];
@@ -509,18 +509,18 @@ int main(void) {
     printf("%d %d\n", a[0], b[0]);
     return 0;
 }`}}},{id:"dizi-ters",baslik:"Listeyi tersine çevirmek",kategori:"Listeler ve diziler",niyet:["listeyi tersine çevir","diziyi ters çevir","reverse","sondan başa","ters sıra"],diller:{js:{ad:"reverse() / toReversed()",sozdizimi:`dizi.reverse()
-dizi.toReversed()`,aciklama:"reverse diziyi yerinde değiştirir ve aynı diziyi döndürür; toReversed orijinale dokunmadan yeni dizi döndürür.",ornek:a`
+dizi.toReversed()`,aciklama:"reverse diziyi yerinde değiştirir ve aynı diziyi döndürür; toReversed orijinale dokunmadan yeni dizi döndürür. Eski sıraya sonra da ihtiyacın varsa toReversed kullan. reverse'ten sonra eski sıra kaybolur.",ornek:a`
 const a = [1, 2, 3];
 const b = a.toReversed();
 console.log(a, b);
 a.reverse();
 console.log(a);`},py:{ad:"reverse() / reversed() / [::-1]",sozdizimi:`liste.reverse()
 liste[::-1]
-reversed(liste)`,aciklama:"reverse yerinde çevirir ve None döndürür; [::-1] yeni liste, reversed tembel bir yineleyici verir.",ornek:a`
+reversed(liste)`,aciklama:"reverse yerinde çevirir ve None döndürür; [::-1] yeni liste, reversed tembel bir yineleyici verir. Sık yapılan hata: l = l.reverse() yazınca l'nin içinde liste değil None kalır. Doğrusu yalnızca l.reverse() yazmaktır.",ornek:a`
 a = [1, 2, 3]
 print(a[::-1], list(reversed(a)), a)
 a.reverse()
-print(a)`},c:{ad:"iki indeksle yerinde takas",sozdizimi:"for (i = 0, j = n - 1; i < j; i++, j--) takas",aciklama:"Baştan ve sondan gelen elemanları ortada buluşana kadar takas edersin.",ornek:a`
+print(a)`},c:{ad:"iki indeksle yerinde takas",sozdizimi:"for (i = 0, j = n - 1; i < j; i++, j--) takas",aciklama:"Baştan ve sondan gelen elemanları ortada buluşana kadar takas edersin. İlk ile son, ikinci ile sondan ikinci yer değiştirir. Takasta üçüncü bir değişken gerekir; yoksa ilk değerin üstüne yazılır ve kaybolur.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -529,7 +529,7 @@ int main(void) {
     printf("%d %d %d %d\n", d[0], d[1], d[2], d[3]);
     return 0;
 }`}}},{id:"anahtar-deger",baslik:"Anahtar-değer çiftleri saklamak (sözlük)",kategori:"Sözlük ve nesne",niyet:["sözlük","anahtar değer","dictionary","map","nesne oluştur","object","hash map","eşleme tablosu"],diller:{js:{ad:"nesne {} / Map",sozdizimi:`const o = { anahtar: deger };
-const m = new Map([[anahtar, deger]]);`,aciklama:"Basit kayıtlar için nesne; anahtarları her türden olabilen, sık ekleme/silme yapılan eşlemeler için Map.",ornek:a`
+const m = new Map([[anahtar, deger]]);`,aciklama:`Basit kayıtlar için nesne; anahtarları her türden olabilen, sık ekleme/silme yapılan eşlemeler için Map. İkisi de sözlük gibidir: bir ada karşılık bir değer tutar. Nesnede ogr.ad, Map'te m.get("ad") diye okursun.`,ornek:a`
 const ogr = { ad: "Ada", puan: 90 };
 ogr.sehir = "İzmir";
 console.log(ogr.ad, ogr["puan"], Object.keys(ogr));
@@ -558,34 +558,34 @@ console.log(o.adres?.sehir);   // undefined, hata yok`},py:{ad:"in / dict.get()"
 d.get("ad", varsayilan)`,aciklama:"Olmayan anahtara d[...] ile erişmek KeyError verir. in ile kontrol et ya da get kullan.",ornek:a`
 d = {"ad": "Ada", "puan": 0}
 print("puan" in d, d.get("yas"), d.get("yas", "yok"))`}}},{id:"nesne-dolasma",baslik:"Sözlüğün tüm anahtar ve değerlerini dolaşmak",kategori:"Sözlük ve nesne",niyet:["sözlüğü dolaş","nesneyi döngüyle gez","items","entries","anahtarları listele","değerleri listele"],diller:{js:{ad:"Object.entries() / for...of",sozdizimi:`for (const [k, v] of Object.entries(nesne))
-for (const [k, v] of map)`,aciklama:"Object.keys, values ve entries diziler döndürür.",ornek:a`
+for (const [k, v] of map)`,aciklama:"Bir nesnenin içindekileri tek tek gezmek için önce diziye çevirirsin. Object.keys adları, Object.values değerleri, Object.entries ikisini birlikte verir. Sonra for...of her turda bir tanesini alır.",ornek:a`
 const fiyat = { kalem: 12, defter: 45 };
 for (const [urun, f] of Object.entries(fiyat)) console.log(urun, f);
 console.log(Object.values(fiyat).reduce((a, b) => a + b, 0));`},py:{ad:"dict.items()",sozdizimi:`for k, v in d.items():
-d.keys()  d.values()`,aciklama:"items anahtar-değer çiftlerini verir; doğrudan for k in d anahtarları dolaşır.",ornek:a`
+d.keys()  d.values()`,aciklama:"items anahtar-değer çiftlerini verir; doğrudan for k in d anahtarları dolaşır. for k, v in d.items(): yazınca her turda k anahtarı, v değeri alır. Yalnızca değerler gerekiyorsa d.values() var.",ornek:a`
 fiyat = {"kalem": 12, "defter": 45}
 for urun, f in fiyat.items():
     print(urun, f)
-print(sum(fiyat.values()))`}}},{id:"sayma",baslik:"Her elemanın kaç kez geçtiğini saymak",kategori:"Sözlük ve nesne",niyet:["kaç kez geçiyor","say","frekans","sıklık","counter","kelime sayısı","tekrar sayısı","en sık"],diller:{js:{ad:"Map ile sayma",sozdizimi:"sayac.set(x, (sayac.get(x) ?? 0) + 1)",aciklama:"Her eleman için mevcut sayıyı al (yoksa 0), bir artır.",ornek:a`
+print(sum(fiyat.values()))`}}},{id:"sayma",baslik:"Her elemanın kaç kez geçtiğini saymak",kategori:"Sözlük ve nesne",niyet:["kaç kez geçiyor","say","frekans","sıklık","counter","kelime sayısı","tekrar sayısı","en sık"],diller:{js:{ad:"Map ile sayma",sozdizimi:"sayac.set(x, (sayac.get(x) ?? 0) + 1)",aciklama:'Her eleman için mevcut sayıyı al (yoksa 0), bir artır. "Yoksa 0" kısmı önemlidir: bir kelimeyi ilk kez gördüğünde sayısı henüz yoktur (undefined) ve undefined + 1 sayı vermez.',ornek:a`
 const kelimeler = "kod yaz kod oku kod".split(" ");
 const sayac = new Map();
 for (const k of kelimeler) sayac.set(k, (sayac.get(k) ?? 0) + 1);
 console.log([...sayac].sort((a, b) => b[1] - a[1]));`},py:{ad:"collections.Counter",sozdizimi:`Counter(dizi)
-Counter(dizi).most_common(n)`,aciklama:"Hazır sayaç; olmayan anahtar için 0 döndürür, en sıkları sıralı verir.",ornek:a`
+Counter(dizi).most_common(n)`,aciklama:'Hazır sayaç; olmayan anahtar için 0 döndürür, en sıkları sıralı verir. Counter("elma") harfleri sayar, Counter(liste) elemanları. En çok geçen 3 tanesi için most_common(3) yazılır.',ornek:a`
 from collections import Counter
 c = Counter("kod yaz kod oku kod".split())
-print(c["kod"], c.most_common(2))`},sql:{ad:"GROUP BY + COUNT()",sozdizimi:"SELECT sütun, COUNT(*) FROM tablo GROUP BY sütun;",aciklama:"Satırları gruplara ayırıp her grubu sayar.",ornek:a`
-SELECT sehir, COUNT(*) AS kisi FROM ogrenciler GROUP BY sehir ORDER BY kisi DESC;`}}},{id:"gruplama",baslik:"Elemanları bir özelliğe göre gruplamak",kategori:"Sözlük ve nesne",niyet:["grupla","gruplara ayır","kategoriye göre","group by","groupby","şehre göre ayır"],diller:{js:{ad:"Object.groupBy()",sozdizimi:"Object.groupBy(dizi, (e) => anahtar)",aciklama:"Her elemanı fonksiyonun döndürdüğü anahtarın altında toplar (modern tarayıcılar).",ornek:a`
+print(c["kod"], c.most_common(2))`},sql:{ad:"GROUP BY + COUNT()",sozdizimi:"SELECT sütun, COUNT(*) FROM tablo GROUP BY sütun;",aciklama:"Satırları gruplara ayırıp her grubu sayar. Şehre göre gruplarsan sonuçta her şehirden tek satır kalır; yanında da o şehirden kaç kişi olduğu yazar.",ornek:a`
+SELECT sehir, COUNT(*) AS kisi FROM ogrenciler GROUP BY sehir ORDER BY kisi DESC;`}}},{id:"gruplama",baslik:"Elemanları bir özelliğe göre gruplamak",kategori:"Sözlük ve nesne",niyet:["grupla","gruplara ayır","kategoriye göre","group by","groupby","şehre göre ayır"],diller:{js:{ad:"Object.groupBy()",sozdizimi:"Object.groupBy(dizi, (e) => anahtar)",aciklama:"Her elemanı fonksiyonun döndürdüğü anahtarın altında toplar (modern tarayıcılar). Fonksiyon şehri döndürürse her şehir bir anahtar olur; karşılığında o şehirdekilerin dizisi durur.",ornek:a`
 const ogr = [{ ad: "Ada", sehir: "İzmir" }, { ad: "Can", sehir: "Ankara" }, { ad: "Ece", sehir: "İzmir" }];
 const g = Object.groupBy(ogr, (o) => o.sehir);
 console.log(Object.fromEntries(Object.entries(g).map(([s, l]) => [s, l.map((o) => o.ad)])));`},py:{ad:"collections.defaultdict",sozdizimi:`g = defaultdict(list)
-g[anahtar].append(eleman)`,aciklama:"Olmayan anahtara ilk erişimde boş liste oluşturur.",ornek:a`
+g[anahtar].append(eleman)`,aciklama:'Olmayan anahtara ilk erişimde boş liste oluşturur. Normal sözlükte olmayan anahtara ekleme yapmak hata verir. Burada "önce anahtar var mı?" diye bakmana gerek kalmaz; doğrudan append yazarsın.',ornek:a`
 from collections import defaultdict
 ogr = [("Ada", "İzmir"), ("Can", "Ankara"), ("Ece", "İzmir")]
 g = defaultdict(list)
 for ad, sehir in ogr:
     g[sehir].append(ad)
-print(dict(g))`},sql:{ad:"GROUP BY",sozdizimi:"SELECT sütun, TOPLAMA(...) FROM tablo GROUP BY sütun HAVING kosul;",aciklama:"Gruplara ayırıp her grup için toplama fonksiyonu uygular; gruplara koşul HAVING ile verilir.",ornek:a`
+print(dict(g))`},sql:{ad:"GROUP BY",sozdizimi:"SELECT sütun, TOPLAMA(...) FROM tablo GROUP BY sütun HAVING kosul;",aciklama:`Gruplara ayırıp her grup için toplama fonksiyonu uygular; gruplara koşul HAVING ile verilir. WHERE gruplamadan önce satırları eler, HAVING gruplamadan sonra grupları. "Ortalaması 70'ten yüksek şehirler" için bu yüzden HAVING gerekir.`,ornek:a`
 SELECT sehir, ROUND(AVG(puan), 1) AS ort FROM ogrenciler GROUP BY sehir HAVING COUNT(*) > 1;`}}},{id:"kosul",baslik:"Koşula göre karar vermek (if)",kategori:"Kontrol akışı",niyet:["eğer","if","koşul","değilse","else","elif","else if","karar","şart"],diller:{js:{ad:"if / else if / else",sozdizimi:"if (kosul) { ... } else if (kosul2) { ... } else { ... }",aciklama:"Koşul parantez içinde, blok süslü parantez içinde yazılır. Karşılaştırmada === kullan (== tür dönüştürür).",ornek:a`
 const puan = 72;
 if (puan >= 85) console.log("pekiyi");
@@ -611,8 +611,8 @@ int main(void) {
     if (puan >= 50) printf("geçti\n");
     else printf("kaldı\n");
     return 0;
-}`},sql:{ad:"CASE WHEN",sozdizimi:"CASE WHEN kosul THEN deger ... ELSE deger END",aciklama:"Sorgu içinde koşula göre değer üretir.",ornek:a`
-SELECT ad, CASE WHEN puan >= 85 THEN 'pekiyi' WHEN puan >= 50 THEN 'geçti' ELSE 'yok' END AS durum FROM ogrenciler;`}}},{id:"coklu-secim",baslik:"Bir değere göre çok yönlü seçim (switch)",kategori:"Kontrol akışı",niyet:["switch","case","match","çok seçenek","menü seçimi","değere göre dallan"],diller:{js:{ad:"switch",sozdizimi:"switch (deger) { case 1: ...; break; default: ... }",aciklama:"Her case'in sonunda break unutulursa alttaki case'ler de çalışır.",ornek:a`
+}`},sql:{ad:"CASE WHEN",sozdizimi:"CASE WHEN kosul THEN deger ... ELSE deger END",aciklama:"Sorgu içinde koşula göre değer üretir. Yukarıdan aşağıya bakar ve ilk tutan WHEN'in değerini alır. Hiçbiri tutmazsa ELSE'e geçer; ELSE yoksa sonuç NULL olur.",ornek:a`
+SELECT ad, CASE WHEN puan >= 85 THEN 'pekiyi' WHEN puan >= 50 THEN 'geçti' ELSE 'yok' END AS durum FROM ogrenciler;`}}},{id:"coklu-secim",baslik:"Bir değere göre çok yönlü seçim (switch)",kategori:"Kontrol akışı",niyet:["switch","case","match","çok seçenek","menü seçimi","değere göre dallan"],diller:{js:{ad:"switch",sozdizimi:"switch (deger) { case 1: ...; break; default: ... }",aciklama:`Tek bir değeri birçok seçenekle karşılaştırır ve eşleşen case'ten çalışmaya başlar. break "burada dur" demektir; unutursan alttaki case'ler de çalışır. Hiçbiri eşleşmezse default çalışır.`,ornek:a`
 const gun = 6;
 switch (gun) {
   case 6:
@@ -627,7 +627,7 @@ def gun_turu(gun):
             return "hafta sonu"
         case _:
             return "hafta içi"
-print(gun_turu(6), gun_turu(2))`},c:{ad:"switch",sozdizimi:"switch (x) { case 1: ...; break; default: ...; }",aciklama:"Tam sayı ve karakterlerle çalışır; break unutulursa düşme olur.",ornek:a`
+print(gun_turu(6), gun_turu(2))`},c:{ad:"switch",sozdizimi:"switch (x) { case 1: ...; break; default: ...; }",aciklama:`Tek bir değeri birçok seçenekle karşılaştırır ve eşleşen case'ten çalışmaya başlar. break "burada dur" demektir; unutursan alttaki case'ler de çalışır. Yalnızca tam sayı ve karakterlerle çalışır, metin karşılaştıramaz.`,ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -647,7 +647,7 @@ for i, x in enumerate(liste):`,aciklama:"Python'da for her zaman bir dizinin ele
 for i in range(1, 4):
     print("tur", i)
 for i, meyve in enumerate(["elma", "muz"], 1):
-    print(i, meyve)`},c:{ad:"for",sozdizimi:"for (başlangıç; koşul; artış) { ... }",aciklama:"Üç bölümlü klasik döngü.",ornek:a`
+    print(i, meyve)`},c:{ad:"for",sozdizimi:"for (başlangıç; koşul; artış) { ... }",aciklama:"Bir işi belli sayıda yinelemek için kullanılır. Parantezin içinde üç bölüm vardır: nereden başla, ne zamana kadar sür, her turun sonunda ne yap. for (int i = 0; i < 3; i++) üç tur döner ve i sırayla 0, 1, 2 olur.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -663,7 +663,7 @@ n, adim = 4096, 0
 while n > 1:
     n //= 2
     adim += 1
-print(adim)`},c:{ad:"while / do...while",sozdizimi:"while (kosul) { ... }",aciklama:"JavaScript ile aynı biçim.",ornek:a`
+print(adim)`},c:{ad:"while / do...while",sozdizimi:"while (kosul) { ... }",aciklama:"Koşul doğru olduğu sürece tekrarlar; kaç tur döneceğini baştan bilmediğinde kullanılır. while koşula önce bakar, bu yüzden hiç çalışmayabilir. do...while önce işi yapar, sonra bakar; en az bir kez çalışır.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -682,14 +682,14 @@ continue
 for ...:
     ...
 else:
-    # break olmadıysa`,aciklama:"Python'da döngünün else bloğu, döngü break ile kesilmeden biterse çalışır (arama kalıbı).",ornek:a`
+    # break olmadıysa`,aciklama:"break döngüden hemen çıkar, continue yalnızca o turu atlar. Döngünün altına yazılan else ise döngü break ile kesilmeden bittiyse çalışır. Aramada işe yarar: bulunca break, hiç bulunamazsa else.",ornek:a`
 for x in [1, 3, 5]:
     if x % 2 == 0:
         print("çift bulundu")
         break
 else:
     print("hiç çift yok")`},c:{ad:"break / continue",sozdizimi:`break;
-continue;`,aciklama:"Aynı anlamda; break switch içinde de kullanılır.",ornek:a`
+continue;`,aciklama:"break döngüden hemen çıkar, continue o turun kalanını atlayıp sonraki tura geçer. İç içe iki döngü varsa break yalnızca içtekinden çıkarır. break ayrıca switch içinde de kullanılır.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -701,9 +701,9 @@ int main(void) {
     return 0;
 }`}}},{id:"kosullu-ifade",baslik:"Tek satırda koşullu değer (üçlü işleç)",kategori:"Kontrol akışı",niyet:["tek satır if","ternary","üçlü operatör","soru işareti iki nokta","koşullu ifade","x if c else y"],diller:{js:{ad:"kosul ? a : b",sozdizimi:"const x = kosul ? degerA : degerB;",aciklama:"Değer üreten kısa if. İç içe kullanmak okunurluğu düşürür.",ornek:a`
 const puan = 72;
-console.log(puan >= 50 ? "geçti" : "kaldı");`},py:{ad:"a if kosul else b",sozdizimi:"x = deger_a if kosul else deger_b",aciklama:"Python'da sıra farklıdır: önce doğru durumdaki değer.",ornek:a`
+console.log(puan >= 50 ? "geçti" : "kaldı");`},py:{ad:"a if kosul else b",sozdizimi:"x = deger_a if kosul else deger_b",aciklama:'İki değerden birini koşula göre seçer. "geçti" if puan >= 50 else "kaldı" şöyle okunur: puan 50 ya da üstüyse "geçti", değilse "kaldı". Diğer dillerden farkı, doğru durumdaki değerin en başa yazılmasıdır.',ornek:a`
 puan = 72
-print("geçti" if puan >= 50 else "kaldı")`},c:{ad:"kosul ? a : b",sozdizimi:"int x = kosul ? a : b;",aciklama:"JavaScript ile aynı.",ornek:a`
+print("geçti" if puan >= 50 else "kaldı")`},c:{ad:"kosul ? a : b",sozdizimi:"int x = kosul ? a : b;",aciklama:"İki değerden birini koşula göre seçer. Soru işaretinden önce koşul vardır; doğruysa ilk değer, yanlışsa iki noktadan sonraki değer alınır. Yani a > b ? a : b ikisinden büyüğünü verir.",ornek:a`
 #include <stdio.h>
 
 int main(void) {
@@ -711,7 +711,7 @@ int main(void) {
     printf("%s\n", puan >= 50 ? "geçti" : "kaldı");
     return 0;
 }`}}},{id:"fonksiyon",baslik:"Fonksiyon tanımlamak",kategori:"Fonksiyonlar",niyet:["fonksiyon yaz","fonksiyon tanımla","function","def","metot oluştur","kodu tekrar kullan","ok fonksiyonu"],diller:{js:{ad:"function / ok fonksiyonu",sozdizimi:`function ad(p1, p2) { return ...; }
-const ad = (p1, p2) => ...;`,aciklama:"Ok fonksiyonu tek ifadede süslü parantezsiz yazılırsa sonucu otomatik döndürür.",ornek:a`
+const ad = (p1, p2) => ...;`,aciklama:"Bir işe ad verip istediğin kadar kullanmanı sağlar. İki yazımı vardır: function kare(x) { return x * x; } ve const kare = (x) => x * x. İkincide süslü parantez yoksa sonuç kendiliğinden döner; süslü parantez açarsan return yazman gerekir.",ornek:a`
 function kare(x) { return x * x; }
 const kup = (x) => x ** 3;
 console.log(kare(4), kup(3));`},py:{ad:"def",sozdizimi:`def ad(p1, p2=varsayilan):
@@ -739,7 +739,7 @@ def yaz(x):
 def don(x):
     return x * 2
 
-print(yaz(3), don(3))   # 6, sonra: None 6`},c:{ad:"return",sozdizimi:"return ifade;",aciklama:"Dönüş türü void değilse her yolda bir değer döndürülmelidir; main'den 0 dönmek 'başarılı' demektir.",ornek:a`
+print(yaz(3), don(3))   # 6, sonra: None 6`},c:{ad:"return",sozdizimi:"return ifade;",aciklama:"Dönüş türü void değilse her yolda bir değer döndürülmelidir; main'den 0 dönmek 'başarılı' demektir. return görülünce fonksiyon orada biter; altındaki satırlar çalışmaz.",ornek:a`
 #include <stdio.h>
 
 int mutlak(int x) {
@@ -751,17 +751,17 @@ int main(void) {
     printf("%d\n", mutlak(-5));
     return 0;
 }`}}},{id:"varsayilan-parametre",baslik:"Varsayılan ve isimli parametreler",kategori:"Fonksiyonlar",niyet:["varsayılan değer","isteğe bağlı parametre","default parameter","isimli argüman","keyword argument","opsiyonel"],diller:{js:{ad:"varsayılan parametre / nesne parametresi",sozdizimi:`function f(a, b = 10) { }
-function g({ x = 1, y = 2 } = {}) { }`,aciklama:"İsimli argüman için tek bir nesne parametresi ve yapı çözme kullanılır.",ornek:a`
+function g({ x = 1, y = 2 } = {}) { }`,aciklama:'Parametreye = ile bir değer yazarsan, çağıran onu vermediğinde o değer kullanılır. Çok seçenek varsa tek bir nesne almak daha okunaklıdır: ac({ renk: "mavi" }) yazınca hangi değerin ne olduğu görünür ve sıra önemsizleşir.',ornek:a`
 function selam(ad, selam = "Merhaba") { return selam + ", " + ad; }
 function kutu({ en = 10, boy = 5 } = {}) { return en * boy; }
-console.log(selam("Ada"), kutu({ boy: 2 }));`},py:{ad:"varsayılan ve isimli argüman",sozdizimi:"def f(a, b=10, *, sadece_isimle=False):",aciklama:"Değiştirilebilir varsayılan (liste, sözlük) kullanma: tüm çağrılar aynı nesneyi paylaşır; None kullan.",ornek:a`
+console.log(selam("Ada"), kutu({ boy: 2 }));`},py:{ad:"varsayılan ve isimli argüman",sozdizimi:"def f(a, b=10, *, sadece_isimle=False):",aciklama:"Parametreye = ile bir değer yazarsan, çağıran onu vermediğinde o değer kullanılır. Varsayılan olarak liste ya da sözlük yazma: bir kez oluşturulur ve bütün çağrılar aynısını paylaşır. Yerine None yazıp içeride yenisini oluştur.",ornek:a`
 def selam(ad, selam="Merhaba"):
     return f"{selam}, {ad}"
-print(selam("Ada"), selam(selam="Selam", ad="Can"))`}}},{id:"anonim-fonksiyon",baslik:"İsimsiz (anonim) fonksiyon",kategori:"Fonksiyonlar",niyet:["lambda","anonim fonksiyon","isimsiz fonksiyon","arrow function","callback","geri çağırma","fonksiyon işaretçisi"],diller:{js:{ad:"ok fonksiyonu",sozdizimi:"(x) => x * 2",aciklama:"Bir fonksiyona argüman olarak (geri çağırma) sıkça verilir.",ornek:a`
+print(selam("Ada"), selam(selam="Selam", ad="Can"))`}}},{id:"anonim-fonksiyon",baslik:"İsimsiz (anonim) fonksiyon",kategori:"Fonksiyonlar",niyet:["lambda","anonim fonksiyon","isimsiz fonksiyon","arrow function","callback","geri çağırma","fonksiyon işaretçisi"],diller:{js:{ad:"ok fonksiyonu",sozdizimi:"(x) => x * 2",aciklama:'Adı olmayan, yazıldığı yerde kullanılan kısa fonksiyondur. Başka bir fonksiyona "her eleman için bunu yap" demek için verilir: [1, 2].map((x) => x * 2). Okun solunda aldığı değer, sağında verdiği sonuç durur.',ornek:a`
 const sayilar = [3, 1, 2];
-console.log(sayilar.map((x) => x * 2), [...sayilar].sort((a, b) => a - b));`},py:{ad:"lambda",sozdizimi:"lambda x: x * 2",aciklama:"Tek ifadelik isimsiz fonksiyon; genellikle sorted, max, map gibi fonksiyonlara key olarak verilir.",ornek:a`
+console.log(sayilar.map((x) => x * 2), [...sayilar].sort((a, b) => a - b));`},py:{ad:"lambda",sozdizimi:"lambda x: x * 2",aciklama:`Tek ifadelik isimsiz fonksiyon; genellikle sorted, max, map gibi fonksiyonlara key olarak verilir. lambda k: k[1] şöyle okunur: k'yı al, k[1]'i ver. sorted'a key olarak verince "ikinci değere göre sırala" demiş olursun.`,ornek:a`
 ogr = [("Can", 72), ("Ada", 90)]
-print(sorted(ogr, key=lambda t: t[1]))`},c:{ad:"fonksiyon işaretçisi",sozdizimi:"int (*f)(int) = kare;",aciklama:"C'de isimsiz fonksiyon yoktur; adı olan bir fonksiyonun adresi aktarılır.",ornek:a`
+print(sorted(ogr, key=lambda t: t[1]))`},c:{ad:"fonksiyon işaretçisi",sozdizimi:"int (*f)(int) = kare;",aciklama:"C'de isimsiz fonksiyon yoktur; adı olan bir fonksiyonun adresi aktarılır. Fonksiyonun adını parantezsiz yazınca adresini vermiş olursun. Örneğin qsort'a karşılaştırıcıyı böyle verirsin; qsort onu gerektikçe kendisi çağırır.",ornek:a`
 #include <stdio.h>
 
 int ikiKati(int x) { return 2 * x; }
@@ -773,7 +773,7 @@ int main(void) {
     uygula(d, 3, ikiKati);
     printf("%d %d %d\n", d[0], d[1], d[2]);
     return 0;
-}`}}},{id:"ozyineleme",baslik:"Özyineleme (fonksiyonun kendini çağırması)",kategori:"Fonksiyonlar",niyet:["özyineleme","recursion","kendini çağıran fonksiyon","rekürsif","faktöriyel","temel durum"],diller:{js:{ad:"özyinelemeli fonksiyon",sozdizimi:"function f(n) { if (temel) return ...; return f(daha küçük); }",aciklama:"Her özyinelemenin bir temel durumu olmalı ve her çağrı ona yaklaşmalı; yoksa yığın taşar (RangeError).",ornek:a`
+}`}}},{id:"ozyineleme",baslik:"Özyineleme (fonksiyonun kendini çağırması)",kategori:"Fonksiyonlar",niyet:["özyineleme","recursion","kendini çağıran fonksiyon","rekürsif","faktöriyel","temel durum"],diller:{js:{ad:"özyinelemeli fonksiyon",sozdizimi:"function f(n) { if (temel) return ...; return f(daha küçük); }",aciklama:"Her özyinelemenin bir temel durumu olmalı ve her çağrı ona yaklaşmalı; yoksa yığın taşar (RangeError). Örneğin 3! hesabı 3 * 2!, o da 2 * 1! diye küçülür. 1'e gelince durulur ve sonuçlar geriye doğru çarpılır.",ornek:a`
 function faktoriyel(n) { return n <= 1 ? 1 : n * faktoriyel(n - 1); }
 console.log(faktoriyel(5));`},py:{ad:"özyinelemeli fonksiyon",sozdizimi:`def f(n):
     if temel: return ...
@@ -784,7 +784,7 @@ from functools import cache
 def fib(n):
     return n if n < 2 else fib(n - 1) + fib(n - 2)
 
-print(fib(80))`},c:{ad:"özyinelemeli fonksiyon",sozdizimi:"long f(int n) { if (n <= 1) return 1; return n * f(n - 1); }",aciklama:"Aynı ilke; derin özyineleme yığın taşmasına (stack overflow) neden olur.",ornek:a`
+print(fib(80))`},c:{ad:"özyinelemeli fonksiyon",sozdizimi:"long f(int n) { if (n <= 1) return 1; return n * f(n - 1); }",aciklama:"Bir fonksiyonun, işin daha küçük hâli için kendini çağırmasıdır. İki şey şarttır: duracağı bir temel durum ve her çağrıda ona yaklaşmak. Durmazsa her çağrı bellekte yer tuttuğu için yer biter ve program çöker (stack overflow).",ornek:a`
 #include <stdio.h>
 
 long faktoriyel(int n) { return n <= 1 ? 1 : n * faktoriyel(n - 1); }
@@ -834,10 +834,10 @@ int main(void) {
     printf("%zu %.2f\n", sizeof dizi / sizeof dizi[0], KDV);
     return 0;
 }`}}},{id:"tur-ogrenme",baslik:"Bir değerin türünü öğrenmek",kategori:"Değişkenler ve türler",niyet:["türü ne","type","typeof","isinstance","dizi mi","sayı mı","veri tipi","tür kontrolü"],diller:{js:{ad:"typeof / Array.isArray()",sozdizimi:`typeof deger
-Array.isArray(deger)`,aciklama:`typeof dizi ve null için "object" der; diziyi Array.isArray, null'u === null ile kontrol et.`,ornek:a`
+Array.isArray(deger)`,aciklama:`typeof dizi ve null için "object" der; diziyi Array.isArray, null'u === null ile kontrol et. Yani typeof [] sonucu "array" değildir; en sık yapılan hata budur.`,ornek:a`
 console.log(typeof 42, typeof "a", typeof true, typeof undefined);
 console.log(typeof [], Array.isArray([]), typeof null);`},py:{ad:"type() / isinstance()",sozdizimi:`type(deger)
-isinstance(deger, (int, float))`,aciklama:"Tür kontrolünde isinstance tercih edilir; alt sınıfları da kabul eder.",ornek:a`
+isinstance(deger, (int, float))`,aciklama:'type(x) değerin türünü verir, isinstance(x, int) ise "x bir int mi?" diye sorar. Koşulda isinstance daha iyidir, çünkü o türden türetilmiş sınıfları da kabul eder. Şaşırtan bir örnek: isinstance(True, int) doğrudur.',ornek:a`
 print(type(42).__name__, type("a").__name__, type([]).__name__)
 print(isinstance(3.5, (int, float)), isinstance(True, int))`},c:{ad:"sizeof",sozdizimi:"sizeof(tür)",aciklama:"C'de tür derleme anında bellidir; çalışma anında sorgulanmaz. sizeof bir türün bayt boyutunu verir.",ornek:a`
 #include <stdio.h>
@@ -850,7 +850,7 @@ nesne?.alan`,aciklama:`undefined 'henüz değer verilmedi', null 'bilerek boş' 
 const ayar = { sayi: 0 };
 console.log(ayar.sayi || 10, ayar.sayi ?? 10);   // 10 0
 console.log(ayar.kullanici?.ad ?? "misafir");`},py:{ad:"None",sozdizimi:`if x is None:
-x = deger if deger is not None else varsayilan`,aciklama:"None ile karşılaştırmada == değil is kullanılır.",ornek:a`
+x = deger if deger is not None else varsayilan`,aciklama:`None "burada değer yok" demektir; 0 ya da boş metin değildir. Bir şey döndürmeyen fonksiyonun sonucu da None'dır. Kontrol ederken x == None değil x is None yazılır, çünkü programda tek bir None vardır.`,ornek:a`
 def bul(ad):
     return None
 sonuc = bul("x")
@@ -865,7 +865,7 @@ int main(void) {
     free(p);
     return 0;
 }`},sql:{ad:"NULL / IS NULL / COALESCE",sozdizimi:`WHERE sütun IS NULL
-COALESCE(sütun, varsayilan)`,aciklama:"NULL 'bilinmiyor' demektir; = NULL hiçbir zaman doğru olmaz, IS NULL kullanılır.",ornek:a`
+COALESCE(sütun, varsayilan)`,aciklama:`NULL 'bilinmiyor' demektir; = NULL hiçbir zaman doğru olmaz, IS NULL kullanılır. "Bilinmeyen bir şey, bilinmeyen bir şeye eşit mi?" sorusunun cevabı da bilinmez; = bu yüzden işe yaramaz. COALESCE(puan, 0) ise boş olanın yerine 0 koyar.`,ornek:a`
 SELECT ad, COALESCE(puan, 0) AS puan FROM ogrenciler WHERE puan IS NULL OR puan > 80;`}}},{id:"hata-yakalama",baslik:"Hataları yakalamak",kategori:"Hatalar",niyet:["hata yakala","try catch","try except","program çökmesin","exception","hata yönetimi","istisna"],diller:{js:{ad:"try / catch / finally",sozdizimi:"try { ... } catch (e) { ... } finally { ... }",aciklama:"Hata nesnesinin name ve message alanları vardır. Asenkron kodda await'i try içine koy.",ornek:a`
 try {
   JSON.parse("{bozuk");
@@ -900,13 +900,13 @@ int main(void) {
     if (*son != '\0') printf("geçersiz karakter: %s (okunan %ld)\n", son, n);
     return 0;
 }`}}},{id:"hata-firlatma",baslik:"Kendi hatanı fırlatmak",kategori:"Hatalar",niyet:["hata fırlat","throw","raise","kendi hatam","özel hata sınıfı","geçersiz değerde hata ver"],diller:{js:{ad:"throw new Error()",sozdizimi:`throw new Error("mesaj");
-class BenimHatam extends Error {}`,aciklama:"Her zaman Error nesnesi fırlat (metin değil): yığın izi taşır.",ornek:a`
+class BenimHatam extends Error {}`,aciklama:"Her zaman Error nesnesi fırlat (metin değil): yığın izi taşır. throw görülünce fonksiyon orada durur ve program en yakın catch'e atlar. Yığın izi, hatanın hangi satırda çıktığını gösterir.",ornek:a`
 function yasAyarla(y) {
   if (y < 0) throw new RangeError("yaş negatif olamaz");
   return y;
 }
 try { yasAyarla(-1); } catch (e) { console.log(e.name, e.message); }`},py:{ad:"raise",sozdizimi:`raise ValueError("mesaj")
-class BenimHatam(Exception): pass`,aciklama:"Uygun yerleşik istisnayı (ValueError, TypeError, KeyError...) seç ya da Exception'dan türet.",ornek:a`
+class BenimHatam(Exception): pass`,aciklama:"Uygun yerleşik istisnayı (ValueError, TypeError, KeyError...) seç ya da Exception'dan türet. raise görülünce fonksiyon orada durur ve program en yakın except'e atlar. Doğru türü seçmek önemlidir; çağıran, except ValueError: yazarak yalnızca o hatayı yakalayabilir.",ornek:a`
 class YetersizBakiye(Exception):
     pass
 
@@ -920,7 +920,7 @@ try:
 except YetersizBakiye as e:
     print("hata:", e)`}}},{id:"ekrana-yazdirma",baslik:"Ekrana yazdırmak",kategori:"Girdi ve çıktı",niyet:["ekrana yaz","yazdır","print","console.log","printf","çıktı ver","konsola yaz","satır atla"],diller:{js:{ad:"console.log()",sozdizimi:"console.log(deger1, deger2, ...)",aciklama:"Değerleri aralarında boşlukla geliştirici konsoluna yazar. Tablolar için console.table, hatalar için console.error.",ornek:a`
 console.log("Merhaba", 42, [1, 2]);
-console.table([{ ad: "Ada", puan: 90 }, { ad: "Can", puan: 72 }]);`},py:{ad:"print()",sozdizimi:'print(*degerler, sep=" ", end="\\n")',aciklama:"sep değerlerin arasına, end sona yazılır.",ornek:a`
+console.table([{ ad: "Ada", puan: 90 }, { ad: "Can", puan: 72 }]);`},py:{ad:"print()",sozdizimi:'print(*degerler, sep=" ", end="\\n")',aciklama:'Verdiğin değerleri ekrana yazar, aralarına birer boşluk koyar ve alt satıra geçer. Aradaki işareti sep, sondakini end değiştirir: print(1, 3, sep=",") 1,3 yazar. print(1, 3) ise 1 3 yazar; virgül yalnızca iki değeri ayırır, ekrana çıkmaz.',ornek:a`
 print("Merhaba", 42, [1, 2])
 print("a", "b", "c", sep="-")
 print("aynı ", end="")
@@ -988,7 +988,7 @@ class Hesap:
 
 h = Hesap("Ada").yatir(100).yatir(50)
 print(h.sahip, h.bakiye)`},c:{ad:"struct + fonksiyonlar",sozdizimi:`typedef struct { ... } Tur;
-void tur_metot(Tur *t, ...);`,aciklama:"C'de sınıf yoktur; veri struct'ta, davranış struct'a işaretçi alan fonksiyonlarda tutulur.",ornek:a`
+void tur_metot(Tur *t, ...);`,aciklama:"C'de sınıf yoktur; veri struct'ta, davranış struct'a işaretçi alan fonksiyonlarda tutulur. Yani hesap.yatir(50) yerine yatir(&hesap, 50) yazarsın. & işareti asıl hesabı göstermek içindir; koymazsan fonksiyon bir kopyayla çalışır ve asıl hesap değişmez.",ornek:a`
 #include <stdio.h>
 
 typedef struct { const char *sahip; long bakiye; } Hesap;
@@ -1002,7 +1002,7 @@ int main(void) {
     return 0;
 }`}}},{id:"kalitim",baslik:"Kalıtım (bir sınıftan türetmek)",kategori:"Nesne yönelimli",niyet:["kalıtım","inheritance","extends","türet","alt sınıf","super","üst sınıf","miras"],diller:{js:{ad:"extends / super",sozdizimi:`class Alt extends Ust {
   constructor(...) { super(...); }
-}`,aciklama:"Alt sınıf üst sınıfın metotlarını devralır; aynı adlı metot yazarak davranışı değiştirebilir (override).",ornek:a`
+}`,aciklama:"Alt sınıf üst sınıfın metotlarını devralır; aynı adlı metot yazarak davranışı değiştirebilir (override). super(...) üst sınıfın kurulumunu çalıştırır. Alt sınıfta constructor yazıyorsan, this kullanmadan önce super'i çağırman gerekir.",ornek:a`
 class Hayvan { constructor(ad) { this.ad = ad; } ses() { return "..."; } tanit() { return this.ad + ": " + this.ses(); } }
 class Kedi extends Hayvan { ses() { return "miyav"; } }
 console.log(new Kedi("Pamuk").tanit());`},py:{ad:"class Alt(Ust) / super()",sozdizimi:`class Alt(Ust):
@@ -1033,7 +1033,7 @@ from datetime import date, timedelta
 bugun = date(2026, 11, 9)
 print((date(2027, 1, 1) - bugun).days, "gün")
 print((bugun + timedelta(days=30)).strftime("%d.%m.%Y"))`},c:{ad:"time.h",sozdizimi:`time_t t = time(NULL);
-strftime(tampon, n, "%d.%m.%Y", localtime(&t));`,aciklama:"time saniye cinsinden zaman damgası verir; strftime biçimlendirir.",ornek:a`
+strftime(tampon, n, "%d.%m.%Y", localtime(&t));`,aciklama:"time saniye cinsinden zaman damgası verir; strftime biçimlendirir. Zaman damgası 1 Ocak 1970'ten bu yana geçen saniyedir. Bu sayıyı localtime güne, aya ve saate ayırır; strftime da istediğin biçimde yazar.",ornek:a`
 #include <stdio.h>
 #include <time.h>
 
@@ -1044,7 +1044,7 @@ int main(void) {
     printf("%s\n", t);
     return 0;
 }`},sql:{ad:"date() / julianday()",sozdizimi:`date('now')
-julianday(a) - julianday(b)`,aciklama:"SQLite tarihleri metin olarak saklar ve date/datetime fonksiyonlarıyla hesaplar.",ornek:a`
+julianday(a) - julianday(b)`,aciklama:"SQLite tarihleri metin olarak saklar ve date/datetime fonksiyonlarıyla hesaplar. İki tarih arasındaki günü bulmak için julianday kullanılır: her tarihi bir gün sayısına çevirir, sonra çıkarırsın.",ornek:a`
 SELECT date('2026-11-09', '+30 days') AS sonra, CAST(julianday('2027-01-01') - julianday('2026-11-09') AS INTEGER) AS gun;`}}},{id:"json",baslik:"JSON okumak ve yazmak",kategori:"Zaman ve veri biçimleri",niyet:["json","json parse","json çevir","stringify","dumps","loads","api verisi","nesneyi metne çevir"],diller:{js:{ad:"JSON.parse() / JSON.stringify()",sozdizimi:`JSON.parse(metin)
 JSON.stringify(deger, null, 2)`,aciklama:"parse geçersiz JSON'da SyntaxError fırlatır. stringify'ın üçüncü argümanı girintidir.",ornek:a`
 const veri = JSON.parse('{"ad": "Ada", "diller": ["js", "py"]}');
@@ -1128,7 +1128,7 @@ print(a, a is a[:])`}}},{id:"baglanti",baslik:"Bağlantı (link) eklemek",katego
 <p><a href="mailto:destek@ornek.com">E-posta gönder</a></p>
 <h3 id="alt">Alt bölüm</h3>`}}},{id:"resim",baslik:"Resim eklemek",kategori:"Web sayfası (HTML)",niyet:["resim ekle","görsel","img","fotoğraf koy","alt metni","resim boyutu"],diller:{html:{ad:"<img>",sozdizimi:'<img src="adres" alt="açıklama" width="…" height="…" />',aciklama:'alt, görseli göremeyenler (ekran okuyucu, yüklenmeme) için açıklamadır ve zorunlu sayılmalı. width/height sayfanın kaymasını önler; loading="lazy" ekran dışındakileri sonra yükler.',ornek:a`
 <img src="https://picsum.photos/seed/quagen/320/180" alt="Rastgele manzara fotoğrafı" width="320" height="180" loading="lazy" />`}}},{id:"html-liste",baslik:"Madde işaretli ve numaralı liste",kategori:"Web sayfası (HTML)",niyet:["liste yap","madde işareti","numaralı liste","ul","ol","li","sıralı liste"],diller:{html:{ad:"<ul> / <ol> / <li>",sozdizimi:`<ul><li>madde</li></ul>
-<ol><li>adım</li></ol>`,aciklama:"Sırası önemsiz maddeler için ul, adımlar ve sıralamalar için ol.",ornek:a`
+<ol><li>adım</li></ol>`,aciklama:"Sırası önemsiz maddeler için ul, adımlar ve sıralamalar için ol. Her maddeyi li içine yazarsın. ul başlarına nokta, ol sıra numarası koyar; numaraları kendin yazmazsın.",ornek:a`
 <h4>Alışveriş</h4>
 <ul><li>Süt</li><li>Ekmek</li></ul>
 <h4>Kurulum</h4>
@@ -1143,7 +1143,7 @@ print(a, a is a[:])`}}},{id:"baglanti",baslik:"Bağlantı (link) eklemek",katego
   <label><input type="checkbox" required /> Koşulları kabul ediyorum</label>
   <button>Kayıt ol</button>
   <output></output>
-</form>`},js:{ad:"submit olayı",sozdizimi:'form.addEventListener("submit", (e) => { e.preventDefault(); ... });',aciklama:"preventDefault sayfanın yenilenmesini engeller; değerleri FormData ile toplarsın.",ornek:a`
+</form>`},js:{ad:"submit olayı",sozdizimi:'form.addEventListener("submit", (e) => { e.preventDefault(); ... });',aciklama:"preventDefault sayfanın yenilenmesini engeller; değerleri FormData ile toplarsın. Tarayıcı form gönderilince sayfayı yeniler ve yazdığın kod sonucu gösteremeden silinir; preventDefault bu yüzden ilk satıra yazılır.",ornek:a`
 <form id="f"><input name="ad" placeholder="Ad" /><button>Gönder</button></form>
 <p id="o"></p>
 <script>
@@ -1187,7 +1187,7 @@ background: linear-gradient(135deg, #a5b4fc, #fbcfe8);`,aciklama:"color yazı re
 </style>
 <button class="btn">Üzerime gel</button> <span class="nabiz" style="display:inline-block"></span>`,tur:"html"}}},{id:"kenar-golge",baslik:"Kenarlık, köşe yuvarlama ve gölge",kategori:"Görünüm (CSS)",niyet:["kenarlık","border","köşeleri yuvarla","yuvarlak köşe","kenarları yuvarlak","daire yap","border-radius","gölge","box-shadow","kart görünümü"],diller:{css:{ad:"border / border-radius / box-shadow",sozdizimi:`border: 1px solid #e5e7eb;
 border-radius: 12px;
-box-shadow: 0 4px 12px rgb(0 0 0 / .1);`,aciklama:"border-radius: 50% kare bir öğeyi daireye çevirir.",ornek:a`
+box-shadow: 0 4px 12px rgb(0 0 0 / .1);`,aciklama:"border kenar çizgisi, border-radius köşe yuvarlaklığı, box-shadow gölge ekler. border-radius: 50% kare bir öğeyi daireye çevirir. Gölgede sayılar sırayla sağa kayma, aşağı kayma ve bulanıklıktır.",ornek:a`
 <div style="width: 220px; padding: 16px; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 10px 24px rgb(15 23 42 / .12); font: 15px system-ui">
   <div style="width: 48px; height: 48px; border-radius: 50%; background: #f59e0b; margin-bottom: 8px"></div>
   Kart bileşeni
@@ -1207,7 +1207,7 @@ document.querySelectorAll(".sinif")`,aciklama:"CSS seçicisiyle ilk eşleşen ö
   document.getElementById("i").addEventListener("input", (e) => (document.getElementById("c").textContent = e.target.value.length + " karakter"));
 </script>`,tur:"html"}}},{id:"oge-olusturma",baslik:"Sayfaya yeni öğe eklemek",kategori:"Sayfa etkileşimi (DOM)",niyet:["öğe ekle","element oluştur","createelement","append","listeye madde ekle","dinamik html"],diller:{js:{ad:"createElement() / append()",sozdizimi:`const li = document.createElement("li");
 li.textContent = metin;
-liste.append(li);`,aciklama:"Öğeyi oluştur, içeriğini textContent ile ver, bir ebeveyne ekle.",ornek:a`
+liste.append(li);`,aciklama:"Öğeyi oluştur, içeriğini textContent ile ver, bir ebeveyne ekle. append demeden öğe yalnızca bellekte durur, sayfada görünmez. Kullanıcının yazdığını innerHTML ile değil textContent ile koy; yazdığı şey kod gibi çalışmasın.",ornek:a`
 <input id="g" placeholder="Yapılacak iş" /><button id="e">Ekle</button>
 <ul id="l"></ul>
 <script>
@@ -1220,7 +1220,7 @@ liste.append(li);`,aciklama:"Öğeyi oluştur, içeriğini textContent ile ver, 
     g.value = "";
   });
 </script>`,tur:"html"}}},{id:"veri-secme",baslik:"Veritabanından veri okumak (SELECT)",kategori:"Veritabanı (SQL)",niyet:["veri çek","select","tablodan oku","sorgu yaz","sütun seç","kayıtları listele"],diller:{sql:{ad:"SELECT … FROM … WHERE … ORDER BY … LIMIT",sozdizimi:"SELECT sütunlar FROM tablo WHERE koşul ORDER BY sütun LIMIT n;",aciklama:"Yalnızca gereken sütunları seç (SELECT * yerine). Yazım sırası: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.",ornek:a`
-SELECT ad, puan FROM ogrenciler WHERE puan IS NOT NULL ORDER BY puan DESC LIMIT 3;`}}},{id:"tablo-birlestirme",baslik:"İki tabloyu birleştirmek (JOIN)",kategori:"Veritabanı (SQL)",niyet:["iki tabloyu birleştir","join","inner join","left join","ilişkili tablo","tabloları bağla"],diller:{sql:{ad:"JOIN",sozdizimi:"SELECT … FROM a JOIN b ON a.id = b.a_id;",aciklama:"INNER JOIN yalnızca iki tarafta eşleşeni, LEFT JOIN soldaki tüm satırları (eşleşme yoksa NULL'la) getirir.",ornek:a`
+SELECT ad, puan FROM ogrenciler WHERE puan IS NOT NULL ORDER BY puan DESC LIMIT 3;`}}},{id:"tablo-birlestirme",baslik:"İki tabloyu birleştirmek (JOIN)",kategori:"Veritabanı (SQL)",niyet:["iki tabloyu birleştir","join","inner join","left join","ilişkili tablo","tabloları bağla"],diller:{sql:{ad:"JOIN",sozdizimi:"SELECT … FROM a JOIN b ON a.id = b.a_id;",aciklama:"INNER JOIN yalnızca iki tarafta eşleşeni, LEFT JOIN soldaki tüm satırları (eşleşme yoksa NULL'la) getirir. Hangi satırların eşleşeceğini ON söyler: öğrencinin id'si ile nottaki ogrenci_id aynıysa yan yana gelirler. Hiç notu olmayan öğrenciyi de görmek istiyorsan LEFT JOIN gerekir.",ornek:a`
 SELECT o.ad, k.ad AS kurs
 FROM ogrenciler o
 LEFT JOIN kayitlar r ON r.ogrenci_id = o.id
@@ -1235,19 +1235,19 @@ SELECT ad, sehir, puan FROM ogrenciler ORDER BY id;`}}},{id:"tablo-olusturma",ba
   id INTEGER PRIMARY KEY,
   sütun TÜR NOT NULL UNIQUE CHECK (...),
   diger_id INTEGER REFERENCES diger(id)
-);`,aciklama:"Kısıtlar (NOT NULL, UNIQUE, CHECK, REFERENCES) bozuk verinin girmesini veritabanı düzeyinde engeller.",ornek:a`
+);`,aciklama:"Kısıtlar (NOT NULL, UNIQUE, CHECK, REFERENCES) bozuk verinin girmesini veritabanı düzeyinde engeller. NOT NULL boş bırakılamaz, UNIQUE tekrar edemez, CHECK yazdığın koşula uymak zorunda, REFERENCES başka tabloda bulunmak zorunda demektir.",ornek:a`
 CREATE TABLE urunler (
   id INTEGER PRIMARY KEY,
   ad TEXT NOT NULL UNIQUE,
   fiyat REAL NOT NULL CHECK (fiyat > 0)
 );
 INSERT INTO urunler (ad, fiyat) VALUES ('kalem', 12.5), ('defter', 45);
-SELECT * FROM urunler;`}}},{id:"ilk-n",baslik:"İlk n kaydı almak / sayfalama",kategori:"Veritabanı (SQL)",niyet:["ilk 10","limit","sayfalama","pagination","ilk n eleman","top 3","offset"],diller:{sql:{ad:"LIMIT / OFFSET",sozdizimi:"SELECT … ORDER BY … LIMIT n OFFSET atla;",aciklama:"LIMIT'i her zaman ORDER BY ile kullan; yoksa hangi satırların geleceği belirsizdir.",ornek:a`
+SELECT * FROM urunler;`}}},{id:"ilk-n",baslik:"İlk n kaydı almak / sayfalama",kategori:"Veritabanı (SQL)",niyet:["ilk 10","limit","sayfalama","pagination","ilk n eleman","top 3","offset"],diller:{sql:{ad:"LIMIT / OFFSET",sozdizimi:"SELECT … ORDER BY … LIMIT n OFFSET atla;",aciklama:"LIMIT'i her zaman ORDER BY ile kullan; yoksa hangi satırların geleceği belirsizdir. OFFSET baştan kaç satır atlanacağını söyler. LIMIT 10 OFFSET 20, 21. satırdan başlayıp 10 satır getirir; sayfa sayfa listeler böyle yapılır.",ornek:a`
 SELECT ad, puan FROM ogrenciler ORDER BY puan DESC LIMIT 2 OFFSET 1;`},js:{ad:"slice()",sozdizimi:`dizi.slice(0, n)
-dizi.slice((sayfa - 1) * boyut, sayfa * boyut)`,aciklama:"Dizinin bir bölümünü kopyalar.",ornek:a`
+dizi.slice((sayfa - 1) * boyut, sayfa * boyut)`,aciklama:"Dizinin bir bölümünü kopyalar. slice(0, 3) ilk üç elemanı verir: 0'dan başlar, 3'e gelmeden durur. slice(-3) son üçünü verir. Orijinal dizi aynı kalır.",ornek:a`
 const d = [10, 20, 30, 40, 50];
 console.log(d.slice(0, 3), d.slice(2, 4));`},py:{ad:"dilimleme / heapq.nlargest()",sozdizimi:`liste[:n]
-heapq.nlargest(n, liste)`,aciklama:"Sıralı listede dilim; sırasız büyük veride en büyük n için heapq daha hızlıdır.",ornek:a`
+heapq.nlargest(n, liste)`,aciklama:"Sıralı listede dilim; sırasız büyük veride en büyük n için heapq daha hızlıdır. l[:3] ilk üç elemanı verir: baştan başlar, 3. sıraya gelmeden durur. En büyük üç taneyi istiyorsan önce sorted(l, reverse=True) gerekir.",ornek:a`
 import heapq
 d = [40, 10, 50, 20, 30]
-print(sorted(d)[:3], heapq.nlargest(2, d))`}}}],o=[["algoritma","algorithm","Bir problemi çözmek için izlenen, sonlu ve kesin adımlar dizisi."],["API","application programming interface","Bir yazılımın başka bir yazılıma sunduğu kullanım arayüzü: hangi fonksiyonlar ya da adresler, hangi girdiyle, ne döndürür."],["argüman","argument","Bir fonksiyon çağrılırken ona verilen gerçek değer. kare(4) çağrısında 4 argümandır.","fonksiyon"],["asenkron","asynchronous","Bir işin bitmesini beklerken programın durmadan başka işlere devam etmesi. JavaScript'te Promise ve async/await.","bekleme"],["birim testi","unit test","Kodun küçük bir parçasının (çoğunlukla tek fonksiyonun) beklenen sonucu verdiğini otomatik denetleyen test. QUAGEN'deki görev testleri birim testleridir."],["Big-O","big O notation","Bir algoritmanın, girdi büyüdükçe süresinin ya da belleğinin nasıl arttığını gösteren gösterim: O(1) sabit, O(n) doğrusal, O(n²) karesel."],["boolean","boolean","Yalnızca iki değeri olan tür: doğru (true/True) ya da yanlış (false/False).","kosul"],["çöp toplayıcı","garbage collector","Artık erişilemeyen nesnelerin belleğini otomatik olarak geri alan mekanizma (JavaScript, Python).","bellek-ayirma"],["derleyici","compiler","Kaynak kodu çalıştırılmadan önce bütünüyle makine koduna çeviren program (C için clang, gcc)."],["değişken","variable","Bir değere verilen ad. Değer değişebilir; ad aynı kalır.","degisken"],["dizi / liste","array / list","Sıralı eleman koleksiyonu; elemanlara 0'dan başlayan indeksle erişilir.","dizi-uzunlugu"],["döngü","loop","Bir kod bloğunun tekrar tekrar çalıştırılması (for, while).","for-dongusu"],["fonksiyon","function","Bir adı olan, girdi (parametre) alıp bir iş yapan ve sonuç döndürebilen kod bloğu.","fonksiyon"],["hata ayıklama","debugging","Programın beklenenden farklı davranmasının nedenini bulup düzeltme süreci."],["indeks","index","Bir dizideki elemanın konum numarası; çoğu dilde ilk eleman 0'dır."],["istisna","exception","Çalışma sırasında oluşan ve normal akışı kesen hata durumu; yakalanabilir (try).","hata-yakalama"],["işaretçi","pointer","Başka bir değişkenin bellek adresini tutan değişken (C).","isaretci"],["JSON","JavaScript Object Notation","Veriyi metin olarak taşımak için yaygın biçim: nesneler, diziler, metin, sayı, true/false, null.","json"],["kalıtım","inheritance","Bir sınıfın başka bir sınıfın özelliklerini ve davranışlarını devralması.","kalitim"],["kapanış","closure","Tanımlandığı ortamdaki değişkenleri hatırlayan fonksiyon; o ortam sona erse bile."],["karmaşıklık","complexity","Bir algoritmanın zaman ya da bellek gereksinimi; genellikle Big-O ile ifade edilir."],["kütüphane","library","Başkalarının yazdığı, kendi programında kullanabileceğin hazır kod topluluğu."],["metot","method","Bir nesneye ya da sınıfa ait fonksiyon: metin.upper() gibi."],["nesne","object","Veriyi (özellikler) ve o veriyle çalışan davranışı (metotlar) bir arada tutan yapı.","sinif"],["null / None","null","'Değer yok' anlamına gelen özel değer.","bos-deger"],["özyineleme","recursion","Bir fonksiyonun problemi küçültüp kendini yeniden çağırması.","ozyineleme"],["parametre","parameter","Fonksiyon tanımında, çağrıldığında alacağı değer için ayrılan ad. def kare(x) tanımında x parametredir.","fonksiyon"],["refaktör","refactoring","Kodun davranışını değiştirmeden yapısını iyileştirmek (okunurluk, tekrar azaltma)."],["sınıf","class","Aynı türden nesneler için kalıp: hangi özelliklere ve metotlara sahip olacaklarını tanımlar.","sinif"],["söz dizimi","syntax","Bir dilin yazım kuralları; uyulmazsa kod hiç çalışmaz (SyntaxError)."],["sözlük","dictionary / map","Anahtarla değere erişilen koleksiyon.","anahtar-deger"],["tanımsız davranış","undefined behavior","C'de standardın sonucunu tanımlamadığı durum (dizi dışına yazmak gibi); program çalışıyor görünse bile yanlıştır."],["tür","type","Bir değerin çeşidi: tam sayı, ondalıklı sayı, metin, liste...","tur-ogrenme"],["yorumlayıcı","interpreter","Kodu satır satır okuyup doğrudan çalıştıran program (Python, tarayıcıdaki JavaScript motoru)."],["yığın (stack)","stack","Son giren ilk çıkar (LIFO) veri yapısı; ayrıca fonksiyon çağrılarının tutulduğu bellek bölgesi."],["kuyruk","queue","İlk giren ilk çıkar (FIFO) veri yapısı."],["hash tablosu","hash table","Anahtarı bir hash fonksiyonuyla konuma çevirerek ortalama O(1) erişim sağlayan yapı; sözlüklerin temeli.","anahtar-deger"],["SQL enjeksiyonu","SQL injection","Kullanıcı girdisinin sorgu metnine doğrudan eklenmesiyle saldırganın kendi SQL'ini çalıştırması. Parametreli sorgularla önlenir.","veri-ekleme"],["DOM","Document Object Model","Tarayıcının HTML sayfasını JavaScript'ten erişilebilen bir nesne ağacı olarak temsil etmesi.","oge-secme"],["git","git","Kodun sürüm geçmişini tutan ve birlikte çalışmayı sağlayan sürüm kontrol sistemi."]].map(([i,e,s,d])=>({id:i.toLocaleLowerCase("tr").replace(/[çğıöşü]/g,k=>({ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"})[k]).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),terim:i,ing:e,tanim:s,kavram:d||null}));window.KD_REHBER={DILLER:r,KATEGORILER:l,KAVRAMLAR:t,TERIMLER:o,SQL_DB:n}})();
+print(sorted(d)[:3], heapq.nlargest(2, d))`}}}],o=[["algoritma","algorithm","Bir problemi çözmek için izlenen, sonlu ve kesin adımlar dizisi."],["API","application programming interface","Bir yazılımın başka bir yazılıma sunduğu kullanım arayüzü: hangi fonksiyonlar ya da adresler, hangi girdiyle, ne döndürür."],["argüman","argument","Bir fonksiyon çağrılırken ona verilen gerçek değer. kare(4) çağrısında 4 argümandır.","fonksiyon"],["asenkron","asynchronous","Bir işin bitmesini beklerken programın durmadan başka işlere devam etmesi. JavaScript'te Promise ve async/await.","bekleme"],["birim testi","unit test","Kodun küçük bir parçasının (çoğunlukla tek fonksiyonun) beklenen sonucu verdiğini otomatik denetleyen test. QUAGEN'deki görev testleri birim testleridir."],["Big-O","big O notation","Bir algoritmanın, girdi büyüdükçe süresinin ya da belleğinin nasıl arttığını gösteren gösterim: O(1) sabit, O(n) doğrusal, O(n²) karesel."],["boolean","boolean","Yalnızca iki değeri olan tür: doğru (true/True) ya da yanlış (false/False).","kosul"],["çöp toplayıcı","garbage collector","Artık erişilemeyen nesnelerin belleğini otomatik olarak geri alan mekanizma (JavaScript, Python).","bellek-ayirma"],["derleyici","compiler","Kaynak kodu çalıştırılmadan önce bütünüyle makine koduna çeviren program (C için clang, gcc)."],["değişken","variable","Bir değere verilen ad. Değer değişebilir; ad aynı kalır.","degisken"],["dizi / liste","array / list","Sıralı eleman koleksiyonu; elemanlara 0'dan başlayan indeksle erişilir.","dizi-uzunlugu"],["döngü","loop","Bir kod bloğunun tekrar tekrar çalıştırılması (for, while).","for-dongusu"],["fonksiyon","function","Bir adı olan, girdi (parametre) alıp bir iş yapan ve sonuç döndürebilen kod bloğu.","fonksiyon"],["hata ayıklama","debugging","Programın beklenenden farklı davranmasının nedenini bulup düzeltme süreci."],["indeks","index","Bir dizideki elemanın konum numarası; çoğu dilde ilk eleman 0'dır."],["istisna","exception","Çalışma sırasında oluşan ve normal akışı kesen hata durumu; yakalanabilir (try).","hata-yakalama"],["işaretçi","pointer","Başka bir değişkenin bellek adresini tutan değişken (C).","isaretci"],["JSON","JavaScript Object Notation","Veriyi metin olarak taşımak için yaygın biçim: nesneler, diziler, metin, sayı, true/false, null.","json"],["kalıtım","inheritance","Bir sınıfın başka bir sınıfın özelliklerini ve davranışlarını devralması.","kalitim"],["kapanış","closure","Tanımlandığı ortamdaki değişkenleri hatırlayan fonksiyon; o ortam sona erse bile."],["karmaşıklık","complexity","Bir algoritmanın zaman ya da bellek gereksinimi; genellikle Big-O ile ifade edilir."],["kütüphane","library","Başkalarının yazdığı, kendi programında kullanabileceğin hazır kod topluluğu."],["metot","method","Bir nesneye ya da sınıfa ait fonksiyon: metin.upper() gibi."],["nesne","object","Veriyi (özellikler) ve o veriyle çalışan davranışı (metotlar) bir arada tutan yapı.","sinif"],["null / None","null","'Değer yok' anlamına gelen özel değer.","bos-deger"],["özyineleme","recursion","Bir fonksiyonun problemi küçültüp kendini yeniden çağırması.","ozyineleme"],["parametre","parameter","Fonksiyon tanımında, çağrıldığında alacağı değer için ayrılan ad. def kare(x) tanımında x parametredir.","fonksiyon"],["refaktör","refactoring","Kodun davranışını değiştirmeden yapısını iyileştirmek (okunurluk, tekrar azaltma)."],["sınıf","class","Aynı türden nesneler için kalıp: hangi özelliklere ve metotlara sahip olacaklarını tanımlar.","sinif"],["söz dizimi","syntax","Bir dilin yazım kuralları; uyulmazsa kod hiç çalışmaz (SyntaxError)."],["sözlük","dictionary / map","Anahtarla değere erişilen koleksiyon.","anahtar-deger"],["tanımsız davranış","undefined behavior","C'de standardın sonucunu tanımlamadığı durum (dizi dışına yazmak gibi); program çalışıyor görünse bile yanlıştır."],["tür","type","Bir değerin çeşidi: tam sayı, ondalıklı sayı, metin, liste...","tur-ogrenme"],["yorumlayıcı","interpreter","Kodu satır satır okuyup doğrudan çalıştıran program (Python, tarayıcıdaki JavaScript motoru)."],["yığın (stack)","stack","Son giren ilk çıkar (LIFO) veri yapısı; ayrıca fonksiyon çağrılarının tutulduğu bellek bölgesi."],["kuyruk","queue","İlk giren ilk çıkar (FIFO) veri yapısı."],["hash tablosu","hash table","Anahtarı bir hash fonksiyonuyla konuma çevirerek ortalama O(1) erişim sağlayan yapı; sözlüklerin temeli.","anahtar-deger"],["SQL enjeksiyonu","SQL injection","Kullanıcı girdisinin sorgu metnine doğrudan eklenmesiyle saldırganın kendi SQL'ini çalıştırması. Parametreli sorgularla önlenir.","veri-ekleme"],["DOM","Document Object Model","Tarayıcının HTML sayfasını JavaScript'ten erişilebilen bir nesne ağacı olarak temsil etmesi.","oge-secme"],["git","git","Kodun sürüm geçmişini tutan ve birlikte çalışmayı sağlayan sürüm kontrol sistemi."]].map(([e,i,s,d])=>({id:e.toLocaleLowerCase("tr").replace(/[çğıöşü]/g,k=>({ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"})[k]).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),terim:e,ing:i,tanim:s,kavram:d||null}));window.KD_REHBER={DILLER:r,KATEGORILER:l,KAVRAMLAR:t,TERIMLER:o,SQL_DB:n}})();
