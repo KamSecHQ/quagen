@@ -139,22 +139,22 @@ print(re.sub(r"\s", "", "0532 123 45 67"))`},sql:{ad:"REPLACE()",sozdizimi:"REPL
 SELECT REPLACE(sehir, 'İzmir', 'IZMIR') FROM ogrenciler;`}}},{id:"alt-metin",baslik:"Metnin bir bölümünü almak",kategori:"Metin",niyet:["metnin bir kısmı","ilk 3 harf","son karakter","substring","slice","dilim","metni kes","kırp"],diller:{js:{ad:"slice() / at()",sozdizimi:`metin.slice(baş, son?)
 metin.at(-1)`,aciklama:"slice başlangıçtan bitişe kadar (bitiş hariç) olan bölümü verir. Negatif sayılar sondan sayar.",ornek:a`
 const s = "QUAGEN";
-console.log(s.slice(0, 3));  // Kod
-console.log(s.slice(-2));    // ra
-console.log(s.at(-1));       // a`},py:{ad:"dilimleme [baş:son:adım]",sozdizimi:`metin[baş:son]
+console.log(s.slice(0, 3));  // QUA
+console.log(s.slice(-2));    // EN
+console.log(s.at(-1));       // N`},py:{ad:"dilimleme [baş:son:adım]",sozdizimi:`metin[baş:son]
 metin[-1]
 metin[::-1]`,aciklama:"Köşeli parantezle dilimlenir; son hariçtir. Sınırların dışına taşan dilim hata vermez.",ornek:a`
 s = "QUAGEN"
-print(s[0:3])   # Kod
-print(s[-2:])   # ra
-print(s[::2])   # Kdr
+print(s[0:3])   # QUA
+print(s[-2:])   # EN
+print(s[::2])   # QAE
 print(s[:100])  # QUAGEN`},sql:{ad:"SUBSTR()",sozdizimi:"SUBSTR(sütun, başlangıç, uzunluk)",aciklama:"Metnin içinden bir parça alır: nereden başlayacağını ve kaç karakter alacağını söylersin. SQL'de ilk harfin konumu 1'dir; JavaScript ve Python'daki gibi 0 değil.",ornek:a`
 SELECT ad, SUBSTR(ad, 1, 2) AS ilk_iki FROM ogrenciler;`}}},{id:"metin-ters",baslik:"Metni tersine çevirmek",kategori:"Metin",niyet:["metni ters çevir","tersten yaz","reverse string","palindrom","tersine"],diller:{js:{ad:'[...s].reverse().join("")',sozdizimi:'[...metin].reverse().join("")',aciklama:'Metinlerin reverse metodu yoktur: önce karakter dizisine yayılır, ters çevrilir, birleştirilir. Adım adım: [...s] metni harflerine ayırır, reverse() harflerin sırasını çevirir, join("") aralarına bir şey koymadan yeniden tek metin yapar.',ornek:a`
 const s = "quagen";
-console.log([...s].reverse().join(""));  // aredok`},py:{ad:"s[::-1]",sozdizimi:"metin[::-1]",aciklama:"Adımı -1 olan dilim metni tersine çevirir. Dilim [başlangıç:bitiş:adım] diye okunur. Başlangıç ve bitiş boşsa metnin tamamı alınır; adım -1 olunca sondan başa birer birer gidilir.",ornek:a`
+console.log([...s].reverse().join(""));  // negauq`},py:{ad:"s[::-1]",sozdizimi:"metin[::-1]",aciklama:"Adımı -1 olan dilim metni tersine çevirir. Dilim [başlangıç:bitiş:adım] diye okunur. Başlangıç ve bitiş boşsa metnin tamamı alınır; adım -1 olunca sondan başa birer birer gidilir.",ornek:a`
 s = "quagen"
-print(s[::-1])               # aredok
-print(s == s[::-1])          # palindrom mu? False`},c:{ad:"iki işaretçiyle yerinde",sozdizimi:"takas(s[i], s[n - 1 - i])",aciklama:"Baştan ve sondan gelen iki indeksi ortada buluşana kadar takas edersin. İlk harf ile son harf yer değiştirir, sonra ikinci ile sondan ikinci. Ortaya gelince durursun; devam edersen harfler eski yerine döner.",ornek:a`
+print(s[::-1])               # negauq
+print(s == s[::-1])          # False: tersinden aynı okunmuyor`},c:{ad:"iki işaretçiyle yerinde",sozdizimi:"takas(s[i], s[n - 1 - i])",aciklama:"Baştan ve sondan gelen iki indeksi ortada buluşana kadar takas edersin. İlk harf ile son harf yer değiştirir, sonra ikinci ile sondan ikinci. Ortaya gelince durursun; devam edersen harfler eski yerine döner.",ornek:a`
 #include <stdio.h>
 #include <string.h>
 
@@ -224,8 +224,8 @@ int main(void) {
 }`}}},{id:"metin-karsilastirma",baslik:"Metinleri karşılaştırmak ve alfabetik sıralamak",kategori:"Metin",niyet:["metin eşit mi","string karşılaştır","alfabetik sırala","strcmp","localecompare","türkçe sıralama"],diller:{js:{ad:"=== / localeCompare()",sozdizimi:`a === b
 a.localeCompare(b, "tr")`,aciklama:'Eşitlik için ===. Alfabetik sıralama için localeCompare; "tr" verirsen ç, ğ, ı, ö, ş, ü doğru yere gelir.',ornek:a`
 const adlar = ["Zeynep", "Çağla", "Can", "Ömer"];
-console.log([...adlar].sort());                                   // Ç ve Ö en sona
-console.log([...adlar].sort((a, b) => a.localeCompare(b, "tr")));  // Türkçe sıra`},py:{ad:"== / sorted()",sozdizimi:`a == b
+console.log([...adlar].sort());                                   // ["Can", "Zeynep", "Çağla", "Ömer"]: Ç ve Ö en sona düştü
+console.log([...adlar].sort((a, b) => a.localeCompare(b, "tr")));  // ["Can", "Çağla", "Ömer", "Zeynep"]`},py:{ad:"== / sorted()",sozdizimi:`a == b
 sorted(liste, key=str.lower)`,aciklama:"== içerik karşılaştırır. Varsayılan sıralama karakter kodlarına göredir; Türkçe harfler sona düşer.",ornek:a`
 adlar = ["Zeynep", "Çağla", "Can", "Ömer"]
 print(sorted(adlar))
@@ -406,8 +406,8 @@ SELECT COUNT(*) AS toplam, COUNT(puan) AS puani_olan FROM ogrenciler;`}}},{id:"s
 dizi.toSorted(karsilastir)`,aciklama:"sort varsayılan olarak elemanları METİN olarak sıralar: [10, 9, 1] → [1, 10, 9]. Sayılar için karşılaştırıcı şart. sort diziyi yerinde değiştirir; toSorted yeni dizi döndürür.",ornek:a`
 const s = [10, 9, 1, 100];
 console.log([...s].sort());                  // [1, 10, 100, 9]  dikkat!
-console.log([...s].sort((a, b) => a - b));   // artan
-console.log([...s].sort((a, b) => b - a));   // azalan
+console.log([...s].sort((a, b) => a - b));   // [1, 9, 10, 100]
+console.log([...s].sort((a, b) => b - a));   // [100, 10, 9, 1]
 const k = [{ ad: "Can", p: 72 }, { ad: "Ada", p: 90 }];
 console.log(k.toSorted((a, b) => b.p - a.p).map((x) => x.ad));`},py:{ad:"sorted() / list.sort()",sozdizimi:`sorted(dizi, key=None, reverse=False)
 liste.sort()`,aciklama:"sorted yeni liste döndürür, sort yerinde sıralar ve None döndürür. key ile ölçüt verilir; çok ölçüt için demet.",ornek:a`
@@ -731,7 +731,7 @@ int main(void) {
 }`}}},{id:"return",baslik:"return: fonksiyondan değer döndürmek",kategori:"Fonksiyonlar",niyet:["return ne demek","değer döndür","dönüş değeri","return ile print farkı","fonksiyon sonucu","undefined dönüyor","none dönüyor"],diller:{js:{ad:"return",sozdizimi:"return ifade;",aciklama:"Fonksiyonu bitirir ve değeri çağırana verir. console.log ekrana yazar ama değer döndürmez; return yazılmazsa sonuç undefined olur.",ornek:a`
 function yaz(x) { console.log(x * 2); }
 function don(x) { return x * 2; }
-console.log(yaz(3), don(3));   // 6, sonra: undefined 6`},py:{ad:"return",sozdizimi:`return ifade
+console.log(yaz(3), don(3));   // undefined 6 (ondan önce yaz, 6 yazar)`},py:{ad:"return",sozdizimi:`return ifade
 return a, b`,aciklama:"print ekrana yazar, return değeri geri verir. return yoksa fonksiyon None döndürür. Virgülle birden çok değer (demet) döndürülebilir.",ornek:a`
 def yaz(x):
     print(x * 2)
@@ -739,7 +739,7 @@ def yaz(x):
 def don(x):
     return x * 2
 
-print(yaz(3), don(3))   # 6, sonra: None 6`},c:{ad:"return",sozdizimi:"return ifade;",aciklama:"Dönüş türü void değilse her yolda bir değer döndürülmelidir; main'den 0 dönmek 'başarılı' demektir. return görülünce fonksiyon orada biter; altındaki satırlar çalışmaz.",ornek:a`
+print(yaz(3), don(3))   # None 6 (ondan önce yaz, 6 yazar)`},c:{ad:"return",sozdizimi:"return ifade;",aciklama:"Dönüş türü void değilse her yolda bir değer döndürülmelidir; main'den 0 dönmek 'başarılı' demektir. return görülünce fonksiyon orada biter; altındaki satırlar çalışmaz.",ornek:a`
 #include <stdio.h>
 
 int mutlak(int x) {
@@ -1100,7 +1100,7 @@ buyuk = null;  // artık erişilemez: toplayıcı geri alabilir`},py:{ad:"otomat
 import sys
 a = [1, 2, 3]
 b = a
-print(sys.getrefcount(a) - 1)   # a ve b: 2
+print(sys.getrefcount(a) - 1)   # 2: a ve b
 del a
 print(b)`}}},{id:"isaretci",baslik:"İşaretçiler ve başvurular",kategori:"Bellek",niyet:["işaretçi","pointer","adres","& operatörü","yıldız","referans","değer mi referans mı","fonksiyon değişkeni değiştirsin"],diller:{c:{ad:"* ve &",sozdizimi:`int *p = &x;
 *p = 5;`,aciklama:"&x x'in adresini verir; *p p'nin gösterdiği yerdeki değerdir. Fonksiyonun çağıranın değişkenini değiştirmesi için adresini alması gerekir.",ornek:a`
