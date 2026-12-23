@@ -2269,4 +2269,285 @@ araya(liste, 2);
 
 const degerler = [];
 for (let d = liste; d; d = d.sonraki) degerler.push(d.deger);
-console.log(degerler);`,c:"[1,2,3]",d:[[0,23,"1","2","[2,2,3]"],[0,23,"1","0","[0,2,3]"],[0,23,"1","3","[3,2,3]"],[0,44,"3","4","[1,2,4]"],[0,44,"3","2","[1,2,2]"],[0,44,"3","5","[1,2,5]"],[0,44,"3","6","[1,2,6]"],[7,13,"2","3","[1,3,3]"],[7,13,"2","1","[1,1,3]"],[7,13,"2","4","[1,4,3]"]],y:[]}]},typeof module<"u"&&module.exports&&(module.exports=n.KD_DERS_CIKTI)})(typeof window<"u"?window:globalThis);
+console.log(degerler);`,c:"[1,2,3]",d:[[0,23,"1","2","[2,2,3]"],[0,23,"1","0","[0,2,3]"],[0,23,"1","3","[3,2,3]"],[0,44,"3","4","[1,2,4]"],[0,44,"3","2","[1,2,2]"],[0,44,"3","5","[1,2,5]"],[0,44,"3","6","[1,2,6]"],[7,13,"2","3","[1,3,3]"],[7,13,"2","1","[1,1,3]"],[7,13,"2","4","[1,4,3]"]],y:[]}],p44:[{k:`-- kurslar: ad | fiyat
+-- Python | 200
+-- C | 150
+-- SQL | 100
+-- React | 250
+SELECT ad
+FROM kurslar
+WHERE fiyat >= 150
+ORDER BY fiyat DESC
+LIMIT 2;`,c:`React
+Python`,d:[[7,12,">=","<","SQL"],[7,12,">=","<=",`C
+SQL`],[7,12,">=","=","C"],[8,15,"DESC","ASC",`C
+Python`],[9,6,"2","1","React"],[9,6,"2","3",`React
+Python
+C`],[9,6,"2","4",`React
+Python
+C`]],y:[]},{k:`-- ogrenciler: ad | sehir | yas
+-- Ece | Bursa | 24
+-- Can | Ankara | 31
+-- Deniz | Bursa | 19
+-- Mert | Rize | 22
+SELECT ad
+FROM ogrenciler
+WHERE sehir = 'Bursa' AND yas > 20
+ORDER BY yas ASC;`,c:"Ece",d:[[7,12,"=","<>",`Mert
+Can`],[7,30,">","<","Deniz"],[7,30,">","<=","Deniz"],[7,30,">","<>",`Deniz
+Ece`],[7,22,"AND","OR",`Deniz
+Mert
+Ece
+Can`]],y:[]},{k:`-- ogrenciler: ad | sehir | yas
+-- Ece | Bursa | 24
+-- Can | Ankara | 31
+-- Deniz | Bursa | 19
+-- Mert | Rize | 22
+SELECT ad, yas
+FROM ogrenciler
+ORDER BY yas ASC
+LIMIT 2;`,c:`Deniz | 19
+Mert | 22`,d:[[7,13,"ASC","DESC",`Can | 31
+Ece | 24`],[8,6,"2","1","Deniz | 19"],[8,6,"2","3",`Deniz | 19
+Mert | 22
+Ece | 24`],[8,6,"2","4",`Deniz | 19
+Mert | 22
+Ece | 24
+Can | 31`]],y:[]},{k:`-- ogrenciler: ad | sehir | yas
+-- Ece | Bursa | 24
+-- Can | Ankara | 31
+-- Deniz | Bursa | 19
+-- Mert | Rize | 22
+SELECT ad
+FROM ogrenciler
+WHERE yas < 22 OR sehir = 'Ankara'
+ORDER BY yas DESC;`,c:`Can
+Deniz`,d:[[7,10,"<","<=",`Can
+Mert
+Deniz`],[7,10,"<",">",`Can
+Ece`],[7,10,"<",">=",`Can
+Ece
+Mert`],[7,10,"<","=",`Can
+Mert`],[7,10,"<","<>",`Can
+Ece
+Deniz`],[7,24,"=","<>",`Ece
+Mert
+Deniz`],[8,13,"DESC","ASC",`Deniz
+Can`]],y:[]}],p45:[{k:`-- kurslar: kategori | fiyat
+-- web | 200
+-- web | 100
+-- veri | 360
+-- mobil | 50
+SELECT kategori, COUNT(*)
+FROM kurslar
+GROUP BY kategori
+HAVING COUNT(*) < 2
+ORDER BY kategori ASC;`,c:`mobil | 1
+veri | 1`,d:[[8,16,"<","<=",`mobil | 1
+veri | 1
+web | 2`],[8,16,"<",">=","web | 2"],[8,16,"<","=","web | 2"],[9,18,"ASC","DESC",`veri | 1
+mobil | 1`]],y:[]},{k:`-- kurslar: kategori | fiyat
+-- web | 200
+-- web | 100
+-- veri | 360
+-- mobil | 50
+SELECT AVG(fiyat)
+FROM kurslar
+WHERE fiyat >= 100;`,c:"220",d:[[5,7,"AVG","COUNT","3"],[5,7,"AVG","SUM","660"],[5,7,"AVG","MIN","100"],[5,7,"AVG","MAX","360"],[7,12,">=","<","50"],[7,12,">=","<=","75"],[7,12,">=",">","280"],[7,12,">=","=","100"],[7,12,">=","<>","203.33"]],y:[]},{k:`-- kurslar: kategori | fiyat
+-- web | 200
+-- web | 100
+-- veri | 360
+-- mobil | 50
+SELECT kategori, SUM(fiyat)
+FROM kurslar
+GROUP BY kategori
+ORDER BY SUM(fiyat) DESC
+LIMIT 2;`,c:`veri | 360
+web | 300`,d:[[5,17,"SUM","COUNT",`veri | 1
+web | 2`],[5,17,"SUM","AVG",`veri | 360
+web | 150`],[5,17,"SUM","MIN",`veri | 360
+web | 100`],[5,17,"SUM","MAX",`veri | 360
+web | 200`],[8,20,"DESC","ASC",`mobil | 50
+web | 300`],[9,6,"2","1","veri | 360"],[9,6,"2","3",`veri | 360
+web | 300
+mobil | 50`],[9,6,"2","4",`veri | 360
+web | 300
+mobil | 50`]],y:[]},{k:`-- kurslar: kategori | fiyat
+-- web | 200
+-- web | 100
+-- veri | 360
+-- mobil | 50
+SELECT kategori, MAX(fiyat)
+FROM kurslar
+WHERE fiyat > 50
+GROUP BY kategori
+ORDER BY kategori DESC;`,c:`web | 200
+veri | 360`,d:[[5,17,"MAX","COUNT",`web | 2
+veri | 1`],[5,17,"MAX","SUM",`web | 300
+veri | 360`],[5,17,"MAX","AVG",`web | 150
+veri | 360`],[5,17,"MAX","MIN",`web | 100
+veri | 360`],[7,12,">","<=","mobil | 50"],[7,12,">",">=",`web | 200
+veri | 360
+mobil | 50`],[7,12,">","=","mobil | 50"],[9,18,"DESC","ASC",`veri | 360
+web | 200`]],y:[]}],p46:[{k:`-- ogrenciler: id | ad
+-- 1 | Ece
+-- 2 | Can
+-- 3 | Mert
+-- kayitlar: ogrenci_id | puan
+-- 1 | 90
+-- 1 | 70
+-- 2 | 80
+SELECT o.ad, k.puan
+FROM ogrenciler o
+LEFT JOIN kayitlar k ON k.ogrenci_id = o.id
+ORDER BY o.id ASC, k.puan DESC;`,c:`Ece | 90
+Ece | 70
+Can | 80
+Mert | NULL`,d:[[10,0,"LEFT JOIN","JOIN",`Ece | 90
+Ece | 70
+Can | 80`],[11,14,"ASC","DESC",`Mert | NULL
+Can | 80
+Ece | 90
+Ece | 70`],[11,26,"DESC","ASC",`Ece | 70
+Ece | 90
+Can | 80
+Mert | NULL`]],y:[]},{k:`-- ogrenciler: id | ad
+-- 1 | Ece
+-- 2 | Can
+-- 3 | Mert
+-- kayitlar: ogrenci_id | puan
+-- 1 | 90
+-- 1 | 70
+-- 2 | 80
+SELECT o.ad, k.puan
+FROM kayitlar k
+JOIN ogrenciler o ON o.id = k.ogrenci_id
+WHERE k.puan >= 80
+ORDER BY k.puan DESC;`,c:`Ece | 90
+Can | 80`,d:[[11,13,">=","<","Ece | 70"],[11,13,">=","<=",`Can | 80
+Ece | 70`],[11,13,">=",">","Ece | 90"],[11,13,">=","=","Can | 80"],[11,13,">=","<>",`Ece | 90
+Ece | 70`],[12,16,"DESC","ASC",`Can | 80
+Ece | 90`]],y:[]},{k:`-- ogrenciler: id | ad
+-- 1 | Ece
+-- 2 | Can
+-- 3 | Mert
+-- kayitlar: ogrenci_id | puan
+-- 1 | 90
+-- 1 | 70
+-- 2 | 80
+SELECT o.ad, COUNT(k.puan)
+FROM ogrenciler o
+LEFT JOIN kayitlar k ON k.ogrenci_id = o.id
+GROUP BY o.id
+ORDER BY o.id ASC;`,c:`Ece | 2
+Can | 1
+Mert | 0`,d:[[8,13,"COUNT","SUM",`Ece | 160
+Can | 80
+Mert | NULL`],[8,13,"COUNT","AVG",`Ece | 80
+Can | 80
+Mert | NULL`],[8,13,"COUNT","MIN",`Ece | 70
+Can | 80
+Mert | NULL`],[8,13,"COUNT","MAX",`Ece | 90
+Can | 80
+Mert | NULL`],[10,0,"LEFT JOIN","JOIN",`Ece | 2
+Can | 1`],[12,14,"ASC","DESC",`Mert | 0
+Can | 1
+Ece | 2`]],y:[]},{k:`-- ogrenciler: id | ad
+-- 1 | Ece
+-- 2 | Can
+-- 3 | Mert
+-- kayitlar: ogrenci_id | puan
+-- 1 | 90
+-- 1 | 70
+-- 2 | 80
+SELECT o.ad, AVG(k.puan)
+FROM ogrenciler o
+JOIN kayitlar k ON k.ogrenci_id = o.id
+GROUP BY o.id
+ORDER BY o.id DESC;`,c:`Can | 80
+Ece | 80`,d:[[8,13,"AVG","COUNT",`Can | 1
+Ece | 2`],[8,13,"AVG","SUM",`Can | 80
+Ece | 160`],[8,13,"AVG","MIN",`Can | 80
+Ece | 70`],[8,13,"AVG","MAX",`Can | 80
+Ece | 90`],[10,0,"JOIN","LEFT JOIN",`Mert | NULL
+Can | 80
+Ece | 80`],[12,14,"DESC","ASC",`Ece | 80
+Can | 80`]],y:[]}],p47:[{k:`-- kurslar: ad | fiyat
+-- Python | 200
+-- C | 150
+-- SQL | 100
+-- React | 250
+UPDATE kurslar SET fiyat = fiyat - 50
+WHERE fiyat > 150;
+SELECT ad, fiyat
+FROM kurslar
+ORDER BY ad ASC;`,c:`C | 150
+Python | 150
+React | 200
+SQL | 100`,d:[[5,33,"-","+",`C | 150
+Python | 250
+React | 300
+SQL | 100`],[6,12,">","<",`C | 150
+Python | 200
+React | 250
+SQL | 50`],[6,12,">","<=",`C | 100
+Python | 200
+React | 250
+SQL | 50`],[6,12,">",">=",`C | 100
+Python | 150
+React | 200
+SQL | 100`],[6,12,">","=",`C | 100
+Python | 200
+React | 250
+SQL | 100`],[6,12,">","<>",`C | 150
+Python | 150
+React | 200
+SQL | 50`],[9,12,"ASC","DESC",`SQL | 100
+React | 200
+Python | 150
+C | 150`]],y:[]},{k:`-- kurslar: ad | fiyat
+-- Python | 200
+-- C | 150
+-- SQL | 100
+-- React | 250
+DELETE FROM kurslar
+WHERE fiyat < 150;
+SELECT ad
+FROM kurslar
+ORDER BY fiyat DESC;`,c:`React
+Python
+C`,d:[[6,12,"<","<=",`React
+Python`],[6,12,"<",">",`C
+SQL`],[6,12,"<",">=","SQL"],[6,12,"<","=",`React
+Python
+SQL`],[6,12,"<","<>","C"],[9,15,"DESC","ASC",`C
+Python
+React`]],y:[]},{k:`-- kurslar: ad | fiyat
+-- Python | 200
+-- C | 150
+-- SQL | 100
+-- React | 250
+UPDATE kurslar SET fiyat = 0
+WHERE ad = 'SQL' OR fiyat >= 250;
+SELECT COUNT(*)
+FROM kurslar
+WHERE fiyat > 0;`,c:"2",d:[[6,9,"=","<>","1"],[6,26,">=","<","1"],[6,26,">=","<=","0"],[6,26,">=",">","3"],[6,26,">=","<>","1"],[6,17,"OR","AND","4"],[9,12,">","<","0"],[9,12,">",">=","4"]],y:[]},{k:`-- kurslar: ad | fiyat
+-- Python | 200
+-- C | 150
+-- SQL | 100
+-- React | 250
+BEGIN;
+DELETE FROM kurslar;
+ROLLBACK;
+DELETE FROM kurslar
+WHERE fiyat >= 200;
+SELECT ad, fiyat
+FROM kurslar
+ORDER BY fiyat ASC;`,c:`SQL | 100
+C | 150`,d:[[9,12,">=","<",`Python | 200
+React | 250`],[9,12,">=","<=","React | 250"],[9,12,">=",">",`SQL | 100
+C | 150
+Python | 200`],[9,12,">=","=",`SQL | 100
+C | 150
+React | 250`],[9,12,">=","<>","Python | 200"],[12,15,"ASC","DESC",`C | 150
+SQL | 100`]],y:[]}]},typeof module<"u"&&module.exports&&(module.exports=n.KD_DERS_CIKTI)})(typeof window<"u"?window:globalThis);
