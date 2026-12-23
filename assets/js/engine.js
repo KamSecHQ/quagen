@@ -185,6 +185,7 @@ window.fetch=function(url){return new Promise(function(r){window.__kdWait(40).th
 window.__kdL=0;window.__kdSend=send;window.__kdFmt=fmt;
 })();</script>`}function S(n){return`<script>(async function(){
 await window.__kdWait(80);
+for(var son=performance.now()+2500;performance.now()<son&&!document.documentElement.offsetWidth;)await window.__kdWait(25);
 var send=window.__kdSend,fmt=window.__kdFmt;
 function eq(a,b){if(Object.is(a,b))return true;if(typeof a!=="object"||typeof b!=="object"||!a||!b)return false;if(Array.isArray(a)!==Array.isArray(b))return false;var ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(function(k){return eq(a[k],b[k]);});}
 var tests=${j(JSON.stringify(n||null))};
