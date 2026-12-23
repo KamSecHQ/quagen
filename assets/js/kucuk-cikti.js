@@ -10,23 +10,23 @@
 son basamak: 9
 son basamak: 0
 son basamak: 4
-6 tur döndü`,`Merhaba 0
+4 tur döndü`,`Merhaba 0
 Merhaba 1
-Merhaba 2`,`toplam: 18
+Merhaba 2`,`toplam: 15
 10
 7
 4
-1`,`toplam: 19
+1`,`toplam: 15
 10
 7
 4
-1`,`toplam: 20
+1`,`toplam: 15
 10
 7
 4
 1`,`1
 3
-5`,`toplam: 21
+5`,`toplam: 15
 10
 7
 4
@@ -51,7 +51,7 @@ kiraz`,`[5, 2, 9, 1] [1, 2, 5, 9]
 [1, 2, 3]`,`[5, 2, 9, 1] [1, 2, 5, 9]
 [1, 2, 5, 9] None
 [9, 5, 2, 1]`,`['muz', 'elma', 'ayva']
-kiraz`],py6:["3",`Z p
+kiraz`],py6:["1",`Z p
 Zey
 penyeZ
 6`,`[Merhaba Dünya]
@@ -65,7 +65,7 @@ Merhaba Python
 True False`,`['bugün', 'hava', 'çok', 'güzel']
 4
 bugün-hava-çok-güzel
-21 12 2026`,"9",`[Merhaba Dünya]
+21 12 2026`,"2",`[Merhaba Dünya]
 merhaba dünya
 MERHABA DÜNYA
 Merhaba Python
@@ -159,12 +159,12 @@ True [Para(0.20 TL), Para(5.00 TL)]`],py13:[`[('python', 3), ('c', 2)]
 ['ara', 'sepet', 'ödeme']`,`[('python', 3), ('c', 2)]
 {'izmir': ['ada', 'ece'], 'ankara': ['can']}
 ['ara', 'sepet', 'ödeme']`],py14:[`[4, 16, 36, 64, 100]
-499999500000`,`[16, 36, 64, 100, 144]
-499999500000`,`[16, 36, 64, 100, 144]
-499999500000`,`[36, 64, 100, 144, 196]
-499999500000`,`[36, 64, 100, 144, 196]
-499999500000`,`[64, 100, 144, 196, 256]
-499999500000`,`[64, 100, 144, 196, 256]
+499999500000`,`[4, 16, 36, 64, 100]
+499999500000`,`[4, 16, 36, 64, 100]
+499999500000`,`[4, 16, 36, 64, 100]
+499999500000`,`[4, 16, 36, 64, 100]
+499999500000`,`[4, 16, 36, 64, 100]
+499999500000`,`[4, 16, 36, 64, 100]
 499999500000`],py16:[`{'ad': 'Ada', 'sehir': 'İzmir', 'puan': '90'}
 {"sehir": "İzmir", "ortalama": 87.5}`,`{'ad': 'Ada', 'sehir': 'İzmir', 'puan': '90'}
 {"sehir": "İzmir", "ortalama": 87.5}`,`{'ad': 'Ada', 'sehir': 'İzmir', 'puan': '90'}
@@ -244,15 +244,18 @@ Ankara      860.00`,`Şehir       Toplam
 İzmir      3510.75
 Ankara      860.00`],c1:[`Yas: 20
 Boy: 1.85`,"Merhaba!","Merhaba!",`Yas: 23
-Boy: 2.15`,"Toplam: 7","Toplam: 7","Merhaba!"],c2:["bu her zaman calisir","Gecti","B","B","A","bu her zaman calisir","A"],c3:["5051","1 2 3 4 5","5053","5054","4 basamak","4 basamak","5056"],c4:["7",`49
-25`,"9","10","10","10","10"],c5:["Ortalama: 77.2",`70
-60`,"Ortalama: 77.8","92","92","92","92"],c6:["7","7","MERHABA","MERHABA","MERHABA","MERHABA","MERHABA"],c7:["8",`44
+Boy: 2.15`,"Toplam: 7","Toplam: 7","Merhaba!"],c2:["B","Gecti","B","B","A","bu her zaman calisir","A"],c3:["1 2 3 4 5","5050","5050","4 basamak","4 basamak","5050","1 2 3 4 5"],c4:["7",`49
+25`,"9","10","10","10","10"],c5:[`70
+60`,"Ortalama: 76.8","92","92","92","92",`70
+60`],c6:["7","MERHABA","MERHABA","MERHABA","MERHABA","MERHABA",`Ada
+A d a
+0`],c7:["8",`44
 44`,`bulundu: 8
 99 yok`,`bulundu: 8
 99 yok`,`bulundu: 8
 99 yok`,`bulundu: 8
 99 yok`,`bulundu: 8
-99 yok`],c8:["En iyi: Ece (30)","Ece, 20 yasinda, ort 3.45","Ece, 20 yasinda, ort 3.45","Ece artik 21 yasinda","Ece artik 21 yasinda","Ece artik 21 yasinda","Ece, 20 yasinda, ort 3.45"],c9:["0 4 16","0 4 16","0 4 16","0 4 16","0 4 16","QUAGEN","0 4 16"],c10:["61","10 20 30","63","30 20 10","30 20 10","30 20 10","30 20 10"],c11:[`yazabilir mi: 1
+99 yok`],c8:["Ece, 20 yasinda, ort 3.45","Ece, 20 yasinda, ort 3.45","Ece artik 21 yasinda","Ece artik 21 yasinda","Ece artik 21 yasinda","Ece, 20 yasinda, ort 3.45","Ece, 20 yasinda, ort 3.45"],c9:["0 4 16","0 4 16","0 4 16","0 4 16","0 4 16","QUAGEN","0 4 16"],c10:["10 20 30","60","30 20 10","30 20 10","30 20 10","10 20 30","30 20 10"],c11:[`yazabilir mi: 1
 izin = 5`,`yazabilir mi: 1
 izin = 5`,`yazabilir mi: 1
 izin = 5`,`yazabilir mi: 1
@@ -280,7 +283,7 @@ sarı
 kırmızı`,`kırmızı
 yeşil
 sarı
-kırmızı`],c13:["3 7 19 42","3 7 19 42","3 7 19 42","3 7 19 42","3 7 19 42","3 7 19 42","3 7 19 42"],c14:["3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92"],c15:["4 kelime","5 kelime","6 kelime","7 kelime","8 kelime","9 kelime","9 kelime"],c16:[`elma   → kova 37
+kırmızı`],c13:["3 7 19 42","3 7 19 42","3 7 19 42","3 7 19 42","3 7 19 42","3 7 19 42","3 7 19 42"],c14:["3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92","3 not, en yüksek 92"],c15:["3 kelime","3 kelime","3 kelime","3 kelime","3 kelime","3 kelime","3 kelime"],c16:[`elma   → kova 37
 armut  → kova 15
 muz    → kova 2`,`elma   → kova 38
 armut  → kova 48
@@ -338,18 +341,18 @@ false
 true
 1
 true`,"İndirimli","İndirimli",`50
-100`,"İndirimli"],p3:["6",`Tur 1
+100`,"İndirimli"],p3:["4",`Tur 1
 Tur 2
-Tur 3`,"18","600","10","11","11"],p4:[`5
+Tur 3`,"15","120","4","4","4"],p4:[`5
 5`,`5
 5`,`7
 4`,`7
 4`,`10
 15`,`5
 5`,`7
-4`],p5:["4",`elma
+4`],p5:[`elma
 kiraz
-3`,"6","7","8","[3,7]","9"],p6:[`undefined
+3`,"2","2","2","[3,7]","2","2"],p6:[`undefined
 undefined
 elma 3
 armut 0`,`Ada
@@ -384,9 +387,7 @@ kayak`,`[Merhaba Dünya]
 merhaba dünya
 true
 13
-M a`],p9:[`i = 1 toplam = 6
-i = 2 toplam = 12
-4`,`2.5
+M a`],p9:[`2.5
 RangeError: Sıfıra bölünemez
 TypeError: İki sayı gerekli`,`2.5
 RangeError: Sıfıra bölünemez
@@ -395,11 +396,13 @@ RangeError: Sıfıra bölünemez
 TypeError: İki sayı gerekli`,`denendi: {"a": 1}
 {"a":1}
 denendi: {bozuk
-null`,`i = 1 toplam = 11
-i = 2 toplam = 17
-5.666666666666667`,`2.5
+null`,`i = 1 toplam = 4
+i = 2 toplam = 10
+3.3333333333333335`,`2.5
 RangeError: Sıfıra bölünemez
-TypeError: İki sayı gerekli`],p10:[`istek gönderildi
+TypeError: İki sayı gerekli`,`TypeError
+Cannot read properties of null (reading 'ad')
+program devam ediyor`],p10:[`istek gönderildi
 veri geldi`,`istek gönderildi
 veri geldi`,`istek gönderildi
 veri geldi`,`yükleniyor...
@@ -408,13 +411,13 @@ bitti, id = 7`,`[1,2,3] 6
 Yakalandı: sunucu yanıt vermedi`,`istek gönderildi
 veri geldi`,`1: başla
 2: bitir
-3: zamanlayıcı`],p32:['["kod",3]','["kod",3]','["kod",3]','["kod",3]','["kod",3]','["kod",3]','["kod",3]'],p33:["[2,4]","[2,4]","[2,4]","[2,4]","[2,4]","[2,4]","[2,4]"],p34:["3","3","3","3","3","3","3"],p35:["Merhaba, dünya","Merhaba, dünya","Merhaba, dünya","Merhaba, dünya","Merhaba, dünya","Merhaba, dünya","Merhaba, dünya"],p36:[`75025 çağrı: 242786
-23416728348467684`,`75025 çağrı: 242787
-23416728348467684`,`75025 çağrı: 242788
-23416728348467684`,`75025 çağrı: 242789
-23416728348467684`,`75025 çağrı: 242790
-23416728348467684`,`75025 çağrı: 242791
-23416728348467684`,`75025 çağrı: 242791
+3: zamanlayıcı`],p32:['["kod",3]','["kod",3]','["kod",3]','["kod",3]','["kod",3]','["kod",3]','["kod",3]'],p33:["[2,4]","[2,4]","[2,4]","[2,4]","[2,4]","[2,4]","[2,4]"],p34:["3","3","3","3","3","3","3"],p35:["Merhaba, dünya","Merhaba, dünya","Merhaba, dünya","Merhaba, dünya","Merhaba, dünya","Merhaba, dünya","Merhaba, dünya"],p36:[`75025 çağrı: 242785
+23416728348467684`,`75025 çağrı: 242785
+23416728348467684`,`75025 çağrı: 242785
+23416728348467684`,`75025 çağrı: 242785
+23416728348467684`,`75025 çağrı: 242785
+23416728348467684`,`75025 çağrı: 242785
+23416728348467684`,`75025 çağrı: 242785
 23416728348467684`],p37:[`adım: 20
 999999`,`adım: 20
 999999`,`adım: 20
@@ -429,7 +432,14 @@ veri geldi`,`1: başla
 {"status":404,"body":{"hata":"Kurs bulunamadı"}}`,`{"status":200,"body":{"id":2,"ad":"SQL"}}
 {"status":404,"body":{"hata":"Kurs bulunamadı"}}`,`{"status":200,"body":{"id":2,"ad":"SQL"}}
 {"status":404,"body":{"hata":"Kurs bulunamadı"}}`,`{"status":200,"body":{"id":2,"ad":"SQL"}}
-{"status":404,"body":{"hata":"Kurs bulunamadı"}}`],p42:['{"status":404}','{"status":404}','{"status":404}','{"status":404}','{"status":404}','{"status":404}','{"status":404}'],p43:[`824133f1929e7e6ad87789e6c8115f88c6cca893ed72bcd475c4da82df34c936
+{"status":404,"body":{"hata":"Kurs bulunamadı"}}`],p42:[`GET /
+{"status":200,"body":"merhaba"}`,`GET /
+{"status":200,"body":"merhaba"}`,`GET /
+{"status":200,"body":"merhaba"}`,`GET /
+{"status":200,"body":"merhaba"}`,`GET /
+{"status":200,"body":"merhaba"}`,`GET /
+{"status":200,"body":"merhaba"}`,`GET /
+{"status":200,"body":"merhaba"}`],p43:[`824133f1929e7e6ad87789e6c8115f88c6cca893ed72bcd475c4da82df34c936
 d377058b6529dadf564f5fbfd4eb7704a8cea36d210fc4b820fb047f7b2f3bd6`,`824133f1929e7e6ad87789e6c8115f88c6cca893ed72bcd475c4da82df34c936
 d377058b6529dadf564f5fbfd4eb7704a8cea36d210fc4b820fb047f7b2f3bd6`,`824133f1929e7e6ad87789e6c8115f88c6cca893ed72bcd475c4da82df34c936
 d377058b6529dadf564f5fbfd4eb7704a8cea36d210fc4b820fb047f7b2f3bd6`,`824133f1929e7e6ad87789e6c8115f88c6cca893ed72bcd475c4da82df34c936
