@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>QUAGEN Pratik — Günde 5 dakika kod antrenmanı</title>
   <meta name="description" content="Kısa, oyunlaştırılmış kod alıştırmaları: tahmin et, satırları sırala, boşluğu doldur, hatayı bul. Hata defteri ve aralıklı tekrarla kalıcı öğrenme." />
-  <script>(function () { var t = "system"; try { t = JSON.parse(localStorage.getItem("kd-profile") || "{}").theme || "system"; } catch (e) {} if (t !== "light") t = "dark"; document.documentElement.dataset.theme = t; })();</script>
+  <script>(function () { var t = "system"; try { t = JSON.parse(localStorage.getItem("kd-profile") || "{}").theme || "system"; } catch (e) {} if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = t; })();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="assets/css/pratik.css?v=195150aa" />
   <link rel="stylesheet" href="assets/css/cam.css?v=f61fe13b" />
   <link rel="stylesheet" href="assets/css/nextgen-premium.css?v=8e0183e8" />
-  <link rel="stylesheet" href="assets/css/saydam.css?v=769c39cd" />
+  <link rel="stylesheet" href="assets/css/saydam.css?v=3e7e5988" />
   <link rel="canonical" href="https://kamsechq.github.io/quagen/pratik.html" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta property="og:type" content="website" />

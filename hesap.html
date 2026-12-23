@@ -16,7 +16,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>QUAGEN — Giriş yap ya da kayıt ol</title>
   <meta name="description" content="QUAGEN hesabına giriş yap ya da ücretsiz hesap oluştur. İlerlemen tüm cihazlarında seninle." />
-  <script>(function () { var t = "system"; try { t = JSON.parse(localStorage.getItem("kd-profile") || "{}").theme || "system"; } catch (e) {} if (t !== "light") t = "dark"; document.documentElement.dataset.theme = t; })();</script>
+  <script>(function () { var t = "system"; try { t = JSON.parse(localStorage.getItem("kd-profile") || "{}").theme || "system"; } catch (e) {} if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = t; })();</script>
   <script>window.KD_FORCE_LANG = "js";</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,8 +24,8 @@
   <link rel="stylesheet" href="assets/css/tokens.css?v=321f74b9" />
   <link rel="stylesheet" href="assets/css/hesap.css?v=b941977a" />
   <link rel="stylesheet" href="assets/css/cam.css?v=f61fe13b" />
-  <link rel="stylesheet" href="assets/css/quagen-premium.css?v=bd82abee" />
-  <link rel="stylesheet" href="assets/css/saydam.css?v=769c39cd" />
+  <link rel="stylesheet" href="assets/css/quagen-premium.css?v=825713fb" />
+  <link rel="stylesheet" href="assets/css/saydam.css?v=3e7e5988" />
   <meta name="robots" content="noindex" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta property="og:type" content="website" />
