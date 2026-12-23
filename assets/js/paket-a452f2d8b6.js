@@ -1,0 +1,1814 @@
+/* assets/js/engine.js */
+window.KD=window.KD||{},function(r){r.statik=!!window.QUAGEN_STATIK,r.bulut=!!window.QUAGEN_BULUT_HAZIR,r.adres=o=>o+(window.QUAGEN_SURUM?"?v="+window.QUAGEN_SURUM:""),r.hesapYok=r.statik&&!r.bulut,r.portfoyUrl=o=>r.statik?new URL("portfolyo.html?u="+encodeURIComponent(o),location.href).href:location.origin+"/p/"+encodeURIComponent(o),r.LANGS=[{id:"js",ad:"JavaScript",kisa:"JS",aciklama:"Web'in dili. Tarayıcıdan sunucuya, React'ten algoritmalara beş parkur.",key:"kd-nextgen-v1"},{id:"c",ad:"C",kisa:"C",aciklama:"Bilgisayarın nasıl çalıştığını öğreten dil: bellek, işaretçiler, derleyici.",key:"kd-nextgen-c"},{id:"py",ad:"Python",kisa:"Py",aciklama:"Okunaklı ve çok yönlü: otomasyon, veri işleme ve yapay zekânın dili. Tarayıcında gerçek Python 3.12.",key:"kd-nextgen-py"}],r.paths=[...r.LANGS,{id:"linux",ad:"Linux",kisa:">_",key:"kd-nextgen-linux",aciklama:"Terminal, dosyalar, Bash ve sistem yönetimi. Tüm dillerden bağımsız tek eğitim yolu."}];const h=r.LANGS.map(o=>o.id);let y=null;const v=h.includes(window.KD_FORCE_LANG)?window.KD_FORCE_LANG:null;try{y=v||new URLSearchParams(location.search).get("dil")}catch{}const u=!v&&y==="linux"&&/nextgen\.html$/.test(location.pathname);if(!h.includes(y))try{y=localStorage.getItem("kd-lang")}catch{}if(h.includes(y)||(y="js"),u&&(y="linux"),!v&&!u)try{localStorage.setItem("kd-lang",y)}catch{}r.lang=y,r.langInfo=(o=y)=>r.paths.find(m=>m.id===o);const k=o=>!!o&&typeof o=="object"&&!Array.isArray(o),g=o=>{try{const m=JSON.parse(localStorage.getItem(o)||"null");return k(m)?m:null}catch{return null}};r.readLangState=o=>{const m=r.langInfo(o).key;let i=null;try{i=localStorage.getItem(m)}catch{}return g(m)||(i?g(m+"-yedek"):null)},r.readProfile=()=>g("kd-profile")||{},r.kayitlariSil=()=>{for(const o of r.paths)for(const m of["","-yedek","-bozuk"])localStorage.removeItem(o.key+m)},r.kayitOnar=(o,m)=>{const i=Object.assign({},m,k(o)?o:{});for(const d of Object.keys(m)){const p=m[d];p!==null&&(Array.isArray(p)?!Array.isArray(i[d]):k(p)?!k(i[d]):typeof p=="number"?!Number.isFinite(i[d]):typeof i[d]!=typeof p)&&(i[d]=p)}return i.phases=Object.fromEntries(Object.entries(i.phases).filter(([,d])=>k(d)).map(([d,p])=>{const E=Object.assign({predict:null,viewed:!1},p);for(const j of["passed","attempts","hintsUsed","explain"])k(E[j])||(E[j]={});return[d,E]})),i.cards=Object.fromEntries(Object.entries(i.cards).filter(([,d])=>k(d))),i.daily=Object.fromEntries(Object.entries(i.daily).filter(([,d])=>Number.isFinite(d))),Number.isFinite(i.streak.count)||(i.streak=Object.assign({},i.streak,{count:0})),i}}(window.KD),function(r){const h=r.langInfo().key,y=["name","theme","font"],v=()=>({xp:0,streak:{count:0,last:null,best:0},phases:{},cards:{},code:{},mix:0,daily:{},stats:{reviews:0,hintless:0},badges:{},skills:{},calib:[],placed:{},placement:null,prefs:{name:"",goal:50,theme:"system",font:14,level:"",onboarded:!1}}),u=h+"-yedek",k=h+"-bozuk",g=e=>{try{return localStorage.getItem(e)}catch{return null}};let o,m="";{const e=g(h),n=r.readLangState(r.lang);let a=!e;try{const l=JSON.parse(e);a=a||!!l&&typeof l=="object"&&!Array.isArray(l)}catch{}if(o=r.kayitOnar(n,v()),a){if(o.updatedAt&&e!==g(u))try{localStorage.setItem(u,e)}catch{}}else{m=n?"yedekten":"sifirdan";try{localStorage.setItem(k,e)}catch{}}}const i=(e=new Date)=>e.toLocaleDateString("sv");function d(e){try{(!e?.sessiz||!o.updatedAt)&&(o.updatedAt=Date.now());const n=JSON.stringify(o);try{localStorage.setItem(h,n)}catch{localStorage.removeItem(k),localStorage.removeItem(u),localStorage.setItem(h,n)}r.kayitHatasi=!1;const a=r.readProfile();for(const l of y)a[l]=o.prefs[l];r.lang!=="linux"&&(a.lastLang=r.lang),localStorage.setItem("kd-profile",JSON.stringify(a))}catch{r.kayitHatasi||(r.kayitHatasi=!0,r.onKayitHatasi&&r.onKayitHatasi())}!(e&&e.sessiz)&&r.onSave&&r.onSave()}function p(e){return o.phases[e]||(o.phases[e]={predict:null,viewed:!1,passed:{},attempts:{},hintsUsed:{},explain:{}})}function E(e){const n=i(),a=new Date;return a.setDate(a.getDate()-2),!!o.prefs.protect&&e.last===i(a)&&e.count>=3&&(!e.used||Date.parse(n)-Date.parse(e.used)>=7*864e5)}const j=(e=o.streak)=>e&&(e.last===i()||e.last===i(new Date(Date.now()-864e5))||E(e))&&e.count||0;function t(){const e=i(),n=o.streak;if(n.last===e)return;const a=i(new Date(Date.now()-864e5)),l=E(n);l&&(n.used=e),n.count=n.last===a||l?n.count+1:1,n.last=e,n.best=Math.max(n.best||0,n.count)}function x(e){o.xp+=e,t();const n=i();o.daily[n]=(o.daily[n]||0)+e,d(),r.emit&&r.emit("xp",e)}const s=v();for(const e of["daily","stats","badges","prefs","skills","placed"])o[e]=Object.assign({},s[e],o[e]||{});Array.isArray(o.calib)||(o.calib=[]);const c=r.readProfile();for(const e of y)c[e]!==void 0&&c[e]!==""&&(o.prefs[e]=c[e]);o.streak=Object.assign({best:0},o.streak),o.streak.best=Math.max(o.streak.best||0,o.streak.count||0),r.store={get state(){return o},onarim:m,save:d,phase:p,addXP:x,day:i,seri:j,replace(e,n){o=r.kayitOnar(e,v());const a=r.readProfile();for(const l of y)a[l]!==void 0&&a[l]!==""&&(o.prefs[l]=a[l]);d(n)},reset(){try{localStorage.removeItem(u),localStorage.removeItem(k)}catch{}const e=o.prefs;o=v(),o.resetAt=Date.now(),o.prefs=e,d()}}}(window.KD),function(r){const h="kd-hesap-sahibi",y="kd-son-kullanici",v=function(e){try{if(!arguments.length){const n=JSON.parse(localStorage.getItem(y)||"null");return n&&n.id?n:null}e?localStorage.setItem(y,JSON.stringify(e)):localStorage.removeItem(y)}catch{}return null},u=e=>e.json().catch(()=>({})),k=(e,n="GET",a)=>fetch(e,{method:n,credentials:"same-origin",headers:a?{"Content-Type":"application/json"}:{},body:a?JSON.stringify(a):void 0});r.mergeLinux=function(n,a){if(!n?.linuxLab?.version)return a;if(!a?.linuxLab?.version)return n;const[l,f]=n.updatedAt>a.updatedAt?[a,n]:[n,a],b=l.linuxLab,w=f.linuxLab,S={...b,...w,repairs:{...b.repairs,...w.repairs},done:{...b.done,...w.done},earned:{...b.earned,...w.earned},mistakes:{...b.mistakes,...w.mistakes},review:{},reviewAt:{},resume:{},resetAt:{}};for(const A of new Set([...Object.keys(b.resume||{}),...Object.keys(w.resume||{})])){const L=b.resetAt?.[A]||0,z=w.resetAt?.[A]||0;(L||z)&&(S.resetAt[A]=Math.max(L,z)),S.resume[A]=S.done[A]?0:Math.max(L>=z&&b.resume?.[A]||0,z>=L&&w.resume?.[A]||0)}for(const A of new Set([...Object.keys(b.review||{}),...Object.keys(w.review||{}),...Object.keys(b.reviewAt||{}),...Object.keys(w.reviewAt||{})])){const L=b.reviewAt?.[A]||0,z=w.reviewAt?.[A]||0;(L||z)&&(S.reviewAt[A]=Math.max(L,z)),(L||z?(L>z?b:w).review?.[A]:b.review?.[A]||w.review?.[A])&&(S.review[A]=!0)}for(const A of["exam","previousExam"])(b[A]?.score??-1)>(w[A]?.score??-1)&&(S[A]=b[A]);(b.bestPrediction!=null||w.bestPrediction!=null)&&(S.bestPrediction=Math.max(b.bestPrediction||0,w.bestPrediction||0));const _={...l.daily,...f.daily};for(const A of Object.keys(_))_[A]=Math.max(l.daily?.[A]||0,f.daily?.[A]||0);const O=r.mergeLabs(l.lab,f.lab);return{...f,daily:_,lab:O,linuxLab:S,xp:5*Object.keys(S.earned).length}};const g=new Map;async function o(e,n){const a=t.kullanici.id+"/"+e,l=await k("/api/ilerleme/"+e,"PUT",{durum:n,base:g.get(a)});if(l.ok){const f=await u(l);f.guncelleme&&g.set(a,f.guncelleme)}return l}const m=e=>JSON.stringify(e,(n,a)=>a&&typeof a=="object"&&!Array.isArray(a)?Object.fromEntries(Object.entries(a).sort(([l],[f])=>l.localeCompare(f))):a),i=(e,n)=>Object.keys({...e,...n}),d=(e,n,a)=>Object.fromEntries(i(e,n).map(l=>[l,a(e?.[l],n?.[l],l)])),p=(e,n)=>Math.max(e||0,n||0);function E(e=[],n=[],a=500){return[...new Map([...e,...n].map(f=>[f.id||m(f),f])).values()].sort((f,b)=>String(f.date||"").localeCompare(String(b.date||""))||(f.at||0)-(b.at||0)||m(f).localeCompare(m(b))).slice(-a)}r.mergeLabs=(e,n)=>d(e,n,(a={},l={})=>{const f=(a.resetAt||0)>(l.resetAt||0)?a:l,b=(a.resetAt||0)===(l.resetAt||0);return{...f,adim:b?p(a.adim,l.adim):f.adim||0,bitti:!!(b?a.bitti||l.bitti:f.bitti),kazanildi:!!(a.kazanildi||l.kazanildi),...a.tarih||l.tarih?{tarih:[a.tarih,l.tarih].filter(Boolean).sort()[0]}:{}}}),r.mergeProgress=function(e,n){if(!e||!n)return e||n;if((e.updatedAt||0)>(n.updatedAt||0)&&([e,n]=[n,e]),(n.resetAt||0)!==(e.resetAt||0))return(n.resetAt||0)>(e.resetAt||0)?n:e;const a={...e,...n,xp:p(e.xp,n.xp),daily:d(e.daily,n.daily,p)};for(const l of["cards","badges","skills","code","placed"])(e[l]||n[l])&&(a[l]={...e[l],...n[l]});if(a.phases=d(e.phases,n.phases,(l={},f={})=>({...l,...f,viewed:!!(l.viewed||f.viewed),passed:{...l.passed,...f.passed},attempts:d(l.attempts,f.attempts,p),hintsUsed:{...l.hintsUsed,...f.hintsUsed},explain:{...l.explain,...f.explain}})),(e.lab||n.lab)&&(a.lab=r.mergeLabs(e.lab,n.lab)),e.study||n.study){const l=e.study||{},f=n.study||{},b=d(l.points,f.points,p),w=S=>Object.values(S||{}).reduce((_,O)=>_+O,0);a.xp=p((e.xp||0)-w(l.points),(n.xp||0)-w(f.points))+w(b),a.study={...l,...f,earned:{...l.earned,...f.earned},points:b,events:E(l.events,f.events),history:E(l.history,f.history,100)}}if(e.cFinal||n.cFinal){const l=e.cFinal||{},f=n.cFinal||{},b=a.cFinal={...l,...f,markAt:d(l.markAt,f.markAt,p),marks:d(l.marks,f.marks,(w,S,_)=>(l.markAt?.[_]||0)>(f.markAt?.[_]||0)?w:S??w),exams:d(l.exams,f.exams,(w,S)=>!w||!S?w||S:(w.started||0)!==(S.started||0)?(w.started||0)>(S.started||0)?w:S:w.finished?w:S.finished?S:{...w,...S,answers:{...w.answers,...S.answers}}),rounds:E(l.rounds,f.rounds,20),archive:E(l.archive,f.archive,30)};b.round&&b.rounds.some(w=>w.at===b.round.at)&&delete b.round,(l.lab||f.lab)&&(b.lab={...l.lab,...f.lab,...Object.fromEntries(["review","stars","notes","errors"].map(w=>[w,{...l.lab?.[w],...f.lab?.[w]}]))})}return a};const j=new Set,t={kullanici:null,portfoy:null,durum:"yerel",dinle(e){return j.add(e),()=>j.delete(e)},yay(){j.forEach(e=>{try{e(t)}catch{}})},cevrimdisi:!1,son:()=>{try{return r.bulut&&!localStorage.getItem("quagen-oturum")?null:v()||null}catch{return null}},async ben(){if(r.hesapYok)return t.kullanici=null,t.yay(),null;let e=!1;try{let n=0;const a=await Promise.race([k("/api/auth/ben"),new Promise((l,f)=>{n=setTimeout(()=>f(new Error("zaman aşımı")),6e3)})]).finally(()=>clearTimeout(n));if(a.ok){const l=await u(a);t.kullanici=l.kullanici,t.portfoy=l.portfoy||null}else t.kullanici=null,e=a.status===0||a.status>=500}catch{t.kullanici=null,e=!0}return t.kullanici?v(t.kullanici):e?t.kullanici=v():v(null),t.cevrimdisi=e&&!!t.kullanici,t.cevrimdisi&&(t.durum="cevrimdisi"),t.yay(),t.kullanici},async kayit(e){if(r.hesapYok)throw Object.assign(new Error("Bu demo sürümünde hesaplar kapalı. İlerlemen bu tarayıcıda saklanıyor."),{alanlar:{}});const n=await k("/api/auth/kayit","POST",e),a=await u(n);if(!n.ok)throw Object.assign(new Error(a.error||"Kayıt başarısız."),{alanlar:a.alanlar||{},status:n.status});return t.kullanici=a.kullanici,t.yay(),a.kullanici},async giris(e){if(r.hesapYok)throw Object.assign(new Error("Bu demo sürümünde hesaplar kapalı. İlerlemen bu tarayıcıda saklanıyor."),{alanlar:{}});const n=await k("/api/auth/giris","POST",e),a=await u(n);if(!n.ok)throw Object.assign(new Error(a.error||"Giriş başarısız."),{status:n.status});return t.kullanici=a.kullanici,t.yay(),a.kullanici},async cikis(){if(v(null),clearTimeout(t.zamanlayici),await t.esitle(),t.durum!=="esitlendi")return window.alert("İlerlemen henüz gönderilemedi. Kayıtların bu cihazda kaldı. Bağlantını kontrol edip çıkışı yeniden dene."),!1;try{if(!(await k("/api/auth/cikis","POST",{})).ok)throw new Error}catch{return window.alert("Çıkış yapılamadı. Tekrar dene."),!1}try{r.kayitlariSil(),localStorage.removeItem(h)}catch{}return t.kullanici=null,t.yay(),!0},async esitle(e=!0){if(!t.kullanici||t.cevrimdisi)return t.durum="cevrimdisi",!1;t.durum="esitleniyor",t.yay();let n=null;try{n=localStorage.getItem(h)}catch{}if(n&&n!==t.kullanici.id){r.store.replace({},{sessiz:!0});try{r.kayitlariSil()}catch{}}try{localStorage.setItem(h,t.kullanici.id)}catch{}try{const a=await k("/api/ilerleme");if(!a.ok)throw new Error;const l=(await u(a)).ilerleme||{};let f=!1;for(const b of r.paths){g.set(t.kullanici.id+"/"+b.id,l[b.id]?.guncelleme||0);const w=r.readLangState(b.id),S=l[b.id]&&l[b.id].durum;if(!w&&!S)continue;const _=b.id==="linux"?r.mergeLinux(w,S):r.mergeProgress(w,S);if(_&&(m(_)!==m(w)&&(b.id===r.lang?(r.store.replace(_,{sessiz:!0}),f=!0):localStorage.setItem(b.key,JSON.stringify(_))),m(_)!==m(S))){const O=await o(b.id,_);if(e&&O.status===409)return t.esitle(!1);if(!O.ok)throw new Error("Kayıt bekliyor")}}return t.durum="esitlendi",t.yay(),f}catch{return t.durum="hata",t.yay(),!1}},zamanlayici:null,planla(){t.kullanici&&(clearTimeout(t.zamanlayici),t.durum="esitleniyor",t.yay(),t.zamanlayici=setTimeout(()=>t.yukleSimdi().catch(()=>{t.durum="hata",t.yay()}),r.lang==="linux"?350:1500))},async yukleSimdi(){if(!t.kullanici||!r.store)return;clearTimeout(t.zamanlayici),t.zamanlayici=null;let e;if(!g.has(t.kullanici.id+"/"+r.lang))return r.store.save({sessiz:!0}),t.esitle();try{if(e=await o(r.lang,r.store.state),e.status===409)return t.esitle()}catch{e={ok:!1,status:0}}!e.ok&&(e.status===0||e.status>=500)&&typeof navigator<"u"&&navigator.onLine===!1?(t.cevrimdisi=!0,t.durum="cevrimdisi"):(t.cevrimdisi=!1,t.durum=e.ok?"esitlendi":"hata",e.status===409&&window.KD_APP?.toast("Başka cihazda değişiklik var. Hesap merkezinden eşitle.")),t.yay()},async portfoyKaydet(e){const n=await k("/api/portfoy","PUT",e),a=await u(n);if(!n.ok)throw new Error(a.error||"Portföy kaydedilemedi.");return t.portfoy=a.portfoy,t.yay(),a.portfoy},verim(){const e={};for(const n of r.paths){const a=r.store&&n.id===r.lang?r.store.state:r.readLangState(n.id);a&&(e[n.id]=a)}return{tur:"quagen-verim",surum:1,tarih:new Date().toISOString(),hesap:t.kullanici||null,portfoy:t.portfoy||null,profil:r.readProfile(),ilerleme:e}},verimiYukle(e){const n=f=>!!f&&typeof f=="object"&&!Array.isArray(f);if(!n(e))throw new Error("Dosya okunamadı.");const a=e.tur==="quagen-verim"?e.ilerleme:"phases"in e?{[r.lang]:e}:null,l=n(a)?r.paths.filter(f=>n(a[f.id])&&n(a[f.id].phases)):[];if(!l.length)throw new Error("Bu dosyada QUAGEN ilerlemesi yok.");for(const f of l){const b=Object.assign({},a[f.id],{updatedAt:Date.now()});f.id===r.lang?r.store.replace(b):localStorage.setItem(f.key,JSON.stringify(b))}return l.map(f=>f.id)},async hesapSil(e){const n=await k("/api/hesap","DELETE",{parola:e}),a=await u(n);if(!n.ok)throw new Error(a.error||"Hesap silinemedi.");clearTimeout(t.zamanlayici),t.zamanlayici=null,t.portfoy=null;try{r.kayitlariSil(),localStorage.removeItem(h);for(const l of Object.keys(localStorage))/^(kd-|quagen-)/.test(l)&&localStorage.removeItem(l)}catch{}v(null),t.kullanici=null,t.yay()}};r.hesap=t,r.onSave=()=>t.planla();const x=()=>{if(t.kullanici&&t.durum==="esitleniyor"&&r.store)try{clearTimeout(t.zamanlayici);const e=JSON.stringify({durum:r.store.state,base:g.get(t.kullanici.id+"/"+r.lang)??0});fetch("/api/ilerleme/"+r.lang,{method:"PUT",keepalive:(typeof TextEncoder=="function"?new TextEncoder().encode(e).length:e.length)<=6e4,credentials:"same-origin",headers:{"Content-Type":"application/json"},body:e}).then(async n=>{if(!n.ok)return;const a=await u(n);a.guncelleme&&t.kullanici&&g.set(t.kullanici.id+"/"+r.lang,a.guncelleme)}).catch(()=>{})}catch{}};let s=0;addEventListener("online",c);function c(){!t.kullanici||r.hesapYok||t.ben().then(e=>{if(e&&!t.cevrimdisi)return r.store.save({sessiz:!0}),t.esitle()}).catch(()=>{})}t.dinle(()=>{clearTimeout(s),t.cevrimdisi&&typeof navigator<"u"&&navigator.onLine&&(s=setTimeout(c,2e4),s&&s.unref&&s.unref())}),addEventListener("pagehide",x),addEventListener("visibilitychange",()=>{typeof document<"u"&&document.visibilityState==="hidden"&&x()})}(window.KD),function(r){const h=r.store,y=[.4872,1.4003,3.7145,13.8206,5.1618,1.2298,.8975,.031,1.6474,.1367,1.0461,2.1072,.0793,.3246,1.587,.2272,2.8755],v=-.5,u=19/81,k=.9,g=864e5,o=6e4,m={0:1,3:2,4:3,5:4},i=s=>Math.min(10,Math.max(1,s)),d=(s,c)=>Math.pow(1+u*s/c,v),p=s=>i(y[4]-(s-3)*y[5]),E=s=>Math.min(36500,Math.max(1,Math.round(s/u*(Math.pow(k,1/v)-1))));function j(s){if(!s||s.s!==void 0)return s;const c={s:null,d:null,last:null,due:s.due||Date.now(),reps:s.reps||0,lapses:0};return s.reps>0&&s.interval>0&&(c.s=s.interval,c.d=i(11-(s.ease-1.3)*5),c.last=c.due-s.interval*g),c}function t(s,c,e=Date.now()){const n=m[c]||3,a=Object.assign({},s);if(!a.s)a.s=y[n-1],a.d=p(n);else{const l=Math.max(0,(e-(a.last||e))/g),f=d(l,a.s);a.d=i(y[7]*p(3)+(1-y[7])*(a.d-y[6]*(n-3))),n===1?(a.s=Math.max(.1,y[11]*Math.pow(a.d,-y[12])*(Math.pow(a.s+1,y[13])-1)*Math.exp(y[14]*(1-f))),a.lapses=(a.lapses||0)+1):a.s=a.s*(Math.exp(y[8])*(11-a.d)*Math.pow(a.s,-y[9])*(Math.exp(y[10]*(1-f))-1)*(n===2?y[15]:1)*(n===4?y[16]:1)+1)}return a.reps=(a.reps||0)+1,a.last=e,a.due=n===1?e+10*o:e+E(a.s)*g,a}const x=s=>{const c=s/o;if(c<60)return Math.round(c)+" dk";const e=s/g;return e<30?Math.round(e)+" gün":e<365?Math.round(e/30)+" ay":(e/365).toFixed(1)+" yıl"};for(const s in h.state.cards)h.state.cards[s]=j(h.state.cards[s]);r.srs={enroll(s){let c=!1;s.forEach(e=>{h.state.cards[e]||(h.state.cards[e]={s:null,d:null,last:null,due:Date.now(),reps:0,lapses:0},c=!0)}),c&&h.save()},review(s,c){const e=t(j(h.state.cards[s])||{s:null,reps:0},c);return h.state.cards[s]=e,h.save(),e},preview(s){const c=j(h.state.cards[s])||{s:null},e=Date.now();return Object.fromEntries([0,3,4,5].map(n=>[n,x(t(c,n,e).due-e)]))},retrievability(s){const c=h.state.cards[s];return!c||!c.s||!c.last?null:d((Date.now()-c.last)/g,c.s)},due(s){const c=Date.now();return s.filter(e=>h.state.cards[e.id]&&h.state.cards[e.id].due<=c)},upcoming(s=7){const c=Array(s).fill(0),e=new Date;e.setHours(0,0,0,0);for(const n in h.state.cards){const a=Math.floor((h.state.cards[n].due-e)/g);a>=0&&a<s?c[a]++:a<0&&c[0]++}return c}}}(window.KD),function(r){const h=r.store,y={L0:.15,T:.12,S:.1,G:.2},v=u=>Math.min(.999,Math.max(.001,u));r.bkt={MASTERY:.95,get(u){const k=h.state.skills[u];return k??null},observe(u,k,g=1){let o=h.state.skills[u]==null?y.L0:v(h.state.skills[u]);const m=y.S,i=Math.min(.45,y.G+(1-g)*.25),d=k?o*(1-m)/(o*(1-m)+(1-o)*i):o*m/(o*m+(1-o)*(1-i));return o=d+(1-d)*y.T,h.state.skills[u]=v(Math.round(o*1e3)/1e3),h.save(),o},prior(u,k){h.state.skills[u]=Math.max(h.state.skills[u]||0,k),h.save()}},r.calib={record(u,k){h.state.calib.push({c:u,ok:!!k,t:Date.now()}),h.state.calib.length>400&&h.state.calib.shift(),h.save()},summary(){const u=h.state.calib;if(!u.length)return null;const k=u.reduce((i,d)=>i+Math.pow(d.c-(d.ok?1:0),2),0)/u.length,g=[.3,.6,.9].map(i=>{const d=u.filter(p=>p.c===i);return{c:i,n:d.length,rate:d.length?d.filter(p=>p.ok).length/d.length:null}}),o=u.reduce((i,d)=>i+d.c,0)/u.length,m=u.filter(i=>i.ok).length/u.length;return{n:u.length,brier:k,buckets:g,bias:o-m}}}}(window.KD),function(r){r.TABLO_SRC="console.table=function(v){if(v===null||typeof v!=='object')return console.log(v);var ks=Object.keys(v),bas=[],tek=false,nes=function(x){return x!==null&&typeof x==='object'},yaz=function(x){return x===undefined?'':typeof x==='string'?x:fmt(x)};ks.forEach(function(k){if(nes(v[k]))Object.keys(v[k]).forEach(function(s){if(bas.indexOf(s)<0)bas.push(s)});else tek=true});var l=[['(index)'].concat(bas,tek?['Values']:[])].concat(ks.map(function(k){return[k].concat(bas.map(function(s){return nes(v[k])?yaz(v[k][s]):''}),tek?[nes(v[k])?'':yaz(v[k])]:[])})),en=l[0].map(function(_,i){return Math.max.apply(null,l.map(function(r){return Array.from(r[i]).length}))}),cizgi=function(a,b,c){return a+en.map(function(n){return'─'.repeat(n+2)}).join(b)+c},s=l.map(function(r){return'│'+r.map(function(x,i){return' '+x+' '.repeat(en[i]-Array.from(x).length)+' '}).join('│')+'│'});s.splice(1,0,cizgi('├','┼','┤'));console.log([cizgi('┌','┬','┐')].concat(s,[cizgi('└','┴','┘')]).join(String.fromCharCode(10)))};";const h=`
+const fmt = (v) => {
+  try {
+    if (typeof v === "string") return JSON.stringify(v);
+    if (typeof v === "function") return "[Function " + (v.name || "anonim") + "]";
+    if (v === undefined) return "undefined";
+    if (typeof v === "number" && isNaN(v)) return "NaN";
+    if (v instanceof Promise) return "Promise {…}";
+    if (v instanceof Error) return v.name + ": " + v.message;
+    return JSON.stringify(v);
+  } catch (e) { return String(v); }
+};
+const logFmt = (v) => typeof v === "string" ? v : fmt(v);
+["log", "info", "warn", "error"].forEach((k) => {
+  console[k] = (...a) => postMessage({ type: "log", level: k, text: a.map(logFmt).join(" ") });
+});
+${r.TABLO_SRC}
+function eq(a, b) {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  if (ka.length !== kb.length) return false;
+  return ka.every((k) => eq(a[k], b[k]));
+}
+const lineOf = (err) => {
+  const m = String(err && err.stack || "").match(/<anonymous>:(\\d+):\\d+/);
+  return m ? Math.max(1, Number(m[1]) - 2) : null;
+};
+const SQL_BASE = "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/";
+let SQLP = null;
+function sqlReady() {
+  if (!SQLP) { importScripts(SQL_BASE + "sql-wasm.js"); SQLP = initSqlJs({ locateFile: (f) => SQL_BASE + f }); }
+  return SQLP;
+}
+const lastSet = (r) => (r && r.length ? r[r.length - 1] : { columns: [], values: [] });
+const rowKey = (r) => JSON.stringify(r);
+const byKey = (a, b) => (rowKey(a) < rowKey(b) ? -1 : rowKey(a) > rowKey(b) ? 1 : 0);
+async function runSql(d) {
+  let SQL;
+  try { SQL = await sqlReady(); } catch (err) { postMessage({ type: "done", error: "SQLite yüklenemedi. İnternet bağlantını kontrol et." }); return; }
+  const fresh = () => { const db = new SQL.Database(); if (d.setup) db.run(d.setup); return db; };
+  let table = null;
+  try { const db = fresh(); table = lastSet(db.exec(d.code)); db.close(); }
+  catch (err) { postMessage({ type: "done", error: "SQL hatası: " + err.message }); return; }
+  if (!d.tests) { postMessage({ type: "done", table }); return; }
+  const results = [];
+  for (const t of d.tests) {
+    const label = t.label;
+    try {
+      if (t.codeMatch) { const ok = new RegExp(t.codeMatch, "i").test(d.code); results.push({ label, pass: ok, got: ok ? "var" : "yok", expected: t.codeHint || "kodda bulunmalı" }); continue; }
+      const db = fresh();
+      let set = lastSet(db.exec(d.code));
+      if (t.fails) { let failed = false; try { db.exec(t.fails); } catch (e2) { failed = true; } db.close(); results.push({ label, pass: failed, got: failed ? "reddedildi" : "kabul edildi", expected: "veritabanı reddetmeli" }); continue; }
+      if (t.verify) set = lastSet(db.exec(t.verify));
+      db.close();
+      const rows = set.values;
+      if (t.contains) { const ok = JSON.stringify(rows).includes(t.contains); results.push({ label, pass: ok, got: fmt(rows), expected: "'" + t.contains + "' içermeli" }); continue; }
+      const pass = t.unordered ? eq(rows.slice().sort(byKey), t.expected.slice().sort(byKey)) : eq(rows, t.expected);
+      results.push({ label, pass, got: fmt(rows), expected: fmt(t.expected) });
+    } catch (err) {
+      results.push({ label, pass: false, got: "SQL hatası: " + err.message, expected: fmt(t.expected), error: true });
+    }
+  }
+  postMessage({ type: "done", results, table });
+}
+onmessage = async (e) => {
+  const { code, fn, tests, wait } = e.data;
+  if (e.data.mode === "sql") return runSql(e.data);
+  if (e.data.db) {
+    try {
+      const SQL = await sqlReady();
+      const db = new SQL.Database(); db.run(e.data.db);
+      self.db = db;
+      self.sorgu = (q, p) => { const st = db.prepare(q); if (p) st.bind(p); const out = []; while (st.step()) out.push(st.getAsObject()); st.free(); return out; };
+      self.calistir = (q, p) => { db.run(q, p); const degisen = db.getRowsModified(); return { degisen, sonId: self.sorgu("SELECT last_insert_rowid() AS id")[0].id }; };
+    } catch (err) { postMessage({ type: "done", error: "SQLite yüklenemedi. İnternet bağlantını kontrol et." }); return; }
+  }
+  let scope;
+  try {
+    scope = new Function(code + "\\n;return function (__x) { return eval(__x); };")();
+  } catch (err) {
+    postMessage({ type: "done", error: err.name + ": " + err.message, line: lineOf(err) });
+    return;
+  }
+  if (!tests) {
+    await new Promise((r) => setTimeout(r, wait || 700));
+    postMessage({ type: "done" });
+    return;
+  }
+  const results = [];
+  for (const t of tests) {
+    const label = t.label || (fn + "(" + (t.args || []).map(fmt).join(", ") + ")");
+    try {
+      let val;
+      if (t.setup) scope(t.setup);
+      const t0 = performance.now();
+      if (t.expr) val = scope(t.expr);
+      else {
+        const f = scope("typeof " + fn + " !== 'undefined' ? " + fn + " : undefined");
+        if (typeof f !== "function") throw new ReferenceError("'" + fn + "' adında bir fonksiyon bulunamadı");
+        val = f(...structuredClone(t.args || []));
+      }
+      val = await val;
+      const ms = performance.now() - t0;
+      if ("throws" in t) { results.push({ label, pass: false, got: fmt(val), expected: "hata fırlatmalı → " + t.throws }); continue; }
+      const dogru = eq(val, t.expected);
+      if (t.maxMs && dogru && ms > t.maxMs) { results.push({ label, pass: false, slow: true, ms: Math.round(ms), got: "doğru sonuç, ama " + Math.round(ms) + " ms sürdü", expected: "en fazla " + t.maxMs + " ms" }); continue; }
+      results.push({ label, pass: dogru, got: fmt(val), expected: fmt(t.expected), ms: t.maxMs ? Math.round(ms) : undefined });
+    } catch (err) {
+      if ("throws" in t) {
+        const ok = t.throws === true || (err && err.message === t.throws);
+        results.push({ label, pass: ok, got: "Hata: " + (err && err.message), expected: "hata → " + t.throws });
+      } else {
+        results.push({ label, pass: false, got: (err && err.name) + ": " + (err && err.message), expected: fmt(t.expected), error: true, line: lineOf(err) });
+      }
+    }
+  }
+  postMessage({ type: "done", results });
+};`;let y=null;r.run=function(v,u={}){return new Promise(k=>{y||(y=URL.createObjectURL(new Blob([h],{type:"text/javascript"})));const g=new Worker(y),o=[],m=u.timeout||3e3,i=setTimeout(()=>{g.terminate(),k({logs:o,timeout:!0,error:"Zaman aşımı: kod "+m/1e3+" saniyede bitmedi. Sonsuz döngü olabilir mi?"})},m);g.onmessage=d=>{const p=d.data;if(p.type==="log"){o.push(p),u.onLog&&u.onLog(p);return}clearTimeout(i),g.terminate(),k(Object.assign({logs:o},p))},g.onerror=d=>{d.preventDefault(),clearTimeout(i),g.terminate(),k({logs:o,error:d.message})},g.postMessage({code:v,fn:u.fn,tests:u.tests,wait:u.wait,mode:u.mode,setup:u.setup,db:u.db})})}}(window.KD),function(r){const h="body{margin:16px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#121110;background:#fff}",y=`{
+    "/api/kurslar": [{ "id": 1, "ad": "JavaScript", "sure": 10 }, { "id": 2, "ad": "CSS", "sure": 6 }, { "id": 3, "ad": "React", "sure": 12 }],
+    "/api/kullanici/1": { "id": 1, "ad": "Deniz", "rol": "öğrenci" },
+    "/api/kullanici/2": { "id": 2, "ad": "Ece", "rol": "mentor" },
+    "/api/katalog": [
+      { "id": 1, "ad": "React", "sure": 12, "seviye": "orta" },
+      { "id": 2, "ad": "CSS", "sure": 6, "seviye": "başlangıç" },
+      { "id": 3, "ad": "Node.js", "sure": 14, "seviye": "orta" },
+      { "id": 4, "ad": "HTML", "sure": 4, "seviye": "başlangıç" },
+      { "id": 5, "ad": "TypeScript", "sure": 8, "seviye": "ileri" }
+    ]
+  }`,v="https://unpkg.com/react@18.3.1/umd/react.development.js",u="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js",k="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js";let g=null;r.loadBabel=()=>g||(g=new Promise((s,c)=>{if(window.Babel)return s(window.Babel);const e=document.createElement("script");e.src=k,e.onload=()=>s(window.Babel),e.onerror=()=>{g=null,c(new Error("JSX derleyicisi yüklenemedi. İnternet bağlantını kontrol et."))},document.head.appendChild(e)})),r.compileJsx=async s=>{const c=await r.loadBabel(),e=s.replace(/^[ \t]*import\b[^\n]*$/gm,"").replace(/^([ \t]*)export\s+default\s+(?=(function|class)\b)/gm,"$1").replace(/^([ \t]*)export\s+default\s+[A-Za-z_$][\w$]*\s*;?[ \t]*$/gm,"").replace(/^([ \t]*)export\s+(?=(function|const|let|class)\b)/gm,"$1");try{return{code:c.transform(e,{presets:[["react",{runtime:"classic"}]],retainLines:!0,sourceType:"script",filename:"App.jsx"}).code}}catch(n){return{error:"SyntaxError: "+String(n.message||n).split(`
+`)[0].replace(/^.*?App\.jsx:\s*/,"").replace(/\s*\(\d+:\d+\)\s*$/,""),line:n.loc?n.loc.line:null}}};const o=`<script>
+Object.assign(window, { useState: React.useState, useEffect: React.useEffect, useRef: React.useRef, useMemo: React.useMemo, useCallback: React.useCallback, useReducer: React.useReducer, useContext: React.useContext, createContext: React.createContext, Fragment: React.Fragment });
+window.kd = {
+  $: function (s) { return document.querySelector(s); },
+  $$: function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); },
+  text: function (s) { var e = document.querySelector(s); return e ? e.textContent : null; },
+  tick: function (ms) { return window.__kdWait(ms == null ? 30 : ms); },
+  click: function (s) { var e = typeof s === "string" ? document.querySelector(s) : s; if (!e) throw new Error("Öğe bulunamadı: " + s); e.click(); return kd.tick(); },
+  type: function (s, v) {
+    var e = typeof s === "string" ? document.querySelector(s) : s; if (!e) throw new Error("Öğe bulunamadı: " + s);
+    var P = e.tagName === "TEXTAREA" ? HTMLTextAreaElement : e.tagName === "SELECT" ? HTMLSelectElement : HTMLInputElement;
+    Object.getOwnPropertyDescriptor(P.prototype, "value").set.call(e, v);
+    e.dispatchEvent(new Event(e.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
+    return kd.tick();
+  },
+  submit: function (s) { var f = document.querySelector(s); if (!f) throw new Error("Form bulunamadı: " + s); f.requestSubmit(); return kd.tick(); },
+  mount: function (C, props) {
+    var d = document.createElement("div"); d.className = "kd-test"; d.hidden = true; document.body.appendChild(d);
+    var r = ReactDOM.createRoot(d);
+    ReactDOM.flushSync(function () { r.render(React.createElement(C, props || {})); });
+    d.rerender = function (p) { ReactDOM.flushSync(function () { r.render(React.createElement(C, p || {})); }); };
+    return d;
+  },
+  hook: function (fn) { var out = {}; function H() { out.current = fn(); return null; } kd.mount(H); return out; },
+  get errs() { return window.__kdLogs.filter(function (l) { return l.level === "error" || l.level === "warn"; }).map(function (l) { return l.text; }); }
+};
+</script>`,m=`<script>
+try {
+  var __r = document.getElementById("root");
+  if (__r && !__r.hasChildNodes() && typeof App === "function") {
+    var __root = ReactDOM.createRoot(__r);
+    ReactDOM.flushSync(function () { __root.render(React.createElement(App)); });
+  }
+} catch (e) { window.__kdSend({ type: "error", error: (e && e.name ? e.name + ": " : "") + (e && e.message || e) }); }
+</script>`,i="Zaman aşımı: döngü bitmiyor. Sonsuz döngü olabilir mi?",d='if(++window.__kdL>3e6)throw new Error("'+i+'");',p='(++window.__kdL>3e6&&(function(){throw new Error("'+i+'");})())',E=s=>String(s).replace(/\b(?:(?:for|while)\s*\(((?:[^()]|\([^()]*\))*)\)|do)\s*\{/g,c=>c+d).replace(/\bwhile\s*\(((?:[^()]|\([^()]*\))*)\)\s*(?!\{)/g,(c,e)=>`while((${p},(${e.trim()||"false"})))`).replace(/\bfor\s*\(([^;()]*);([^;()]*);((?:[^()]|\([^()]*\))*)\)\s*(?!\{)/g,(c,e,n,a)=>`for(${e};(${p},${n.trim()?"("+n+")":"true"});${a})`);r.guardLoop=E;const j=s=>String(s).replace(/<\/script/gi,"<\\/script");function t(s){return`<script>(function(){
+var ID=${JSON.stringify(s)};
+function send(m){m.kdRun=ID;parent.postMessage(m,"*");}
+function fmt(v){try{if(typeof v==="string")return JSON.stringify(v);if(v===undefined)return"undefined";if(typeof v==="number"&&isNaN(v))return"NaN";if(typeof v==="function")return"[Function "+(v.name||"anonim")+"]";if(v instanceof Element)return"<"+v.tagName.toLowerCase()+">";if(v instanceof Promise)return"Promise {…}";if(v instanceof Error)return v.name+": "+v.message;return JSON.stringify(v);}catch(e){return String(v);}}
+window.__kdLogs=[];
+["log","info","warn","error"].forEach(function(k){console[k]=function(){var a=[].slice.call(arguments);if(typeof a[0]==="string"&&a[0].indexOf("%")>-1){var f=a.shift();f=f.replace(/%[sdoOc]/g,function(t){if(!a.length)return t;var v=a.shift();return t==="%c"?"":String(v);});a.unshift(f);}var text=a.map(function(x){return typeof x==="string"?x:fmt(x);}).join(" ");window.__kdLogs.push({level:k,text:text});send({type:"log",level:k,text:text});};});${r.TABLO_SRC}
+addEventListener("error",function(e){send({type:"error",error:(e.error&&e.error.name?e.error.name+": ":"")+String(e.message).replace(/^Uncaught (\\w+: )?/,""),line:e.lineno});});
+addEventListener("unhandledrejection",function(e){send({type:"log",level:"error",text:"Yakalanmamış Promise hatası: "+(e.reason&&e.reason.message||e.reason)});});
+addEventListener("submit",function(e){if(!e.defaultPrevented){e.preventDefault();window.__kdNoPrevent=true;console.warn("Form gönderildi ve sayfa yenilenecekti! e.preventDefault() unuttun mu?");}});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!e.defaultPrevented){e.preventDefault();}});
+/* Zamanlayıcı kısıtlamasından (arka plan sekmesi) etkilenmeyen bekleme: MessageChannel ile olay döngüsüne yol ver */
+var __mc=new MessageChannel(),__q=[];__mc.port1.onmessage=function(){var f=__q.shift();if(f)f();};
+function __yield(){return new Promise(function(r){__q.push(r);__mc.port2.postMessage(0);});}
+window.__kdWait=function(ms){var end=performance.now()+ms;function loop(){return performance.now()>=end?Promise.resolve():__yield().then(loop);}return loop();};
+var DB=${y};
+function FakeResponse(body,status,url){this.status=status;this.ok=status>=200&&status<300;this.statusText=status===200?"OK":"Not Found";this.url=url;this.headers={get:function(h){return /content-type/i.test(h)?"application/json":null;}};this._b=body;this.bodyUsed=false;}
+FakeResponse.prototype.text=function(){this.bodyUsed=true;return Promise.resolve(this._b);};
+FakeResponse.prototype.json=function(){this.bodyUsed=true;var b=this._b;return new Promise(function(ok,no){try{ok(JSON.parse(b));}catch(e){no(e);}});};
+FakeResponse.prototype.clone=function(){return new FakeResponse(this._b,this.status,this.url);};
+window.fetch=function(url){return new Promise(function(r){window.__kdWait(40).then(function(){var u=String(url).replace(/^https?:\\/\\/[^/]+/,"").split("?")[0];var hit=DB[u];r(new FakeResponse(JSON.stringify(hit!==undefined?hit:{hata:"Bulunamadı"}),hit!==undefined?200:404,String(url)));});});};
+window.__kdL=0;window.__kdSend=send;window.__kdFmt=fmt;
+})();</script>`}function x(s){return`<script>(async function(){
+await window.__kdWait(80);
+for(var son=performance.now()+2500;performance.now()<son&&!document.documentElement.offsetWidth;)await window.__kdWait(25);
+var send=window.__kdSend,fmt=window.__kdFmt;
+function eq(a,b){if(Object.is(a,b))return true;if(typeof a!=="object"||typeof b!=="object"||!a||!b)return false;if(Array.isArray(a)!==Array.isArray(b))return false;var ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(function(k){return eq(a[k],b[k]);});}
+var tests=${j(JSON.stringify(s||null))};
+if(!tests){await window.__kdWait(400);send({type:"done"});return;}
+var results=[];
+for(var i=0;i<tests.length;i++){var t=tests[i];
+  try{var v=(0,eval)(t.check);v=await v;results.push({label:t.label,pass:eq(v,t.expected),got:fmt(v),expected:fmt(t.expected)});}
+  catch(err){results.push({label:t.label,pass:false,got:(err&&err.name)+": "+(err&&err.message),expected:fmt(t.expected),error:true});}
+}
+send({type:"done",results:results});
+})();</script>`}r.runWeb=async function(s){let c=null;if(s.lang==="jsx"){try{c=await r.compileJsx(s.code)}catch(e){c={error:e.message}}if(c.error){if(s.host){const e=document.createElement("pre");e.className="preview-error",e.textContent=c.error+(c.line?`
+(`+c.line+". satır)":""),s.host.replaceChildren(e)}return{logs:[{level:"error",text:c.error}],error:c.error,line:c.line}}}return new Promise(e=>{const n=Math.random().toString(36).slice(2);let a=`<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>${h}</style>`,l="",f=0;s.lang==="css"?(a+=`<style>${s.code}</style>`,l=s.scaffold||""):s.lang==="html"?l=s.code:s.lang==="jsx"?l=s.scaffold||'<div id="root"></div>':l=s.scaffold||"",s.lang==="jsx"&&(a+=`<script src="${v}"></script><script src="${u}"></script>`);let b=a+t(n)+(s.lang==="jsx"?o:"")+`</head><body>
+`+l+`
+`;(s.lang==="js"||s.lang==="jsx")&&(b+=`<script>
+`,f=b.split(`
+`).length,b+=j(E(c?c.code:s.code))+`
+</script>
+`,s.lang==="jsx"&&(b+=m)),b+=x(s.tests)+"</body></html>";let w=s.host;w||(w=document.getElementById("kd-offscreen")||Object.assign(document.body.appendChild(document.createElement("div")),{id:"kd-offscreen"}),w.style.cssText="position:fixed;left:-10000px;top:0;width:800px;height:600px;");const S=document.createElement("iframe");S.setAttribute("sandbox","allow-scripts allow-forms"),S.title="Önizleme",S.className="preview-frame",w.replaceChildren(S);const _=[];let O=null,A=null,L=!1;const z=T=>{L||(L=!0,clearTimeout(R),removeEventListener("message",N),e(Object.assign({logs:_,error:O,line:A},T)))},N=T=>{const M=T.data;if(!(T.source!==S.contentWindow||!M||M.kdRun!==n)){if(M.type==="log"){_.push(M);return}if(M.type==="error"){_.push({level:"error",text:M.error}),O||(O=M.error,(s.lang==="js"||s.lang==="jsx")&&M.line>=f&&(A=M.line-f+1));return}M.type==="done"&&z({results:M.results})}},R=setTimeout(()=>z({timeout:!0,error:O||"Zaman aşımı: sayfa yanıt vermedi. Sonsuz döngü olabilir mi?"}),s.lang==="jsx"?9e3:5e3);addEventListener("message",N),S.srcdoc=b})}}(window.KD),function(r){const h=['#line 1 "quagen_on.h"',"#include <stdio.h>","#include <stdlib.h>","#include <string.h>","#include <stdbool.h>","#include <stdint.h>","#include <math.h>","#include <ctype.h>","#include <stdarg.h>","static long kd_ayrilan = 0;","static inline const char *kd_yaz(const char *b, ...) { static char m[400]; va_list a; va_start(a, b); vsnprintf(m, sizeof m, b, a); va_end(a); return m; }","#ifdef KD_TARAYICI","#define KD_BAS 16","#define KD_CANLI 0x51A6E7u","#define KD_OLU 0xDEADF0u",'static void kd_dur(const char *tur, void *p) { fprintf(stderr, "QUAGEN bellek denetimi: %s (%p)\\n", tur, p); abort(); }',"static void kd_kontrol(void *p) { unsigned char *b = (unsigned char *)p - KD_BAS; unsigned m = *(unsigned *)(b + 8);",'  if (m == KD_OLU) kd_dur("double-free: ayni bellek iki kez free edildi", p);','  if (m != KD_CANLI) kd_dur("bad-free: malloc ile alinmamis bir adres", p);','  size_t n = *(size_t *)b; for (int i = 0; i < 8; i++) if (b[KD_BAS + n + i] != 0xFD) kd_dur("heap-buffer-overflow: ayrilan blogun sonundan tasildi", p); }',"static void *kd_malloc(size_t n) { unsigned char *b = malloc(KD_BAS + n + 8); if (!b) return NULL;","  *(size_t *)b = n; *(unsigned *)(b + 8) = KD_CANLI; memset(b + KD_BAS, 0xBE, n); memset(b + KD_BAS + n, 0xFD, 8); kd_ayrilan++; return b + KD_BAS; }","static void *kd_calloc(size_t a, size_t c) { if (c && a > (size_t)-1 / c) return NULL; void *p = kd_malloc(a * c); if (p) memset(p, 0, a * c); return p; }","static void kd_free(void *p) { if (!p) return; kd_kontrol(p); unsigned char *b = (unsigned char *)p - KD_BAS;","  *(unsigned *)(b + 8) = KD_OLU; memset(p, 0xDD, *(size_t *)b); kd_ayrilan--; }","static void *kd_realloc(void *p, size_t n) { if (!p) return kd_malloc(n); kd_kontrol(p); size_t eski = *(size_t *)((unsigned char *)p - KD_BAS);","  void *q = kd_malloc(n); if (!q) return NULL; memcpy(q, p, eski < n ? eski : n); kd_free(p); return q; }","#else","static inline void *kd_malloc(size_t n) { void *p = malloc(n); if (p) kd_ayrilan++; return p; }","static inline void *kd_calloc(size_t a, size_t b) { void *p = calloc(a, b); if (p) kd_ayrilan++; return p; }","static inline void *kd_realloc(void *p, size_t n) { void *q = realloc(p, n); if (!p && q) kd_ayrilan++; return q; }","static inline void kd_free(void *p) { if (p) kd_ayrilan--; free(p); }","#endif","#define malloc kd_malloc","#define calloc kd_calloc","#define realloc kd_realloc","#define free kd_free",'#line 1 "main.c"'].join(`
+`)+`
+`,y={int:t=>`printf("\\n@@KD%d@@%d\\n", __i, (int)(${t}));`,long:t=>`printf("\\n@@KD%d@@%ld\\n", __i, (long)(${t}));`,size:t=>`printf("\\n@@KD%d@@%zu\\n", __i, (size_t)(${t}));`,double:t=>`printf("\\n@@KD%d@@%.9g\\n", __i, (double)(${t}));`,char:t=>`printf("\\n@@KD%d@@%c\\n", __i, (char)(${t}));`,bool:t=>`printf("\\n@@KD%d@@%d\\n", __i, (${t}) ? 1 : 0);`,str:t=>`{ const char *kd_s = (${t}); printf("\\n@@KD%d@@%s\\n", __i, kd_s ? kd_s : "(null)"); }`};y.yaz=t=>y.str(`kd_yaz(${t})`);function v(t){return`
+#line 1 "quagen_test.c"
+int main(void) {
+  setvbuf(stdout, NULL, _IONBF, 0);
+${t.map((s,c)=>s.expr?`  { int __i = ${c}; ${s.setup||""}
+    ${y[s.type||"int"](s.expr)} }`:"").join(`
+`)}
+  return 0;
+}
+`}const u=(t,x)=>x==="str"?JSON.stringify(t):x==="char"?"'"+t+"'":String(t),k=t=>String(t).replace(/\r/g,"").split(`
+`).map(x=>x.replace(/\s+$/,"")).join(`
+`).replace(/\n+$/,""),g=[[/heap-buffer-overflow/,"Ayrılan bellek bloğunun dışına erişildi: dizi sınırını aştın ya da metnin sonundaki '\\0' için yer ayırmadın."],[/stack-buffer-overflow/,"Yığındaki bir dizinin sınırı aşıldı: indeks 0 ile n − 1 arasında olmalı."],[/global-buffer-overflow/,"Global bir dizinin sınırı aşıldı."],[/heap-use-after-free/,"free edilmiş belleği kullandın. free'den sonra o işaretçiyle işin bitmiş olmalı."],[/double-free/,"Aynı bellek iki kez free edildi."],[/attempting free on address which was not malloc|bad-free/,"malloc ile alınmamış bir adres free edildi."],[/stack-overflow/,"Yığın taştı: özyinelemenin temel durumu eksik ya da hiç ulaşılmıyor."],[/SEGV|segmentation|null pointer|address 0x0+\b/i,"Geçersiz bir adrese erişildi: NULL ya da başlatılmamış bir işaretçi kullanılıyor olabilir."],[/signed integer overflow/,"İşaretli tam sayı taştı: sonuç türün sınırını aştı. Daha geniş bir tür (long) gerekebilir."],[/division by zero/,"Sıfıra bölme yapıldı."],[/index .* out of bounds/,"Dizi indeksi sınırların dışında."],[/shift exponent/,"Geçersiz bit kaydırma miktarı."],[/load of null pointer|member access within null pointer/,"NULL işaretçi üzerinden okuma yapıldı."],[/memory access out of bounds/,"Belleğin geçersiz bir yerine erişildi: dizi sınırı dışı, NULL ya da başlatılmamış bir işaretçi olabilir."],[/call stack|Maximum call stack|stack exhausted/i,"Yığın taştı: özyinelemenin temel durumu eksik ya da hiç ulaşılmıyor."],[/integer divide by zero|divide by zero/,"Sıfıra bölme yapıldı."],[/integer overflow/,"Tam sayı taşması (ya da INT_MIN / -1) oluştu."],[/\[wasm\] unreachable/,"Program tanımsız bir duruma ulaştı ve durduruldu: işaretli tam sayı taşması, dizi sınırı dışına erişim ya da abort() olabilir. Hata satırını bulmak için değişkenlerin değerlerini printf ile yazdır."]];function o(t){if(!t)return null;if(t.timedOut)return{text:"Program 4 saniyede bitmedi. Döngünün bitiş koşulunu ya da özyinelemenin temel durumunu kontrol et.",line:null};const x=t.stderr||"";if(!x&&t.exitCode===0)return null;const s=x.match(/main\.c:(\d+)/),c=s?Number(s[1]):null,e=g.find(([a])=>a.test(x)),n=(x.match(/SUMMARY: [^\n]+/)||x.match(/runtime error: [^\n]+/)||[""])[0];return e?{text:e[1]+(c?` (main.c, ${c}. satır)`:""),line:c,raw:n}:t.signal?{text:`Program ${t.signal} sinyaliyle sonlandı.`,line:c,raw:n}:t.exitCode!==0&&x?{text:"Program hata ile bitti.",line:c,raw:n||x.split(`
+`)[0]}:null}r.explainCrash=o;function m(t){const x=String(t||"").split(`
+`),s=x.find(n=>/main\.c:\d+:\d+: error/.test(n))||x.find(n=>/error/.test(n))||x[0]||"",c=s.match(/main\.c:(\d+):\d+: (?:fatal )?error: (.*)/),e=x.filter(n=>/main\.c:\d+:\d+: warning/.test(n));return{line:c?Number(c[1]):null,msg:c?c[2]:s,warnings:e}}r.cCompileInfo=m;let i=null;const d=()=>i||(i=fetch("/api/c/token",{cache:"no-store"}).then(t=>{if(!t.ok)throw new Error;return t.json()}).then(t=>t.token).catch(t=>{throw i=null,t})),p=(t,x)=>r.cTarayici?r.cTarayici.calistirHepsi(t,x):Promise.resolve({netError:"C derleyicisi yüklenemedi."});async function E(t,x){if(r.statik)return p(t,x);let s;try{s=await d()}catch{return p(t,x)}try{let c=await fetch("/api/c/run",{method:"POST",headers:{"Content-Type":"application/json","X-Kodera-Token":s},body:JSON.stringify({code:t,runs:x})});c.status===403&&(i=null,s=await d(),c=await fetch("/api/c/run",{method:"POST",headers:{"Content-Type":"application/json","X-Kodera-Token":s},body:JSON.stringify({code:t,runs:x})}));const e=await c.json();return c.ok?e:{netError:e.error||"C çalıştırıcı hata verdi ("+c.status+")."}}catch{return{netError:"C çalıştırıcıya ulaşılamadı. Sunucuyu node server.js ile başlattığından emin ol."}}}r.runC=async function(t,x={}){const s=x.mode||"fn",c=x.tests||null,e=[],n=/\bmain\s*\(/.test(t);let a,l;if(s==="stdout"||!c&&n)a=h+t,l=c?c.filter(_=>!_.codeMatch&&!_.codeNot).map(_=>({stdin:_.stdin||""})):[{stdin:x.stdin||""}];else{const _=c?c.filter(O=>O.expr):[];a=h+t+(c?v(_):`
+int main(void) { return 0; }
+`),l=[{stdin:""}]}const f=await E(a,l);if(f.netError)return{logs:e,error:f.netError};const b=m(f.compile&&f.compile.output);if(b.warnings.forEach(_=>e.push({level:"warn",text:_.replace(/^.*?main\.c:/,"main.c:")})),!f.compile.ok)return{logs:e,error:"Derleme hatası: "+b.msg,line:b.line,compileOutput:f.compile.output,compileError:!0};const w=_=>o(_);if(!c){const _=f.runs[0];_.stdout&&_.stdout.replace(/\n$/,"").split(`
+`).forEach(A=>e.push({level:"log",text:A}));const O=w(_);return O?{logs:e,error:O.text+(O.raw?`
+`+O.raw:""),line:O.line}:(!_.stdout&&!n&&e.push({level:"log",text:"Derleme başarılı"+(b.warnings.length?", uyarıları oku.":", uyarı yok.")+" Bu görevde main yok; kodunu testler çağırır."}),{logs:e})}const S=[];if(s==="stdout"){let _=0;for(const O of c){if(O.codeMatch||O.codeNot){S.push(j(O,t));continue}const A=f.runs[_++],L=w(A),z=k(A.stdout),N=k(O.stdout),R=!L&&(O.contains?z.includes(k(O.contains)):z===N);S.push({label:O.label,pass:R,got:L?L.text:JSON.stringify(z),expected:JSON.stringify(O.contains?"…"+k(O.contains)+"…":N),crash:L,line:L&&L.line})}}else{const _=f.runs[0],O={};String(_.stdout).replace(/@@KD(\d+)@@([^\n]*)/g,(N,R,T)=>(O[R]=T,N));const A=String(_.stdout).replace(/\n?@@KD\d+@@[^\n]*\n?/g,`
+`).trim();A&&A.split(`
+`).forEach(N=>e.push({level:"log",text:N}));const L=w(_);let z=0;for(const N of c){if(N.codeMatch||N.codeNot){S.push(j(N,t));continue}const R=String(z++);if(!(R in O)){S.push({label:N.label,pass:!1,got:L?L.text:"Bu teste gelinemedi.",expected:u(N.expected,N.type),crash:L,line:L&&L.line,error:!0});continue}const T=O[R];let M;N.type==="double"?M=Math.abs(parseFloat(T)-N.expected)<=1e-6*Math.max(1,Math.abs(N.expected)):N.type==="bool"?M=T===(N.expected?"1":"0"):M=T===String(N.expected);const C=N.type==="bool"?String(T==="1"):N.type==="str"?JSON.stringify(T):N.type==="char"?"'"+T+"'":T;S.push({label:N.label,pass:M,got:C,expected:u(N.expected,N.type)})}L&&e.push({level:"error",text:L.text+(L.raw?`
+`+L.raw:"")})}return{logs:e,results:S,line:(S.find(_=>_.line)||{}).line}};function j(t,x){const s=x.replace(/\/\/.*$/gm,"").replace(/\/\*[\s\S]*?\*\//g,""),c=t.codeMatch?new RegExp(t.codeMatch).test(s):!new RegExp(t.codeNot).test(s);return{label:t.label,pass:c,got:c?"uygun":t.codeMatch?"bulunamadı":"kullanılmış",expected:t.codeHint||(t.codeMatch?"kodda olmalı":"kullanılmamalı")}}}(window.KD),function(r){let h=null;r.tutor={async available(){if(h!==null)return h;if(r.hesapYok)return h=!1;try{const y=await fetch("/api/health",{cache:"no-store"});h=y.ok?!!(await y.json()).ai:!1}catch{h=!1}return h},dersBaglami(y){const v=(window.KD_CURRICULUM||[]).filter(i=>(i.language||"js")===(y?y.language||"js":r.lang));if(!v.length)return null;const u=window.KD_APP,k=y||u&&u.mastery&&v.find(i=>u.mastery(i)<.66)||v[u&&u.mastery?v.length-1:0],g=[];let o=0;for(const i of v.filter(d=>d.no<k.no).sort((d,p)=>p.no-d.no)){const d=(i.concepts||[]).join(", ");if(o+d.length+3>1e3)break;g.unshift(d),o+=d.length+3}const m=((window.KAM_DERSLER||{})[k.id]||[]).filter(i=>i[0]==="kod").pop();return{baslik:`Ders ${k.no}: ${k.title}`,hedef:k.goal,kavramlar:(k.concepts||[]).join(", "),ogretilenler:g.join(" | "),ornek:y?String(m?m[1]:k.example&&k.example.code||"").slice(0,900):""}},diagnose(y,v){const u=[],k=y.error||"";if(y.timeout?u.push("Kodun bitmedi. Döngünün koşulu bir gün yanlış oluyor mu? Sayaç değişkenini artırıyor musun?"):/SyntaxError/.test(k)?u.push("Söz dizimi hatası"+(y.line?" ("+y.line+". satır civarı)":"")+": parantez, süslü parantez ve tırnakların eşleştiğini kontrol et. Mesaj: "+k):k&&u.push("Kod çalışırken hata oluştu: "+k),v&&v.lang==="c"&&y.compileError){const p=String(y.error),E=/undeclared identifier|use of undeclared/.test(p)?"Tanımlanmamış bir isim kullanıyorsun: yazımı ve değişkenin hangi blokta tanımlandığını kontrol et.":/implicit declaration of function/.test(p)?"Derleyici bu fonksiyonu tanımıyor: ilgili #include eksik olabilir ya da fonksiyonu kullanmadan önce tanımlamadın.":/expected ';'/.test(p)?"Bir ifadenin sonunda noktalı virgül eksik.":/redefinition of 'main'|redefinition/.test(p)?"Aynı isim iki kez tanımlanmış. Bu görevde main yazmana gerek yok; testler kendi main'ini ekler.":/incompatible (pointer|integer)/.test(p)?"Tür uyuşmazlığı: işaretçi ile değeri karıştırıyor olabilirsin (& ve * kullanımını kontrol et).":/expression is not assignable/.test(p)?"Atanamayan bir şeye değer atıyorsun. Karşılaştırma için == kullanılır.":/expected expression|expected '\)'|expected '}'/.test(p)?"Söz dizimi hatası: parantez ve süslü parantezlerin eşleştiğini kontrol et.":null;E&&u.splice(0,u.length,E+" Derleyici: "+p)}const g=(y.results||[]).find(p=>p.crash);if(g)return u.push(g.crash.text+(g.crash.raw?" Sanitizer raporu: "+g.crash.raw.replace(/^SUMMARY: /,""):"")),u;const o=y.results||[];if(!o.length)return u;const m=o.filter(p=>!p.pass);if(!m.length)return u;const i=m[0];/no such (table|column)/.test(i.got)?u.push("Veritabanında böyle bir tablo ya da sütun yok: "+i.got.replace(/^SQL hatası: /,"")+". Şemaya bak ve yazımı kontrol et."):/syntax error/.test(i.got)?u.push("SQL söz dizimi hatası: "+i.got.replace(/^SQL hatası: /,"")+". Anahtar kelimelerin sırası SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT olmalı."):i.slow?u.push("Sonucun doğru ama yavaş: "+i.ms+" ms. İç içe döngü, döngü içinde includes/indexOf ya da gereksiz sıralama var mı? Set, Map veya iki işaretçiyle tek geçişe indirmeyi dene."):/bulunamadı/.test(i.got)?u.push("Fonksiyon adı tam olarak `"+v.fn+"` olmalı. Büyük/küçük harf ve Türkçe karakterlere dikkat."):/is not defined/.test(i.got)?u.push("Tanımlanmamış bir isim kullanıyorsun: "+i.got.replace(/^ReferenceError: /,"")+". Yazım hatası olabilir mi?"):/is not a function/.test(i.got)?u.push("Fonksiyon olmayan bir şeyi çağırıyorsun: "+i.got+". Metot adını doğru yazdın mı?"):/Cannot read prop/.test(i.got)?u.push("undefined/null bir değerin özelliğine erişiliyor. Bu değişken o anda ne içeriyor? console.log ile bak."):v&&v.lang==="py"&&i.got==="None"&&i.expected!=="None"?u.push("Fonksiyonun None döndürüyor. `return` yazmayı unuttun mu? print() ekrana yazar, return değeri geri verir; ikisi aynı şey değildir."):v&&v.lang==="py"&&i.error?u.push(i.got):i.got==="undefined"&&i.expected!=="undefined"?u.push("Fonksiyonun hiçbir şey döndürmüyor (undefined). `return` yazmayı unuttun mu? console.log ile return aynı şey değildir."):i.got==="NaN"?u.push("Sonuç NaN: bir sayıya undefined ya da metin karışıyor olabilir. Döngü sınırlarını ve boş girdiyi kontrol et."):i.got==="Promise {…}"&&u.push("Sonuç bir Promise. Değerine ulaşmak için await kullanmalısın.");let d=null;if(v&&v.lang==="sql")try{const p=JSON.parse(i.expected),E=JSON.parse(i.got);if(Array.isArray(p)&&Array.isArray(E)){const j=p[0]?p[0].length:0,t=E[0]?E[0].length:0;E.length!==p.length?d="Satır sayısı tutmuyor: "+p.length+" satır bekleniyor, sorgun "+E.length+" satır döndürdü. "+(E.length>p.length?"Süzme koşulun (WHERE/HAVING) eksik ya da fazla geniş olabilir.":"Koşulun fazla dar ya da JOIN türü yanlış olabilir."):t!==j?d="Sütun sayısı tutmuyor: "+j+" sütun bekleniyor, sorgun "+t+" sütun döndürdü. SELECT listesini kontrol et.":JSON.stringify(p.slice().sort())===JSON.stringify(E.slice().sort())?d="Satırlar doğru ama sıraları farklı. ORDER BY'ı kontrol et.":d="Satır ve sütun sayısı doğru ama değerler farklı. Sonuç tablosunu Konsol sekmesinde beklenenle karşılaştır."}}catch{}return d&&(u.not=d),u.push(o.length-m.length+"/"+o.length+" test geçti. "+(d?"İlk başarısız test ("+i.label+"): "+d:"İlk başarısız test: "+i.label+" → beklenen "+i.expected+", senin sonucun "+i.got+".")),u},async ask(y){const v=await fetch("/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(y)});if(!v.ok)throw new Error("Mentor şu an yanıt veremiyor ("+v.status+")");return(await v.json()).reply}}}(window.KD),function(r){const h=g=>String(g).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");r.esc=h;const y=/(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b(const|let|var|function|return|if|else|for|while|of|in|new|async|await|try|catch|finally|throw|typeof|instanceof)\b|\b(true|false|null|undefined|NaN)\b|\b(\d+(?:\.\d+)?)\b/g;r.hl=g=>h(g).replace(y,(o,m,i,d,p,E)=>m?'<i class="t-c">'+m+"</i>":i?'<i class="t-s">'+i+"</i>":d?'<i class="t-k">'+d+"</i>":p?'<i class="t-l">'+p+"</i>":'<i class="t-n">'+E+"</i>");const v=/(&lt;!--.*?--&gt;)|(&lt;\/?[a-zA-Z][\w-]*)|("[^"]*")|(\s[a-zA-Z_:@-]+)(?==)|(\/?&gt;)/g;r.hlHtml=g=>h(g).replace(v,(o,m,i,d,p,E)=>m?'<i class="t-c">'+m+"</i>":i?'<i class="t-k">'+i+"</i>":d?'<i class="t-s">'+d+"</i>":p?'<i class="t-l">'+p+"</i>":'<i class="t-k">'+E+"</i>"),r.hlCss=g=>h(g).replace(/(\/\*.*?\*\/)|([\w-]+)(?=\s*:)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|fr|rem|em|%|s)?\b)/g,(o,m,i,d)=>m?'<i class="t-c">'+m+"</i>":i?'<i class="t-l">'+i+"</i>":'<i class="t-n">'+d+"</i>"),r.hlDoc=(g,o)=>{if(o==="css")return g.split(`
+`).map(r.hlCss);if(o==="sql")return g.split(`
+`).map(r.hlSql);if(o==="c")return g.split(`
+`).map(r.hlC);if(o==="jsx")return g.split(`
+`).map(i=>r.hl(i).replace(/(&lt;\/?)([A-Za-z][\w.]*)/g,'$1<i class="t-tag">$2</i>').replace(/\/?&gt;/g,'<i class="t-tag">$&</i>'));if(o!=="html")return g.split(`
+`).map(r.hl);let m="html";return g.split(`
+`).map(i=>m==="html"&&/<script\b/i.test(i)&&!/<\/script>/i.test(i)?(m="js",r.hlHtml(i)):m==="html"&&/<style\b/i.test(i)&&!/<\/style>/i.test(i)?(m="css",r.hlHtml(i)):m!=="html"&&/<\/(script|style)>/i.test(i)?(m="html",r.hlHtml(i)):m==="js"?r.hl(i):m==="css"?r.hlCss(i):r.hlHtml(i))};const u=/(--.*$)|('(?:[^']|'')*')|\b(SELECT|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|AS|ON|JOIN|LEFT|INNER|OUTER|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|ASC|DESC|DISTINCT|COUNT|SUM|AVG|MIN|MAX|ROUND|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|INDEX|PRIMARY|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|BEGIN|COMMIT|ROLLBACK|TRANSACTION|BETWEEN|LIKE|CASE|WHEN|THEN|ELSE|END|EXPLAIN|QUERY|PLAN|INTEGER|TEXT|REAL|DROP|ALTER|ADD|COLUMN|IF|EXISTS)\b|\b(\d+(?:\.\d+)?)\b/gi;r.hlSql=g=>h(g).replace(u,(o,m,i,d,p)=>m?'<i class="t-c">'+m+"</i>":i?'<i class="t-s">'+i+"</i>":d?'<i class="t-k">'+d+"</i>":'<i class="t-n">'+p+"</i>");const k=/(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(^\s*#\s*\w+.*$)|\b(int|long|short|char|double|float|void|unsigned|signed|const|static|struct|typedef|enum|union|return|if|else|for|while|do|switch|case|default|break|continue|sizeof|size_t|bool|true|false|NULL)\b|\b(\d+(?:\.\d+)?[uUlLfF]*)\b/g;r.hlC=g=>h(g).replace(k,(o,m,i,d,p,E)=>m?'<i class="t-c">'+m+"</i>":i?'<i class="t-s">'+i+"</i>":d?'<i class="t-l">'+d+"</i>":p?'<i class="t-k">'+p+"</i>":'<i class="t-n">'+E+"</i>"),r.degerYaz=(g,o)=>{if(g===void 0)return"";if(o!=="py")return JSON.stringify(g);const m=i=>i===null?"None":i===!0?"True":i===!1?"False":Array.isArray(i)?"["+i.map(m).join(", ")+"]":typeof i=="object"?"{"+Object.entries(i).map(([d,p])=>JSON.stringify(d)+": "+m(p)).join(", ")+"}":JSON.stringify(i);return m(g)},r.md=g=>h(g).replace(/`` (.+?) ``/g,(o,m)=>"<code>"+m.replace(/`/g,"&#96;")+"</code>").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>")}(window.KD);
+;
+/* assets/js/kapi.js */
+(function(){"use strict";const a=document.documentElement,n=()=>a.classList.remove("kapi-bekle"),o=()=>{const e=(location.pathname.split("/").pop()||"nextgen.html")+location.search+location.hash;location.replace("hesap.html?sonra="+encodeURIComponent(e)+"#giris")};window.KD_KAPI={durum:"bekliyor"};const t=()=>{const e=window.KD;if(!e||!e.hesap||e.hesapYok)return window.KD_KAPI.durum="acik",n();e.hesap.son&&e.hesap.son()&&n(),e.hesap.ben().then(i=>{if(e.hesapYok)return window.KD_KAPI.durum="acik",n();i?(window.KD_KAPI.durum="uye",n()):(window.KD_KAPI.durum="kapali",o())}).catch(()=>{window.KD_KAPI.durum="kapali",o()})};document.readyState!=="complete"?document.addEventListener("DOMContentLoaded",t):t()})();
+;
+/* assets/js/python.js */
+(function(d){const g="https://cdn.jsdelivr.net/pyodide/v"+"0.26.4"+"/full/",z=String.raw`
+import sys, io, json, math, traceback
+
+def _iz(e):
+    satir = None
+    if isinstance(e, SyntaxError) and getattr(e, "filename", None) == "main.py":
+        satir = e.lineno
+    for fr in traceback.extract_tb(e.__traceback__):
+        if fr.filename == "main.py":
+            satir = fr.lineno
+    return {"tur": type(e).__name__, "mesaj": str(e), "satir": satir}
+
+def _calis(stdin, f):
+    eski_in, eski_out = sys.stdin, sys.stdout
+    sys.stdin = io.StringIO(stdin)
+    tampon = io.StringIO()
+    sys.stdout = tampon
+    deger, hata = None, None
+    try:
+        deger = f()
+    except SystemExit:
+        pass
+    except BaseException as e:
+        hata = _iz(e)
+    finally:
+        sys.stdin, sys.stdout = eski_in, eski_out
+    return deger, tampon.getvalue()[:60000], hata
+
+def _norm(v):
+    if isinstance(v, (list, tuple)):
+        return [_norm(x) for x in v]
+    if isinstance(v, (set, frozenset)):
+        xs = [_norm(x) for x in v]
+        try:
+            return sorted(xs)
+        except TypeError:
+            return xs
+    if isinstance(v, dict):
+        return {(k if isinstance(k, str) else str(k)): _norm(x) for k, x in v.items()}
+    return v
+
+def _sayi(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+def _esit(a, b):
+    if _sayi(a) and _sayi(b):
+        return a == b or math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9)
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_esit(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_esit(a[k], b[k]) for k in a)
+    return type(a) is type(b) and a == b
+
+def _goster(v):
+    try:
+        s = repr(v)
+    except Exception:
+        s = "<gösterilemedi>"
+    return s if len(s) <= 400 else s[:400] + "…"
+
+def kd_run(istek_json):
+    istek = json.loads(istek_json)
+    kod = istek.get("code", "")
+    mod = istek.get("mode", "fn")
+    testler = istek.get("tests")
+    try:
+        derl = compile(kod, "main.py", "exec")
+    except SyntaxError as e:
+        return json.dumps({"derleme": _iz(e)})
+    sys.setrecursionlimit(1500)
+
+    if not testler or mod == "stdout":
+        girdiler = [t.get("stdin", "") for t in testler] if testler else [istek.get("stdin", "")]
+        kosular = []
+        for g in girdiler:
+            ns = {"__name__": "__main__"}
+            _, cikti, hata = _calis(g, lambda: exec(derl, ns))
+            kosular.append({"stdout": cikti, "hata": hata})
+        return json.dumps({"kosular": kosular})
+
+    sonuclar, ilk_cikti = [], None
+    for t in testler:
+        etiket = t.get("label", t.get("expr", ""))
+        ns = {"__name__": "kodera_test"}
+        _, cikti, hata = _calis("", lambda: exec(derl, ns))
+        if ilk_cikti is None:
+            ilk_cikti = cikti
+        if hata:
+            sonuclar.append({"label": etiket, "pass": False, "hata": hata})
+            continue
+        if t.get("setup"):
+            _, _, hata = _calis("", lambda: exec(compile(t["setup"], "test", "exec"), ns))
+            if hata:
+                sonuclar.append({"label": etiket, "pass": False, "hata": hata})
+                continue
+        ifade = compile(t["expr"], "test", "eval")
+        deger, _, hata = _calis("", lambda: eval(ifade, ns))
+        if "throws" in t:
+            beklenen = t["throws"]
+            ok = bool(hata) and (beklenen is True or hata["tur"] == beklenen)
+            sonuclar.append({"label": etiket, "pass": ok,
+                             "got": (hata["tur"] + ": " + hata["mesaj"]) if hata else "hata yok, sonuç " + _goster(deger),
+                             "expected": (beklenen if isinstance(beklenen, str) else "bir hata") + " fırlatmalı"})
+            continue
+        if hata:
+            sonuclar.append({"label": etiket, "pass": False, "hata": hata, "expected": _goster(t.get("expected"))})
+            continue
+        beklenen = t.get("expected")
+        sonuclar.append({"label": etiket, "pass": _esit(_norm(deger), beklenen), "got": _goster(deger), "expected": _goster(beklenen)})
+    return json.dumps({"sonuclar": sonuclar, "cikti": ilk_cikti or ""})
+`,N=`
+let pyP = null;
+function hazir() {
+  if (!pyP) {
+    importScripts(${JSON.stringify(g)} + "pyodide.js");
+    pyP = loadPyodide({ indexURL: ${JSON.stringify(g)} }).then((py) => { py.runPython(${JSON.stringify(z)}); return py; });
+  }
+  return pyP;
+}
+onmessage = async (e) => {
+  let py;
+  try { py = await hazir(); } catch (err) { postMessage({ tip: "bitti", yukleme: String(err && err.message || err) }); return; }
+  postMessage({ tip: "basladi" });
+  try {
+    const f = py.globals.get("kd_run");
+    const out = f(JSON.stringify(e.data));
+    f.destroy();
+    postMessage(Object.assign({ tip: "bitti" }, JSON.parse(out)));
+  } catch (err) { postMessage({ tip: "bitti", ic: String(err && err.message || err) }); }
+};`,w={NameError:e=>{const a=(e.match(/'([^']+)'/)||[])[1];return(a?"`"+a+"`":"Bu isim")+" tanımlı değil. Yazımı (büyük/küçük harf) kontrol et ya da kullanmadan önce tanımla."},UnboundLocalError:()=>"Fonksiyonun içinde bu değişkene değer atadığın için Python onu yerel sayıyor, ama atamadan önce okuyorsun.",TypeError:e=>/unsupported operand|can only concatenate|must be str/.test(e)?"Uyumsuz türleri birleştiriyorsun (ör. metin + sayı). Gerekirse str() ya da int() ile dönüştür.":/not callable/.test(e)?"Fonksiyon olmayan bir şeyi çağırıyorsun. Bir değişkene fonksiyonla aynı adı vermiş olabilir misin?":/argument/.test(e)?"Fonksiyonu yanlış sayıda ya da yanlış adlı argümanla çağırıyorsun.":/not subscriptable/.test(e)?"İndekslenemeyen bir değere [ ] ile erişiyorsun (ör. None ya da sayı).":/not iterable/.test(e)?"Üzerinde döngü kurulamayan bir değeri dolaşmaya çalışıyorsun.":"Bir işlem yanlış türde değerle yapılıyor.",ValueError:e=>/invalid literal for int/.test(e)?"int() sayıya çevrilemeyen bir metin aldı. Girdide boşluk ya da harf olabilir mi? strip() dene.":"Doğru türde ama geçersiz bir değer.",IndexError:()=>"Liste dışına çıktın. Geçerli indeksler 0 ile len(liste) − 1 arasındadır; boş liste olabilir mi?",KeyError:e=>"Sözlükte "+e+" anahtarı yok. `in` ile kontrol et ya da .get(anahtar, varsayılan) kullan.",ZeroDivisionError:()=>"Sıfıra bölme. Bölmeden önce paydanın 0 olup olmadığını kontrol et.",AttributeError:e=>/NoneType/.test(e)?"None değerinin bir özelliğine erişiyorsun. Bir fonksiyon return etmeyi unutmuş olabilir (ör. list.sort() None döndürür).":"Bu nesnede böyle bir özellik ya da metot yok. Adını ve türünü kontrol et.",IndentationError:()=>"Girinti hatası. Python'da bloklar girintiyle belirlenir: aynı bloktaki satırlar aynı miktarda (4 boşluk) içeride olmalı; iki noktadan (:) sonra girinti gelir.",TabError:()=>"Sekme ve boşluk karışmış. Girintide yalnızca boşluk kullan.",SyntaxError:e=>/expected ':'/.test(e)?"if, for, while, def ve class satırlarının sonunda iki nokta (:) olmalı.":/never closed|unterminated|EOF/.test(e)?"Açılan bir parantez ya da tırnak kapanmamış.":/invalid syntax. Maybe you meant '==' /.test(e)?"Karşılaştırma için == kullanılır; = atamadır.":"Söz dizimi hatası: parantezleri, tırnakları ve iki noktaları kontrol et.",RecursionError:()=>"Özyineleme durmuyor. Temel durumun var mı ve her çağrı ona yaklaşıyor mu?",EOFError:()=>"input() okuyacak girdi bulamadı. Programına girdi vermek için çıktı panelindeki Girdi kutusunu kullan.",ModuleNotFoundError:()=>"Bu modül tarayıcıdaki Python'da yok. Standart kütüphane modüllerini kullan.",AssertionError:()=>"Bir assert koşulu sağlanmadı.",StopIteration:()=>"Biten bir yineleyiciden next() ile değer istendi.",OverflowError:()=>"Sayı çok büyük (genellikle ondalıklı sayılarda).",MemoryError:()=>"Bellek yetmedi: çok büyük bir liste ya da sonsuz büyüyen bir yapı olabilir."};d.pyAcikla=e=>{if(!e)return"";const a=w[e.tur];return(a?a(e.mesaj||"")+" ":"")+"("+e.tur+(e.mesaj?": "+e.mesaj:"")+(e.satir?", "+e.satir+". satır":"")+")"};let u=null,f=null,h=Promise.resolve();function _(){return f||(f=URL.createObjectURL(new Blob([N],{type:"text/javascript"}))),u=new Worker(f),u}const m=e=>String(e??"").replace(/\r/g,"").split(`
+`).map(a=>a.replace(/\s+$/,"")).join(`
+`).replace(/\n+$/,"");function x(e,a){const l=a.replace(/#.*$/gm,""),n=e.codeMatch?new RegExp(e.codeMatch).test(l):!new RegExp(e.codeNot).test(l);return{label:e.label,pass:n,got:n?"uygun":e.codeMatch?"bulunamadı":"kullanılmış",expected:e.codeHint||(e.codeMatch?"kodda olmalı":"kullanılmamalı")}}function v(e,a){return new Promise(l=>{const n=u||_();let y=setTimeout(()=>r({yuklemeZamanAsimi:!0}),9e4);function r(t){clearTimeout(y),n.onmessage=null,(t.zamanAsimi||t.yuklemeZamanAsimi)&&(n.terminate(),u===n&&(u=null)),l(t)}n.onmessage=t=>{if(t.data.tip==="basladi"){clearTimeout(y),y=setTimeout(()=>r({zamanAsimi:!0}),a);return}r(t.data)},n.onerror=t=>{t.preventDefault&&t.preventDefault(),n.terminate(),u===n&&(u=null),r({ic:t.message||"Python çalıştırıcı hatası"})},n.postMessage(e)})}d.pyHazirla=()=>{u||(_(),v({code:"pass",mode:"stdout",tests:null},5e3))},d.runPy=function(e,a={}){const l=h.then(()=>P(e,a));return h=l.catch(()=>{}),l};async function P(e,a){const l=a.mode||"fn",n=a.tests||null,y=n?n.filter(s=>!s.codeMatch&&!s.codeNot):null,r=[],t=await v({code:e,mode:l,tests:y,stdin:a.stdin||""},a.timeout||5e3);if(t.yukleme||t.yuklemeZamanAsimi)return{logs:r,error:"Python yüklenemedi. İnternet bağlantını kontrol et ve tekrar dene."};if(t.zamanAsimi)return{logs:r,timeout:!0,error:"Zaman aşımı: kod "+(a.timeout||5e3)/1e3+" saniyede bitmedi. Sonsuz döngü olabilir mi?"};if(t.ic)return{logs:r,error:"Python çalıştırıcı hatası: "+t.ic};if(t.derleme)return{logs:r,error:d.pyAcikla(t.derleme),line:t.derleme.satir,compileError:!0};const p=s=>m(s).split(`
+`).filter((o,i,c)=>o||i<c.length-1);if(!n||l==="stdout"){if(!n){const i=t.kosular[0];return i.stdout&&p(i.stdout).forEach(c=>r.push({level:"log",text:c})),i.hata?{logs:r,error:d.pyAcikla(i.hata),line:i.hata.satir}:{logs:r}}const s=[];let o=0;for(const i of n){if(i.codeMatch||i.codeNot){s.push(x(i,e));continue}const c=t.kosular[o++],b=m(c.stdout),S=m(i.stdout),O=!c.hata&&(i.contains?b.includes(m(i.contains)):b===S);s.push({label:i.label,pass:O,got:c.hata?d.pyAcikla(c.hata):JSON.stringify(b),expected:JSON.stringify(i.contains?"…"+m(i.contains)+"…":S),error:!!c.hata,line:c.hata&&c.hata.satir})}return{logs:r,results:s,line:(s.find(i=>i.line)||{}).line}}t.cikti&&p(t.cikti).forEach(s=>r.push({level:"log",text:s}));const k=[];let M=0;for(const s of n){if(s.codeMatch||s.codeNot){k.push(x(s,e));continue}const o=t.sonuclar[M++];o.hata?k.push({label:o.label,pass:!1,got:d.pyAcikla(o.hata),expected:o.expected||"",error:!0,line:o.hata.satir}):k.push({label:o.label,pass:o.pass,got:o.got,expected:o.expected})}return{logs:r,results:k,line:(k.find(s=>s.line)||{}).line}}const j=/(#.*$)|("""[^]*?"""|'''[^]*?'''|[rbfRBF]?"(?:[^"\\]|\\.)*"|[rbfRBF]?'(?:[^'\\]|\\.)*')|(@[\w.]+)|\b(def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|import|from|as|try|except|finally|raise|with|lambda|yield|pass|break|continue|global|nonlocal|assert|del|async|await|match|case)\b|\b(print|len|range|int|str|float|list|dict|set|tuple|sum|min|max|sorted|enumerate|zip|map|filter|input|abs|round|isinstance|open|any|all|reversed|type|bool|self)\b|\b(\d+(?:\.\d+)?)\b/g,A=e=>String(e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");d.hlPy=e=>A(e).replace(j,(a,l,n,y,r,t,p)=>l?'<i class="t-c">'+l+"</i>":n?'<i class="t-s">'+n+"</i>":y?'<i class="t-l">'+y+"</i>":r?'<i class="t-k">'+r+"</i>":t?'<i class="t-l">'+t+"</i>":'<i class="t-n">'+p+"</i>");const E=d.hlDoc;E&&(d.hlDoc=(e,a)=>a==="py"?e.split(`
+`).map(d.hlPy):E(e,a))})(window.KD);
+;
+/* assets/js/c-tarayici.js */
+(function(x){const h="https://cdn.jsdelivr.net/npm/@yowasp/clang@22.0.0-git20542-10/gen/bundle.js",v=["-std=c11","-O0","-Wall","-Wextra","-Wno-unused-parameter","-fno-color-diagnostics","-fsanitize=undefined","-fsanitize-trap=undefined","-DKD_TARAYICI=1","-Wl,-z,stack-size=1048576","-lm"],_=`
+import { runClang } from ${JSON.stringify(h)};
+onmessage = async (e) => {
+  const { id, kod, bayraklar } = e.data;
+  const dec = new TextDecoder();
+  let cikti = "";
+  const yaz = (b) => { if (b) cikti += dec.decode(b, { stream: true }); };
+  const ilerleme = (x) => postMessage({ id, tip: "ilerleme", done: x.doneLength, total: x.totalLength });
+  try {
+    const out = await runClang(["clang", ...bayraklar, "main.c", "-o", "program"], { "main.c": kod }, { stdout: yaz, stderr: yaz, fetchProgress: ilerleme });
+    const wasm = out.program.slice();
+    postMessage({ id, tip: "bitti", ok: true, cikti, wasm }, [wasm.buffer]);
+  } catch (err) {
+    if (err && typeof err.code === "number") postMessage({ id, tip: "bitti", ok: false, cikti });
+    else postMessage({ id, tip: "bitti", hata: String((err && err.message) || err) });
+  }
+};`,U=`
+onmessage = async (e) => {
+  const { wasm, stdin, maxCikti } = e.data;
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const girdi = enc.encode(stdin || "");
+  let gp = 0, out = "", err = "", kesildi = false, mem = null;
+  const v = () => new DataView(mem.buffer), u8 = () => new Uint8Array(mem.buffer);
+  class Cikis { constructor(c) { this.c = c; } }
+  const W = {
+    args_sizes_get(c, s) { v().setUint32(c, 1, true); v().setUint32(s, 8, true); return 0; },
+    args_get(a, b) { v().setUint32(a, b, true); u8().set(enc.encode("program\\0"), b); return 0; },
+    environ_sizes_get(c, s) { v().setUint32(c, 0, true); v().setUint32(s, 0, true); return 0; },
+    environ_get() { return 0; },
+    fd_write(fd, iovs, n, yazilan) {
+      let t = 0; const d = v();
+      for (let i = 0; i < n; i++) {
+        const p = d.getUint32(iovs + i * 8, true), l = d.getUint32(iovs + i * 8 + 4, true);
+        const s = dec.decode(u8().slice(p, p + l));
+        if (fd === 1) out += s; else if (fd === 2) err += s; else return 8;
+        t += l;
+      }
+      if (out.length + err.length > maxCikti) { kesildi = true; throw new Cikis(0); }
+      d.setUint32(yazilan, t, true); return 0;
+    },
+    fd_read(fd, iovs, n, okunan) {
+      if (fd !== 0) return 8;
+      let t = 0; const d = v();
+      for (let i = 0; i < n; i++) {
+        const p = d.getUint32(iovs + i * 8, true), l = d.getUint32(iovs + i * 8 + 4, true);
+        const k = Math.min(l, girdi.length - gp);
+        u8().set(girdi.subarray(gp, gp + k), p); gp += k; t += k;
+        if (k < l) break;
+      }
+      d.setUint32(okunan, t, true); return 0;
+    },
+    fd_fdstat_get(fd, st) {
+      if (fd > 2) return 8;
+      const d = v(); d.setUint8(st, 2); d.setUint16(st + 2, 0, true);
+      d.setBigUint64(st + 8, 0xffffffffffffffffn, true); d.setBigUint64(st + 16, 0xffffffffffffffffn, true); return 0;
+    },
+    fd_fdstat_set_flags() { return 0; }, fd_close() { return 0; }, fd_seek() { return 70; }, fd_sync() { return 0; },
+    fd_prestat_get() { return 8; }, fd_prestat_dir_name() { return 8; }, fd_filestat_get() { return 8; },
+    path_open() { return 44; }, sched_yield() { return 0; }, poll_oneoff() { return 52; },
+    proc_exit(c) { throw new Cikis(c); },
+    clock_time_get(id, _p, t) { v().setBigUint64(t, BigInt(Math.round((id === 0 ? Date.now() : performance.now()) * 1e6)), true); return 0; },
+    clock_res_get(_id, r) { v().setBigUint64(r, 1000n, true); return 0; },
+    random_get(b, l) { const a = new Uint8Array(l); crypto.getRandomValues(a); u8().set(a, b); return 0; }
+  };
+  let kod = 0;
+  try {
+    const mod = await WebAssembly.compile(wasm);
+    const imports = {};
+    for (const imp of WebAssembly.Module.imports(mod)) {
+      if (imp.kind !== "function") continue;
+      imports[imp.module] = imports[imp.module] || {};
+      imports[imp.module][imp.name] = (imp.module === "wasi_snapshot_preview1" && W[imp.name]) || (() => 52);
+    }
+    const inst = await WebAssembly.instantiate(mod, imports);
+    mem = inst.exports.memory;
+    try { inst.exports._start(); } catch (x) { if (x instanceof Cikis) kod = x.c; else throw x; }
+    postMessage({ stdout: out, stderr: err, exitCode: kod, truncated: kesildi });
+  } catch (x) {
+    postMessage({ stdout: out, stderr: err + (err && !err.endsWith("\\n") ? "\\n" : "") + "[wasm] " + ((x && x.message) || x), exitCode: 134, trap: String((x && x.message) || x) });
+  }
+};`;let s=null,f=null,m=null,C=0;const d=new Map,u=new Set,l={yuklendi:!1,done:0,total:0},p=()=>u.forEach(e=>{try{e(l)}catch{}});function g(){return s||(f=f||URL.createObjectURL(new Blob([_],{type:"text/javascript"})),s=new Worker(f,{type:"module"}),s.onmessage=e=>{const r=e.data,t=d.get(r.id);if(r.tip==="ilerleme"){l.done=r.done,l.total=r.total,p();return}l.yuklendi||(l.yuklendi=!0,p()),t&&(d.delete(r.id),t(r))},s.onerror=e=>{e.preventDefault&&e.preventDefault();for(const[r,t]of d)d.delete(r),t({hata:"C derleyicisi yüklenemedi ("+(e.message||"ağ hatası")+"). İnternet bağlantını kontrol edip tekrar dene."});s.terminate(),s=null},s)}function y(e){return new Promise(r=>{const t=++C,a=setTimeout(()=>{d.has(t)&&(d.delete(t),r({hata:"C derleyicisi zamanında yanıt vermedi. Bağlantı yavaşsa birkaç saniye sonra tekrar dene."}))},l.yuklendi?3e4:24e4);d.set(t,i=>{clearTimeout(a),r(i)}),g().postMessage({id:t,kod:e,bayraklar:v})})}function k(e,r,t=4e3){return new Promise(a=>{m=m||URL.createObjectURL(new Blob([U],{type:"text/javascript"}));const i=new Worker(m),c=o=>{clearTimeout(M),i.terminate(),a(o)},M=setTimeout(()=>c({stdout:"",stderr:"",exitCode:null,timedOut:!0}),t);i.onmessage=o=>c(o.data),i.onerror=o=>{o.preventDefault&&o.preventDefault(),c({stdout:"",stderr:"[wasm] "+(o.message||"çalıştırma hatası"),exitCode:134,trap:o.message})};const w=e.slice();i.postMessage({wasm:w,stdin:r,maxCikti:64e3},[w.buffer])})}function b(e){return String(e).split(/("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\*[\s\S]*?\*\/|\/\/[^\n]*)/).map((t,a)=>a%2===1?t[0]==='"'?t.replace(/%([-+ #0]*\d*(?:\.\d+)?)l(?!l)([diouxX])/g,"%$1ll$2"):t:t.replace(/\b(long\s+long|long\s+double)\b|\blong\b/g,(i,c)=>c?i:"long long")).join("")}async function z(e,r){const t=await y(b(e));if(t.hata)return{netError:t.hata};if(!t.ok)return{ok:!1,compile:{ok:!1,output:t.cikti.trim()}};const a=[];for(const i of r)a.push(await k(t.wasm,i.stdin||""));return{ok:!0,compile:{ok:!0,output:t.cikti.trim()},runs:a,tarayici:!0}}let n=null;u.add(e=>{if(!(typeof document>"u")){if(e.yuklendi){n&&(n.style.opacity="0",setTimeout(()=>n&&n.remove(),400),n=null);return}e.total&&(n||(n=document.createElement("div"),n.setAttribute("role","status"),n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:12px 16px;border-radius:14px;background:var(--surface,#fff);color:var(--ink,#13213a);border:1px solid var(--rule,#dfe3ea);box-shadow:0 12px 32px rgba(0,0,0,.18);font:600 14px/1.4 var(--sans,system-ui);min-width:280px;transition:opacity .3s",n.innerHTML='<div>C derleyicisi hazırlanıyor <span style="font-weight:500;opacity:.7">· yalnızca ilk sefer</span></div><div style="margin-top:8px;height:6px;border-radius:9px;background:var(--sunken,#eceff3);overflow:hidden"><i style="display:block;height:100%;width:0;background:var(--pass,#11805b);transition:width .2s"></i></div>',document.body.append(n)),n.querySelector("i").style.width=Math.round(e.done/e.total*100)+"%")}}),x.cTarayici={derle:y,calistir:k,calistirHepsi:z,lp64:b,durum:l,dinle(e){return u.add(e),()=>u.delete(e)},hazirla(){g()}}})(window.KD);
+;
+/* assets/js/rehber-veri.js */
+(function(){const a=(e,...i)=>String.raw(e,...i).replace(/^\n/,"").replace(/\s+$/,"").replace(/#\{/g,"${"),r={js:{ad:"JavaScript",kisa:"JS",renk:"#f7df1e"},py:{ad:"Python",kisa:"Py",renk:"#4b8bbe"},c:{ad:"C",kisa:"C",renk:"#a8b9cc"},sql:{ad:"SQL",kisa:"SQL",renk:"#e38c00"},html:{ad:"HTML",kisa:"HTML",renk:"#e34c26"},css:{ad:"CSS",kisa:"CSS",renk:"#2965f1"}},n=a`
+CREATE TABLE ogrenciler (id INTEGER PRIMARY KEY, ad TEXT, sehir TEXT, puan INTEGER);
+INSERT INTO ogrenciler (ad, sehir, puan) VALUES ('Ada', 'İzmir', 90), ('Can', 'Ankara', 72), ('Ece', 'İzmir', 85), ('Bora', 'Van', 78), ('Deniz', 'Ankara', NULL);
+CREATE TABLE kurslar (id INTEGER PRIMARY KEY, ad TEXT);
+INSERT INTO kurslar (ad) VALUES ('JavaScript'), ('Python'), ('C');
+CREATE TABLE kayitlar (ogrenci_id INTEGER, kurs_id INTEGER);
+INSERT INTO kayitlar VALUES (1, 1), (1, 2), (2, 2), (3, 3), (4, 1);
+`,l=["Metin","Sayılar","Listeler ve diziler","Sözlük ve nesne","Kontrol akışı","Fonksiyonlar","Değişkenler ve türler","Hatalar","Girdi ve çıktı","Nesne yönelimli","Zaman ve veri biçimleri","Bellek","Web sayfası (HTML)","Görünüm (CSS)","Sayfa etkileşimi (DOM)","Veritabanı (SQL)"],t=[{id:"buyuk-harf",baslik:"Metni büyük harfe çevirmek",kategori:"Metin",niyet:["büyük harf","büyük harfe çevir","harfleri büyüt","hepsini büyük yap","uppercase","majuskül","capslock","büyük harfli yazmak"],diller:{js:{ad:"toUpperCase()",sozdizimi:`metin.toUpperCase()
+metin.toLocaleUpperCase("tr")`,aciklama:'Metnin tüm harflerini büyük harfe çevrilmiş **yeni** bir metin döndürür; orijinal metin değişmez. Türkçe metinlerde `i → İ` dönüşümü için `toLocaleUpperCase("tr")` kullan.',ornek:a`
+const sehir = "izmir";
+console.log(sehir.toUpperCase());              // IZMIR (Türkçe değil)
+console.log(sehir.toLocaleUpperCase("tr"));    // İZMİR
+console.log(sehir);                            // izmir: değişmedi`,not:"Metinler değiştirilemez: `s.toUpperCase()` tek başına bir şey yapmaz, sonucu bir değişkene ata."},py:{ad:"str.upper()",sozdizimi:"metin.upper()",aciklama:"Tüm harfleri büyük olan yeni bir metin döndürür. Yalnızca baş harfi büyütmek için `capitalize()`, her kelimenin baş harfi için `title()`.",ornek:a`
+ad = "ada lovelace"
+print(ad.upper())        # ADA LOVELACE
+print(ad.capitalize())   # Ada lovelace
+print(ad.title())        # Ada Lovelace
+print("ı".upper(), "i".upper())  # I I  (Türkçe İ değil)`,not:`Python'un upper() fonksiyonu Türkçe kurallarını bilmez: "i".upper() → "I". Türkçe için önce "i" → "İ" değiştirmesi yapılır: s.replace("i", "İ").upper().`},c:{ad:"toupper()",sozdizimi:`#include <ctype.h>
+int toupper(int c);`,aciklama:"Tek bir karakteri büyük harfe çevirir. Bütün bir metni çevirmek için karakter karakter döngü kurulur. Yalnızca İngilizce harflerde çalışır.",ornek:a`
+#include <stdio.h>
+#include <ctype.h>
+
+int main(void) {
+    char s[] = "merhaba quagen";
+    for (int i = 0; s[i]; i++)
+        s[i] = (char)toupper((unsigned char)s[i]);
+    printf("%s\n", s);
+    return 0;
+}`,not:"char'ı unsigned char'a dönüştürerek ver; negatif değerler tanımsız davranıştır."},sql:{ad:"UPPER()",sozdizimi:"UPPER(sütun)",aciklama:'Sorgu sonucunda metni büyük harfle döndürür; tablodaki veri değişmez. Büyük ve küçük harf karışık yazılmış kayıtları karşılaştırırken işe yarar: iki tarafı da büyütürsen "ada" ile "Ada" eşit sayılır.',ornek:a`
+SELECT ad, UPPER(sehir) AS sehir FROM ogrenciler;`},css:{ad:"text-transform: uppercase",sozdizimi:"seçici { text-transform: uppercase; }",aciklama:'Metni yalnızca **görünüşte** büyük harfle gösterir; HTML\'deki metin değişmez (kopyalayınca orijinali gelir). `lang="tr"` verilirse Türkçe kurallar uygulanır.',ornek:a`
+<p lang="tr" style="text-transform: uppercase">istanbul, iğdır, izmir</p>
+<p style="text-transform: capitalize">her kelimenin baş harfi</p>`,tur:"html"}}},{id:"kucuk-harf",baslik:"Metni küçük harfe çevirmek",kategori:"Metin",niyet:["küçük harf","küçük harfe çevir","harfleri küçült","lowercase","büyük küçük harf duyarsız karşılaştır"],diller:{js:{ad:"toLowerCase()",sozdizimi:`metin.toLowerCase()
+metin.toLocaleLowerCase("tr")`,aciklama:"Tüm harfleri küçük olan yeni bir metin döndürür. Büyük/küçük harf duyarsız karşılaştırma için iki tarafı da küçültürsün.",ornek:a`
+const giris = "QuAgEn";
+console.log(giris.toLowerCase());                 // quagen
+console.log("IŞIK".toLocaleLowerCase("tr"));       // ışık
+console.log("Ada".toLowerCase() === "ADA".toLowerCase()); // true`},py:{ad:"str.lower()",sozdizimi:`metin.lower()
+metin.casefold()`,aciklama:"Küçük harfli yeni metin döndürür. Dil bağımsız karşılaştırma için daha güçlü olan `casefold()` da vardır.",ornek:a`
+print("QuAgEn".lower())                 # quagen
+print("Ada".lower() == "ADA".lower())   # True`},c:{ad:"tolower()",sozdizimi:`#include <ctype.h>
+int tolower(int c);`,aciklama:`Tek bir karakteri küçük harfe çevirir; metin için döngü kurulur. C'de metin, yan yana duran harflerdir; hazır "hepsini küçült" komutu yoktur. Bu yüzden baştan sona gidip her harfi tek tek çevirirsin.`,ornek:a`
+#include <stdio.h>
+#include <ctype.h>
+
+int main(void) {
+    char s[] = "QUAGEN";
+    for (char *p = s; *p; p++) *p = (char)tolower((unsigned char)*p);
+    printf("%s\n", s);
+    return 0;
+}`},sql:{ad:"LOWER()",sozdizimi:"LOWER(sütun)",aciklama:"Metni küçük harfle döndürür. Büyük/küçük harf duyarsız arama için sık kullanılır.",ornek:a`
+SELECT ad FROM ogrenciler WHERE LOWER(ad) = 'ada';`}}},{id:"metin-uzunlugu",baslik:"Metnin uzunluğunu bulmak",kategori:"Metin",niyet:["metin uzunluğu","kaç karakter","karakter sayısı","harf sayısı","length","uzunluk"],diller:{js:{ad:"length",sozdizimi:"metin.length",aciklama:"Metindeki UTF-16 kod birimi sayısını verir. Fonksiyon değil özelliktir: parantez yazılmaz.",ornek:a`
+console.log("QUAGEN".length);   // 6
+console.log("".length);         // 0
+console.log([..."😀"].length, "😀".length); // 1 2  (emoji iki birim)`},py:{ad:"len()",sozdizimi:"len(metin)",aciklama:"Metindeki karakter sayısını verir. Aynı fonksiyon listelerde, sözlüklerde ve kümelerde de çalışır.",ornek:a`
+print(len("QUAGEN"))   # 6
+print(len(""))         # 0
+print(len("çğış"))     # 4`},c:{ad:"strlen()",sozdizimi:`#include <string.h>
+size_t strlen(const char *s);`,aciklama:"Sondaki '\\0' karakterine kadar olan bayt sayısını verir. Türkçe karakterler UTF-8'de 2 bayt olduğu için harf sayısından büyük çıkabilir.",ornek:a`
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    printf("%zu\n", strlen("QUAGEN"));  /* 6 */
+    printf("%zu\n", strlen("ç"));       /* 2: UTF-8'de iki bayt */
+    return 0;
+}`,not:"strlen her çağrıda metni baştan sayar (O(n)). Döngü koşulunda tekrar tekrar çağırma."},sql:{ad:"LENGTH()",sozdizimi:"LENGTH(sütun)",aciklama:'Metnin karakter sayısını döndürür. Boşluklar da sayılır: "Ada Can" 7 karakterdir.',ornek:a`
+SELECT ad, LENGTH(ad) AS uzunluk FROM ogrenciler ORDER BY uzunluk DESC;`}}},{id:"metin-bolme",baslik:"Metni parçalara bölmek",kategori:"Metin",niyet:["metni böl","virgülden ayır","kelimelere ayır","split","parçala","ayraçla ayırmak","boşluktan bölmek","satırlara ayır"],diller:{js:{ad:"split()",sozdizimi:"metin.split(ayraç, sınır?)",aciklama:"Metni ayraçtan böler ve bir dizi döndürür. Ayraç düzenli ifade de olabilir.",ornek:a`
+console.log("elma,armut,muz".split(","));        // ["elma", "armut", "muz"]
+console.log("  çok   boşluk ".trim().split(/\s+/)); // ["çok", "boşluk"]
+console.log("abc".split(""));                    // ["a", "b", "c"]`},py:{ad:"str.split()",sozdizimi:"metin.split(ayraç=None, maxsplit=-1)",aciklama:"Ayraçtan böler, liste döndürür. Ayraç verilmezse tüm boşluk türlerinden böler ve boş parçaları atar.",ornek:a`
+print("elma,armut,muz".split(","))     # ['elma', 'armut', 'muz']
+print("  çok   boşluk ".split())       # ['çok', 'boşluk']
+print("a=b=c".split("=", 1))           # ['a', 'b=c']
+print("satır1\nsatır2".splitlines())   # ['satır1', 'satır2']`},c:{ad:"strtok()",sozdizimi:`#include <string.h>
+char *strtok(char *s, const char *ayraclar);`,aciklama:"Metni ayraçlardan böler; ilk çağrıda metni, sonrakilerde NULL verirsin. Metni yerinde değiştirir (ayraçlara '\\0' yazar).",ornek:a`
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char s[] = "elma,armut,muz";
+    for (char *p = strtok(s, ","); p; p = strtok(NULL, ","))
+        printf("[%s]\n", p);
+    return 0;
+}`,not:'strtok sabit metinlerde ("..." literal) çalışmaz, çünkü onları değiştirir; char dizisi kullan.'}}},{id:"metin-birlestirme",baslik:"Metinleri birleştirmek",kategori:"Metin",niyet:["metin birleştir","yan yana ekle","listeyi metne çevir","join","concat","string birleştirme","virgülle birleştir"],diller:{js:{ad:"join() / + / şablon metni",sozdizimi:"dizi.join(ayraç)\na + b\n`${a} ${b}`",aciklama:"İki metni + ile ya da şablon metniyle (ters tırnak) birleştirirsin. Bir dizinin elemanlarını aralarına ayraç koyarak birleştirmek için join.",ornek:'const ad = "Ada", soyad = "Lovelace";\nconsole.log(ad + " " + soyad);\nconsole.log(`${ad} ${soyad}`);\nconsole.log(["kod", "yaz", "öğren"].join(" → "));'},py:{ad:"str.join() / + / f-string",sozdizimi:`ayraç.join(liste)
+a + b
+f"{a} {b}"`,aciklama:"join bir listedeki metinleri birleştirir; liste elemanları metin olmalıdır. Döngü içinde += ile birleştirmek yavaştır; parçaları listede toplayıp en sonda join et.",ornek:a`
+ad, soyad = "Ada", "Lovelace"
+print(ad + " " + soyad)
+print(f"{ad} {soyad}")
+print(" → ".join(["kod", "yaz", "öğren"]))
+print(", ".join(str(n) for n in [1, 2, 3]))`},c:{ad:"snprintf() / strcat()",sozdizimi:'snprintf(hedef, boyut, "%s %s", a, b);',aciklama:"En güvenli yol snprintf: hedef tamponun boyutunu verir, taşmayı önler. strcat hedefin yeterince büyük olduğunu varsayar.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    char tam[32];
+    snprintf(tam, sizeof tam, "%s %s", "Ada", "Lovelace");
+    printf("%s\n", tam);
+    return 0;
+}`},sql:{ad:"|| işleci",sozdizimi:"a || ' ' || b",aciklama:"SQLite'ta metinler || ile birleştirilir (bazı veritabanlarında CONCAT()). Sütunların arasına boşluk kendiliğinden gelmez; istiyorsan ' ' diye ayrıca eklersin. Parçalardan biri NULL ise sonuç da NULL olur.",ornek:a`
+SELECT ad || ' (' || sehir || ')' AS etiket FROM ogrenciler;`}}},{id:"bosluk-temizleme",baslik:"Baştaki ve sondaki boşlukları silmek",kategori:"Metin",niyet:["boşlukları sil","boşluk temizle","trim","strip","kenar boşluk","satır sonunu sil"],diller:{js:{ad:"trim()",sozdizimi:`metin.trim()
+metin.trimStart()
+metin.trimEnd()`,aciklama:"Baştaki ve sondaki boşluk, sekme ve satır sonlarını silinmiş yeni metin döndürür. Aradaki boşluklara dokunmaz.",ornek:a`
+const giris = "   ada@quagen.dev \n";
+console.log("[" + giris.trim() + "]");`},py:{ad:"str.strip()",sozdizimi:"metin.strip(karakterler=None)",aciklama:"Baştaki ve sondaki boşlukları (ya da verilen karakterleri) siler. lstrip yalnızca baştan, rstrip yalnızca sondan.",ornek:a`
+print("[" + "   ada \n".strip() + "]")
+print("...quagen!!".strip(".!"))   # quagen`},sql:{ad:"TRIM()",sozdizimi:"TRIM(sütun)",aciklama:'Baştaki ve sondaki boşlukları siler. Kelimelerin arasındaki boşluğa dokunmaz. Formdan gelen " Ada " ile "Ada" eşit sayılmadığı için karşılaştırmadan önce temizlenir.',ornek:a`
+SELECT '[' || TRIM('   Ada  ') || ']' AS temiz;`}}},{id:"alt-metin-arama",baslik:"Metinde bir şey geçiyor mu?",kategori:"Metin",niyet:["metinde ara","içeriyor mu","geçiyor mu","kelime var mı","includes","contains","indexof","find","alt metin bul"],diller:{js:{ad:"includes() / indexOf()",sozdizimi:`metin.includes(aranan)
+metin.indexOf(aranan)`,aciklama:"includes true/false döndürür. indexOf ilk geçtiği konumu, yoksa -1 döndürür.",ornek:a`
+const s = "kod yazarak öğren";
+console.log(s.includes("yaz"));   // true
+console.log(s.indexOf("öğren"));   // 12
+console.log(s.indexOf("python"));  // -1`},py:{ad:"in / str.find()",sozdizimi:`aranan in metin
+metin.find(aranan)
+metin.count(aranan)`,aciklama:"in True/False verir. find konumu, yoksa -1 döndürür (index ise yoksa hata fırlatır). count kaç kez geçtiğini sayar.",ornek:a`
+s = "kod yazarak öğren"
+print("yaz" in s)        # True
+print(s.find("öğren"))   # 12
+print(s.count("a"))      # 3`},c:{ad:"strstr()",sozdizimi:`#include <string.h>
+char *strstr(const char *metin, const char *aranan);`,aciklama:"Aranan metnin ilk geçtiği yerin adresini, yoksa NULL döndürür. Konum için adresten metnin başını çıkar.",ornek:a`
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    const char *s = "kod yazarak ogren";
+    const char *p = strstr(s, "yaz");
+    if (p) printf("bulundu, konum %ld\n", (long)(p - s));
+    return 0;
+}`},sql:{ad:"LIKE / INSTR()",sozdizimi:"sütun LIKE '%aranan%'",aciklama:`LIKE'ta % herhangi sayıda karakter, _ tek karakter demektir. Yani 'A%' A ile başlayanları, '%a' a ile bitenleri, '%an%' içinde "an" geçenleri bulur. INSTR ise parçanın kaçıncı karakterde başladığını söyler; yoksa 0 verir.`,ornek:a`
+SELECT ad FROM ogrenciler WHERE ad LIKE '%e%';`}}},{id:"metin-degistirme",baslik:"Metindeki bir parçayı değiştirmek",kategori:"Metin",niyet:["metin değiştir","kelimeyi değiştir","replace","bul ve değiştir","karakteri sil","yerine koy"],diller:{js:{ad:"replaceAll() / replace()",sozdizimi:`metin.replaceAll(eski, yeni)
+metin.replace(/kalıp/g, yeni)`,aciklama:"replace yalnızca İLK eşleşmeyi değiştirir (g bayraklı düzenli ifade hariç). Hepsini değiştirmek için replaceAll.",ornek:a`
+const s = "a-b-c";
+console.log(s.replace("-", "+"));     // a+b-c
+console.log(s.replaceAll("-", "+"));  // a+b+c
+console.log("0532 123 45 67".replace(/\s/g, "")); // 05321234567`},py:{ad:"str.replace()",sozdizimi:"metin.replace(eski, yeni, sayi=-1)",aciklama:"Varsayılan olarak TÜM eşleşmeleri değiştirir. Kalıplar için re.sub.",ornek:a`
+print("a-b-c".replace("-", "+"))      # a+b+c
+print("a-b-c".replace("-", "+", 1))   # a+b-c
+import re
+print(re.sub(r"\s", "", "0532 123 45 67"))`},sql:{ad:"REPLACE()",sozdizimi:"REPLACE(sütun, eski, yeni)",aciklama:"Metinde aradığın parçanın geçtiği her yeri yenisiyle değiştirir ve sonucu gösterir. Tablodaki kayıt aynı kalır; kalıcı olması için UPDATE yazman gerekir.",ornek:a`
+SELECT REPLACE(sehir, 'İzmir', 'IZMIR') FROM ogrenciler;`}}},{id:"alt-metin",baslik:"Metnin bir bölümünü almak",kategori:"Metin",niyet:["metnin bir kısmı","ilk 3 harf","son karakter","substring","slice","dilim","metni kes","kırp"],diller:{js:{ad:"slice() / at()",sozdizimi:`metin.slice(baş, son?)
+metin.at(-1)`,aciklama:"slice başlangıçtan bitişe kadar (bitiş hariç) olan bölümü verir. Negatif sayılar sondan sayar.",ornek:a`
+const s = "QUAGEN";
+console.log(s.slice(0, 3));  // QUA
+console.log(s.slice(-2));    // EN
+console.log(s.at(-1));       // N`},py:{ad:"dilimleme [baş:son:adım]",sozdizimi:`metin[baş:son]
+metin[-1]
+metin[::-1]`,aciklama:"Köşeli parantezle dilimlenir; son hariçtir. Sınırların dışına taşan dilim hata vermez.",ornek:a`
+s = "QUAGEN"
+print(s[0:3])   # QUA
+print(s[-2:])   # EN
+print(s[::2])   # QAE
+print(s[:100])  # QUAGEN`},sql:{ad:"SUBSTR()",sozdizimi:"SUBSTR(sütun, başlangıç, uzunluk)",aciklama:"Metnin içinden bir parça alır: nereden başlayacağını ve kaç karakter alacağını söylersin. SQL'de ilk harfin konumu 1'dir; JavaScript ve Python'daki gibi 0 değil.",ornek:a`
+SELECT ad, SUBSTR(ad, 1, 2) AS ilk_iki FROM ogrenciler;`}}},{id:"metin-ters",baslik:"Metni tersine çevirmek",kategori:"Metin",niyet:["metni ters çevir","tersten yaz","reverse string","palindrom","tersine"],diller:{js:{ad:'[...s].reverse().join("")',sozdizimi:'[...metin].reverse().join("")',aciklama:'Metinlerin reverse metodu yoktur: önce karakter dizisine yayılır, ters çevrilir, birleştirilir. Adım adım: [...s] metni harflerine ayırır, reverse() harflerin sırasını çevirir, join("") aralarına bir şey koymadan yeniden tek metin yapar.',ornek:a`
+const s = "quagen";
+console.log([...s].reverse().join(""));  // negauq`},py:{ad:"s[::-1]",sozdizimi:"metin[::-1]",aciklama:"Adımı -1 olan dilim metni tersine çevirir. Dilim [başlangıç:bitiş:adım] diye okunur. Başlangıç ve bitiş boşsa metnin tamamı alınır; adım -1 olunca sondan başa birer birer gidilir.",ornek:a`
+s = "quagen"
+print(s[::-1])               # negauq
+print(s == s[::-1])          # False: tersinden aynı okunmuyor`},c:{ad:"iki işaretçiyle yerinde",sozdizimi:"takas(s[i], s[n - 1 - i])",aciklama:"Baştan ve sondan gelen iki indeksi ortada buluşana kadar takas edersin. İlk harf ile son harf yer değiştirir, sonra ikinci ile sondan ikinci. Ortaya gelince durursun; devam edersen harfler eski yerine döner.",ornek:a`
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char s[] = "quagen";
+    for (size_t i = 0, j = strlen(s) - 1; i < j; i++, j--) {
+        char t = s[i]; s[i] = s[j]; s[j] = t;
+    }
+    printf("%s\n", s);
+    return 0;
+}`}}},{id:"sayiya-cevirme",baslik:"Metni sayıya çevirmek",kategori:"Metin",niyet:["metni sayıya çevir","string to int","sayıya dönüştür","parseint","int'e çevir","girdiyi sayı yap","float'a çevir"],diller:{js:{ad:"Number() / parseInt() / parseFloat()",sozdizimi:`Number(metin)
+parseInt(metin, 10)
+parseFloat(metin)`,aciklama:"Number tüm metnin sayı olmasını ister, değilse NaN verir. parseInt baştaki sayıyı okur ve geri kalanı yok sayar.",ornek:a`
+console.log(Number("42"), Number("42px"));   // 42 NaN
+console.log(parseInt("42px", 10));          // 42
+console.log(parseFloat("3.14"));            // 3.14
+console.log(Number.isNaN(Number("abc")));    // true`},py:{ad:"int() / float()",sozdizimi:`int(metin)
+float(metin)`,aciklama:'Metin geçerli bir sayı değilse ValueError fırlatır; baştaki ve sondaki boşlukları tolere eder. Neden gerekir: input() her zaman metin verir. "7" + "7" 77 yapar, int("7") + int("7") ise 14.',ornek:a`
+print(int("42"), float("3.14"), int(" 7 "))
+try:
+    int("42px")
+except ValueError as e:
+    print("hata:", e)`},c:{ad:"strtol() / atoi()",sozdizimi:"long strtol(const char *s, char **son, int taban);",aciklama:"strtol okuduğu yerin sonunu bildirir; böylece hatayı anlayabilirsin. atoi hatayı bildiremez.",ornek:a`
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    char *son;
+    long n = strtol("42px", &son, 10);
+    printf("%ld, kalan: \"%s\"\n", n, son);
+    return 0;
+}`},sql:{ad:"CAST()",sozdizimi:"CAST(ifade AS INTEGER)",aciklama:"Değeri başka bir türe dönüştürür. Örneğin '12' bir metindir; CAST('12' AS INTEGER) onu hesap yapılabilen 12 sayısına çevirir.",ornek:a`
+SELECT CAST('42' AS INTEGER) + 1 AS sonuc;`}}},{id:"bicimli-yazdirma",baslik:"Sayıyı biçimli yazdırmak (ondalık, hizalama)",kategori:"Metin",niyet:["iki ondalık","virgülden sonra 2 basamak","format","biçimlendir","hizala","para birimi","printf","f-string","tofixed","sıfırla doldur"],diller:{js:{ad:"toFixed() / Intl.NumberFormat / padStart()",sozdizimi:`sayi.toFixed(2)
+new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(sayi)`,aciklama:"toFixed ondalık basamak sayısını sabitler ve metin döndürür. Intl yerel biçimi (binlik ayırıcı, para birimi) uygular.",ornek:a`
+const fiyat = 1234.5;
+console.log(fiyat.toFixed(2));                         // 1234.50
+console.log(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(fiyat));
+console.log(String(7).padStart(3, "0"));               // 007`},py:{ad:"f-string biçim belirteçleri",sozdizimi:'f"{x:.2f}"  f"{x:>8}"  f"{x:,}"  f"{n:03d}"',aciklama:'İki noktadan sonra biçim: .2f iki ondalık, > sağa, < sola yaslama, , binlik ayırıcı, 03d sıfırla doldurma. Örneğin f"{3.14159:.2f}" 3.14 yazar. Sayının kendisi değişmez; yalnızca ekranda görünüşü değişir.',ornek:a`
+fiyat = 1234.5
+print(f"{fiyat:.2f}")        # 1234.50
+print(f"{fiyat:,.2f}")       # 1,234.50
+print(f"[{'Ada':<6}][{90:>5}]")
+print(f"{7:03d}")            # 007
+print(f"{0.256:.1%}")        # 25.6%`},c:{ad:"printf biçim belirteçleri",sozdizimi:'printf("%.2f %5d %-8s %03d\\n", ...);',aciklama:"%d tam sayı, %f ondalık, %s metin, %c karakter. Arada genişlik ve hassasiyet: %.2f, %5d (sağa), %-8s (sola), %03d (sıfırla doldur).",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    printf("%.2f\n", 1234.5);
+    printf("[%-6s][%5d]\n", "Ada", 90);
+    printf("%03d\n", 7);
+    return 0;
+}`}}},{id:"baslar-mi",baslik:"Metin şununla mı başlıyor / bitiyor?",kategori:"Metin",niyet:["ile başlıyor mu","ile bitiyor mu","startswith","endswith","uzantı kontrol","önek","sonek"],diller:{js:{ad:"startsWith() / endsWith()",sozdizimi:`metin.startsWith(önek)
+metin.endsWith(sonek)`,aciklama:"startsWith metnin verdiğin parçayla başlayıp başlamadığını, endsWith onunla bitip bitmediğini söyler. Cevap true ya da false olur, yani doğrudan if içinde kullanılır. Büyük ve küçük harf farklı sayılır.",ornek:a`
+const dosya = "rapor.pdf";
+console.log(dosya.endsWith(".pdf"), dosya.startsWith("rap"));`},py:{ad:"str.startswith() / endswith()",sozdizimi:`metin.startswith(önek)
+metin.endswith((".jpg", ".png"))`,aciklama:'startswith metnin verdiğin parçayla başlayıp başlamadığını, endswith onunla bitip bitmediğini söyler. Cevap True ya da False olur. Birden fazla seçeneği parantez içinde verebilirsin: ad.endswith((".jpg", ".png")).',ornek:a`
+dosya = "foto.png"
+print(dosya.endswith((".jpg", ".png")))   # True
+print("https://quagen.dev".startswith("https"))`},c:{ad:"strncmp()",sozdizimi:"strncmp(metin, önek, strlen(önek)) == 0",aciklama:'İlk n karakteri karşılaştırır; 0 eşit demektir. Sonucun 0 olması "fark yok" demektir. Bu yüzden koşula == 0 yazılır; yazmazsan koşul tam tersine çalışır.',ornek:a`
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    const char *url = "https://quagen.dev";
+    printf("%d\n", strncmp(url, "https", 5) == 0);
+    return 0;
+}`}}},{id:"metin-karsilastirma",baslik:"Metinleri karşılaştırmak ve alfabetik sıralamak",kategori:"Metin",niyet:["metin eşit mi","string karşılaştır","alfabetik sırala","strcmp","localecompare","türkçe sıralama"],diller:{js:{ad:"=== / localeCompare()",sozdizimi:`a === b
+a.localeCompare(b, "tr")`,aciklama:'Eşitlik için ===. Alfabetik sıralama için localeCompare; "tr" verirsen ç, ğ, ı, ö, ş, ü doğru yere gelir.',ornek:a`
+const adlar = ["Zeynep", "Çağla", "Can", "Ömer"];
+console.log([...adlar].sort());                                   // ["Can", "Zeynep", "Çağla", "Ömer"]: Ç ve Ö en sona düştü
+console.log([...adlar].sort((a, b) => a.localeCompare(b, "tr")));  // ["Can", "Çağla", "Ömer", "Zeynep"]`},py:{ad:"== / sorted()",sozdizimi:`a == b
+sorted(liste, key=str.lower)`,aciklama:"== içerik karşılaştırır. Varsayılan sıralama karakter kodlarına göredir; Türkçe harfler sona düşer.",ornek:a`
+adlar = ["Zeynep", "Çağla", "Can", "Ömer"]
+print(sorted(adlar))
+ALFABE = "abcçdefgğhıijklmnoöprsştuüvyz"
+print(sorted(adlar, key=lambda s: [ALFABE.find(c) for c in s.lower()]))`},c:{ad:"strcmp()",sozdizimi:"strcmp(a, b)  /* <0, 0, >0 */",aciklama:"== iki metnin ADRESİNİ karşılaştırır, içeriğini değil. İçerik için strcmp: 0 eşit, negatif a önce, pozitif b önce.",ornek:a`
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char a[] = "kod", b[] = "kod";
+    printf("== : %d, strcmp: %d\n", a == b, strcmp(a, b) == 0);
+    return 0;
+}`}}},{id:"karakter-kodu",baslik:"Karakter ↔ sayı kodu",kategori:"Metin",niyet:["ascii kodu","karakter kodu","harfin sayısı","ord","chr","charcodeat","unicode"],diller:{js:{ad:"charCodeAt() / String.fromCharCode()",sozdizimi:`metin.charCodeAt(i)
+String.fromCharCode(kod)
+metin.codePointAt(i)`,aciklama:`charCodeAt bir harfin sayı kodunu verir, String.fromCharCode ise koddan harfi. Bilgisayar harfleri sayı olarak saklar: "A" 65'tir, "B" 66. Koda 1 eklemek bu yüzden sonraki harfi verir.`,ornek:a`
+console.log("A".charCodeAt(0), String.fromCharCode(66));  // 65 B
+console.log("ç".codePointAt(0));                          // 231`},py:{ad:"ord() / chr()",sozdizimi:`ord(karakter)
+chr(kod)`,aciklama:`ord karakterin Unicode kodunu, chr koddan karakteri verir. Bilgisayar harfleri sayı olarak saklar: "A" 65'tir, "B" 66. Koda 1 ekleyip chr ile geri çevirirsen sonraki harfi bulursun.`,ornek:a`
+print(ord("A"), chr(66))   # 65 B
+print(chr(ord("a") + 2))   # c`},c:{ad:"char aritmetiği",sozdizimi:`int kod = c;
+char d = 'a' + 2;`,aciklama:"C'de char zaten küçük bir tam sayıdır; doğrudan aritmetik yapılır. Örneğin 'A' + 1, 'B' harfinin kodudur. Rakamı sayıya çevirmek için de '7' - '0' yazılır; rakamların kodları art arda geldiği için sonuç 7 olur.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    printf("%d %c %d\n", 'A', 66, '7' - '0');
+    return 0;
+}`}}},{id:"yuvarlama",baslik:"Sayıyı yuvarlamak",kategori:"Sayılar",niyet:["yuvarla","aşağı yuvarla","yukarı yuvarla","round","floor","ceil","tam sayıya çevir","kesir kısmını at"],diller:{js:{ad:"Math.round() / floor() / ceil() / trunc()",sozdizimi:`Math.round(x)
+Math.floor(x)
+Math.ceil(x)
+Math.trunc(x)`,aciklama:"round en yakına, floor aşağı, ceil yukarı yuvarlar; trunc ondalık kısmı atar. Ondalık basamakla göstermek için toFixed.",ornek:a`
+console.log(Math.round(2.5), Math.floor(2.7), Math.ceil(2.1), Math.trunc(-2.7));
+console.log(Math.round(3.14159 * 100) / 100);  // 3.14`},py:{ad:"round() / math.floor() / math.ceil()",sozdizimi:`round(x, basamak=0)
+math.floor(x)
+math.ceil(x)
+int(x)`,aciklama:"round(2.5) → 2: Python 'bankacı yuvarlaması' yapar (eşitlikte çift sayıya). int() ondalık kısmı atar.",ornek:a`
+import math
+print(round(2.5), round(3.5), round(3.14159, 2))  # 2 4 3.14
+print(math.floor(2.7), math.ceil(2.1), int(-2.7))`},c:{ad:"round() / floor() / ceil()",sozdizimi:`#include <math.h>
+double round(double x);`,aciklama:"math.h fonksiyonları double döndürür; tam sayı gerekiyorsa dönüştürürsün. round en yakına, floor aşağıya, ceil yukarıya yuvarlar: 2.3 için sırayla 2, 2 ve 3.",ornek:a`
+#include <stdio.h>
+#include <math.h>
+
+int main(void) {
+    printf("%.0f %.0f %.0f\n", round(2.5), floor(2.7), ceil(2.1));
+    return 0;
+}`},sql:{ad:"ROUND()",sozdizimi:"ROUND(sütun, basamak)",aciklama:"Sayıyı verilen ondalık basamağa yuvarlar. ROUND(3.14159, 2) 3.14 verir. İkinci sayıyı yazmazsan en yakın tam sayıya yuvarlar.",ornek:a`
+SELECT ROUND(AVG(puan), 1) AS ortalama FROM ogrenciler;`}}},{id:"rastgele-sayi",baslik:"Rastgele sayı üretmek",kategori:"Sayılar",niyet:["rastgele sayı","random","zar at","rastgele seç","karıştır","shuffle","rasgele"],diller:{js:{ad:"Math.random()",sozdizimi:`Math.random()  // 0 ≤ x < 1
+Math.floor(Math.random() * (max - min + 1)) + min`,aciklama:"0 ile 1 arasında (1 hariç) ondalık sayı verir; tam sayı aralığına ölçeklenir. Güvenlik (parola, belirteç) için crypto.getRandomValues kullan.",ornek:a`
+const zar = () => Math.floor(Math.random() * 6) + 1;
+console.log(zar(), zar(), zar());
+const renkler = ["kırmızı", "yeşil", "mavi"];
+console.log(renkler[Math.floor(Math.random() * renkler.length)]);`},py:{ad:"random modülü",sozdizimi:`random.randint(a, b)
+random.choice(liste)
+random.shuffle(liste)
+random.random()`,aciklama:"randint iki ucu da dahil eder. Güvenlik için secrets modülü.",ornek:a`
+import random
+print(random.randint(1, 6))
+print(random.choice(["kırmızı", "yeşil", "mavi"]))
+l = [1, 2, 3, 4]; random.shuffle(l); print(l)`},c:{ad:"rand() / srand()",sozdizimi:`srand((unsigned)time(NULL));
+int x = rand() % 6 + 1;`,aciklama:"rand sözde rastgele sayı üretir; her çalıştırmada farklı olması için srand ile tohumlanır. Tohumlamazsan program her çalıştığında aynı sayılar gelir. Belli bir aralık için kalan işlemi kullanılır: rand() % 6 sonucu 0 ile 5 arasındadır, 1 ekleyince zar olur.",ornek:a`
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(void) {
+    srand((unsigned)time(NULL));
+    printf("zar: %d\n", rand() % 6 + 1);
+    return 0;
+}`}}},{id:"us-karekok",baslik:"Üs almak ve karekök",kategori:"Sayılar",niyet:["üs al","kuvvet","karesi","karekök","sqrt","pow","üssü"],diller:{js:{ad:"** / Math.sqrt()",sozdizimi:`a ** b
+Math.sqrt(x)
+Math.pow(a, b)`,aciklama:"** üs işlecidir. Büyük tam sayılar için BigInt: 2n ** 100n.",ornek:a`
+console.log(2 ** 10, Math.sqrt(144), Math.cbrt(27));
+console.log(2n ** 100n);`},py:{ad:"** / math.sqrt()",sozdizimi:`a ** b
+math.sqrt(x)
+pow(a, b, mod)`,aciklama:"Python tam sayıları sınırsız büyür. pow'un üçüncü argümanı modüler üs alır.",ornek:a`
+import math
+print(2 ** 10, math.sqrt(144), 2 ** 100)
+print(pow(3, 200, 1000))`},c:{ad:"pow() / sqrt()",sozdizimi:`#include <math.h>
+pow(a, b)
+sqrt(x)`,aciklama:"C'de üs işleci yoktur: ^ özel veya (XOR) işlecidir! pow double döndürür.",ornek:a`
+#include <stdio.h>
+#include <math.h>
+
+int main(void) {
+    printf("%.0f %.0f %d\n", pow(2, 10), sqrt(144), 2 ^ 10);  /* 2 ^ 10 = 8 (XOR) */
+    return 0;
+}`,not:"2 ^ 10 C'de 1024 değil 8'dir."}}},{id:"bolme-kalan",baslik:"Tam sayı bölmesi ve kalan",kategori:"Sayılar",niyet:["kalan","mod","tek mi çift mi","bölünüyor mu","tam bölme","modulo","yüzde işareti"],diller:{js:{ad:"% / Math.trunc()",sozdizimi:`a % b
+Math.trunc(a / b)`,aciklama:"/ her zaman ondalıklı bölmedir. Tam sayı bölmesi için Math.trunc ya da Math.floor. Negatif sayıda % işareti bölünenin işaretini alır.",ornek:a`
+console.log(7 / 2, Math.trunc(7 / 2), 7 % 2);   // 3.5 3 1
+console.log(10 % 2 === 0 ? "çift" : "tek");
+console.log(-7 % 3);                               // -1`},py:{ad:"// ve %",sozdizimi:`a // b
+a % b
+divmod(a, b)`,aciklama:"// aşağı yuvarlayan tam sayı bölmesidir. % sonucu bölenin işaretini alır, bu yüzden -7 % 3 = 2.",ornek:a`
+print(7 / 2, 7 // 2, 7 % 2)     # 3.5 3 1
+print(divmod(17, 5))            # (3, 2)
+print(-7 // 2, -7 % 3)          # -4 2`},c:{ad:"/ ve %",sozdizimi:`a / b  /* tam sayılarda tam sayı bölmesi */
+a % b`,aciklama:"İki tam sayı bölünürse sonuç tam sayıdır (kesir atılır). Ondalık sonuç için birini double yap.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    printf("%d %d %.1f\n", 7 / 2, 7 % 2, 7 / 2.0);
+    return 0;
+}`}}},{id:"en-buyuk",baslik:"En büyük ve en küçük değeri bulmak",kategori:"Sayılar",niyet:["en büyük","en küçük","maksimum","minimum","max","min","en yüksek puan","en düşük"],diller:{js:{ad:"Math.max() / Math.min()",sozdizimi:`Math.max(...dizi)
+Math.min(a, b)`,aciklama:"Dizi doğrudan verilemez; yayma (...) gerekir. Boş dizide -Infinity döner.",ornek:a`
+const puanlar = [72, 90, 85];
+console.log(Math.max(...puanlar), Math.min(...puanlar));
+const enIyi = [{ ad: "Ada", p: 90 }, { ad: "Can", p: 72 }].reduce((a, b) => (b.p > a.p ? b : a));
+console.log(enIyi.ad);`},py:{ad:"max() / min()",sozdizimi:`max(dizi, key=None, default=...)
+min(a, b)`,aciklama:"key ile neye göre karşılaştırılacağını söylersin. Boş listede default verilmezse ValueError.",ornek:a`
+puanlar = [72, 90, 85]
+print(max(puanlar), min(puanlar))
+ogr = [("Ada", 90), ("Can", 72)]
+print(max(ogr, key=lambda t: t[1])[0])
+print(max([], default=0))`},c:{ad:"döngüyle",sozdizimi:"int en = d[0]; for (...) if (d[i] > en) en = d[i];",aciklama:"Standart kütüphanede hazır bir dizi maksimumu yoktur; ilk elemanla başlayıp döngüyle bulunur. Şimdiye kadarki en büyüğü bir değişkende tutarsın; daha büyüğünü görünce onu değiştirirsin. 0 ile başlama: bütün sayılar eksi ise sonuç yanlış çıkar.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int d[] = {72, 90, 85}, n = 3, en = d[0];
+    for (int i = 1; i < n; i++) if (d[i] > en) en = d[i];
+    printf("%d\n", en);
+    return 0;
+}`},sql:{ad:"MAX() / MIN()",sozdizimi:"SELECT MAX(sütun) FROM tablo;",aciklama:"MAX bir sütundaki en büyük, MIN en küçük değeri verir. Bütün satırlara bakıp tek bir sonuç üretirler; boş (NULL) olanları hesaba katmazlar.",ornek:a`
+SELECT MAX(puan) AS en_yuksek, MIN(puan) AS en_dusuk FROM ogrenciler;`}}},{id:"diziye-ekleme",baslik:"Listeye / diziye eleman eklemek",kategori:"Listeler ve diziler",niyet:["listeye ekle","diziye ekle","sona ekle","başa ekle","push","append","araya ekle","insert"],diller:{js:{ad:"push() / unshift() / splice()",sozdizimi:`dizi.push(x)
+dizi.unshift(x)
+dizi.splice(i, 0, x)`,aciklama:"push sona, unshift başa ekler; splice istenen konuma. Hepsi diziyi yerinde değiştirir. Değiştirmeden yeni dizi için [...dizi, x].",ornek:a`
+const a = [1, 2];
+a.push(3); a.unshift(0); a.splice(2, 0, 1.5);
+console.log(a);                 // [0, 1, 1.5, 2, 3]
+console.log([...a, 4].length);`},py:{ad:"append() / insert() / extend()",sozdizimi:`liste.append(x)
+liste.insert(i, x)
+liste.extend(diger)`,aciklama:"append tek eleman ekler; bir listeyi eklersen iç içe liste olur. Birden çok eleman için extend.",ornek:a`
+l = [1, 2]
+l.append(3); l.insert(0, 0); l.extend([4, 5])
+print(l)
+l.append([6, 7]); print(l[-1])   # [6, 7]: iç içe`},c:{ad:"realloc()",sozdizimi:"p = realloc(p, yeni_boyut * sizeof *p);",aciklama:"C dizilerinin boyutu sabittir. Büyüyen dizi için bellek malloc ile ayrılır, gerektikçe realloc ile büyütülür.",ornek:a`
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n = 0, kap = 2, *d = malloc(kap * sizeof *d);
+    for (int x = 1; x <= 5; x++) {
+        if (n == kap) { kap *= 2; d = realloc(d, kap * sizeof *d); }
+        d[n++] = x * x;
+    }
+    for (int i = 0; i < n; i++) printf("%d ", d[i]);
+    printf("\n");
+    free(d);
+    return 0;
+}`,not:"Gerçek kodda realloc sonucunu önce geçici bir değişkene al; NULL dönerse eski blok kaybolmasın."}}},{id:"diziden-cikarma",baslik:"Listeden eleman çıkarmak",kategori:"Listeler ve diziler",niyet:["listeden sil","diziden çıkar","eleman sil","pop","remove","splice","sondakini çıkar"],diller:{js:{ad:"pop() / shift() / splice() / filter()",sozdizimi:`dizi.pop()
+dizi.splice(i, 1)
+dizi.filter(x => x !== deger)`,aciklama:"pop sondan, shift baştan çıkarır; splice konumdan siler. Değere göre silip yeni dizi almak için filter.",ornek:a`
+const a = ["a", "b", "c", "d"];
+console.log(a.pop(), a);            // d [a, b, c]
+a.splice(1, 1); console.log(a);     // [a, c]
+console.log(a.filter((x) => x !== "a"));`},py:{ad:"pop() / remove() / del",sozdizimi:`liste.pop(i=-1)
+liste.remove(deger)
+del liste[i]`,aciklama:"pop konumdan çıkarıp döndürür; remove değere göre ilk eşleşmeyi siler (yoksa ValueError). Kaçıncı sırada olduğunu biliyorsan pop, değerin kendisini biliyorsan remove kullan. del de konuma göre siler ama sildiğini geri vermez.",ornek:a`
+l = ["a", "b", "c", "d"]
+print(l.pop(), l)        # d ['a', 'b', 'c']
+l.remove("a"); del l[0]
+print(l)                  # ['c']
+print([x for x in [1, 2, 1] if x != 1])`}}},{id:"dizi-uzunlugu",baslik:"Listenin eleman sayısı",kategori:"Listeler ve diziler",niyet:["kaç eleman","eleman sayısı","dizi uzunluğu","liste boyu","length","len","sizeof","boş mu"],diller:{js:{ad:"length",sozdizimi:"dizi.length",aciklama:"Dizinin eleman sayısı. Boş mu kontrolü: dizi.length === 0.",ornek:a`
+const a = [3, 1, 4];
+console.log(a.length, a.length === 0);`},py:{ad:"len()",sozdizimi:`len(liste)
+if not liste:`,aciklama:"Listede kaç eleman olduğunu verir. Sayma 1'den, sıra numaraları 0'dan başlar: 3 elemanlı listenin son elemanı l[2]'dir. Liste boş mu diye bakmak için genellikle if not liste: yazılır, çünkü boş liste yanlış sayılır.",ornek:a`
+l = [3, 1, 4]
+print(len(l))
+if not []:
+    print("boş liste")`},c:{ad:"sizeof(d) / sizeof(d[0])",sozdizimi:"size_t n = sizeof d / sizeof d[0];",aciklama:"Yalnızca dizinin tanımlandığı yerde çalışır. Bir fonksiyona geçen dizi işaretçiye dönüşür; boyutu ayrıca parametre olarak verilir.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int d[] = {3, 1, 4, 1, 5};
+    printf("%zu\n", sizeof d / sizeof d[0]);
+    return 0;
+}`},sql:{ad:"COUNT()",sozdizimi:"SELECT COUNT(*) FROM tablo;",aciklama:"Satır sayısını verir; COUNT(sütun) NULL olmayanları sayar. COUNT(*) bütün satırları sayar. Bu yüzden puanı boş olan bir öğrenci COUNT(*) içinde vardır, COUNT(puan) içinde yoktur.",ornek:a`
+SELECT COUNT(*) AS toplam, COUNT(puan) AS puani_olan FROM ogrenciler;`}}},{id:"siralama",baslik:"Listeyi sıralamak",kategori:"Listeler ve diziler",niyet:["sırala","küçükten büyüğe","büyükten küçüğe","sort","sorted","alfabetik sırala","azalan sıra","puana göre sırala"],diller:{js:{ad:"sort() / toSorted()",sozdizimi:`dizi.sort((a, b) => a - b)
+dizi.toSorted(karsilastir)`,aciklama:"sort varsayılan olarak elemanları METİN olarak sıralar: [10, 9, 1] → [1, 10, 9]. Sayılar için karşılaştırıcı şart. sort diziyi yerinde değiştirir; toSorted yeni dizi döndürür.",ornek:a`
+const s = [10, 9, 1, 100];
+console.log([...s].sort());                  // [1, 10, 100, 9]  dikkat!
+console.log([...s].sort((a, b) => a - b));   // [1, 9, 10, 100]
+console.log([...s].sort((a, b) => b - a));   // [100, 10, 9, 1]
+const k = [{ ad: "Can", p: 72 }, { ad: "Ada", p: 90 }];
+console.log(k.toSorted((a, b) => b.p - a.p).map((x) => x.ad));`},py:{ad:"sorted() / list.sort()",sozdizimi:`sorted(dizi, key=None, reverse=False)
+liste.sort()`,aciklama:"sorted yeni liste döndürür, sort yerinde sıralar ve None döndürür. key ile ölçüt verilir; çok ölçüt için demet.",ornek:a`
+s = [10, 9, 1, 100]
+print(sorted(s), sorted(s, reverse=True))
+ogr = [("Can", 72), ("Ada", 90), ("Ece", 72)]
+print(sorted(ogr, key=lambda t: (-t[1], t[0])))`},c:{ad:"qsort()",sozdizimi:"qsort(dizi, n, sizeof dizi[0], karsilastir);",aciklama:"Her türü sıralayabilen standart fonksiyon; karşılaştırıcı void * alır. qsort elemanların türünü bilmez; hangisinin önce geleceğini ona sen söylersin. Karşılaştırıcı eksi verirse ilki önce gelir, artı verirse sonra gelir, 0 verirse eşittir.",ornek:a`
+#include <stdio.h>
+#include <stdlib.h>
+
+int artan(const void *a, const void *b) {
+    int x = *(const int *)a, y = *(const int *)b;
+    return (x > y) - (x < y);
+}
+
+int main(void) {
+    int d[] = {10, 9, 1, 100};
+    qsort(d, 4, sizeof d[0], artan);
+    for (int i = 0; i < 4; i++) printf("%d ", d[i]);
+    printf("\n");
+    return 0;
+}`},sql:{ad:"ORDER BY",sozdizimi:"SELECT ... ORDER BY sütun ASC|DESC, sütun2;",aciklama:"Sonuç satırlarını sıralar. Birden çok sütun virgülle verilir.",ornek:a`
+SELECT ad, puan FROM ogrenciler ORDER BY puan DESC, ad;`}}},{id:"donusturme-map",baslik:"Her elemanı dönüştürmek (map)",kategori:"Listeler ve diziler",niyet:["her elemanı dönüştür","her elemana uygula","map","liste kavraması","hepsini iki katına","dizi dönüştür"],diller:{js:{ad:"map()",sozdizimi:"dizi.map((eleman, i) => yeniDeger)",aciklama:"Her eleman için fonksiyonu çağırıp sonuçlardan yeni bir dizi oluşturur; orijinal değişmez. Eleman sayısı hiç değişmez: 5 fiyat girer, 5 sonuç çıkar. Eleman elemek istiyorsan filter kullanılır.",ornek:a`
+const fiyatlar = [10, 25, 40];
+console.log(fiyatlar.map((f) => f * 1.2));
+console.log(["ada", "can"].map((a) => a[0].toUpperCase() + a.slice(1)));`},py:{ad:"liste kavraması / map()",sozdizimi:`[ifade for x in liste]
+list(map(fonksiyon, liste))`,aciklama:"Bir listenin her elemanına aynı işi yapıp yeni bir liste kurar. [x * 2 for x in l] şöyle okunur: l içindeki her x için x * 2 hesapla ve listeye koy. map() de aynı işi yapar ama Python'da genellikle bu yazım tercih edilir.",ornek:a`
+fiyatlar = [10, 25, 40]
+print([f * 1.2 for f in fiyatlar])
+print(list(map(str.title, ["ada", "can"])))`}}},{id:"suzme-filter",baslik:"Koşula uyan elemanları seçmek (filter)",kategori:"Listeler ve diziler",niyet:["süz","filtrele","koşula uyanlar","filter","çift sayıları seç","sadece geçenler","eleme"],diller:{js:{ad:"filter()",sozdizimi:"dizi.filter((eleman) => kosul)",aciklama:"Fonksiyonun true döndürdüğü elemanlardan yeni bir dizi oluşturur. Fonksiyon false döndürürse eleman yeni diziye girmez. Orijinal dizi aynı kalır.",ornek:a`
+const puanlar = [45, 90, 72, 30];
+console.log(puanlar.filter((p) => p >= 50));
+console.log([1, 2, 3, 4, 5, 6].filter((n) => n % 2 === 0));`},py:{ad:"koşullu liste kavraması / filter()",sozdizimi:"[x for x in liste if kosul]",aciklama:"Listeden yalnızca koşula uyan elemanları alır. [x for x in l if x > 0] şöyle okunur: l içindeki her x'e bak, 0'dan büyükse listeye koy. Orijinal liste aynı kalır.",ornek:a`
+puanlar = [45, 90, 72, 30]
+print([p for p in puanlar if p >= 50])`},sql:{ad:"WHERE",sozdizimi:"SELECT ... FROM tablo WHERE kosul;",aciklama:"Koşula uyan satırları seçer. AND, OR, NOT, IN, BETWEEN, IS NULL ile birleştirilir.",ornek:a`
+SELECT ad, puan FROM ogrenciler WHERE puan >= 80 AND sehir = 'İzmir';`}}},{id:"toplama-reduce",baslik:"Elemanları toplamak / tek değere indirgemek",kategori:"Listeler ve diziler",niyet:["topla","toplamını bul","dizi toplamı","sayıların toplamı","sum","reduce","ortalama","hepsini çarp","listenin toplamı"],diller:{js:{ad:"reduce()",sozdizimi:"dizi.reduce((birikim, x) => ..., baslangic)",aciklama:"Diziyi tek bir değere indirger. Başlangıç değerini her zaman ver; boş dizide hata almazsın.",ornek:a`
+const s = [3, 4, 5];
+const toplam = s.reduce((t, x) => t + x, 0);
+console.log(toplam, toplam / s.length);
+console.log([].reduce((t, x) => t + x, 0));`},py:{ad:"sum() / math.prod()",sozdizimi:`sum(dizi)
+math.prod(dizi)
+statistics.mean(dizi)`,aciklama:"Toplama ve çarpım için hazır fonksiyonlar vardır; genel indirgeme için functools.reduce. reduce elemanları soldan sağa ikişer ikişer birleştirir: önce ilk ikisini, sonra çıkan sonuçla üçüncüyü.",ornek:a`
+import math, statistics
+s = [3, 4, 5]
+print(sum(s), math.prod(s), statistics.mean(s))`},c:{ad:"döngüyle",sozdizimi:"long t = 0; for (...) t += d[i];",aciklama:"Bir değişkeni 0 yapıp her elemanı sırayla üstüne eklersin. Başta 0 yazmazsan değişkende rastgele bir değer olur ve sonuç yanlış çıkar. Toplam büyüyebilecekse int yerine long long kullan; int'in tutabileceği sayı sınırlıdır.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int d[] = {3, 4, 5};
+    long t = 0;
+    for (int i = 0; i < 3; i++) t += d[i];
+    printf("%ld %.2f\n", t, t / 3.0);
+    return 0;
+}`},sql:{ad:"SUM() / AVG()",sozdizimi:"SELECT SUM(sütun), AVG(sütun) FROM tablo;",aciklama:"SUM bir sütunu toplar, AVG ortalamasını alır. İkisi de boş (NULL) değerleri yok sayar. Ortalamada bu önemlidir: puanı boş olan öğrenci sıfır almış gibi sayılmaz, hesaba hiç girmez.",ornek:a`
+SELECT SUM(puan) AS toplam, AVG(puan) AS ortalama FROM ogrenciler;`}}},{id:"dizide-arama",baslik:"Listede eleman aramak",kategori:"Listeler ve diziler",niyet:["listede var mı","dizide ara","bul","find","includes","index","konumunu bul","içinde mi"],diller:{js:{ad:"includes() / indexOf() / find()",sozdizimi:`dizi.includes(x)
+dizi.indexOf(x)
+dizi.find(e => kosul)`,aciklama:`includes var mı, indexOf konum (yoksa -1), find koşula uyan ilk elemanı (yoksa undefined) verir. Yalnızca "var mı?" diye soruyorsan includes yeter. find ise bir koşulu denemek içindir: puanı 90'dan büyük ilk öğrenci gibi.`,ornek:a`
+const a = [5, 8, 13];
+console.log(a.includes(8), a.indexOf(13), a.find((x) => x > 6));`},py:{ad:"in / index() / next()",sozdizimi:`x in liste
+liste.index(x)
+next((e for e in liste if kosul), None)`,aciklama:"in True/False verir. index yoksa ValueError fırlatır. Çok arama yapacaksan kümeye (set) çevir: O(1).",ornek:a`
+a = [5, 8, 13]
+print(8 in a, a.index(13))
+print(next((x for x in a if x > 6), None))`},c:{ad:"döngü / bsearch()",sozdizimi:"for (...) if (d[i] == x) ...",aciklama:"Sırasız dizide döngü (O(n)); sıralı dizide ikili arama (bsearch, O(log n)). Sırasız dizide baştan başlayıp tek tek bakmak zorundasın. Sıralı dizide ortaya bakar, aradığın küçükse sol yarıda, büyükse sağ yarıda devam edersin; 1000 elemanda en fazla 10 kadar bakış yeter.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int d[] = {5, 8, 13}, x = 8, konum = -1;
+    for (int i = 0; i < 3; i++) if (d[i] == x) { konum = i; break; }
+    printf("%d\n", konum);
+    return 0;
+}`}}},{id:"tekrarlari-kaldirma",baslik:"Tekrar eden elemanları kaldırmak",kategori:"Listeler ve diziler",niyet:["tekrarları sil","benzersiz","unique","distinct","aynı olanları kaldır","set","kopyaları kaldır"],diller:{js:{ad:"new Set()",sozdizimi:"[...new Set(dizi)]",aciklama:"Set yalnızca benzersiz değerleri tutar ve ekleme sırasını korur. Set dizi değildir; yeniden dizi yapmak için köşeli paranteze yayarsın: [...new Set(dizi)].",ornek:a`
+const a = [3, 1, 3, 2, 1];
+console.log([...new Set(a)]);   // [3, 1, 2]`},py:{ad:"set() / dict.fromkeys()",sozdizimi:`set(liste)
+list(dict.fromkeys(liste))`,aciklama:"set sırayı korumaz; sırayı korumak için dict.fromkeys. Sözlükte bir anahtar yalnızca bir kez bulunabilir; dict.fromkeys tekrarları bu sayede eler. Sonucu list() ile yeniden listeye çevirirsin.",ornek:a`
+a = [3, 1, 3, 2, 1]
+print(set(a))
+print(list(dict.fromkeys(a)))   # [3, 1, 2]`},sql:{ad:"DISTINCT",sozdizimi:"SELECT DISTINCT sütun FROM tablo;",aciklama:"Sonuçtaki tekrar eden satırları kaldırır. Birden çok sütun yazarsan hepsi birlikte aynı olan satırlar tekrar sayılır. Yani DISTINCT ad, sehir yazınca Ankara'daki Ada ile İzmir'deki Ada ayrı kalır.",ornek:a`
+SELECT DISTINCT sehir FROM ogrenciler ORDER BY sehir;`}}},{id:"dizi-kopyalama",baslik:"Listeyi kopyalamak",kategori:"Listeler ve diziler",niyet:["kopyala","kopya oluştur","copy","klonla","derin kopya","deep copy","referans sorunu"],diller:{js:{ad:"[...dizi] / structuredClone()",sozdizimi:`const b = [...a];
+const derin = structuredClone(a);`,aciklama:"b = a kopya değildir, aynı diziye ikinci addır. Yayma sığ kopyadır; iç içe nesneler için structuredClone.",ornek:a`
+const a = [1, [2, 3]];
+const ayni = a, sig = [...a], derin = structuredClone(a);
+a[1].push(4);
+console.log(ayni === a, sig[1], derin[1]);`},py:{ad:"liste[:] / copy.deepcopy()",sozdizimi:`b = a[:]
+b = a.copy()
+import copy; copy.deepcopy(a)`,aciklama:"b = a aynı listeye ikinci addır. [:] ve copy() sığ kopyadır; iç içe yapılar için deepcopy.",ornek:a`
+import copy
+a = [1, [2, 3]]
+sig, derin = a[:], copy.deepcopy(a)
+a[1].append(4)
+print(sig[1], derin[1])`},c:{ad:"memcpy()",sozdizimi:"memcpy(hedef, kaynak, n * sizeof *kaynak);",aciklama:"Bayt bayt kopyalar; hedefin yeterli belleği olmalıdır. İşaretçi atamak (b = a) kopyalamaz.",ornek:a`
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    int a[] = {1, 2, 3}, b[3];
+    memcpy(b, a, sizeof a);
+    a[0] = 99;
+    printf("%d %d\n", a[0], b[0]);
+    return 0;
+}`}}},{id:"dizi-ters",baslik:"Listeyi tersine çevirmek",kategori:"Listeler ve diziler",niyet:["listeyi tersine çevir","diziyi ters çevir","reverse","sondan başa","ters sıra"],diller:{js:{ad:"reverse() / toReversed()",sozdizimi:`dizi.reverse()
+dizi.toReversed()`,aciklama:"reverse diziyi yerinde değiştirir ve aynı diziyi döndürür; toReversed orijinale dokunmadan yeni dizi döndürür. Eski sıraya sonra da ihtiyacın varsa toReversed kullan. reverse'ten sonra eski sıra kaybolur.",ornek:a`
+const a = [1, 2, 3];
+const b = a.toReversed();
+console.log(a, b);
+a.reverse();
+console.log(a);`},py:{ad:"reverse() / reversed() / [::-1]",sozdizimi:`liste.reverse()
+liste[::-1]
+reversed(liste)`,aciklama:"reverse yerinde çevirir ve None döndürür; [::-1] yeni liste, reversed tembel bir yineleyici verir. Sık yapılan hata: l = l.reverse() yazınca l'nin içinde liste değil None kalır. Doğrusu yalnızca l.reverse() yazmaktır.",ornek:a`
+a = [1, 2, 3]
+print(a[::-1], list(reversed(a)), a)
+a.reverse()
+print(a)`},c:{ad:"iki indeksle yerinde takas",sozdizimi:"for (i = 0, j = n - 1; i < j; i++, j--) takas",aciklama:"Baştan ve sondan gelen elemanları ortada buluşana kadar takas edersin. İlk ile son, ikinci ile sondan ikinci yer değiştirir. Takasta üçüncü bir değişken gerekir; yoksa ilk değerin üstüne yazılır ve kaybolur.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int d[] = {1, 2, 3, 4};
+    for (int i = 0, j = 3; i < j; i++, j--) { int t = d[i]; d[i] = d[j]; d[j] = t; }
+    printf("%d %d %d %d\n", d[0], d[1], d[2], d[3]);
+    return 0;
+}`}}},{id:"anahtar-deger",baslik:"Anahtar-değer çiftleri saklamak (sözlük)",kategori:"Sözlük ve nesne",niyet:["sözlük","anahtar değer","dictionary","map","nesne oluştur","object","hash map","eşleme tablosu"],diller:{js:{ad:"nesne {} / Map",sozdizimi:`const o = { anahtar: deger };
+const m = new Map([[anahtar, deger]]);`,aciklama:`Basit kayıtlar için nesne; anahtarları her türden olabilen, sık ekleme/silme yapılan eşlemeler için Map. İkisi de sözlük gibidir: bir ada karşılık bir değer tutar. Nesnede ogr.ad, Map'te m.get("ad") diye okursun.`,ornek:a`
+const ogr = { ad: "Ada", puan: 90 };
+ogr.sehir = "İzmir";
+console.log(ogr.ad, ogr["puan"], Object.keys(ogr));
+const m = new Map();
+m.set("ada", 90).set("can", 72);
+console.log(m.get("ada"), m.size);`},py:{ad:"dict",sozdizimi:`d = {"anahtar": deger}
+d["anahtar"]
+d.get("anahtar", varsayilan)`,aciklama:"Python'un en çok kullanılan yapısıdır; erişim ortalama O(1). Ekleme sırasını korur.",ornek:a`
+ogr = {"ad": "Ada", "puan": 90}
+ogr["sehir"] = "İzmir"
+print(ogr["ad"], ogr.get("yas", "bilinmiyor"), list(ogr))`},c:{ad:"struct",sozdizimi:"struct Ogrenci { char ad[20]; int puan; };",aciklama:"Alanları derleme anında bilinen kayıtlar için struct. Çalışma anında anahtarla erişim için hash tablosunu kendin yazarsın (QUAGEN C Ders 16).",ornek:a`
+#include <stdio.h>
+
+typedef struct { const char *ad; int puan; } Ogrenci;
+
+int main(void) {
+    Ogrenci o = { "Ada", 90 };
+    printf("%s %d\n", o.ad, o.puan);
+    return 0;
+}`}}},{id:"anahtar-var-mi",baslik:"Sözlükte anahtar var mı?",kategori:"Sözlük ve nesne",niyet:["anahtar var mı","key var mı","özellik var mı","hasown","in operatörü","keyerror önle"],diller:{js:{ad:"in / Object.hasOwn() / Map.has()",sozdizimi:`"ad" in nesne
+Object.hasOwn(nesne, "ad")
+map.has(anahtar)`,aciklama:"Olmayan özelliğe erişmek hata değil undefined verir; varlığı kesin anlamak için hasOwn. Güvenli erişim için ?. ve ??.",ornek:a`
+const o = { ad: "Ada", puan: 0 };
+console.log(Object.hasOwn(o, "puan"), o.yas, o.yas ?? "yok");
+console.log(o.adres?.sehir);   // undefined, hata yok`},py:{ad:"in / dict.get()",sozdizimi:`"ad" in d
+d.get("ad", varsayilan)`,aciklama:"Olmayan anahtara d[...] ile erişmek KeyError verir. in ile kontrol et ya da get kullan.",ornek:a`
+d = {"ad": "Ada", "puan": 0}
+print("puan" in d, d.get("yas"), d.get("yas", "yok"))`}}},{id:"nesne-dolasma",baslik:"Sözlüğün tüm anahtar ve değerlerini dolaşmak",kategori:"Sözlük ve nesne",niyet:["sözlüğü dolaş","nesneyi döngüyle gez","items","entries","anahtarları listele","değerleri listele"],diller:{js:{ad:"Object.entries() / for...of",sozdizimi:`for (const [k, v] of Object.entries(nesne))
+for (const [k, v] of map)`,aciklama:"Bir nesnenin içindekileri tek tek gezmek için önce diziye çevirirsin. Object.keys adları, Object.values değerleri, Object.entries ikisini birlikte verir. Sonra for...of her turda bir tanesini alır.",ornek:a`
+const fiyat = { kalem: 12, defter: 45 };
+for (const [urun, f] of Object.entries(fiyat)) console.log(urun, f);
+console.log(Object.values(fiyat).reduce((a, b) => a + b, 0));`},py:{ad:"dict.items()",sozdizimi:`for k, v in d.items():
+d.keys()  d.values()`,aciklama:"items anahtar-değer çiftlerini verir; doğrudan for k in d anahtarları dolaşır. for k, v in d.items(): yazınca her turda k anahtarı, v değeri alır. Yalnızca değerler gerekiyorsa d.values() var.",ornek:a`
+fiyat = {"kalem": 12, "defter": 45}
+for urun, f in fiyat.items():
+    print(urun, f)
+print(sum(fiyat.values()))`}}},{id:"sayma",baslik:"Her elemanın kaç kez geçtiğini saymak",kategori:"Sözlük ve nesne",niyet:["kaç kez geçiyor","say","frekans","sıklık","counter","kelime sayısı","tekrar sayısı","en sık"],diller:{js:{ad:"Map ile sayma",sozdizimi:"sayac.set(x, (sayac.get(x) ?? 0) + 1)",aciklama:'Her eleman için mevcut sayıyı al (yoksa 0), bir artır. "Yoksa 0" kısmı önemlidir: bir kelimeyi ilk kez gördüğünde sayısı henüz yoktur (undefined) ve undefined + 1 sayı vermez.',ornek:a`
+const kelimeler = "kod yaz kod oku kod".split(" ");
+const sayac = new Map();
+for (const k of kelimeler) sayac.set(k, (sayac.get(k) ?? 0) + 1);
+console.log([...sayac].sort((a, b) => b[1] - a[1]));`},py:{ad:"collections.Counter",sozdizimi:`Counter(dizi)
+Counter(dizi).most_common(n)`,aciklama:'Hazır sayaç; olmayan anahtar için 0 döndürür, en sıkları sıralı verir. Counter("elma") harfleri sayar, Counter(liste) elemanları. En çok geçen 3 tanesi için most_common(3) yazılır.',ornek:a`
+from collections import Counter
+c = Counter("kod yaz kod oku kod".split())
+print(c["kod"], c.most_common(2))`},sql:{ad:"GROUP BY + COUNT()",sozdizimi:"SELECT sütun, COUNT(*) FROM tablo GROUP BY sütun;",aciklama:"Satırları gruplara ayırıp her grubu sayar. Şehre göre gruplarsan sonuçta her şehirden tek satır kalır; yanında da o şehirden kaç kişi olduğu yazar.",ornek:a`
+SELECT sehir, COUNT(*) AS kisi FROM ogrenciler GROUP BY sehir ORDER BY kisi DESC;`}}},{id:"gruplama",baslik:"Elemanları bir özelliğe göre gruplamak",kategori:"Sözlük ve nesne",niyet:["grupla","gruplara ayır","kategoriye göre","group by","groupby","şehre göre ayır"],diller:{js:{ad:"Object.groupBy()",sozdizimi:"Object.groupBy(dizi, (e) => anahtar)",aciklama:"Her elemanı fonksiyonun döndürdüğü anahtarın altında toplar (modern tarayıcılar). Fonksiyon şehri döndürürse her şehir bir anahtar olur; karşılığında o şehirdekilerin dizisi durur.",ornek:a`
+const ogr = [{ ad: "Ada", sehir: "İzmir" }, { ad: "Can", sehir: "Ankara" }, { ad: "Ece", sehir: "İzmir" }];
+const g = Object.groupBy(ogr, (o) => o.sehir);
+console.log(Object.fromEntries(Object.entries(g).map(([s, l]) => [s, l.map((o) => o.ad)])));`},py:{ad:"collections.defaultdict",sozdizimi:`g = defaultdict(list)
+g[anahtar].append(eleman)`,aciklama:'Olmayan anahtara ilk erişimde boş liste oluşturur. Normal sözlükte olmayan anahtara ekleme yapmak hata verir. Burada "önce anahtar var mı?" diye bakmana gerek kalmaz; doğrudan append yazarsın.',ornek:a`
+from collections import defaultdict
+ogr = [("Ada", "İzmir"), ("Can", "Ankara"), ("Ece", "İzmir")]
+g = defaultdict(list)
+for ad, sehir in ogr:
+    g[sehir].append(ad)
+print(dict(g))`},sql:{ad:"GROUP BY",sozdizimi:"SELECT sütun, TOPLAMA(...) FROM tablo GROUP BY sütun HAVING kosul;",aciklama:`Gruplara ayırıp her grup için toplama fonksiyonu uygular; gruplara koşul HAVING ile verilir. WHERE gruplamadan önce satırları eler, HAVING gruplamadan sonra grupları. "Ortalaması 70'ten yüksek şehirler" için bu yüzden HAVING gerekir.`,ornek:a`
+SELECT sehir, ROUND(AVG(puan), 1) AS ort FROM ogrenciler GROUP BY sehir HAVING COUNT(*) > 1;`}}},{id:"kosul",baslik:"Koşula göre karar vermek (if)",kategori:"Kontrol akışı",niyet:["eğer","if","koşul","değilse","else","elif","else if","karar","şart"],diller:{js:{ad:"if / else if / else",sozdizimi:"if (kosul) { ... } else if (kosul2) { ... } else { ... }",aciklama:"Koşul parantez içinde, blok süslü parantez içinde yazılır. Karşılaştırmada === kullan (== tür dönüştürür).",ornek:a`
+const puan = 72;
+if (puan >= 85) console.log("pekiyi");
+else if (puan >= 50) console.log("geçti");
+else console.log("kaldı");
+console.log(0 == "", 0 === "");   // true false`},py:{ad:"if / elif / else",sozdizimi:`if kosul:
+    ...
+elif kosul2:
+    ...
+else:
+    ...`,aciklama:"Satır sonunda iki nokta, blok girintiyle. else if yerine elif.",ornek:a`
+puan = 72
+if puan >= 85:
+    print("pekiyi")
+elif puan >= 50:
+    print("geçti")
+else:
+    print("kaldı")`},c:{ad:"if / else",sozdizimi:"if (kosul) { ... } else { ... }",aciklama:"C'de 0 yanlış, sıfır olmayan her değer doğrudur. if (x = 5) atama yapar ve her zaman doğrudur: karşılaştırma ==.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int puan = 72;
+    if (puan >= 50) printf("geçti\n");
+    else printf("kaldı\n");
+    return 0;
+}`},sql:{ad:"CASE WHEN",sozdizimi:"CASE WHEN kosul THEN deger ... ELSE deger END",aciklama:"Sorgu içinde koşula göre değer üretir. Yukarıdan aşağıya bakar ve ilk tutan WHEN'in değerini alır. Hiçbiri tutmazsa ELSE'e geçer; ELSE yoksa sonuç NULL olur.",ornek:a`
+SELECT ad, CASE WHEN puan >= 85 THEN 'pekiyi' WHEN puan >= 50 THEN 'geçti' ELSE 'yok' END AS durum FROM ogrenciler;`}}},{id:"coklu-secim",baslik:"Bir değere göre çok yönlü seçim (switch)",kategori:"Kontrol akışı",niyet:["switch","case","match","çok seçenek","menü seçimi","değere göre dallan"],diller:{js:{ad:"switch",sozdizimi:"switch (deger) { case 1: ...; break; default: ... }",aciklama:`Tek bir değeri birçok seçenekle karşılaştırır ve eşleşen case'ten çalışmaya başlar. break "burada dur" demektir; unutursan alttaki case'ler de çalışır. Hiçbiri eşleşmezse default çalışır.`,ornek:a`
+const gun = 6;
+switch (gun) {
+  case 6:
+  case 7: console.log("hafta sonu"); break;
+  default: console.log("hafta içi");
+}`},py:{ad:"match / sözlük",sozdizimi:`match deger:
+    case 1: ...
+    case _: ...`,aciklama:"Python 3.10+ match yapısı; düşme (fall-through) yoktur. Basit eşlemeler için sözlük de kullanılır.",ornek:a`
+def gun_turu(gun):
+    match gun:
+        case 6 | 7:
+            return "hafta sonu"
+        case _:
+            return "hafta içi"
+print(gun_turu(6), gun_turu(2))`},c:{ad:"switch",sozdizimi:"switch (x) { case 1: ...; break; default: ...; }",aciklama:`Tek bir değeri birçok seçenekle karşılaştırır ve eşleşen case'ten çalışmaya başlar. break "burada dur" demektir; unutursan alttaki case'ler de çalışır. Yalnızca tam sayı ve karakterlerle çalışır, metin karşılaştıramaz.`,ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    char op = '*';
+    switch (op) {
+        case '+': printf("topla\n"); break;
+        case '*': printf("çarp\n"); break;
+        default: printf("bilinmiyor\n");
+    }
+    return 0;
+}`}}},{id:"for-dongusu",baslik:"Belirli sayıda / her eleman için tekrar (for)",kategori:"Kontrol akışı",niyet:["for döngüsü","tekrarla","n kez","döngü kur","her eleman için","range","1'den 10'a kadar","listeyi gez"],diller:{js:{ad:"for / for...of",sozdizimi:`for (let i = 0; i < n; i++) { ... }
+for (const x of dizi) { ... }`,aciklama:"Sayaçlı for, n kez tekrarlar; for...of dizinin elemanlarını verir. for...in nesne anahtarları içindir, dizilerde kullanma.",ornek:a`
+for (let i = 1; i <= 3; i++) console.log("tur", i);
+for (const [i, meyve] of ["elma", "muz"].entries()) console.log(i, meyve);`},py:{ad:"for / range() / enumerate()",sozdizimi:`for i in range(n):
+for x in liste:
+for i, x in enumerate(liste):`,aciklama:"Python'da for her zaman bir dizinin elemanlarını dolaşır; sayı için range. Konum da gerekiyorsa enumerate.",ornek:a`
+for i in range(1, 4):
+    print("tur", i)
+for i, meyve in enumerate(["elma", "muz"], 1):
+    print(i, meyve)`},c:{ad:"for",sozdizimi:"for (başlangıç; koşul; artış) { ... }",aciklama:"Bir işi belli sayıda yinelemek için kullanılır. Parantezin içinde üç bölüm vardır: nereden başla, ne zamana kadar sür, her turun sonunda ne yap. for (int i = 0; i < 3; i++) üç tur döner ve i sırayla 0, 1, 2 olur.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 3; i++) printf("tur %d\n", i);
+    return 0;
+}`}}},{id:"while-dongusu",baslik:"Koşul sağlandıkça tekrar (while)",kategori:"Kontrol akışı",niyet:["while","koşul doğru oldukça","sonsuz döngü","kullanıcı çıkana kadar","do while","bilinmeyen sayıda tekrar"],diller:{js:{ad:"while / do...while",sozdizimi:`while (kosul) { ... }
+do { ... } while (kosul);`,aciklama:"do...while gövdeyi en az bir kez çalıştırır. Koşulu bir gün yanlış yapacak bir değişiklik olmalı.",ornek:a`
+let n = 4096, adim = 0;
+while (n > 1) { n = n / 2; adim++; }
+console.log(adim);`},py:{ad:"while",sozdizimi:`while kosul:
+    ...`,aciklama:"Python'da do-while yoktur; while True: ... break kalıbı kullanılır.",ornek:a`
+n, adim = 4096, 0
+while n > 1:
+    n //= 2
+    adim += 1
+print(adim)`},c:{ad:"while / do...while",sozdizimi:"while (kosul) { ... }",aciklama:"Koşul doğru olduğu sürece tekrarlar; kaç tur döneceğini baştan bilmediğinde kullanılır. while koşula önce bakar, bu yüzden hiç çalışmayabilir. do...while önce işi yapar, sonra bakar; en az bir kez çalışır.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int n = 4096, adim = 0;
+    while (n > 1) { n /= 2; adim++; }
+    printf("%d\n", adim);
+    return 0;
+}`}}},{id:"dongu-kirma",baslik:"Döngüden çıkmak veya turu atlamak",kategori:"Kontrol akışı",niyet:["döngüden çık","break","continue","turu atla","döngüyü durdur","erken çık"],diller:{js:{ad:"break / continue",sozdizimi:`break;
+continue;`,aciklama:"break döngüyü tamamen bitirir; continue bu turu bırakıp sonrakine geçer. forEach içinde çalışmazlar; for...of kullan.",ornek:a`
+for (const x of [1, 2, 3, 4, 5]) {
+  if (x === 2) continue;
+  if (x === 4) break;
+  console.log(x);
+}`},py:{ad:"break / continue / for...else",sozdizimi:`break
+continue
+for ...:
+    ...
+else:
+    # break olmadıysa`,aciklama:"break döngüden hemen çıkar, continue yalnızca o turu atlar. Döngünün altına yazılan else ise döngü break ile kesilmeden bittiyse çalışır. Aramada işe yarar: bulunca break, hiç bulunamazsa else.",ornek:a`
+for x in [1, 3, 5]:
+    if x % 2 == 0:
+        print("çift bulundu")
+        break
+else:
+    print("hiç çift yok")`},c:{ad:"break / continue",sozdizimi:`break;
+continue;`,aciklama:"break döngüden hemen çıkar, continue o turun kalanını atlayıp sonraki tura geçer. İç içe iki döngü varsa break yalnızca içtekinden çıkarır. break ayrıca switch içinde de kullanılır.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 5; i++) {
+        if (i == 2) continue;
+        if (i == 4) break;
+        printf("%d\n", i);
+    }
+    return 0;
+}`}}},{id:"kosullu-ifade",baslik:"Tek satırda koşullu değer (üçlü işleç)",kategori:"Kontrol akışı",niyet:["tek satır if","ternary","üçlü operatör","soru işareti iki nokta","koşullu ifade","x if c else y"],diller:{js:{ad:"kosul ? a : b",sozdizimi:"const x = kosul ? degerA : degerB;",aciklama:"Değer üreten kısa if. İç içe kullanmak okunurluğu düşürür.",ornek:a`
+const puan = 72;
+console.log(puan >= 50 ? "geçti" : "kaldı");`},py:{ad:"a if kosul else b",sozdizimi:"x = deger_a if kosul else deger_b",aciklama:'İki değerden birini koşula göre seçer. "geçti" if puan >= 50 else "kaldı" şöyle okunur: puan 50 ya da üstüyse "geçti", değilse "kaldı". Diğer dillerden farkı, doğru durumdaki değerin en başa yazılmasıdır.',ornek:a`
+puan = 72
+print("geçti" if puan >= 50 else "kaldı")`},c:{ad:"kosul ? a : b",sozdizimi:"int x = kosul ? a : b;",aciklama:"İki değerden birini koşula göre seçer. Soru işaretinden önce koşul vardır; doğruysa ilk değer, yanlışsa iki noktadan sonraki değer alınır. Yani a > b ? a : b ikisinden büyüğünü verir.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int puan = 72;
+    printf("%s\n", puan >= 50 ? "geçti" : "kaldı");
+    return 0;
+}`}}},{id:"fonksiyon",baslik:"Fonksiyon tanımlamak",kategori:"Fonksiyonlar",niyet:["fonksiyon yaz","fonksiyon tanımla","function","def","metot oluştur","kodu tekrar kullan","ok fonksiyonu"],diller:{js:{ad:"function / ok fonksiyonu",sozdizimi:`function ad(p1, p2) { return ...; }
+const ad = (p1, p2) => ...;`,aciklama:"Bir işe ad verip istediğin kadar kullanmanı sağlar. İki yazımı vardır: function kare(x) { return x * x; } ve const kare = (x) => x * x. İkincide süslü parantez yoksa sonuç kendiliğinden döner; süslü parantez açarsan return yazman gerekir.",ornek:a`
+function kare(x) { return x * x; }
+const kup = (x) => x ** 3;
+console.log(kare(4), kup(3));`},py:{ad:"def",sozdizimi:`def ad(p1, p2=varsayilan):
+    return ...`,aciklama:'Gövde girintiyle yazılır. return yoksa None döner. Belgelemek için gövdenin ilk satırına """açıklama""".',ornek:a`
+def kare(x):
+    """x'in karesini döndürür."""
+    return x * x
+
+print(kare(4), kare.__doc__)`},c:{ad:"dönüş_türü ad(parametreler)",sozdizimi:"int kare(int x) { return x * x; }",aciklama:"Dönüş ve parametre türleri yazılır. Değer döndürmüyorsa void. Kullanmadan önce tanımlanmalı ya da prototipi bildirilmeli.",ornek:a`
+#include <stdio.h>
+
+int kare(int x) { return x * x; }
+
+int main(void) {
+    printf("%d\n", kare(4));
+    return 0;
+}`}}},{id:"return",baslik:"return: fonksiyondan değer döndürmek",kategori:"Fonksiyonlar",niyet:["return ne demek","değer döndür","dönüş değeri","return ile print farkı","fonksiyon sonucu","undefined dönüyor","none dönüyor"],diller:{js:{ad:"return",sozdizimi:"return ifade;",aciklama:"Fonksiyonu bitirir ve değeri çağırana verir. console.log ekrana yazar ama değer döndürmez; return yazılmazsa sonuç undefined olur.",ornek:a`
+function yaz(x) { console.log(x * 2); }
+function don(x) { return x * 2; }
+console.log(yaz(3), don(3));   // undefined 6 (ondan önce yaz, 6 yazar)`},py:{ad:"return",sozdizimi:`return ifade
+return a, b`,aciklama:"print ekrana yazar, return değeri geri verir. return yoksa fonksiyon None döndürür. Virgülle birden çok değer (demet) döndürülebilir.",ornek:a`
+def yaz(x):
+    print(x * 2)
+
+def don(x):
+    return x * 2
+
+print(yaz(3), don(3))   # None 6 (ondan önce yaz, 6 yazar)`},c:{ad:"return",sozdizimi:"return ifade;",aciklama:"Dönüş türü void değilse her yolda bir değer döndürülmelidir; main'den 0 dönmek 'başarılı' demektir. return görülünce fonksiyon orada biter; altındaki satırlar çalışmaz.",ornek:a`
+#include <stdio.h>
+
+int mutlak(int x) {
+    if (x < 0) return -x;
+    return x;
+}
+
+int main(void) {
+    printf("%d\n", mutlak(-5));
+    return 0;
+}`}}},{id:"varsayilan-parametre",baslik:"Varsayılan ve isimli parametreler",kategori:"Fonksiyonlar",niyet:["varsayılan değer","isteğe bağlı parametre","default parameter","isimli argüman","keyword argument","opsiyonel"],diller:{js:{ad:"varsayılan parametre / nesne parametresi",sozdizimi:`function f(a, b = 10) { }
+function g({ x = 1, y = 2 } = {}) { }`,aciklama:'Parametreye = ile bir değer yazarsan, çağıran onu vermediğinde o değer kullanılır. Çok seçenek varsa tek bir nesne almak daha okunaklıdır: ac({ renk: "mavi" }) yazınca hangi değerin ne olduğu görünür ve sıra önemsizleşir.',ornek:a`
+function selam(ad, selam = "Merhaba") { return selam + ", " + ad; }
+function kutu({ en = 10, boy = 5 } = {}) { return en * boy; }
+console.log(selam("Ada"), kutu({ boy: 2 }));`},py:{ad:"varsayılan ve isimli argüman",sozdizimi:"def f(a, b=10, *, sadece_isimle=False):",aciklama:"Parametreye = ile bir değer yazarsan, çağıran onu vermediğinde o değer kullanılır. Varsayılan olarak liste ya da sözlük yazma: bir kez oluşturulur ve bütün çağrılar aynısını paylaşır. Yerine None yazıp içeride yenisini oluştur.",ornek:a`
+def selam(ad, selam="Merhaba"):
+    return f"{selam}, {ad}"
+print(selam("Ada"), selam(selam="Selam", ad="Can"))`}}},{id:"anonim-fonksiyon",baslik:"İsimsiz (anonim) fonksiyon",kategori:"Fonksiyonlar",niyet:["lambda","anonim fonksiyon","isimsiz fonksiyon","arrow function","callback","geri çağırma","fonksiyon işaretçisi"],diller:{js:{ad:"ok fonksiyonu",sozdizimi:"(x) => x * 2",aciklama:'Adı olmayan, yazıldığı yerde kullanılan kısa fonksiyondur. Başka bir fonksiyona "her eleman için bunu yap" demek için verilir: [1, 2].map((x) => x * 2). Okun solunda aldığı değer, sağında verdiği sonuç durur.',ornek:a`
+const sayilar = [3, 1, 2];
+console.log(sayilar.map((x) => x * 2), [...sayilar].sort((a, b) => a - b));`},py:{ad:"lambda",sozdizimi:"lambda x: x * 2",aciklama:`Tek ifadelik isimsiz fonksiyon; genellikle sorted, max, map gibi fonksiyonlara key olarak verilir. lambda k: k[1] şöyle okunur: k'yı al, k[1]'i ver. sorted'a key olarak verince "ikinci değere göre sırala" demiş olursun.`,ornek:a`
+ogr = [("Can", 72), ("Ada", 90)]
+print(sorted(ogr, key=lambda t: t[1]))`},c:{ad:"fonksiyon işaretçisi",sozdizimi:"int (*f)(int) = kare;",aciklama:"C'de isimsiz fonksiyon yoktur; adı olan bir fonksiyonun adresi aktarılır. Fonksiyonun adını parantezsiz yazınca adresini vermiş olursun. Örneğin qsort'a karşılaştırıcıyı böyle verirsin; qsort onu gerektikçe kendisi çağırır.",ornek:a`
+#include <stdio.h>
+
+int ikiKati(int x) { return 2 * x; }
+
+void uygula(int *d, int n, int (*f)(int)) { for (int i = 0; i < n; i++) d[i] = f(d[i]); }
+
+int main(void) {
+    int d[] = {1, 2, 3};
+    uygula(d, 3, ikiKati);
+    printf("%d %d %d\n", d[0], d[1], d[2]);
+    return 0;
+}`}}},{id:"ozyineleme",baslik:"Özyineleme (fonksiyonun kendini çağırması)",kategori:"Fonksiyonlar",niyet:["özyineleme","recursion","kendini çağıran fonksiyon","rekürsif","faktöriyel","temel durum"],diller:{js:{ad:"özyinelemeli fonksiyon",sozdizimi:"function f(n) { if (temel) return ...; return f(daha küçük); }",aciklama:"Her özyinelemenin bir temel durumu olmalı ve her çağrı ona yaklaşmalı; yoksa yığın taşar (RangeError). Örneğin 3! hesabı 3 * 2!, o da 2 * 1! diye küçülür. 1'e gelince durulur ve sonuçlar geriye doğru çarpılır.",ornek:a`
+function faktoriyel(n) { return n <= 1 ? 1 : n * faktoriyel(n - 1); }
+console.log(faktoriyel(5));`},py:{ad:"özyinelemeli fonksiyon",sozdizimi:`def f(n):
+    if temel: return ...
+    return f(daha_kucuk)`,aciklama:"Python'un varsayılan özyineleme sınırı yaklaşık 1000'dir. Tekrarlanan alt problemleri functools.cache ile hızlandır.",ornek:a`
+from functools import cache
+
+@cache
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+print(fib(80))`},c:{ad:"özyinelemeli fonksiyon",sozdizimi:"long f(int n) { if (n <= 1) return 1; return n * f(n - 1); }",aciklama:"Bir fonksiyonun, işin daha küçük hâli için kendini çağırmasıdır. İki şey şarttır: duracağı bir temel durum ve her çağrıda ona yaklaşmak. Durmazsa her çağrı bellekte yer tuttuğu için yer biter ve program çöker (stack overflow).",ornek:a`
+#include <stdio.h>
+
+long faktoriyel(int n) { return n <= 1 ? 1 : n * faktoriyel(n - 1); }
+
+int main(void) {
+    printf("%ld\n", faktoriyel(10));
+    return 0;
+}`}}},{id:"degisken",baslik:"Değişken tanımlamak",kategori:"Değişkenler ve türler",niyet:["değişken tanımla","değişken oluştur","let","const","var","atama","variable","değer sakla"],diller:{js:{ad:"let / const",sozdizimi:`let sayac = 0;
+const PI = 3.14;`,aciklama:"Değişmeyecekse const, değişecekse let. var eski ve blok kapsamı olmayan bir biçimdir; kullanma.",ornek:a`
+const ad = "Ada";
+let yas = 30;
+yas += 1;
+console.log(ad, yas);`},py:{ad:"atama =",sozdizimi:`ad = deger
+a, b = 1, 2`,aciklama:"Anahtar kelime ya da tür yazılmaz; ilk atama değişkeni oluşturur. Birden çok değişkene aynı anda atanabilir.",ornek:a`
+ad = "Ada"
+yas = 30
+yas += 1
+a, b = 1, 2
+a, b = b, a     # takas
+print(ad, yas, a, b)`},c:{ad:"tür ad = değer;",sozdizimi:`int yas = 30;
+double boy = 1.74;
+char harf = 'A';`,aciklama:"Türü yazmak zorunludur ve sonradan değişmez. İlk değer verilmeyen yerel değişkenin içeriği çöptür.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int yas = 30;
+    double boy = 1.74;
+    char harf = 'A';
+    printf("%d %.2f %c\n", yas, boy, harf);
+    return 0;
+}`}}},{id:"sabit",baslik:"Sabit (değişmeyen değer) tanımlamak",kategori:"Değişkenler ve türler",niyet:["sabit","constant","const","define","değişmeyen değer","sihirli sayı"],diller:{js:{ad:"const / Object.freeze()",sozdizimi:`const MAKS = 100;
+const AYAR = Object.freeze({ ... });`,aciklama:"const değişkenin YENİDEN ATANMASINI engeller; içindeki nesne yine değişebilir. İçeriği de dondurmak için Object.freeze.",ornek:a`
+const LISTE = [1, 2];
+LISTE.push(3);          // izinli: içerik değişir
+console.log(LISTE);
+try { LISTE = []; } catch (e) { console.log(e.name); }`},py:{ad:"BÜYÜK_HARF adlandırma",sozdizimi:"MAKS_DENEME = 3",aciklama:"Python'da gerçek sabit yoktur; büyük harfli ad 'değiştirme' sözleşmesidir. Değişmeyen koleksiyon için demet ya da frozenset.",ornek:a`
+MAKS_DENEME = 3
+GUNLER = ("Pzt", "Sal", "Çar")
+print(MAKS_DENEME, GUNLER[0])`},c:{ad:"const / #define / enum",sozdizimi:`const int MAKS = 100;
+#define MAKS 100`,aciklama:"const türü olan salt okunur değişkendir; #define derlemeden önce metin değiştirir. Tür denetimi için const tercih edilir.",ornek:a`
+#include <stdio.h>
+#define KAPASITE 8
+
+int main(void) {
+    const double KDV = 0.20;
+    int dizi[KAPASITE];
+    printf("%zu %.2f\n", sizeof dizi / sizeof dizi[0], KDV);
+    return 0;
+}`}}},{id:"tur-ogrenme",baslik:"Bir değerin türünü öğrenmek",kategori:"Değişkenler ve türler",niyet:["türü ne","type","typeof","isinstance","dizi mi","sayı mı","veri tipi","tür kontrolü"],diller:{js:{ad:"typeof / Array.isArray()",sozdizimi:`typeof deger
+Array.isArray(deger)`,aciklama:`typeof dizi ve null için "object" der; diziyi Array.isArray, null'u === null ile kontrol et. Yani typeof [] sonucu "array" değildir; en sık yapılan hata budur.`,ornek:a`
+console.log(typeof 42, typeof "a", typeof true, typeof undefined);
+console.log(typeof [], Array.isArray([]), typeof null);`},py:{ad:"type() / isinstance()",sozdizimi:`type(deger)
+isinstance(deger, (int, float))`,aciklama:'type(x) değerin türünü verir, isinstance(x, int) ise "x bir int mi?" diye sorar. Koşulda isinstance daha iyidir, çünkü o türden türetilmiş sınıfları da kabul eder. Şaşırtan bir örnek: isinstance(True, int) doğrudur.',ornek:a`
+print(type(42).__name__, type("a").__name__, type([]).__name__)
+print(isinstance(3.5, (int, float)), isinstance(True, int))`},c:{ad:"sizeof",sozdizimi:"sizeof(tür)",aciklama:"C'de tür derleme anında bellidir; çalışma anında sorgulanmaz. sizeof bir türün bayt boyutunu verir.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    printf("int %zu, double %zu, char %zu\n", sizeof(int), sizeof(double), sizeof(char));
+    return 0;
+}`}}},{id:"bos-deger",baslik:"Boş değer: null, undefined, None, NULL",kategori:"Değişkenler ve türler",niyet:["null","undefined","none","boş değer","değer yok","null kontrolü","nullish","?? operatörü","is null"],diller:{js:{ad:"null / undefined / ?? / ?.",sozdizimi:`deger ?? varsayilan
+nesne?.alan`,aciklama:`undefined 'henüz değer verilmedi', null 'bilerek boş' demektir. ?? yalnızca null/undefined'da varsayılanı kullanır (|| ise 0 ve ""'de de).`,ornek:a`
+const ayar = { sayi: 0 };
+console.log(ayar.sayi || 10, ayar.sayi ?? 10);   // 10 0
+console.log(ayar.kullanici?.ad ?? "misafir");`},py:{ad:"None",sozdizimi:`if x is None:
+x = deger if deger is not None else varsayilan`,aciklama:`None "burada değer yok" demektir; 0 ya da boş metin değildir. Bir şey döndürmeyen fonksiyonun sonucu da None'dır. Kontrol ederken x == None değil x is None yazılır, çünkü programda tek bir None vardır.`,ornek:a`
+def bul(ad):
+    return None
+sonuc = bul("x")
+print(sonuc is None, sonuc or "bulunamadı")`},c:{ad:"NULL",sozdizimi:"if (p == NULL) { ... }",aciklama:"Hiçbir yeri göstermeyen işaretçi. malloc ve fopen başarısız olunca NULL döner; her zaman kontrol et. NULL'ı okumak programı çökertir.",ornek:a`
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *p = malloc(sizeof *p);
+    if (p == NULL) { printf("bellek yok\n"); return 1; }
+    *p = 7; printf("%d\n", *p);
+    free(p);
+    return 0;
+}`},sql:{ad:"NULL / IS NULL / COALESCE",sozdizimi:`WHERE sütun IS NULL
+COALESCE(sütun, varsayilan)`,aciklama:`NULL 'bilinmiyor' demektir; = NULL hiçbir zaman doğru olmaz, IS NULL kullanılır. "Bilinmeyen bir şey, bilinmeyen bir şeye eşit mi?" sorusunun cevabı da bilinmez; = bu yüzden işe yaramaz. COALESCE(puan, 0) ise boş olanın yerine 0 koyar.`,ornek:a`
+SELECT ad, COALESCE(puan, 0) AS puan FROM ogrenciler WHERE puan IS NULL OR puan > 80;`}}},{id:"hata-yakalama",baslik:"Hataları yakalamak",kategori:"Hatalar",niyet:["hata yakala","try catch","try except","program çökmesin","exception","hata yönetimi","istisna"],diller:{js:{ad:"try / catch / finally",sozdizimi:"try { ... } catch (e) { ... } finally { ... }",aciklama:"Hata nesnesinin name ve message alanları vardır. Asenkron kodda await'i try içine koy.",ornek:a`
+try {
+  JSON.parse("{bozuk");
+} catch (e) {
+  console.log("yakalandı:", e.name);
+} finally {
+  console.log("her durumda çalışır");
+}`},py:{ad:"try / except / else / finally",sozdizimi:`try:
+    ...
+except ValueError as e:
+    ...
+else:
+    ...
+finally:
+    ...`,aciklama:"Yalnızca beklediğin istisnayı adıyla yakala; çıplak except: tüm hataları yutar. else hata olmazsa çalışır.",ornek:a`
+try:
+    sayi = int("12a")
+except ValueError as e:
+    print("geçersiz:", e)
+else:
+    print("sayı:", sayi)
+finally:
+    print("bitti")`},c:{ad:"dönüş değeri ve errno",sozdizimi:"if (fonksiyon(...) == HATA) { ... }",aciklama:"C'de istisna yoktur. Fonksiyonlar başarıyı dönüş değeriyle bildirir; her çağrının sonucunu kontrol edersin.",ornek:a`
+#include <stdio.h>
+#include <stdlib.h>
+#include <errno.h>
+
+int main(void) {
+    errno = 0;
+    char *son;
+    long n = strtol("12a", &son, 10);
+    if (*son != '\0') printf("geçersiz karakter: %s (okunan %ld)\n", son, n);
+    return 0;
+}`}}},{id:"hata-firlatma",baslik:"Kendi hatanı fırlatmak",kategori:"Hatalar",niyet:["hata fırlat","throw","raise","kendi hatam","özel hata sınıfı","geçersiz değerde hata ver"],diller:{js:{ad:"throw new Error()",sozdizimi:`throw new Error("mesaj");
+class BenimHatam extends Error {}`,aciklama:"Her zaman Error nesnesi fırlat (metin değil): yığın izi taşır. throw görülünce fonksiyon orada durur ve program en yakın catch'e atlar. Yığın izi, hatanın hangi satırda çıktığını gösterir.",ornek:a`
+function yasAyarla(y) {
+  if (y < 0) throw new RangeError("yaş negatif olamaz");
+  return y;
+}
+try { yasAyarla(-1); } catch (e) { console.log(e.name, e.message); }`},py:{ad:"raise",sozdizimi:`raise ValueError("mesaj")
+class BenimHatam(Exception): pass`,aciklama:"Uygun yerleşik istisnayı (ValueError, TypeError, KeyError...) seç ya da Exception'dan türet. raise görülünce fonksiyon orada durur ve program en yakın except'e atlar. Doğru türü seçmek önemlidir; çağıran, except ValueError: yazarak yalnızca o hatayı yakalayabilir.",ornek:a`
+class YetersizBakiye(Exception):
+    pass
+
+def cek(bakiye, tutar):
+    if tutar > bakiye:
+        raise YetersizBakiye(f"{tutar} > {bakiye}")
+    return bakiye - tutar
+
+try:
+    cek(10, 50)
+except YetersizBakiye as e:
+    print("hata:", e)`}}},{id:"ekrana-yazdirma",baslik:"Ekrana yazdırmak",kategori:"Girdi ve çıktı",niyet:["ekrana yaz","yazdır","print","console.log","printf","çıktı ver","konsola yaz","satır atla"],diller:{js:{ad:"console.log()",sozdizimi:"console.log(deger1, deger2, ...)",aciklama:"Değerleri aralarında boşlukla geliştirici konsoluna yazar. Tablolar için console.table, hatalar için console.error.",ornek:a`
+console.log("Merhaba", 42, [1, 2]);
+console.table([{ ad: "Ada", puan: 90 }, { ad: "Can", puan: 72 }]);`},py:{ad:"print()",sozdizimi:'print(*degerler, sep=" ", end="\\n")',aciklama:'Verdiğin değerleri ekrana yazar, aralarına birer boşluk koyar ve alt satıra geçer. Aradaki işareti sep, sondakini end değiştirir: print(1, 3, sep=",") 1,3 yazar. print(1, 3) ise 1 3 yazar; virgül yalnızca iki değeri ayırır, ekrana çıkmaz.',ornek:a`
+print("Merhaba", 42, [1, 2])
+print("a", "b", "c", sep="-")
+print("aynı ", end="")
+print("satır")`},c:{ad:"printf()",sozdizimi:'printf("biçim\\n", degerler...);',aciklama:"İlk argüman biçim metnidir; %d, %f, %s yer tutucuları sırayla değerlerle doldurulur. Satır sonu için \\n yazılmalı.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    printf("Merhaba %s, %d yaşındasın.\n", "Ada", 30);
+    puts("puts satır sonunu kendisi ekler");
+    return 0;
+}`}}},{id:"kullanicidan-girdi",baslik:"Kullanıcıdan girdi almak",kategori:"Girdi ve çıktı",niyet:["kullanıcıdan al","kullanıcıdan sayı almak","kullanıcıdan veri almak","girdi al","input","klavyeden oku","scanf","prompt","sayı iste","veri girişi"],diller:{js:{ad:"<input> + olay / prompt()",sozdizimi:"const deger = girdi.value;",aciklama:"Web sayfasında girdi bir form alanından okunur. prompt() açılır kutu gösterir ama kullanıcı deneyimi kötüdür.",ornek:a`
+<label>Adın <input id="ad" /></label>
+<button id="b">Selamla</button>
+<p id="cikti"></p>
+<script>
+  document.getElementById("b").addEventListener("click", () => {
+    const ad = document.getElementById("ad").value.trim();
+    document.getElementById("cikti").textContent = ad ? "Merhaba " + ad : "Önce adını yaz";
+  });
+</script>`,tur:"html"},py:{ad:"input()",sozdizimi:`metin = input("Soru: ")
+sayi = int(input())`,aciklama:"Bir satır okur ve METİN döndürür; sayı için int()/float() ile dönüştür. QUAGEN'de girdiyi Girdi kutusuna yazarsın.",ornek:a`
+ad = input()
+yas = int(input())
+print(f"Merhaba {ad}, 10 yıl sonra {yas + 10} olacaksın.")`,stdin:`Ada
+30
+`},c:{ad:"scanf() / fgets()",sozdizimi:`scanf("%d", &sayi);
+fgets(tampon, sizeof tampon, stdin);`,aciklama:"scanf'e değişkenin ADRESİNİ (&) verirsin; başarıyla okunan değer sayısını döndürür. Satır okumak için fgets daha güvenlidir.",ornek:a`
+#include <stdio.h>
+
+int main(void) {
+    int a, b;
+    if (scanf("%d %d", &a, &b) == 2) printf("toplam: %d\n", a + b);
+    else printf("iki sayı bekleniyordu\n");
+    return 0;
+}`,stdin:`3 4
+`},html:{ad:"<input>",sozdizimi:'<input type="text" name="ad" required />',aciklama:"Form alanı; type ile tür (text, number, email, date, checkbox...) seçilir. Her alana bir <label> bağla.",ornek:a`
+<form>
+  <label>E-posta <input type="email" required placeholder="ada@ornek.com" /></label>
+  <label>Yaş <input type="number" min="0" max="150" /></label>
+  <button>Gönder</button>
+</form>`}}},{id:"sinif",baslik:"Sınıf (class) tanımlamak",kategori:"Nesne yönelimli",niyet:["sınıf oluştur","class","nesne yönelimli","oop","constructor","yapıcı","init","metot","this","self"],diller:{js:{ad:"class",sozdizimi:`class Ad {
+  constructor(x) { this.x = x; }
+  metot() { ... }
+}`,aciklama:"constructor nesne oluşturulurken çalışır; this oluşturulan nesnedir. # ile başlayan alanlar özeldir.",ornek:a`
+class Hesap {
+  #bakiye = 0;
+  constructor(sahip) { this.sahip = sahip; }
+  yatir(t) { this.#bakiye += t; return this; }
+  get bakiye() { return this.#bakiye; }
+}
+const h = new Hesap("Ada").yatir(100).yatir(50);
+console.log(h.sahip, h.bakiye);`},py:{ad:"class",sozdizimi:`class Ad:
+    def __init__(self, x):
+        self.x = x
+    def metot(self):
+        ...`,aciklama:"__init__ yapıcıdır; self nesnenin kendisidir ve her metodun ilk parametresidir. Yalnızca veri taşıyan sınıflar için @dataclass.",ornek:a`
+class Hesap:
+    def __init__(self, sahip):
+        self.sahip = sahip
+        self.bakiye = 0
+
+    def yatir(self, t):
+        self.bakiye += t
+        return self
+
+h = Hesap("Ada").yatir(100).yatir(50)
+print(h.sahip, h.bakiye)`},c:{ad:"struct + fonksiyonlar",sozdizimi:`typedef struct { ... } Tur;
+void tur_metot(Tur *t, ...);`,aciklama:"C'de sınıf yoktur; veri struct'ta, davranış struct'a işaretçi alan fonksiyonlarda tutulur. Yani hesap.yatir(50) yerine yatir(&hesap, 50) yazarsın. & işareti asıl hesabı göstermek içindir; koymazsan fonksiyon bir kopyayla çalışır ve asıl hesap değişmez.",ornek:a`
+#include <stdio.h>
+
+typedef struct { const char *sahip; long bakiye; } Hesap;
+
+void yatir(Hesap *h, long t) { h->bakiye += t; }
+
+int main(void) {
+    Hesap h = { "Ada", 0 };
+    yatir(&h, 100); yatir(&h, 50);
+    printf("%s %ld\n", h.sahip, h.bakiye);
+    return 0;
+}`}}},{id:"kalitim",baslik:"Kalıtım (bir sınıftan türetmek)",kategori:"Nesne yönelimli",niyet:["kalıtım","inheritance","extends","türet","alt sınıf","super","üst sınıf","miras"],diller:{js:{ad:"extends / super",sozdizimi:`class Alt extends Ust {
+  constructor(...) { super(...); }
+}`,aciklama:"Alt sınıf üst sınıfın metotlarını devralır; aynı adlı metot yazarak davranışı değiştirebilir (override). super(...) üst sınıfın kurulumunu çalıştırır. Alt sınıfta constructor yazıyorsan, this kullanmadan önce super'i çağırman gerekir.",ornek:a`
+class Hayvan { constructor(ad) { this.ad = ad; } ses() { return "..."; } tanit() { return this.ad + ": " + this.ses(); } }
+class Kedi extends Hayvan { ses() { return "miyav"; } }
+console.log(new Kedi("Pamuk").tanit());`},py:{ad:"class Alt(Ust) / super()",sozdizimi:`class Alt(Ust):
+    def __init__(self, ...):
+        super().__init__(...)`,aciklama:"Parantez içinde üst sınıf yazılır. Ortak davranışı paylaşmak için; 'bir ... türüdür' ilişkisi yoksa kalıtım yerine birleştirme (composition) düşün.",ornek:a`
+class Hayvan:
+    def __init__(self, ad):
+        self.ad = ad
+    def ses(self):
+        return "..."
+    def tanit(self):
+        return f"{self.ad}: {self.ses()}"
+
+class Kedi(Hayvan):
+    def ses(self):
+        return "miyav"
+
+print(Kedi("Pamuk").tanit())`}}},{id:"tarih-saat",baslik:"Tarih ve saatle çalışmak",kategori:"Zaman ve veri biçimleri",niyet:["tarih","saat","bugünün tarihi","gün farkı","date","datetime","zaman","kaç gün kaldı","tarih biçimlendir"],diller:{js:{ad:"Date / Intl.DateTimeFormat",sozdizimi:`new Date()
+new Date("2026-11-09")
+tarih.toLocaleDateString("tr-TR", { ... })`,aciklama:"Aylar 0'dan başlar (Ocak = 0). İki tarih farkı milisaniyedir; güne çevirmek için 86 400 000'e böl.",ornek:a`
+const bugun = new Date("2026-11-09");
+const yilbasi = new Date("2027-01-01");
+console.log(Math.round((yilbasi - bugun) / 864e5), "gün");
+console.log(bugun.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));`},py:{ad:"datetime",sozdizimi:`from datetime import date, datetime, timedelta
+date.today()
+date.fromisoformat("2026-11-09")`,aciklama:"Tarih farkı timedelta'dır; .days ile gün sayısı. strftime ile biçimlendirilir.",ornek:a`
+from datetime import date, timedelta
+bugun = date(2026, 11, 9)
+print((date(2027, 1, 1) - bugun).days, "gün")
+print((bugun + timedelta(days=30)).strftime("%d.%m.%Y"))`},c:{ad:"time.h",sozdizimi:`time_t t = time(NULL);
+strftime(tampon, n, "%d.%m.%Y", localtime(&t));`,aciklama:"time saniye cinsinden zaman damgası verir; strftime biçimlendirir. Zaman damgası 1 Ocak 1970'ten bu yana geçen saniyedir. Bu sayıyı localtime güne, aya ve saate ayırır; strftime da istediğin biçimde yazar.",ornek:a`
+#include <stdio.h>
+#include <time.h>
+
+int main(void) {
+    char t[32];
+    time_t simdi = time(NULL);
+    strftime(t, sizeof t, "%d.%m.%Y %H:%M", localtime(&simdi));
+    printf("%s\n", t);
+    return 0;
+}`},sql:{ad:"date() / julianday()",sozdizimi:`date('now')
+julianday(a) - julianday(b)`,aciklama:"SQLite tarihleri metin olarak saklar ve date/datetime fonksiyonlarıyla hesaplar. İki tarih arasındaki günü bulmak için julianday kullanılır: her tarihi bir gün sayısına çevirir, sonra çıkarırsın.",ornek:a`
+SELECT date('2026-11-09', '+30 days') AS sonra, CAST(julianday('2027-01-01') - julianday('2026-11-09') AS INTEGER) AS gun;`}}},{id:"json",baslik:"JSON okumak ve yazmak",kategori:"Zaman ve veri biçimleri",niyet:["json","json parse","json çevir","stringify","dumps","loads","api verisi","nesneyi metne çevir"],diller:{js:{ad:"JSON.parse() / JSON.stringify()",sozdizimi:`JSON.parse(metin)
+JSON.stringify(deger, null, 2)`,aciklama:"parse geçersiz JSON'da SyntaxError fırlatır. stringify'ın üçüncü argümanı girintidir.",ornek:a`
+const veri = JSON.parse('{"ad": "Ada", "diller": ["js", "py"]}');
+console.log(veri.diller[1]);
+console.log(JSON.stringify({ ad: "Can", aktif: true }, null, 2));`},py:{ad:"json.loads() / json.dumps()",sozdizimi:`json.loads(metin)
+json.dumps(deger, ensure_ascii=False, indent=2)`,aciklama:"ensure_ascii=False Türkçe karakterleri kaçışsız yazar. Dosya için json.load / json.dump.",ornek:a`
+import json
+veri = json.loads('{"ad": "Ada", "diller": ["js", "py"], "aktif": true}')
+print(veri["aktif"], veri["diller"])
+print(json.dumps({"şehir": "İzmir"}, ensure_ascii=False))`}}},{id:"bekleme",baslik:"Beklemek, gecikmeli çalıştırmak ve asenkron kod",kategori:"Zaman ve veri biçimleri",niyet:["bekle","gecikme","settimeout","sleep","async await","promise","asenkron","zamanlayıcı","bir saniye sonra"],diller:{js:{ad:"setTimeout / async–await",sozdizimi:`setTimeout(fonksiyon, ms)
+await new Promise((r) => setTimeout(r, ms));`,aciklama:"JavaScript beklerken donmaz: zamanlayıcı süresi dolunca fonksiyonu çağırır. async fonksiyon içinde await ile sırayla yazılmış gibi beklenir.",ornek:a`
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+async function geriSayim() {
+  for (let i = 3; i > 0; i--) { console.log(i); await bekle(200); }
+  console.log("başla!");
+}
+geriSayim();`},py:{ad:"time.sleep() / asyncio",sozdizimi:`time.sleep(saniye)
+await asyncio.sleep(saniye)`,aciklama:"time.sleep tüm programı durdurur. Aynı anda birçok bekleme için asyncio.",ornek:a`
+import time
+bas = time.perf_counter()
+time.sleep(0.2)
+print(f"{time.perf_counter() - bas:.1f} sn geçti")`},c:{ad:"timespec_get() / sleep()",sozdizimi:`timespec_get(&t, TIME_UTC);  /* C11, taşınabilir */
+sleep(saniye);              /* POSIX: <unistd.h> */`,aciklama:"Standart C'de bekleme fonksiyonu yoktur; C11'in timespec_get'i ile geçen süre ölçülür. POSIX sistemlerde sleep ve nanosleep programı uyutur.",ornek:a`
+#include <stdio.h>
+#include <time.h>
+
+static double simdi(void) { struct timespec t; timespec_get(&t, TIME_UTC); return t.tv_sec + t.tv_nsec / 1e9; }
+
+int main(void) {
+    double bas = simdi();
+    while (simdi() - bas < 0.2) { }   /* 0.2 sn bekle */
+    printf("%.1f sn geçti\n", simdi() - bas);
+    return 0;
+}`}}},{id:"bellek-ayirma",baslik:"Bellek ayırmak ve serbest bırakmak",kategori:"Bellek",niyet:["malloc","free","bellek ayır","dinamik bellek","bellek sızıntısı","memory leak","çöp toplayıcı","heap"],diller:{c:{ad:"malloc() / calloc() / free()",sozdizimi:`T *p = malloc(n * sizeof *p);
+...
+free(p);`,aciklama:"malloc istenen kadar bayt ayırır (içeriği çöptür), calloc sıfırlar. Her ayrılan blok tam bir kez free edilmelidir; edilmezse sızıntı, iki kez edilirse çökme olur.",ornek:a`
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n = 5;
+    int *d = calloc(n, sizeof *d);
+    if (!d) return 1;
+    for (int i = 0; i < n; i++) d[i] = i * i;
+    printf("%d\n", d[4]);
+    free(d);
+    d = NULL;
+    return 0;
+}`,not:"free ettikten sonra işaretçiyi NULL yap; serbest bırakılmış belleğe erişim (use-after-free) en tehlikeli hatalardandır."},js:{ad:"otomatik (çöp toplayıcı)",sozdizimi:"—",aciklama:"JavaScript belleği kendisi yönetir: hiçbir yerden erişilemeyen nesneler çöp toplayıcıyla silinir. Sızıntılar genellikle unutulan olay dinleyicileri ve büyüyen önbelleklerden olur.",ornek:a`
+let buyuk = new Array(1e6).fill(0);
+console.log(buyuk.length);
+buyuk = null;  // artık erişilemez: toplayıcı geri alabilir`},py:{ad:"otomatik (başvuru sayımı)",sozdizimi:"—",aciklama:"Python nesneleri başvuru sayısı sıfıra inince silinir. del bir ADI siler, nesneyi değil.",ornek:a`
+import sys
+a = [1, 2, 3]
+b = a
+print(sys.getrefcount(a) - 1)   # 2: a ve b
+del a
+print(b)`}}},{id:"isaretci",baslik:"İşaretçiler ve başvurular",kategori:"Bellek",niyet:["işaretçi","pointer","adres","& operatörü","yıldız","referans","değer mi referans mı","fonksiyon değişkeni değiştirsin"],diller:{c:{ad:"* ve &",sozdizimi:`int *p = &x;
+*p = 5;`,aciklama:"&x x'in adresini verir; *p p'nin gösterdiği yerdeki değerdir. Fonksiyonun çağıranın değişkenini değiştirmesi için adresini alması gerekir.",ornek:a`
+#include <stdio.h>
+
+void takas(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+
+int main(void) {
+    int x = 1, y = 2;
+    takas(&x, &y);
+    printf("%d %d\n", x, y);
+    return 0;
+}`},js:{ad:"başvuru ile paylaşım",sozdizimi:"—",aciklama:"İlkel değerler (sayı, metin) kopyalanır; nesne ve diziler başvuruyla paylaşılır. Fonksiyona verilen nesneyi değiştirmek çağıranın nesnesini de değiştirir.",ornek:a`
+function artir(n, nesne) { n++; nesne.n++; }
+let sayi = 1; const kutu = { n: 1 };
+artir(sayi, kutu);
+console.log(sayi, kutu.n);   // 1 2`},py:{ad:"her şey başvuru",sozdizimi:"—",aciklama:"Değişkenler nesnelere verilen adlardır. Değiştirilebilir nesneler (liste, sözlük) fonksiyon içinde değiştirilirse çağıran da görür; sayı ve metin değiştirilemez.",ornek:a`
+def ekle(liste):
+    liste.append(4)
+a = [1, 2, 3]
+ekle(a)
+print(a, a is a[:])`}}},{id:"baglanti",baslik:"Bağlantı (link) eklemek",kategori:"Web sayfası (HTML)",niyet:["link ekle","bağlantı","a etiketi","href","yeni sekmede aç","sayfaya git"],diller:{html:{ad:"<a href>",sozdizimi:'<a href="adres">metin</a>',aciklama:`href gidilecek adrestir. Yeni sekmede açmak için target="_blank" ve güvenlik için rel="noopener". Bağlantı metni nereye gittiğini anlatmalı ('buraya tıkla' değil).`,ornek:a`
+<p><a href="https://developer.mozilla.org/tr/" target="_blank" rel="noopener">MDN belgeleri</a> yeni sekmede açılır.</p>
+<p><a href="#alt">Sayfanın altına git</a></p>
+<p><a href="mailto:destek@ornek.com">E-posta gönder</a></p>
+<h3 id="alt">Alt bölüm</h3>`}}},{id:"resim",baslik:"Resim eklemek",kategori:"Web sayfası (HTML)",niyet:["resim ekle","görsel","img","fotoğraf koy","alt metni","resim boyutu"],diller:{html:{ad:"<img>",sozdizimi:'<img src="adres" alt="açıklama" width="…" height="…" />',aciklama:'alt, görseli göremeyenler (ekran okuyucu, yüklenmeme) için açıklamadır ve zorunlu sayılmalı. width/height sayfanın kaymasını önler; loading="lazy" ekran dışındakileri sonra yükler.',ornek:a`
+<img src="https://picsum.photos/seed/quagen/320/180" alt="Rastgele manzara fotoğrafı" width="320" height="180" loading="lazy" />`}}},{id:"html-liste",baslik:"Madde işaretli ve numaralı liste",kategori:"Web sayfası (HTML)",niyet:["liste yap","madde işareti","numaralı liste","ul","ol","li","sıralı liste"],diller:{html:{ad:"<ul> / <ol> / <li>",sozdizimi:`<ul><li>madde</li></ul>
+<ol><li>adım</li></ol>`,aciklama:"Sırası önemsiz maddeler için ul, adımlar ve sıralamalar için ol. Her maddeyi li içine yazarsın. ul başlarına nokta, ol sıra numarası koyar; numaraları kendin yazmazsın.",ornek:a`
+<h4>Alışveriş</h4>
+<ul><li>Süt</li><li>Ekmek</li></ul>
+<h4>Kurulum</h4>
+<ol><li>İndir</li><li>Kur</li><li>Çalıştır</li></ol>`}}},{id:"html-tablo",baslik:"Tablo oluşturmak",kategori:"Web sayfası (HTML)",niyet:["tablo","table","satır sütun","tr td","veri tablosu"],diller:{html:{ad:"<table>",sozdizimi:"<table><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>",aciklama:"Tablo yalnızca tablo verisi içindir, sayfa yerleşimi için değil. Başlık hücreleri th, veri hücreleri td.",ornek:a`
+<table border="1" cellpadding="6">
+  <caption>Sınav sonuçları</caption>
+  <thead><tr><th>Ad</th><th>Puan</th></tr></thead>
+  <tbody><tr><td>Ada</td><td>90</td></tr><tr><td>Can</td><td>72</td></tr></tbody>
+</table>`}}},{id:"form",baslik:"Form oluşturmak",kategori:"Web sayfası (HTML)",niyet:["form","giriş formu","kayıt formu","buton","gönder","submit","label"],diller:{html:{ad:"<form>",sozdizimi:"<form><label>… <input /></label><button>Gönder</button></form>",aciklama:`Her alanın bir label'ı olmalı. required, type="email", min/max gibi özellikler tarayıcıda doğrulama sağlar.`,ornek:a`
+<form onsubmit="event.preventDefault(); this.querySelector('output').textContent = 'Gönderildi: ' + this.eposta.value;">
+  <label>E-posta <input name="eposta" type="email" required /></label>
+  <label><input type="checkbox" required /> Koşulları kabul ediyorum</label>
+  <button>Kayıt ol</button>
+  <output></output>
+</form>`},js:{ad:"submit olayı",sozdizimi:'form.addEventListener("submit", (e) => { e.preventDefault(); ... });',aciklama:"preventDefault sayfanın yenilenmesini engeller; değerleri FormData ile toplarsın. Tarayıcı form gönderilince sayfayı yeniler ve yazdığın kod sonucu gösteremeden silinir; preventDefault bu yüzden ilk satıra yazılır.",ornek:a`
+<form id="f"><input name="ad" placeholder="Ad" /><button>Gönder</button></form>
+<p id="o"></p>
+<script>
+  document.getElementById("f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const veri = Object.fromEntries(new FormData(e.target));
+    document.getElementById("o").textContent = JSON.stringify(veri);
+  });
+</script>`,tur:"html"}}},{id:"ortalama",baslik:"Bir öğeyi ortalamak",kategori:"Görünüm (CSS)",niyet:["ortala","ortaya al","yatay ortala","dikey ortala","center","merkeze","div ortalama"],diller:{css:{ad:"flex / grid ile ortalama",sozdizimi:`.kap { display: grid; place-items: center; }
+.kap { display: flex; justify-content: center; align-items: center; }`,aciklama:"Kapsayıcıya uygulanır, içindekini ortalar. Grid'de place-items tek satırda iki yönü ortalar. Yalnızca yatay ortalama için margin-inline: auto (genişliği olan blok öğe).",ornek:a`
+<style>
+  .kap { display: grid; place-items: center; height: 160px; background: #eef2ff; border-radius: 12px; }
+  .kutu { padding: 16px 24px; background: #4f46e5; color: white; border-radius: 8px; }
+</style>
+<div class="kap"><div class="kutu">Tam ortadayım</div></div>`,tur:"html"}}},{id:"izgara",baslik:"Izgara (grid) yerleşimi",kategori:"Görünüm (CSS)",niyet:["grid","ızgara","sütunlara böl","kart düzeni","eşit sütun","yan yana kutular","flexbox"],diller:{css:{ad:"display: grid",sozdizimi:".kap { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }",aciklama:"repeat(auto-fill, minmax(...)) medya sorgusuz duyarlı bir ızgara verir: ekrana sığdığı kadar sütun. Tek yönlü dizilim için flex.",ornek:a`
+<style>
+  .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .izgara div { background: #fde68a; padding: 18px; border-radius: 8px; text-align: center; }
+</style>
+<div class="izgara"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>`,tur:"html"}}},{id:"renk",baslik:"Renk ve arka plan vermek",kategori:"Görünüm (CSS)",niyet:["renk ver","arka plan rengi","yazı rengi","background","color","degrade","gradient","hex renk"],diller:{css:{ad:"color / background",sozdizimi:`color: #1f2937;
+background: linear-gradient(135deg, #a5b4fc, #fbcfe8);`,aciklama:"color yazı rengidir, background arka plan. Okunabilirlik için yazı ve zemin arasında yeterli kontrast olmalı (en az 4.5:1).",ornek:a`
+<div style="background: linear-gradient(135deg, #a5b4fc, #fbcfe8); color: #1e1b4b; padding: 24px; border-radius: 12px; font: 600 18px system-ui;">
+  Degrade arka plan, koyu yazı
+</div>`,tur:"html"}}},{id:"yazi-tipi",baslik:"Yazı tipi, boyutu ve kalınlığı",kategori:"Görünüm (CSS)",niyet:["yazı tipi","font","yazı boyutu","kalın yaz","font-size","font-weight","satır aralığı"],diller:{css:{ad:"font-family / font-size / font-weight / line-height",sozdizimi:"font: 600 1.125rem/1.6 system-ui, sans-serif;",aciklama:"Boyut için rem kullan (kullanıcının tarayıcı ayarına göre ölçeklenir). Gövde metninde satır yüksekliği 1.5 civarı okunurluğu artırır.",ornek:a`
+<p style="font-family: Georgia, serif; font-size: 1.25rem; line-height: 1.6">Okunaklı bir paragraf.</p>
+<p style="font: 800 2rem/1.1 system-ui; letter-spacing: -0.02em">Kalın başlık</p>`,tur:"html"}}},{id:"duyarli",baslik:"Ekrana göre değişen tasarım (duyarlı)",kategori:"Görünüm (CSS)",niyet:["mobil uyumlu","duyarlı tasarım","responsive","media query","telefon görünümü","ekran genişliği"],diller:{css:{ad:"@media",sozdizimi:"@media (max-width: 600px) { seçici { ... } }",aciklama:"Belirli ekran koşullarında farklı kurallar uygular. Önce mobil için yazıp geniş ekranlarda (min-width) genişletmek yaygın yaklaşımdır.",ornek:a`
+<style>
+  .panel { display: flex; gap: 12px; }
+  .panel div { flex: 1; padding: 16px; background: #dbeafe; border-radius: 8px; }
+  @media (max-width: 500px) { .panel { flex-direction: column; } }
+</style>
+<div class="panel"><div>Sol</div><div>Sağ</div></div>
+<p>Pencereyi daralt: kutular alt alta geçer.</p>`,tur:"html"}}},{id:"animasyon",baslik:"Geçiş ve animasyon",kategori:"Görünüm (CSS)",niyet:["animasyon","geçiş efekti","transition","hover efekti","keyframes","hareket","yumuşak geçiş"],diller:{css:{ad:"transition / @keyframes",sozdizimi:`transition: transform 200ms ease;
+@keyframes ad { from { ... } to { ... } }`,aciklama:"transition bir özellik değiştiğinde yumuşak geçiş yapar; @keyframes kendi başına çalışan animasyondur. transform ve opacity'yi canlandır (hızlıdır). Hareket hassasiyeti olanlar için prefers-reduced-motion'a uy.",ornek:a`
+<style>
+  .btn { padding: 10px 18px; border: 0; border-radius: 10px; background: #111827; color: #fff; transition: transform 180ms ease, box-shadow 180ms ease; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(0 0 0 / .25); }
+  .nabiz { width: 14px; height: 14px; border-radius: 50%; background: #22c55e; animation: nabiz 1.2s infinite; }
+  @keyframes nabiz { 50% { transform: scale(1.5); opacity: .4; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<button class="btn">Üzerime gel</button> <span class="nabiz" style="display:inline-block"></span>`,tur:"html"}}},{id:"kenar-golge",baslik:"Kenarlık, köşe yuvarlama ve gölge",kategori:"Görünüm (CSS)",niyet:["kenarlık","border","köşeleri yuvarla","yuvarlak köşe","kenarları yuvarlak","daire yap","border-radius","gölge","box-shadow","kart görünümü"],diller:{css:{ad:"border / border-radius / box-shadow",sozdizimi:`border: 1px solid #e5e7eb;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgb(0 0 0 / .1);`,aciklama:"border kenar çizgisi, border-radius köşe yuvarlaklığı, box-shadow gölge ekler. border-radius: 50% kare bir öğeyi daireye çevirir. Gölgede sayılar sırayla sağa kayma, aşağı kayma ve bulanıklıktır.",ornek:a`
+<div style="width: 220px; padding: 16px; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 10px 24px rgb(15 23 42 / .12); font: 15px system-ui">
+  <div style="width: 48px; height: 48px; border-radius: 50%; background: #f59e0b; margin-bottom: 8px"></div>
+  Kart bileşeni
+</div>`,tur:"html"}}},{id:"oge-secme",baslik:"Sayfadaki bir öğeyi seçmek",kategori:"Sayfa etkileşimi (DOM)",niyet:["öğe seç","elementi bul","queryselector","getelementbyid","dom","butonu seç","html elemanına eriş"],diller:{js:{ad:"querySelector() / querySelectorAll()",sozdizimi:`document.querySelector("css-seçici")
+document.querySelectorAll(".sinif")`,aciklama:"CSS seçicisiyle ilk eşleşen öğeyi (yoksa null) ya da hepsini verir. Metni değiştirmek için textContent (innerHTML'e kullanıcı verisi koyma).",ornek:a`
+<h3 id="baslik">Eski başlık</h3>
+<ul><li class="m">bir</li><li class="m">iki</li></ul>
+<script>
+  document.querySelector("#baslik").textContent = "Yeni başlık";
+  document.querySelectorAll(".m").forEach((li, i) => (li.textContent += " ✓"));
+</script>`,tur:"html"}}},{id:"olay-dinleme",baslik:"Tıklama ve diğer olayları dinlemek",kategori:"Sayfa etkileşimi (DOM)",niyet:["tıklanınca","butona tıklama","olay","event","addeventlistener","onclick","klavye olayı","input değişince"],diller:{js:{ad:"addEventListener()",sozdizimi:'oge.addEventListener("click", (e) => { ... });',aciklama:"Bir olay olduğunda çalışacak fonksiyonu bağlar. Sık olaylar: click, input, submit, keydown.",ornek:a`
+<button id="b">Tıkla</button> <span id="s">0</span>
+<input id="i" placeholder="yaz..." /> <span id="c"></span>
+<script>
+  let n = 0;
+  document.getElementById("b").addEventListener("click", () => (document.getElementById("s").textContent = ++n));
+  document.getElementById("i").addEventListener("input", (e) => (document.getElementById("c").textContent = e.target.value.length + " karakter"));
+</script>`,tur:"html"}}},{id:"oge-olusturma",baslik:"Sayfaya yeni öğe eklemek",kategori:"Sayfa etkileşimi (DOM)",niyet:["öğe ekle","element oluştur","createelement","append","listeye madde ekle","dinamik html"],diller:{js:{ad:"createElement() / append()",sozdizimi:`const li = document.createElement("li");
+li.textContent = metin;
+liste.append(li);`,aciklama:"Öğeyi oluştur, içeriğini textContent ile ver, bir ebeveyne ekle. append demeden öğe yalnızca bellekte durur, sayfada görünmez. Kullanıcının yazdığını innerHTML ile değil textContent ile koy; yazdığı şey kod gibi çalışmasın.",ornek:a`
+<input id="g" placeholder="Yapılacak iş" /><button id="e">Ekle</button>
+<ul id="l"></ul>
+<script>
+  document.getElementById("e").addEventListener("click", () => {
+    const g = document.getElementById("g");
+    if (!g.value.trim()) return;
+    const li = document.createElement("li");
+    li.textContent = g.value.trim();
+    document.getElementById("l").append(li);
+    g.value = "";
+  });
+</script>`,tur:"html"}}},{id:"veri-secme",baslik:"Veritabanından veri okumak (SELECT)",kategori:"Veritabanı (SQL)",niyet:["veri çek","select","tablodan oku","sorgu yaz","sütun seç","kayıtları listele"],diller:{sql:{ad:"SELECT … FROM … WHERE … ORDER BY … LIMIT",sozdizimi:"SELECT sütunlar FROM tablo WHERE koşul ORDER BY sütun LIMIT n;",aciklama:"Yalnızca gereken sütunları seç (SELECT * yerine). Yazım sırası: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.",ornek:a`
+SELECT ad, puan FROM ogrenciler WHERE puan IS NOT NULL ORDER BY puan DESC LIMIT 3;`}}},{id:"tablo-birlestirme",baslik:"İki tabloyu birleştirmek (JOIN)",kategori:"Veritabanı (SQL)",niyet:["iki tabloyu birleştir","join","inner join","left join","ilişkili tablo","tabloları bağla"],diller:{sql:{ad:"JOIN",sozdizimi:"SELECT … FROM a JOIN b ON a.id = b.a_id;",aciklama:"INNER JOIN yalnızca iki tarafta eşleşeni, LEFT JOIN soldaki tüm satırları (eşleşme yoksa NULL'la) getirir. Hangi satırların eşleşeceğini ON söyler: öğrencinin id'si ile kayıttaki ogrenci_id aynıysa yan yana gelirler. Hiç kursa yazılmamış öğrenciyi de görmek istiyorsan LEFT JOIN gerekir.",ornek:a`
+SELECT o.ad, k.ad AS kurs
+FROM ogrenciler o
+LEFT JOIN kayitlar r ON r.ogrenci_id = o.id
+LEFT JOIN kurslar k ON k.id = r.kurs_id
+ORDER BY o.ad;`}}},{id:"veri-ekleme",baslik:"Veri eklemek, güncellemek ve silmek",kategori:"Veritabanı (SQL)",niyet:["veri ekle","insert","update","delete","kaydı güncelle","satır sil","tabloya ekle"],diller:{sql:{ad:"INSERT / UPDATE / DELETE",sozdizimi:`INSERT INTO t (a, b) VALUES (1, 2);
+UPDATE t SET a = 1 WHERE id = 3;
+DELETE FROM t WHERE id = 3;`,aciklama:"UPDATE ve DELETE'te WHERE'ı unutursan TÜM satırlar etkilenir. Uygulamada değerleri her zaman parametre olarak ver (SQL enjeksiyonu).",ornek:a`
+INSERT INTO ogrenciler (ad, sehir, puan) VALUES ('Zeynep', 'Rize', 88);
+UPDATE ogrenciler SET puan = puan + 5 WHERE sehir = 'Ankara' AND puan IS NOT NULL;
+DELETE FROM ogrenciler WHERE puan IS NULL;
+SELECT ad, sehir, puan FROM ogrenciler ORDER BY id;`}}},{id:"tablo-olusturma",baslik:"Tablo oluşturmak",kategori:"Veritabanı (SQL)",niyet:["tablo oluştur","create table","şema","birincil anahtar","primary key","foreign key","kısıt"],diller:{sql:{ad:"CREATE TABLE",sozdizimi:`CREATE TABLE ad (
+  id INTEGER PRIMARY KEY,
+  sütun TÜR NOT NULL UNIQUE CHECK (...),
+  diger_id INTEGER REFERENCES diger(id)
+);`,aciklama:"Kısıtlar (NOT NULL, UNIQUE, CHECK, REFERENCES) bozuk verinin girmesini veritabanı düzeyinde engeller. NOT NULL boş bırakılamaz, UNIQUE tekrar edemez, CHECK yazdığın koşula uymak zorunda, REFERENCES başka tabloda bulunmak zorunda demektir.",ornek:a`
+CREATE TABLE urunler (
+  id INTEGER PRIMARY KEY,
+  ad TEXT NOT NULL UNIQUE,
+  fiyat REAL NOT NULL CHECK (fiyat > 0)
+);
+INSERT INTO urunler (ad, fiyat) VALUES ('kalem', 12.5), ('defter', 45);
+SELECT * FROM urunler;`}}},{id:"ilk-n",baslik:"İlk n kaydı almak / sayfalama",kategori:"Veritabanı (SQL)",niyet:["ilk 10","limit","sayfalama","pagination","ilk n eleman","top 3","offset"],diller:{sql:{ad:"LIMIT / OFFSET",sozdizimi:"SELECT … ORDER BY … LIMIT n OFFSET atla;",aciklama:"LIMIT'i her zaman ORDER BY ile kullan; yoksa hangi satırların geleceği belirsizdir. OFFSET baştan kaç satır atlanacağını söyler. LIMIT 10 OFFSET 20, 21. satırdan başlayıp 10 satır getirir; sayfa sayfa listeler böyle yapılır.",ornek:a`
+SELECT ad, puan FROM ogrenciler ORDER BY puan DESC LIMIT 2 OFFSET 1;`},js:{ad:"slice()",sozdizimi:`dizi.slice(0, n)
+dizi.slice((sayfa - 1) * boyut, sayfa * boyut)`,aciklama:"Dizinin bir bölümünü kopyalar. slice(0, 3) ilk üç elemanı verir: 0'dan başlar, 3'e gelmeden durur. slice(-3) son üçünü verir. Orijinal dizi aynı kalır.",ornek:a`
+const d = [10, 20, 30, 40, 50];
+console.log(d.slice(0, 3), d.slice(2, 4));`},py:{ad:"dilimleme / heapq.nlargest()",sozdizimi:`liste[:n]
+heapq.nlargest(n, liste)`,aciklama:"Sıralı listede dilim; sırasız büyük veride en büyük n için heapq daha hızlıdır. l[:3] ilk üç elemanı verir: baştan başlar, 3. sıraya gelmeden durur. En büyük üç taneyi istiyorsan önce sorted(l, reverse=True) gerekir.",ornek:a`
+import heapq
+d = [40, 10, 50, 20, 30]
+print(sorted(d)[:3], heapq.nlargest(2, d))`}}}],o=[["algoritma","algorithm","Bir problemi çözmek için izlenen, sonlu ve kesin adımlar dizisi."],["API","application programming interface","Bir yazılımın başka bir yazılıma sunduğu kullanım arayüzü: hangi fonksiyonlar ya da adresler, hangi girdiyle, ne döndürür."],["argüman","argument","Bir fonksiyon çağrılırken ona verilen gerçek değer. kare(4) çağrısında 4 argümandır.","fonksiyon"],["asenkron","asynchronous","Bir işin bitmesini beklerken programın durmadan başka işlere devam etmesi. JavaScript'te Promise ve async/await.","bekleme"],["birim testi","unit test","Kodun küçük bir parçasının (çoğunlukla tek fonksiyonun) beklenen sonucu verdiğini otomatik denetleyen test. QUAGEN'deki görev testleri birim testleridir."],["Big-O","big O notation","Bir algoritmanın, girdi büyüdükçe süresinin ya da belleğinin nasıl arttığını gösteren gösterim: O(1) sabit, O(n) doğrusal, O(n²) karesel."],["boolean","boolean","Yalnızca iki değeri olan tür: doğru (true/True) ya da yanlış (false/False).","kosul"],["çöp toplayıcı","garbage collector","Artık erişilemeyen nesnelerin belleğini otomatik olarak geri alan mekanizma (JavaScript, Python).","bellek-ayirma"],["derleyici","compiler","Kaynak kodu çalıştırılmadan önce bütünüyle makine koduna çeviren program (C için clang, gcc)."],["değişken","variable","Bir değere verilen ad. Değer değişebilir; ad aynı kalır.","degisken"],["dizi / liste","array / list","Sıralı eleman koleksiyonu; elemanlara 0'dan başlayan indeksle erişilir.","dizi-uzunlugu"],["döngü","loop","Bir kod bloğunun tekrar tekrar çalıştırılması (for, while).","for-dongusu"],["fonksiyon","function","Bir adı olan, girdi (parametre) alıp bir iş yapan ve sonuç döndürebilen kod bloğu.","fonksiyon"],["hata ayıklama","debugging","Programın beklenenden farklı davranmasının nedenini bulup düzeltme süreci."],["indeks","index","Bir dizideki elemanın konum numarası; çoğu dilde ilk eleman 0'dır."],["istisna","exception","Çalışma sırasında oluşan ve normal akışı kesen hata durumu; yakalanabilir (try).","hata-yakalama"],["işaretçi","pointer","Başka bir değişkenin bellek adresini tutan değişken (C).","isaretci"],["JSON","JavaScript Object Notation","Veriyi metin olarak taşımak için yaygın biçim: nesneler, diziler, metin, sayı, true/false, null.","json"],["kalıtım","inheritance","Bir sınıfın başka bir sınıfın özelliklerini ve davranışlarını devralması.","kalitim"],["kapanış","closure","Tanımlandığı ortamdaki değişkenleri hatırlayan fonksiyon; o ortam sona erse bile."],["karmaşıklık","complexity","Bir algoritmanın zaman ya da bellek gereksinimi; genellikle Big-O ile ifade edilir."],["kütüphane","library","Başkalarının yazdığı, kendi programında kullanabileceğin hazır kod topluluğu."],["metot","method","Bir nesneye ya da sınıfa ait fonksiyon: metin.upper() gibi."],["nesne","object","Veriyi (özellikler) ve o veriyle çalışan davranışı (metotlar) bir arada tutan yapı.","sinif"],["null / None","null","'Değer yok' anlamına gelen özel değer.","bos-deger"],["özyineleme","recursion","Bir fonksiyonun problemi küçültüp kendini yeniden çağırması.","ozyineleme"],["parametre","parameter","Fonksiyon tanımında, çağrıldığında alacağı değer için ayrılan ad. def kare(x) tanımında x parametredir.","fonksiyon"],["refaktör","refactoring","Kodun davranışını değiştirmeden yapısını iyileştirmek (okunurluk, tekrar azaltma)."],["sınıf","class","Aynı türden nesneler için kalıp: hangi özelliklere ve metotlara sahip olacaklarını tanımlar.","sinif"],["söz dizimi","syntax","Bir dilin yazım kuralları; uyulmazsa kod hiç çalışmaz (SyntaxError)."],["sözlük","dictionary / map","Anahtarla değere erişilen koleksiyon.","anahtar-deger"],["tanımsız davranış","undefined behavior","C'de standardın sonucunu tanımlamadığı durum (dizi dışına yazmak gibi); program çalışıyor görünse bile yanlıştır."],["tür","type","Bir değerin çeşidi: tam sayı, ondalıklı sayı, metin, liste...","tur-ogrenme"],["yorumlayıcı","interpreter","Kodu satır satır okuyup doğrudan çalıştıran program (Python, tarayıcıdaki JavaScript motoru)."],["yığın (stack)","stack","Son giren ilk çıkar (LIFO) veri yapısı; ayrıca fonksiyon çağrılarının tutulduğu bellek bölgesi."],["kuyruk","queue","İlk giren ilk çıkar (FIFO) veri yapısı."],["hash tablosu","hash table","Anahtarı bir hash fonksiyonuyla konuma çevirerek ortalama O(1) erişim sağlayan yapı; sözlüklerin temeli.","anahtar-deger"],["SQL enjeksiyonu","SQL injection","Kullanıcı girdisinin sorgu metnine doğrudan eklenmesiyle saldırganın kendi SQL'ini çalıştırması. Parametreli sorgularla önlenir.","veri-ekleme"],["DOM","Document Object Model","Tarayıcının HTML sayfasını JavaScript'ten erişilebilen bir nesne ağacı olarak temsil etmesi.","oge-secme"],["git","git","Kodun sürüm geçmişini tutan ve birlikte çalışmayı sağlayan sürüm kontrol sistemi."]].map(([e,i,s,d])=>({id:e.toLocaleLowerCase("tr").replace(/[çğıöşü]/g,k=>({ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"})[k]).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),terim:e,ing:i,tanim:s,kavram:d||null}));window.KD_REHBER={DILLER:r,KATEGORILER:l,KAVRAMLAR:t,TERIMLER:o,SQL_DB:n}})();
+;
+/* assets/js/rehber-ara.js */
+(function(E){const I={ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u",â:"a",î:"i",û:"u"},p=a=>String(a||"").toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g,o=>I[o]).replace(/[^a-z0-9+#]+/g," ").trim(),b=new Set("istiyorum istiyom isterim istedim istiyoruz nasil nasıl yapmak yapma yaparim yapabilirim yapilir yapiyorum yap yapalim bir ve ile icin ben bunu sunu bunun lazim gerek gerekiyor acaba mi mu misin musun ne nedir neydi demek anlami olarak kodla kodda kodu yazmak yazarim yazilir yaz yazdirmak? de da ki the how to a an of in is what do does i want ornek orneği ornegi soyle bir sey sey seyi olan olarak var midir hangi diye uzerinde icinde bana bize sen biri lutfen kullanilir kullanmak kullanimi kullanma sekli seklinde dilinde dili".split(" "));b.delete("yazdirmak?");const M={javascript:"js",js:"js",node:"js",react:"js",python:"py",py:"py",sql:"sql",sqlite:"sql",html:"html",css:"css"},_=/\b(ne demek|nedir|anlami|anlamı|ne ise yarar|ne işe yarar|tanimi|tanımı)\b/;let h=null;function D(a){const o=a.KAVRAMLAR.map(t=>{const c=[t.baslik,...t.niyet].map(k=>p(k).split(" ").filter(g=>g&&!b.has(g))),R=new Set;for(const k in t.diller){const g=t.diller[k].ad;for(const d of g.split(/[\s/,.()<>=:;*]+/)){const f=p(d).replace(/\s+/g,"");f.length>=2&&R.add(f)}}return{k:t,ifadeler:c,adlar:R}}),l=new Map;for(const t of o)for(const c of new Set(t.ifadeler.flat()))l.set(c,(l.get(c)||0)+1);const u=o.length,n=t=>Math.log(1+u/(l.get(t)||.5)),s=a.TERIMLER.map(t=>({t,kelimeler:p(t.terim+" "+t.ing).split(" ").filter(c=>c&&!b.has(c))}));return h={R:a,belgeler:o,idf:n,terimler:s,n:a.TERIMLER.length},h}function K(a,o){if(a===o)return 1;const l=a.length<o.length?a:o,u=l===a?o:a;if(l.length<4)return 0;let n=0;for(;n<l.length&&l[n]===u[n];)n++;const s=Math.min(5,l.length);return n>=s&&(n===l.length||n>=5)?n===l.length?.9:.75:0}const L=(a,o)=>o.reduce((l,u)=>Math.max(l,K(a,u)),0);function T(a,o={}){const l=o.veri||E.KD_REHBER;(!h||h.R!==l||h.n!==l.TERIMLER.length)&&D(l);const u=p(a);let n=o.dil||null;const s=[],t=u.split(" ").filter(Boolean);for(let i=0;i<t.length;i++){const e=t[i],r=e.replace(/(de|da|te|ta|deki|daki|dan|den|ta|ile)$/,"");if(M[e]||M[r]){n=n||M[e]||M[r];continue}if(e==="c"&&(i===t.length-1||/^(de|da|dilinde|dili|ile|icin|ile)$/.test(t[i+1]||"")||i===0)){n=n||"c";continue}b.has(e)||s.push(e)}const c=_.test(String(a).toLocaleLowerCase("tr")),{belgeler:R,idf:k,terimler:g}=h,d=[];if(s.length){for(const i of R){let e=0;for(const r of i.ifadeler){if(!r.length)continue;let m=0,y=0,j=0;for(const v of r){const S=k(v);j+=S;const A=L(v,s);A&&(m++,y+=S*A)}if(!m)continue;const B=y/j;let w=y*(.5+B);m===r.length&&(w+=4+2*r.length),r.length>1&&(" "+s.join(" ")+" ").includes(" "+r.join(" ")+" ")&&(w+=4),e=Math.max(e,w)+w*.15}for(const r of s)i.adlar.has(r.replace(/\s+/g,""))&&(e+=14);e<=0||(n&&(e+=i.k.diller[n]?3:-6),c&&(e-=1),d.push({tur:"kavram",id:i.k.id,puan:e,kavram:i.k}))}for(const{t:i,kelimeler:e}of g){let r=0;for(const y of e)L(y,s)>=.9&&r++;if(!r)continue;let m=r/e.length*10+(r===e.length?4:0);c&&(m+=8),r===e.length&&s.length<=e.length+1&&(m+=3),d.push({tur:"terim",id:i.id,puan:m,terim:i})}}d.sort((i,e)=>e.puan-i.puan);const f=d[0]?d[0].puan:0,z=d.filter(i=>i.puan>=Math.max(4,f*.35)).slice(0,o.limit||8),q=f?Math.min(1,f/26)*(z[1]?Math.min(1,.55+(f-z[1].puan)/f):1):0;return{dil:n,kelimeler:s,tanimSorusu:c,guven:Math.round(q*100)/100,sonuclar:z}}E.KD_REHBER_ARA=T,E.KD_REHBER_NORM=p})(typeof window<"u"?window:globalThis);
+;
+/* assets/js/rehber.js */
+(function(){const u=window.KD_REHBER,W=window.KD_REHBER_ARA,d=(e,t=document)=>t.querySelector(e),y=(e,t=document)=>[...t.querySelectorAll(e)],o=e=>String(e??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),T=matchMedia("(prefers-reduced-motion: reduce)").matches,g=d("#ana"),B=d("#yan"),L=["js","py","c","sql","html","css"],D=e=>u.KAVRAMLAR.find(t=>t.id===e),C=(e,t)=>t.tur||e,V=e=>e==="html"?"html":e==="css"?"css":e==="sql"?"sql":e==="c"?"c":e==="py"?"py":"js",E=(e,t)=>window.KD&&KD.hlDoc?KD.hlDoc(e,V(t)).join(`
+`):o(e),$=e=>window.KD&&KD.md?KD.md(e):o(e);let m="tum";try{m=localStorage.getItem("kd-rehber-dil")||"tum"}catch{}m!=="tum"&&!u.DILLER[m]&&(m="tum");let w=null,H=null;KD.hesapYok?(w=!1,H=!1):fetch("/api/health").then(e=>e.json()).then(e=>{w=!!e.ai,H=!!e.c}).catch(()=>{w=!1,H=!1});const A=e=>(window.KD_GUNLUK||{})[e];let q=!1;const O=()=>Promise.all([K("rehber-gunluk"),K("rehber-gunluk2"),K("terim").then(()=>window.KD_TERIM.sozlukEkle())]).catch(()=>{}).then(()=>{q=!0}),x=e=>window.KD_TERIM?window.KD_TERIM.T[e]:null,X=e=>{window.KD_TERIM&&y(e,g).forEach(t=>window.KD_TERIM.isaretle(t,{kap:g}))},ee=e=>e.split(/(?<=[.!?”])\s(?=[A-ZÇĞİÖŞÜ“])/).slice(0,2).join(" "),ae=e=>e.split(/(?<=[.!?”])\s(?=[A-ZÇĞİÖŞÜ“])/)[0];function G(){const e=t=>u.KAVRAMLAR.filter(a=>a.diller[t]).length;d("#dil-sec").innerHTML=[["tum","Tüm diller",u.KAVRAMLAR.length]].concat(L.map(t=>[t,u.DILLER[t].ad,e(t)])).map(([t,a,s])=>`<button role="tab" aria-selected="${m===t}" data-dil="${t}" style="--c:${t==="tum"?"var(--ink)":u.DILLER[t].renk}"><i class="dot"></i>${o(a)}<small>${s}</small></button>`).join(""),y("#dil-sec button").forEach(t=>t.onclick=()=>{m=t.dataset.dil;try{localStorage.setItem("kd-rehber-dil",m)}catch{}G(),z()})}function I(e){const t=u.KAVRAMLAR.filter(l=>m==="tum"||l.diller[m]),a=u.KATEGORILER.map((l,n)=>({kat:l,i:n,ks:t.filter(r=>r.kategori===l)})).filter(l=>l.ks.length),s=e?(D(e)||{}).kategori:null;B.innerHTML=`
+      <div class="side-head"><b>${m==="tum"?"Tüm konular":o(u.DILLER[m].ad)}</b><span>${t.length}</span></div>
+      ${a.map(l=>`<details ${!e||l.kat===s?"open":""}><summary>${o(l.kat)}<span>${l.ks.length}</span></summary>
+        <ul>${l.ks.map(n=>`<li><a href="#/k/${n.id}${m!=="tum"?"/"+m:""}" class="${n.id===e?"on":""}">${o(m!=="tum"&&n.diller[m]?n.diller[m].ad:n.baslik)}</a></li>`).join("")}</ul></details>`).join("")}
+      <a class="side-terim" href="#/terimler">Terimler sözlüğü <span>${u.TERIMLER.length}</span></a>`;const i=d(".on",B);i&&i.scrollIntoView({block:"nearest"})}const M=["büyük harf yapmak istiyorum","listeyi büyükten küçüğe sıralamak","iki tabloyu birleştirmek","div'i ortalamak","python'da kullanıcıdan sayı almak","tekrar eden elemanları silmek","return ne demek","c'de bellek ayırmak"];function P(e=""){d("#mini-ara").hidden=!0;const t=u.KAVRAMLAR.reduce((i,l)=>i+Object.keys(l.diller).length,0);g.innerHTML=`
+      <section class="hero">
+        <p class="kicker">Kütüphane</p>
+        <h1>Ne yapmak istediğini <mark>kendi cümlenle</mark> yaz.</h1>
+        <p class="lead">Komutun adını bilmene gerek yok. Ne işe yaradığını günlük dille okur, örneği burada çalıştırır, en sık yapılan hatayı yan yana görürsün.</p>
+        <form class="big-search" id="ara-form" role="search">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="ara-girdi" type="search" autocomplete="off" spellcheck="false" aria-label="Ne yapmak istiyorsun?" value="${o(e)}" />
+          <span class="ph" id="ph" aria-hidden="true"></span>
+          <button class="go">Bul<kbd aria-hidden="true">↵</kbd></button>
+        </form>
+        <div class="chips">${M.slice(0,6).map((i,l)=>`<button type="button" class="chip" style="--i:${l}" data-q="${o(i)}">${o(i)}</button>`).join("")}</div>
+      </section>
+      <section id="sonuc" class="sonuc" aria-live="polite"></section>
+      <section class="kats rv" id="kats">
+        <header class="sec-h"><h2>Konulara göz at</h2><p>${u.KAVRAMLAR.length} konu, ${t} örnek. Merak ettiğin başlıktan başla.</p></header>
+        <div class="kat-grid">${u.KATEGORILER.map((i,l)=>{const n=u.KAVRAMLAR.filter(r=>r.kategori===i&&(m==="tum"||r.diller[m]));return n.length?`<a class="kat" href="#/kategori/${l}" style="--i:${l}"><b>${o(i)}</b><small data-kat="${o(i)}">${o((window.KD_GUNLUK_KAT||{})[i]||"")}</small><span class="kat-say">${n.length} konu</span></a>`:""}).join("")}</div>
+      </section>`;const a=d("#ara-girdi");te(a),d("#ara-form").onsubmit=i=>{i.preventDefault();const l=a.value.trim();l&&J("#/ara/"+encodeURIComponent(l))};let s;a.oninput=()=>{clearTimeout(s),s=setTimeout(()=>{const i=a.value.trim();history.replaceState(null,"",i?"#/ara/"+encodeURIComponent(i):"#/"),N(i,!1)},160)},a.onkeydown=i=>{const l=y("#sonuc [data-sec]");i.key==="ArrowDown"&&l.length&&(i.preventDefault(),l[0].focus())},y(".chip").forEach(i=>i.onclick=()=>{a.value=i.dataset.q,a.dispatchEvent(new Event("input")),N(i.dataset.q,!0)}),pe(),O().then(()=>y("[data-kat]").forEach(i=>i.textContent=(window.KD_GUNLUK_KAT||{})[i.dataset.kat]||"")),e?N(e,!0):setTimeout(()=>a.focus({preventScroll:!0}),50)}function te(e){const t=d("#ph");if(!t)return;const a=()=>t.style.opacity=e.value?0:1;if(e.addEventListener("input",a),a(),T){t.textContent=M[0];return}let s=0,i=0,l=!1;const n=()=>{if(!document.body.contains(t))return;const r=M[s%M.length];i+=l?-1:1,t.textContent=r.slice(0,i);let p=l?22:48;!l&&i===r.length?(l=!0,p=1600):l&&i===0&&(l=!1,s++,p=320),setTimeout(n,p)};n()}function ie(e,t){return`<div class="eq">${L.filter(a=>e.diller[a]).map(a=>`<a href="#/k/${e.id}/${a}" class="eq-i ${a===t?"on":""}" style="--c:${u.DILLER[a].renk}"><span class="lb">${u.DILLER[a].kisa}</span><code>${o(e.diller[a].ad)}</code></a>`).join("")}</div>`}function N(e,t){const a=d("#sonuc");if(!a)return;if(d("#kats").classList.toggle("dim",!!e),!e){a.innerHTML="";return}const s=W(e,{dil:m!=="tum"?m:void 0}),i=s.sonuclar.filter(c=>c.tur==="kavram"),l=s.sonuclar.filter(c=>c.tur==="terim");if(!s.sonuclar.length){a.innerHTML=`<div class="bos"><b>Bunu henüz tanıyamadım.</b><p>Daha basit kelimelerle dene (ör. “listeyi sırala”, “metni böl”) ya da bir dil belirt (“python'da …”).</p>${Q(e,s)}</div>`,Y(e,s);return}const n=s.sonuclar[0];let r="";if(n.tur==="kavram"){const c=n.kavram,b=s.dil&&c.diller[s.dil]?s.dil:m!=="tum"&&c.diller[m]?m:L.find(S=>c.diller[S]),f=c.diller[b];r=`
+        <article class="niyet">
+          <header>
+            <div><p class="nk">${s.guven>=.6?"Aradığın bu":"En yakın bulduğum bu"} ${s.dil?`· <span class="dil-pill" style="--c:${u.DILLER[s.dil].renk}">${u.DILLER[s.dil].ad}</span>`:""}</p>
+            <h2>${o(c.baslik)}</h2></div>
+          </header>
+          <div class="niyet-body">
+            <div class="cevap">
+              ${A(c.id)?`<p class="ne">${o(A(c.id).ne)}</p>`:""}
+              <p class="cv-ad"><span class="dil-pill" style="--c:${u.DILLER[b].renk}">${u.DILLER[b].ad}</span><code>${o(f.ad)}</code></p>
+              <p>${$(f.aciklama)}</p>
+              <pre class="code mini"><code>${E(f.sozdizimi,C(b,f))}</code></pre>
+              <div class="row"><a class="btn primary" href="#/k/${c.id}/${b}" data-sec>Konuyu aç ve dene →</a><span class="muted small">${o(c.kategori)}</span></div>
+            </div>
+            <div class="ornek-on"><p class="muted small">Örnek</p><pre class="code" tabindex="0"><code>${E(f.ornek,C(b,f))}</code></pre></div>
+          </div>
+          <footer><p class="muted small">Diğer dillerde</p>${ie(c,b)}</footer>
+        </article>`}else{const c=n.terim;r=`<article class="niyet terim-k"><header><div><p class="nk">Terim</p><h2>${o(c.terim)} <small>${o(c.ing)}</small></h2></div></header><div class="niyet-body"><p class="tanim">${x(c.id)?$(x(c.id).gunluk):o(c.tanim)}</p><a class="btn primary" href="#/terimler/${c.id}" data-sec>Örneğini gör</a> ${c.kavram?`<a class="btn" href="#/k/${c.kavram}" data-sec>İlgili kavram: ${o(D(c.kavram).baslik)} →</a>`:""}</div></article>`}const p=i.filter(c=>c!==n),h=l.filter(c=>c!==n);a.innerHTML=`${r}
+      ${p.length?`<div class="diger"><p class="muted small">Bunlardan biri de olabilir</p><ul>${p.map((c,b)=>`<li style="--i:${b}"><a href="#/k/${c.id}${s.dil&&c.kavram.diller[s.dil]?"/"+s.dil:""}" data-sec><b>${o(c.kavram.baslik)}</b><span>${L.filter(f=>c.kavram.diller[f]).map(f=>`<i style="--c:${u.DILLER[f].renk}">${u.DILLER[f].kisa}</i>`).join("")}</span></a></li>`).join("")}</ul></div>`:""}
+      ${h.length?`<div class="diger"><p class="muted small">Terimler</p><ul>${h.map((c,b)=>`<li style="--i:${b}"><a href="#/terimler/${c.id}" data-sec><b>${o(c.terim.terim)}</b><span class="muted">${o(c.terim.tanim.slice(0,80))}…</span></a></li>`).join("")}</ul></div>`:""}
+      ${Q(e,s)}`;const v=y("[data-sec]",a);v.forEach((c,b)=>c.onkeydown=f=>{f.key==="ArrowDown"&&(f.preventDefault(),(v[b+1]||c).focus()),f.key==="ArrowUp"&&(f.preventDefault(),(v[b-1]||d("#ara-girdi")).focus())}),Y(e,s),t&&a.scrollIntoView({behavior:T?"auto":"smooth",block:"start"})}function Q(e,t){return`<div class="ai" id="ai"><div class="ai-h"><span class="ai-ico" aria-hidden="true">✦</span><div><b>Asistana sor</b><p class="muted small" id="ai-not">${w===!1?"Yapay zekâ asistanı bu sunucuda kapalı. Yukarıdaki sonuçlar yerel niyet motorundan geliyor.":t.guven<.5?"Emin olamadım. Asistan sorunu baştan yorumlayıp örnekli bir cevap yazabilir.":"Daha ayrıntılı açıklama ya da farklı bir örnek istersen."}</p></div>
+      <button class="btn" id="ai-sor" ${w===!1?"disabled":""}>Sor</button></div><div class="ai-cevap" id="ai-cevap" hidden></div></div>`}function Y(e,t){const a=d("#ai-sor");a&&(a.onclick=async()=>{const s=d("#ai-cevap");a.disabled=!0,s.hidden=!1,s.innerHTML='<div class="yaziyor"><i></i><i></i><i></i></div>';try{const i=t.sonuclar.filter(r=>r.tur==="kavram").slice(0,6).map(r=>({id:r.id,baslik:r.kavram.baslik,ad:Object.values(r.kavram.diller).map(p=>p.ad).join(" | ")})),l=await fetch("/api/rehber/sor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({soru:e,dil:t.dil||(m!=="tum"?m:null),adaylar:i})}),n=await l.json();if(!l.ok)throw new Error(n.error||"Asistan yanıt veremedi.");s.innerHTML=ne(n.cevap)+(n.kavramlar&&n.kavramlar.length?`<p class="muted small">Kütüphane'de: ${n.kavramlar.filter(D).map(r=>`<a href="#/k/${r}">${o(D(r).baslik)}</a>`).join(", ")}</p>`:"")}catch(i){s.innerHTML=`<p class="hata">${o(i.message)}</p>`,/kapalı/.test(i.message)&&(w=!1)}finally{a.disabled=w===!1}})}function ne(e){return String(e).split(/```(\w*)\n?([\s\S]*?)```/).map((t,a,s)=>{if(a%3===1)return"";if(a%3===2){const i={javascript:"js",js:"js",python:"py",py:"py",c:"c",sql:"sql",html:"html",css:"css"}[s[a-1]]||"js";return`<pre class="code"><code>${E(t.replace(/\n$/,""),i)}</code></pre>`}return t.split(/\n{2,}/).filter(i=>i.trim()).map(i=>`<p>${$(i.trim())}</p>`).join("")}).join("")}let R=null;function se(e,t){const a=D(e);if(!a)return F();d("#mini-ara").hidden=!1;const s=L.filter(k=>a.diller[k]),i=s.includes(t)?t:s.includes(m)?m:s[0],l=a.diller[i],n=C(i,l),r=u.KATEGORILER.indexOf(a.kategori),p=u.KAVRAMLAR.filter(k=>k.kategori===a.kategori),h=p.indexOf(a),v=p[h-1],c=p[h+1],b=A(a.id),f=b&&b.hata[i],S=i==="html"||i==="css"?i:V(i),Z=f&&["js","py","sql"].includes(n)&&!/input\(|prompt\(|localStorage|while|sleep|setTimeout/.test(f[0]+f[1]),ke=n==="py"||n==="c";document.title=`${l.ad} · ${a.baslik} — QUAGEN Kütüphane`,g.innerHTML=`
+      <article class="kv">
+        <nav class="iz" aria-label="Konum"><a href="#/">Kütüphane</a><span>/</span><a href="#/kategori/${r}">${o(a.kategori)}</a></nav>
+        <h1>${o(a.baslik)}</h1>
+        <div class="kv-tabs" role="tablist">${s.map(k=>`<a role="tab" aria-selected="${k===i}" href="#/k/${a.id}/${k}" style="--c:${u.DILLER[k].renk}"><i class="dot"></i>${u.DILLER[k].ad}</a>`).join("")}</div>
+
+        ${b?`<section class="kv-ne"><h2>Ne işe yarar?</h2><p>${$(b.ne)}</p><h3>Ne zaman gerekir?</h3><ul>${b.zaman.map(k=>`<li>${$(k)}</li>`).join("")}</ul></section>`:""}
+
+        <section class="kv-yaz">
+          <header><h2>${u.DILLER[i].ad} ile nasıl yazılır?</h2><button class="btn ghost" id="kopyala-ad" aria-label="Adı kopyala">Kopyala</button></header>
+          <p class="kv-komut"><code>${o(l.ad)}</code></p>
+          <pre class="code" tabindex="0"><code>${E(l.sozdizimi,n)}</code></pre>
+          <p class="kv-acik">${$(l.aciklama)}</p>
+          ${l.not?`<aside class="dikkat"><b>Dikkat</b><p>${$(l.not)}</p></aside>`:""}
+        </section>
+
+        ${n==="sql"?oe(re(l.ornek)):""}
+        <section class="blok dene">
+          <div class="dene-h"><h2>Kendin dene</h2>
+            <div class="dene-btn"><button class="btn ghost" id="sifirla">Sıfırla</button><button class="btn primary" id="calistir">Çalıştır <kbd>Ctrl ↵</kbd></button></div></div>
+          <div class="ed" id="ed"></div>
+          ${ke?`<details class="stdin" ${l.stdin?"open":""}><summary>Programa yazılacak girdi</summary><textarea id="stdin" aria-label="Program girdisi" rows="3" spellcheck="false" placeholder="Programın input() / scanf ile okuyacağı satırlar">${o(l.stdin||"")}</textarea></details>`:""}
+          <div class="cikti" id="cikti"><p class="muted small bekleyen">${n==="sql"?"Çalıştırdığın sorgunun sonucu burada görünür.":n==="html"||n==="css"?"":"Kodu değiştirip yeniden çalıştırabilirsin."} ${n==="c"?"C, tarayıcında gerçek clang ile derlenir; ilk seferde derleyici indirilir (~22 MB).":n==="py"?"Python ilk çalıştırmada birkaç saniyede yüklenir.":""}</p></div>
+          ${n==="html"?'<div class="onizleme" id="onizleme"></div>':""}
+        </section>
+
+        <div id="satirlar"></div>
+
+        ${f?`<section class="kv-hata"><h2>Sık yapılan hata</h2>
+          <div class="kv-iki"><div class="yanlis"><b>Böyle yazarsan</b><pre class="code" tabindex="0"><code>${E(f[0],S)}</code></pre><div class="kv-sonuc" data-sonuc="1"></div>${Z?'<button class="btn" data-dene="0">Çalıştır, kendin gör</button>':""}</div>
+          <div class="dogru"><b>Böyle yaz</b><pre class="code" tabindex="0"><code>${E(f[1],S)}</code></pre><div class="kv-sonuc" data-sonuc="2"></div>${Z?'<button class="btn" data-dene="1">Çalıştır, kendin gör</button>':""}</div></div>
+          <p class="kv-neden"><b>Neden?</b> ${$(f[2])}</p></section>`:""}
+
+        ${s.length>1?`<section class="blok"><h3>Öteki dillerde</h3><table class="esd"><tbody>${s.filter(k=>k!==i).map(k=>`<tr><td><a href="#/k/${a.id}/${k}" class="dil-pill" style="--c:${u.DILLER[k].renk}">${u.DILLER[k].ad}</a></td><td><code>${o(a.diller[k].ad)}</code></td><td class="muted">${$(a.diller[k].aciklama.split(/(?<=\.)\s/)[0])}</td></tr>`).join("")}</tbody></table></section>`:""}
+
+        <nav class="komsu">${v?`<a href="#/k/${v.id}/${v.diller[i]?i:""}"><small>← Önceki</small><b>${o(v.baslik)}</b></a>`:"<span></span>"}${c?`<a class="sag" href="#/k/${c.id}/${c.diller[i]?i:""}"><small>Sonraki →</small><b>${o(c.baslik)}</b></a>`:""}</nav>
+      </article>`;const he=n==="html"?"htmlmixed":n==="sql"?"text/x-sqlite":n==="c"?"text/x-csrc":n==="py"?"python":"javascript";if(R=window.CodeMirror?CodeMirror(d("#ed"),{value:l.ornek,mode:he,lineNumbers:!0,theme:"kodera",indentUnit:n==="py"?4:2,tabSize:4,autoCloseBrackets:!0,viewportMargin:1/0,extraKeys:{"Ctrl-Enter":()=>j(),"Cmd-Enter":()=>j(),Tab:k=>k.replaceSelection(" ".repeat(k.getOption("indentUnit")))}}):null,!R){const k=document.createElement("textarea");k.className="ta",k.value=l.ornek,d("#ed").append(k),R={getValue:()=>k.value,setValue:fe=>k.value=fe}}const j=()=>de(n,R.getValue(),d("#stdin")?d("#stdin").value:"");d("#calistir").onclick=j,d("#sifirla").onclick=()=>{R.setValue(l.ornek),d("#cikti").innerHTML='<p class="muted small">Örnek sıfırlandı.</p>'},d("#kopyala-ad").onclick=k=>{navigator.clipboard&&navigator.clipboard.writeText(l.ad.replace(/ \/ .*$/,"")),k.target.textContent="Kopyalandı",setTimeout(()=>k.target.textContent="Kopyala",1200)},y("[data-dene]").forEach(k=>k.onclick=()=>{R.setValue(f[k.dataset.dene]),j(),d(".dene").scrollIntoView({behavior:T?"auto":"smooth",block:"start"})}),n==="html"&&j(),le(l.ornek,n),ce(a.id,i),X(".kv-acik, .kv-neden, .dikkat p"),g.focus({preventScroll:!0}),window.scrollTo({top:0,behavior:"auto"})}const _={},K=e=>_[e]=_[e]||new Promise((t,a)=>{const s=document.createElement("script");s.src=KD.adres(`assets/js/${e}.js`),s.onload=t,s.onerror=()=>{delete _[e],a(new Error(e))},document.head.append(s)});async function le(e,t){const a=d("#satirlar");try{await Promise.all([K("neden"),K("ifade")]),a.isConnected&&(a.innerHTML=window.KD_NEDEN.ornekHtml(e,t,window.KD_IFADE))}catch{}}function re(e){const t=[];for(const a of u.SQL_DB.matchAll(/CREATE TABLE (\w+) \((.+)\);/g)){if(!new RegExp(`\\b${a[1]}\\b`).test(e))continue;const s=a[2].split(",").map(r=>r.trim().split(" ")[0]),i=new RegExp(`INSERT INTO ${a[1]}(?: \\(([^)]*)\\))? VALUES (.+);`).exec(u.SQL_DB),l=i&&i[1]?i[1].split(", "):s,n=i?[...i[2].matchAll(/\(([^)]*)\)/g)].map((r,p)=>{const h=r[1].split(", ").map(v=>v.replace(/^'|'$/g,""));return s.map(v=>l.includes(v)?h[l.indexOf(v)]:String(p+1))}):[];t.push({ad:a[1],bas:s,satir:n})}return t}const oe=e=>`<section class="blok kaynak"><h3>${e.length>1?"Sorgunun baktığı tablolar ve sonuç":e.length?"Sorgunun baktığı tablo ve sonuç":"Sorgunun sonucu"}</h3><div class="kaynak-ic">${e.map(t=>`<div class="tbl" tabindex="0" role="group" aria-label="${t.ad} tablosu"><table><caption>${t.ad}</caption><thead><tr>${t.bas.map(a=>`<th scope="col">${a}</th>`).join("")}</tr></thead><tbody>${t.satir.map(a=>`<tr>${a.map(s=>`<td class="${s==="NULL"?"null":/^\d+$/.test(s)?"num":""}">${o(s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")}</div></section>`,U=(e,t,a=50)=>`<div class="tbl"><table>${t?`<caption>${t}</caption>`:""}<thead><tr>${e.columns.map(s=>`<th>${o(s)}</th>`).join("")}</tr></thead><tbody>${e.values.slice(0,a).map(s=>`<tr>${s.map(i=>`<td class="${i===null?"null":typeof i=="number"?"num":""}">${i===null?"NULL":o(i)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="muted small">${e.values.length>a?`Toplam ${e.values.length} satır; ilk ${a} tanesi burada`:`${e.values.length} satır`}</p></div>`;async function ce(e,t){const a=d("#cikti .bekleyen"),s=d(".kaynak-ic"),i=y("[data-sonuc]");try{await K("rehber-cikti")}catch{return}const l=(window.KD_REHBER_CIKTI[e]||{})[t];if(!l)return;const n=p=>p&&p.columns?U(p,"",6):`<div class="konsol">${o(p)}</div>`;l[0]&&l[0].columns?s&&s.isConnected&&s.insertAdjacentHTML("beforeend",U(l[0],"Sonuç").replace('class="tbl"','class="tbl sonuc" tabindex="0" role="group" aria-label="Sorgunun sonucu"')):l[0]&&a&&a.isConnected&&a.insertAdjacentHTML("beforebegin",n(l[0]));const r=p=>p===!1||p&&p.h;l[1]===l[2]||r(l[1])&&r(l[2])||i.forEach(p=>{const h=l[+p.dataset.sonuc];if(!(!p.isConnected||h===void 0||h===null)){if(h&&h.g){p.innerHTML='<b>Görünümü</b><div class="kv-sayfa" inert></div>',p.lastChild.attachShadow({mode:"open"}).innerHTML=`<style>:host{color:#1a1a1a;background:#fff;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box}h1{font-size:24px;margin:0}p{margin:0}ul{margin:0;padding-left:24px}th,td{padding:4px 12px 4px 0;text-align:left}a{color:#0b57d0}input{font:inherit;max-width:100%}</style>${h.g}`;return}p.innerHTML=`<b>Sonuç</b>${h===!1?"<p>Hata verir.</p>":h.h?`<p><b>Hata verir.</b> ${$(h.h)}</p>`:h===""?`<p>${p.dataset.sonuc==="2"?"Hatasız çalışır.":t==="sql"?"Hiç satır gelmez.":"Ekrana bir şey yazılmaz."}</p>`:n(h)}`}})}async function de(e,t,a){const s=d("#cikti");s.classList.remove("in"),s.innerHTML=`<p class="muted small calisiyor">${e==="py"?"Python çalışıyor…":e==="c"?"Derleniyor (clang)…":"Çalışıyor…"}</p>`;let i;try{e==="py"?i=await KD.runPy(t,{stdin:a,timeout:6e3}):e==="c"?i=await KD.runC(t,{stdin:a}):e==="sql"?i=await KD.run(t,{mode:"sql",setup:u.SQL_DB,timeout:15e3}):e==="html"||e==="css"?i=await KD.runWeb({lang:"html",code:t,host:d("#onizleme")}):i=await KD.run(t,{timeout:5e3,wait:/setTimeout|await/.test(t)?1200:300})}catch(r){i={error:String(r.message||r)}}const l=(i.logs||[]).map((r,p)=>`<div class="log ${r.level}" style="--i:${p}">${o(r.text)}</div>`);i.error&&l.push(`<div class="log error">${o(i.error)}</div>`);const n=i.table&&i.table.columns?U(i.table):"";if(s.innerHTML=n+(l.length?`<div class="konsol">${l.join("")}</div>`:n?"":`<p class="muted small">${e==="html"?"Önizleme aşağıda.":"Program çalıştı, çıktı üretmedi."}</p>`),i.error&&e!=="html"&&e!=="css"){const r=s.firstChild;K("hata").then(()=>{s.firstChild===r&&s.insertAdjacentHTML("afterbegin",window.KD_HATA.html({ileti:i.compileError&&i.compileOutput||i.error,kod:t,dil:e,satir:i.line}))},()=>{})}requestAnimationFrame(()=>s.classList.add("in"))}function ue(e){const t=u.KATEGORILER[e];if(!t)return F();d("#mini-ara").hidden=!1;const a=u.KAVRAMLAR.filter(s=>s.kategori===t&&(m==="tum"||s.diller[m]));document.title=`${t} — QUAGEN Kütüphane`,g.innerHTML=`<section class="kat-s"><nav class="iz"><a href="#/">Kütüphane</a><span>/</span></nav><h1>${o(t)}</h1><p class="muted">${o((window.KD_GUNLUK_KAT||{})[t]||"")} ${a.length} konu${m!=="tum"?" · "+u.DILLER[m].ad:""}</p>
+      <div class="kart-liste">${a.map((s,i)=>{const l=m!=="tum"&&s.diller[m]?m:L.find(n=>s.diller[n]);return`<a class="kk" style="--i:${i}" href="#/k/${s.id}${m!=="tum"?"/"+m:""}"><b>${o(s.baslik)}</b><code>${o(s.diller[l].ad)}</code><p>${A(s.id)?o(ae(A(s.id).ne)):$(s.diller[l].aciklama.split(/(?<=\.)\s/)[0])}</p><span class="kk-d">${L.filter(n=>s.diller[n]).map(n=>`<i style="--c:${u.DILLER[n].renk}">${u.DILLER[n].kisa}</i>`).join("")}</span></a>`}).join("")}</div></section>`}function me(e){d("#mini-ara").hidden=!1,document.title="Terimler sözlüğü — QUAGEN Kütüphane";const t=[...u.TERIMLER].sort((n,r)=>n.terim.localeCompare(r.terim,"tr")),a=n=>n.terim[0].toLocaleUpperCase("tr"),s=n=>window.KD_REHBER_NORM(n),i=n=>{const r=x(n.id);return`<details class="te" id="t-${n.id}"${n.id===e?" open":""} data-ara="${o(s(n.terim+" "+n.ing+" "+n.tanim))}"><summary><b>${o(n.terim)}</b> <small lang="en">${o(n.ing)}</small><span>${o(r?ee(r.gunluk).replace(/`/g,""):n.tanim)}</span></summary>
+      <div class="te-ic">${r?`<p class="te-gun">${$(r.gunluk)}</p><pre class="code" tabindex="0"><code>${r.ornek[0]==="metin"?o(r.ornek[1]):E(r.ornek[1],r.ornek[0])}</code></pre><p><b>Nerede karşına çıkar?</b> ${$(r.nerede)}</p>`:""}<p class="muted"><b>Kitaplardaki tanımı:</b> ${o(n.tanim)}</p>${n.kavram?`<a class="btn" href="#/k/${n.kavram}">Konuyu aç ve dene →</a>`:""}</div></details>`};g.innerHTML=`<section class="terimler"><nav class="iz" aria-label="Konum"><a href="#/">Kütüphane</a><span>/</span></nav>
+      <header class="te-bas"><h1>Terimler sözlüğü</h1><p>Derslerde ve yazılım dünyasında sık geçen ${t.length} sözcük, günlük dille. Birine dokun; benzetmesini, örneğini ve nerede karşına çıkacağını gör.</p>
+      <input id="te-ara" type="search" autocomplete="off" aria-label="Terimlerde ara" placeholder="Örnek: sunucu" /></header>
+      <nav class="te-harfler" aria-label="Harfe git">${[...new Set(t.map(a))].map(n=>`<button type="button" data-harf="${n}">${n}</button>`).join("")}</nav>
+      <p class="muted" id="te-say" role="status"></p>
+      ${[...new Set(t.map(a))].map(n=>`<section class="te-grup" id="harf-${n}"><h2 class="harf" tabindex="-1">${n}</h2>${t.filter(r=>a(r)===n).map(i).join("")}</section>`).join("")}</section>`,y("[data-harf]",g).forEach(n=>n.onclick=()=>{const r=document.getElementById("harf-"+n.dataset.harf);r.scrollIntoView({behavior:T?"auto":"smooth",block:"start"}),d("h2",r).focus({preventScroll:!0})}),d("#te-ara").oninput=n=>{const r=s(n.target.value.trim());let p=0;y(".te",g).forEach(h=>{h.hidden=!!r&&!h.dataset.ara.includes(r),h.hidden||p++}),y(".te-grup",g).forEach(h=>h.hidden=!d(".te:not([hidden])",h)),d(".te-harfler",g).hidden=!!r,d("#te-say").textContent=r?p?p+" terim bulundu":"Bu sözcük sözlükte yok. Üstteki kutuya ne yapmak istediğini yazarsan konularda ararım.":""};const l=e&&document.getElementById("t-"+e);l?requestAnimationFrame(()=>{l.scrollIntoView({block:"center",behavior:"auto"}),d("summary",l).focus({preventScroll:!0})}):window.scrollTo({top:0,behavior:"auto"})}function F(){g.innerHTML='<section class="bos"><h1>Bu sayfa yok</h1><p><a href="#/">Kütüphane ana sayfasına dön</a></p></section>'}function J(e){location.hash===e?z():location.hash=e}function z(){const e=decodeURIComponent(location.hash.slice(1)||"/"),t=()=>{const a=e.split("/").filter(Boolean);a[0]==="k"?(I(a[1]),se(a[1],a[2])):a[0]==="kategori"?(I(),ue(Number(a[1]))):a[0]==="terimler"?(I(),me(a[1])):a[0]==="ara"?(I(),document.title="QUAGEN Kütüphane",P(a.slice(1).join("/"))):(I(),document.title="QUAGEN Kütüphane",P())};q||!/^\/(k|kategori|ara|terimler)/.test(e)?t():O().then(()=>{decodeURIComponent(location.hash.slice(1)||"/")===e&&t()})}function pe(){const e=new IntersectionObserver(t=>t.forEach(a=>{a.isIntersecting&&(a.target.classList.add("in"),e.unobserve(a.target))}),{threshold:.08});y(".rv").forEach(t=>T?t.classList.add("in"):e.observe(t))}d("#mini-ara").onsubmit=e=>{e.preventDefault();const t=d("#mini-girdi").value.trim();t&&(d("#mini-girdi").value="",J("#/ara/"+encodeURIComponent(t)))},addEventListener("keydown",e=>{const t=/INPUT|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement.closest(".CodeMirror");if(e.key==="/"&&!t||(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const a=d("#ara-girdi")||d("#mini-girdi");a.focus(),a.select&&a.select()}}),d("#tema").onclick=()=>{const e=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=e;try{const t=JSON.parse(localStorage.getItem("kd-profile")||"{}");t.theme=e,localStorage.setItem("kd-profile",JSON.stringify(t))}catch{}},addEventListener("hashchange",z),G(),z()})();
+;
+/* assets/js/gecis.js */
+(function(){const c=matchMedia("(prefers-reduced-motion: reduce)").matches;try{sessionStorage.getItem("kd-gecis")&&(sessionStorage.removeItem("kd-gecis"),document.documentElement.classList.add("varis"))}catch{}function r(e,t){const i=e.getAttribute("href");if(!i||e.hasAttribute("aria-current")&&/index\.html$|^#$/.test(i)&&!/rehber|pratik/.test(location.pathname)||t.metaKey||t.ctrlKey||t.shiftKey||t.button===1||c||e.classList.contains("js-warp"))return;t.preventDefault();const a=/index\.html/.test(i)||i==="./",n=e.getBoundingClientRect(),s=document.createElement("div");s.className="gecis "+(a?"quagen":"nextgen"),s.style.setProperty("--gx",n.left+n.width/2+"px"),s.style.setProperty("--gy",n.top+n.height/2+"px"),s.innerHTML=`<div class="gecis-ic"><span class="kam-av" aria-hidden="true"><b></b><b></b></span><div class="gecis-ad">${a?"QUAGEN":"NextGen"}</div><div class="gecis-alt">${a?"Tanışma ve bilgi":"Dersler, Pratik, Kütüphane"}</div><div class="gecis-cizgi"><i></i></div></div>`,document.body.append(s),requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("ac")));try{sessionStorage.setItem("kd-gecis","1")}catch{}setTimeout(()=>location.href=i,320)}document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".dunya a, .quagen-don, .ng-git");t&&r(t,e)}),addEventListener("pageshow",e=>{e.persisted&&document.querySelectorAll(".gecis").forEach(t=>t.remove())})})();
+;
+/* assets/js/pwa.js */
+(function(){"use strict";window.QUAGEN_STATIK&&"serviceWorker"in navigator&&window.isSecureContext&&addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});let e=null;const n=()=>{if(!(e||!document.body)){if(!document.getElementById("kd-pwa-stil")){const t=document.createElement("style");t.id="kd-pwa-stil",t.textContent=".kd-cevrimdisi{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:980px;background:#0b1530;color:#f5f1e6;font:500 13px/1.35 -apple-system,BlinkMacSystemFont,'Inter',sans-serif;box-shadow:0 0 0 1px rgba(212,178,106,.35),0 18px 40px -18px rgba(0,0,0,.6)}.kd-cevrimdisi i{flex:none;width:8px;height:8px;border-radius:50%;background:#d4b26a}@media (prefers-reduced-motion:no-preference){.kd-cevrimdisi{animation:kd-cd-gir .25s ease-out}}@keyframes kd-cd-gir{from{opacity:0;transform:translate(-50%,8px)}}",document.head.appendChild(t)}e=document.createElement("div"),e.className="kd-cevrimdisi",e.setAttribute("role","status"),e.innerHTML='<i aria-hidden="true"></i><span>Çevrimdışısın. İlerlemen bu cihazda saklanıyor; bağlanınca eşitlenir.</span>',document.body.appendChild(e)}},a=()=>{e&&(e.remove(),e=null)};addEventListener("offline",n),addEventListener("online",a);const i=()=>{navigator.onLine===!1&&n()};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",i):i()})();
+;
