@@ -5,7 +5,7 @@
   <script>window.QUAGEN_STATIK = true; window.QUAGEN_SURUM = "11ba7056"; window.QUAGEN_BULUT = {"url":"https://lalqdppmjirelxngliim.supabase.co","anahtar":"sb_publishable_4_QRTlzAS4J74myS9klBng_SNF8kN42"};</script>
   <script src="assets/js/bulut.js?v=bb984e13" defer></script>
   <meta charset="utf-8" />
-  <link rel="preload" href="assets/js/paket-3c7c128025.js?v=3c7c1280" as="script" />
+  <link rel="preload" href="assets/js/paket-e0632a99a8.js?v=e0632a99" as="script" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#1d1d1f" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -25,9 +25,9 @@
   <link rel="stylesheet" href="assets/css/landing.css?v=9b8cfed7" />
   <link rel="stylesheet" href="assets/css/kam.css?v=c59da2fb" />
   <link rel="stylesheet" href="assets/css/cam.css?v=274b06e2" />
-  <link rel="stylesheet" href="assets/css/quagen3d.css?v=fecf1c00" />
+  <link rel="stylesheet" href="assets/css/quagen3d.css?v=bfdaead6" />
   <link rel="prefetch" href="nextgen.html" />
-  <link rel="stylesheet" href="assets/css/giris.css?v=b9793225" />
+  <link rel="stylesheet" href="assets/css/giris.css?v=7740d362" />
   <link rel="stylesheet" href="assets/css/saydam.css?v=56d0c5c2" />
   <link rel="canonical" href="https://kamsechq.github.io/quagen/" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -82,16 +82,17 @@
             <li>90 ders</li><li>270 kodlama görevi</li><li>25 proje</li>
           </ul>
         </div>
-        <section class="ilk" aria-label="Üyeliksiz ders">
-          <div class="ilk-bas"><span>QUAGEN &nbsp; / &nbsp; İlk ders</span><span>2 dk · Üyelik gerekmez</span></div>
-          <h2>Bu kod ne yazdırır?</h2>
-          <div class="ilk-dil"></div><pre id="ilk-kod"></pre>
-          <div id="ilk-sec"></div><div id="ilk-son" role="status">Bir cevap seç, sonra kodu kendin değiştir.</div>
-          <div class="ilk-editor" hidden><label for="ilk-yaz">İki sayıyı veya işlem işaretini değiştir.</label><input id="ilk-yaz" spellcheck="false"><button id="ilk-run">Çalıştır</button><output></output></div>
-          <a id="ilk-yol" href="nextgen.html?dil=py#seviye">Seviyemi ölç →</a>
-          <div class="hero-kure">
-          <span class="kam-av dev" id="kam-dev" aria-hidden="true"><b></b><b></b></span>
-        </div>
+        <section class="ilk" id="dene" aria-labelledby="ilk-h">
+          <div class="ilk-bas"><ol id="ilk-adim" aria-label="Denemenin adımları"><li>Çalıştır</li><li>Düzelt</li><li>Tahmin et</li></ol><span>Üyelik gerekmez</span></div>
+          <h2 id="ilk-h">Bu programda bir hata var. KAM ile düzelt.</h2>
+          <div class="ilk-kod">
+            <div class="ilk-ust"><span>kahve.py</span><button type="button" id="ilk-bastan">Baştan al</button></div>
+            <div class="ilk-alan"><pre id="ilk-no" aria-hidden="true"></pre><textarea id="ilk-yaz" aria-label="Python kodu. Değiştirip çalıştırabilirsin." rows="3" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea></div>
+            <div id="ilk-cikti" hidden><span>Ekran</span><pre></pre></div>
+          </div>
+          <div class="ilk-kam"><div class="hero-kure"><span class="kam-av dev" id="kam-dev" aria-hidden="true"><b></b><b></b></span></div><div id="ilk-kam" role="status"></div></div>
+          <div id="ilk-sec" hidden></div>
+          <div class="ilk-alt"><button type="button" class="btn btn-marker btn-lg" id="ilk-run">Çalıştır</button><a id="ilk-yol" class="btn btn-marker btn-lg" href="nextgen.html?dil=py" hidden>İlk derse geç</a></div>
         </section>
       </div>
     </section>
@@ -255,6 +256,6 @@
     </div>
   </div>
 
-  <script src="assets/js/paket-3c7c128025.js?v=3c7c1280" defer></script>
+  <script src="assets/js/paket-e0632a99a8.js?v=e0632a99" defer></script>
 </body>
 </html>
