@@ -58,7 +58,7 @@
       <header class="ph-head compact">
         <div class="ph-title">
           <p class="ph-label">Ders ${e.no} <span>${m(n.title)}</span></p>
-          <h1>${m(e.title)}</h1>
+          <h1>${m(e.title).replace(/\S+-\S+/g,'<span class="bol-me">$&</span>')}</h1>
           <p class="lead">${m(e.goal)}</p>
           <ul class="concepts">${e.concepts.map(f=>`<li>${m(f)}</li>`).join("")}</ul>
         </div>
