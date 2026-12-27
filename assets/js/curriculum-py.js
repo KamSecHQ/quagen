@@ -115,7 +115,7 @@ def basamak_toplami(n):
         toplam += n % 10
         n = n / 10
     return toplam
-`,tests:[{label:"1234",expr:"basamak_toplami(1234)",expected:10},{label:"9",expr:"basamak_toplami(9)",expected:9},{label:"1000001",expr:"basamak_toplami(1000001)",expected:2},{label:"0",expr:"basamak_toplami(0)",expected:0},{label:"sonuç tam sayı",expr:"type(basamak_toplami(55)).__name__",expected:"int"}],hints:["KAM'in anlattığı örnekteki programla karşılaştır: hangi bölme işleci farklı?","/ her zaman float verir; 123 / 10 = 12.3 olur ve son basamak 2.3 gibi çıkar.","n = n // 10"],solution:e`
+`,tests:[{label:"1234",expr:"basamak_toplami(1234)",expected:10},{label:"9",expr:"basamak_toplami(9)",expected:9},{label:"1000001",expr:"basamak_toplami(1000001)",expected:2},{label:"0",expr:"basamak_toplami(0)",expected:0},{label:"sonuç tam sayı",expr:"type(basamak_toplami(55)).__name__",expected:"int"}],hints:["KAM'in anlattığı örnekteki programla karşılaştır: hangi bölme işleci farklı?","`/` her zaman `float` verir; 123 / 10 = 12.3 olur ve son basamak 2.3 gibi çıkar.","n = n // 10"],solution:e`
 def basamak_toplami(n):
     toplam = 0
     while n > 0:
